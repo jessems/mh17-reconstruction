@@ -2,23 +2,32 @@
  "title": "MH17: what the damage photographs show",
  "mission": "An open-source, reproducible, independently verifiable investigation of MH17 cockpit damage.",
  "repository": "https://github.com/jessems/mh17-reconstruction",
- "scope": "We measure public photographs, including images in official reports. We exclude published paths, labels and conclusions from the measurements. See [why we withdrew an estimate](PHOTOGRAPHS.md).",
+ "scope": "We measure public photographs, including images in official reports. We exclude published paths, labels and conclusions. See [why we withdrew an estimate](PHOTOGRAPHS.md).",
  "chapters": [
   {
    "id": "question",
    "title": "What can the photographs alone tell us?",
    "text": [
-    "On 17 July 2014 Malaysia Airlines flight MH17 came down over eastern Ukraine. All 298 people on board were killed.",
-    "Which marks were visible in the field? What do other views tell us about how the metal broke?",
-    "Read the [illustrated overview](overview.html) or choose **Begin**.",
-    "To check our work, [measure unlabelled photographs](read-centres.html) before seeing our readings, or [repeat a calculation](index.html#/reproduce)."
+    "On 17 July 2014 Malaysia Airlines flight MH17 came down over eastern Ukraine. All 298 people on board were killed."
    ],
+   "figure": {
+    "type": "mapped",
+    "title": "Mapped cockpit features",
+    "note": "The blue lines meet because the model assumes a shared point. [Compare five fits](index.html#/story/origin) to see how far it moves."
+   },
+   "more": "Read the [illustrated overview](overview.html), [make your own measurements](read-centres.html) or [repeat a calculation](index.html#/reproduce).",
    "scope": true,
    "stage": {
-    "view": "aircraft",
-    "yaw": 52,
-    "pitch": 14,
-    "shell": 1
+    "view": "mapped",
+    "yaw": 47,
+    "pitch": 20,
+    "shell": 0.36,
+    "parts": true,
+    "marks": "all",
+    "rays": true,
+    "fits": true,
+    "trial": "All",
+    "omitRings": false
    }
   },
   {

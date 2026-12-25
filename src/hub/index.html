@@ -9,7 +9,7 @@
 <meta property="og:description" content="/*MISSION*/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jessems.github.io/mh17-reconstruction/project/preview.png">
-<meta property="og:image:alt" content="The reconstruction viewer showing a measurement near the cockpit window.">
+<meta property="og:image:alt" content="Photographed cockpit panels with mapped features and lines to a shared point assumed by the model.">
 <style>/*CSS*/</style>
 </head>
 <body>
@@ -27,19 +27,21 @@
     <a href="#/extend" data-tab="extend">Extend</a>
   </nav>
 </header>
-<main id="main" class="wide" tabindex="-1">
+<main id="main" class="split fit-page welcome loading" tabindex="-1">
   <section id="column" aria-live="polite">
     <div class="intro">
       <h1>/*QUESTION*/</h1>
       <p class="mission">/*MISSION*/ <a href="/*REPO*/">Source on GitHub</a></p>
-      <p id="loading">Loading the interactive reconstruction…</p>
+      <p>The blue lines connect mapped cockpit features to one fitted point. The model assumes that they meet.</p>
+      <p id="loading" role="status">Loading the interactive reconstruction…</p>
       <noscript><style>#loading{display:none}</style><p>The interactive model requires JavaScript. The overview works without it.</p></noscript>
       <p><a href="overview.html">Read the illustrated overview</a> · <a href="overview.pdf">Download the PDF</a></p>
     </div>
   </section>
-  <section id="stage" aria-label="3D model" hidden>
+  <section id="stage" aria-label="3D model">
     <canvas class="gl"></canvas>
     <canvas class="marks" tabindex="0" role="img" aria-label="3D cockpit. Drag to rotate, scroll to zoom, arrow keys to rotate, plus and minus to zoom."></canvas>
+    <img class="opening-preview" alt="Mapped features on the reconstructed cockpit with blue lines to the fitted point." src="data:image/png;base64,/*OPENING*/">
     <div id="controls"></div>
     <p id="caption"></p>
     <div id="camera"><button data-zoom="0.8" aria-label="Zoom in">+</button><button data-zoom="1.25" aria-label="Zoom out">−</button><button data-reset>Reset view</button></div>

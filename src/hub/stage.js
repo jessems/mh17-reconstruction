@@ -10,6 +10,7 @@ function roofAt(roof, x, y) {
 // page only ever describe a state; both renderers use the very same scene.
 function Stage(host, D) {
   const canvas = host.querySelector('canvas.gl'), over = host.querySelector('canvas.marks')
+  const controls = host.querySelector('#controls')
   const g2 = over.getContext('2d')
   const {cos, sin, min, max, hypot, PI} = Math
   const add = (a, b, t = 1) => [a[0] + t * b[0], a[1] + t * b[1], a[2] + t * b[2]]
@@ -27,6 +28,7 @@ function Stage(host, D) {
   // Only the surface renderer changes if a graphics context fails. Keep the
   // existing measurements, camera, input handlers and selection in place.
   const images = {}
+  const loading = []
   let render
   function useCanvas() {
     if (api.renderer === 'canvas') return
@@ -49,9 +51,13 @@ function Stage(host, D) {
   }
   for (const [k, t] of Object.entries(D.textures)) {
     const im = new Image()
-    im.onload = () => { images[k] = im; request() }
+    loading.push(new Promise(resolve => {
+      im.onload = () => { images[k] = im; request(); resolve() }
+      im.onerror = () => resolve(k)
+    }))
     im.src = t.src
   }
+  api.ready = Promise.all(loading).then(results => results.filter(Boolean))
 
   // ---------- geometry
   let pose = D.poses.measured.map(r => [...r])
@@ -108,7 +114,8 @@ function Stage(host, D) {
   const axesOf = s => (D.sites[s].axes || []).map(a => isPanel(s) ? turn(a) : unit(a))
 
   // ---------- camera
-  const cam = {target: [31, 0, 0], dist: 120, yaw: .9, pitch: .25}
+  const normalLens = 1 / Math.tan(FOV / 2)
+  const cam = {target: [31, 0, 0], dist: 120, yaw: .9, pitch: .25, lens: normalLens}
   let goal = null, matrix, eye, near, w, h, ratio = 1
   const eyeDir = c => [-cos(c.pitch) * cos(c.yaw), -cos(c.pitch) * sin(c.yaw), sin(c.pitch)]
   function around(points, pad = 1.08) {
@@ -138,6 +145,25 @@ function Stage(host, D) {
     c.dist *= max(1, 1.25 * height / max(1, width))
     c.yaw = s.yaw * PI / 180
     c.pitch = s.pitch * PI / 180
+    c.lens = normalLens
+    if (s.view === 'mapped' && width && height) {
+      // A long lens keeps the cockpit large while looking along the fitted
+      // lines. Change only the camera, never the measured 3D coordinates.
+      c.target = [1.85, .2, .71]
+      c.dist = 44
+      const f = eyeDir(c).map(v => -v), right = unit(cross(f, [0, 0, 1])), up = cross(right, f)
+      const halfW = max(width * .3, width * .45 - 7)
+      const halfH = max(height * .22, min(height * .41, height / 2 - 52))
+      const points = [...cockpit, ...sites.map(at), fit(s).p]
+      // Focal length in units of half the viewport height. Leave room for
+      // the dot, scale and controls even in a narrow, split-screen preview.
+      c.lens = Infinity
+      for (const p of points) {
+        const v = sub(p, c.target)
+        const extent = max(Math.abs(dot(v, right)) / halfW, Math.abs(dot(v, up)) / halfH)
+        c.lens = min(c.lens, 2 * (c.dist + dot(v, f)) / (height * extent))
+      }
+    }
     if (s.view === 'fit' && height && width) {
       // Leave the caption and zoom controls clear even for the most remote
       // trial. Solve the perspective bounds in camera space, without moving
@@ -160,7 +186,7 @@ function Stage(host, D) {
     const f = unit(eyeDir(cam).map(v => -v))
     eye = add(cam.target, f, -cam.dist)
     const r = unit(cross(f, [0, 0, 1])), u = cross(r, f)
-    const n = max(detail(api.state) ? .001 : .05, cam.dist * .04), z = cam.dist + 160, t = 1 / Math.tan(FOV / 2), a = w / h
+    const n = max(detail(api.state) ? .001 : .05, cam.dist * .04), z = cam.dist + 160, t = cam.lens, a = w / h
     near = n
     const V = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, eye), -dot(u, eye), dot(f, eye), 1]
     const P = [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]
@@ -180,6 +206,7 @@ function Stage(host, D) {
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   let from = null, started = 0, frame = 0
   api.set = (next, {merge = false, keepCamera = false} = {}) => {
+    if (!keepCamera) { hover = null; over.style.cursor = 'grab' }
     const s = api.state = {...defaults, ...(merge ? api.state : {}), ...next}
     const poseFrom = pose.map(r => [...r]), poseTo = D.poses[s.pose]
     pose = poseTo.map(r => [...r])
@@ -200,6 +227,7 @@ function Stage(host, D) {
     if (goal) {
       cam.target = from.cam.target.map((v, i) => mix(v, goal.target[i]))
       cam.dist = Math.exp(mix(Math.log(from.cam.dist), Math.log(goal.dist)))
+      cam.lens = Math.exp(mix(Math.log(from.cam.lens), Math.log(goal.lens)))
       cam.yaw = mix(from.cam.yaw, goal.yaw); cam.pitch = mix(from.cam.pitch, goal.pitch)
     }
     show.shell = mix(from.shell, s.shell); show.parts = mix(from.parts, s.parts ? 1 : 0)
@@ -255,9 +283,15 @@ function Stage(host, D) {
       const p = add(at(k), outward(k), .012), on = k === s.select
       lines.push([add(p, a, -1.6), add(p, a, 1.6), on ? COLOR.select : [...COLOR.axis.slice(0, 3), .5], on ? 1.6 : 1])
     }
-    if (s.rays && f) for (const k of marks) if (D.sites[k].axes) {
-      const on = k === s.select, c = on ? COLOR.select : used.has(k) ? [...COLOR.point.slice(0, 3), .55] : [1, .45, .38, .6]
-      if (f.p) lines.push([at(k), f.p, c, on ? 1.8 : 1.1])
+    // Draw the hovered line last so it remains legible within the bundle.
+    const closeUp = s.view === 'mapped'
+    const highlighted = closeUp && s.rays && D.sites[hover]?.axes ? hover : null
+    const ordered = highlighted ? [...marks.filter(k => k !== highlighted), highlighted] : marks
+    if (s.rays && f) for (const k of ordered) if (D.sites[k].axes) {
+      const on = k === s.select || k === highlighted
+      const alpha = highlighted ? .26 : closeUp ? .76 : .55
+      const c = on ? COLOR.select : used.has(k) ? [...COLOR.point.slice(0, 3), alpha] : [1, .45, .38, .6]
+      if (f.p) lines.push([at(k), f.p, c, on ? 1.8 : closeUp && w > 500 ? 1.4 : 1.1])
       else { let d = f.dir; if (dot(d, outward(k)) < 0) d = d.map(v => -v); lines.push([at(k), add(at(k), d, 3), c, on ? 1.8 : 1.1]) }
     }
     if (s.fan && s.select && D.sites[s.select]?.axes) {
@@ -316,6 +350,11 @@ function Stage(host, D) {
       const l = g2.measureText(text).width + 14
       let bx = min(w - l - 6, max(6, x + 12)), by = min(h - 30, max(8, y - 28))
       if (s.view === 'fit' && by < 51 && y + 38 < h - 45) by = y + 12
+      if (s.view === 'mapped' && by < controls.offsetTop + controls.offsetHeight + 4 && bx + l > controls.offsetLeft - 6) {
+        const left = controls.offsetLeft - l - 6
+        if (left >= 6) bx = left
+        else by = max(y + 12, controls.offsetTop + controls.offsetHeight + 5)
+      }
       while (taken.some(b => bx < b[0] + b[2] && bx + l > b[0] && by < b[1] + 24 && by + 24 > b[1]) && by < h - 34) by += 26
       taken.push([bx, by, l])
       g2.fillStyle = 'rgba(12,16,19,.86)'; g2.beginPath(); g2.roundRect(bx, by, l, 22, 4); g2.fill()
@@ -359,15 +398,18 @@ function Stage(host, D) {
       const away = dot(outward(k), sub(eye, p)) < 0, on = k === s.select
       g2.globalAlpha = away && !on ? .3 : 1
       const measured = !!D.sites[k].axes
-      if (on) dotAt(...q, 9, null, '#fff', 2)
+      if (on || k === highlighted) dotAt(...q, 9, null, '#fff', 2)
       dotAt(...q, measured ? 4.5 : 3.5, measured ? css(COLOR.mark, 1) : 'rgba(21,25,29,.9)', measured ? '#15191d' : css(COLOR.other, 1))
       g2.globalAlpha = 1
       hits.push([k, ...q])
     }
     if (s.fits && f?.p) {
-      if (s.trial === 'All' && s.pose === 'measured' && s.model === 'point') for (const p of Object.values(D.omit)) { const q = screen(p); if (q) dotAt(...q, 2.5, null, css(COLOR.point, .8), 1) }
+      if (s.omitRings !== false && s.trial === 'All' && s.pose === 'measured' && s.model === 'point') for (const p of Object.values(D.omit)) { const q = screen(p); if (q) dotAt(...q, 2.5, null, css(COLOR.point, .8), 1) }
       const q = screen(f.p)
-      if (q) { dotAt(...q, 13, css(COLOR.point, .22)); dotAt(...q, 6, css(COLOR.point, 1), '#15191d', 2); label('Best-fitting point', ...q, '#bfe3ff') }
+      if (q && q[0] >= 0 && q[0] <= w && q[1] >= 0 && q[1] <= h) {
+        dotAt(...q, 13, css(COLOR.point, .22)); dotAt(...q, 6, css(COLOR.point, 1), '#15191d', 2)
+        label(s.view === 'mapped' && w < 380 ? 'Fitted point' : 'Best-fitting point', ...q, '#bfe3ff')
+      }
     }
     if (s.near) {
       const a = screen(D.near.refit), b = screen(D.near.first), c = screen(middle('Nose-ring strip')), d = screen(middle(COLOR.panel))
@@ -382,7 +424,7 @@ function Stage(host, D) {
       const q = screen([1.8, -1.6, .6])
       if (q) { dotAt(...q, 22, null, css(COLOR.mark, 1), 1.5); label('Cockpit', q[0] + 12, q[1], '#ffd9a3') }
     }
-    const metre = h / 2 / Math.tan(FOV / 2) / cam.dist, steps = [.0005, .001, .002, .005, .01, .02, .05, .1, .25, .5, 1, 2, 5, 10, 20], bar = steps.filter(v => v * metre < min(150, w * .3)).at(-1) || steps[0]
+    const metre = h / 2 * cam.lens / cam.dist, steps = [.0005, .001, .002, .005, .01, .02, .05, .1, .25, .5, 1, 2, 5, 10, 20], bar = steps.filter(v => v * metre < min(150, w * .3)).at(-1) || steps[0]
     g2.strokeStyle = g2.fillStyle = 'rgba(230,236,240,.75)'; g2.lineWidth = 1.5
     g2.beginPath(); g2.moveTo(18, h - 24); g2.lineTo(18, h - 18); g2.lineTo(18 + bar * metre, h - 18); g2.lineTo(18 + bar * metre, h - 24); g2.stroke()
     g2.fillText(bar < .01 ? bar * 1000 + ' mm' : bar < 1 ? bar * 100 + ' cm' : bar + ' m', 18, h - 34)
@@ -413,7 +455,7 @@ function Stage(host, D) {
       const dx = p[0] - q[0], dy = p[1] - q[1]
       travel += hypot(dx, dy)
       if (e.shiftKey || e.buttons === 4) {
-        const f = eyeDir(cam).map(v => -v), r = unit(cross(f, [0, 0, 1])), u = cross(r, f), k = 2 * cam.dist * Math.tan(FOV / 2) / h
+        const f = eyeDir(cam).map(v => -v), r = unit(cross(f, [0, 0, 1])), u = cross(r, f), k = 2 * cam.dist / cam.lens / h
         cam.target = add(add(cam.target, r, -dx * k), u, dy * k)
       } else { cam.yaw -= dx * .006; cam.pitch = min(1.5, max(-1.5, cam.pitch + dy * .006)) }
     }
@@ -432,6 +474,15 @@ function Stage(host, D) {
   })
   api.zoom = zoom
   api.reset = () => api.set(api.state)
-  new ResizeObserver(() => { if (!api.state) return; if (!from && api.state && !api.touched) { const c = preset(api.state); if (goal) { cam.dist = c.dist } } request() }).observe(host)
+  new ResizeObserver(() => {
+    if (!api.state || !host.clientWidth || !host.clientHeight) return
+    if (goal) {
+      const c = preset(api.state)
+      const camera = from ? goal : cam
+      camera.dist = c.dist
+      camera.lens = c.lens
+    }
+    request()
+  }).observe(host)
   return api
 }

@@ -4,6 +4,10 @@
 
 [Open the interactive investigation](https://jessems.github.io/mh17-reconstruction/) · [Read the five-page overview](https://jessems.github.io/mh17-reconstruction/overview.pdf) · [Get the research kit](https://github.com/jessems/mh17-reconstruction/releases/latest) · [Check the measurements](REPRODUCE.md)
 
+[![Mapped cockpit features and blue lines to a fitted point on the reconstructed MH17 cockpit](project/preview.png)](https://jessems.github.io/mh17-reconstruction/)
+
+**The blue lines meet by construction.** The model assumes a shared point for 31 of the 62 mapped features. [Compare five fits](https://jessems.github.io/mh17-reconstruction/#/story/origin) to see how the choice and weighting of openings move that point. The fit alone cannot establish a common origin.
+
 On 17 July 2014, all 298 people aboard Malaysia Airlines flight MH17 were killed over eastern Ukraine. What can the publicly available photographs tell us about the damage to the aircraft?
 
 We compare the same pieces of metal from different angles, measure features in the photographs and test possible 3D placements. Three marks beside the cockpit window were already visible in the field. Some edges appear displaced. The photographs alone cannot establish what initiated the loss, when the marks formed or who was responsible.
@@ -21,7 +25,7 @@ We compare the same pieces of metal from different angles, measure features in t
 
 ## Explore the reconstruction
 
-[![The P10 step of the interactive reconstruction](project/preview.png)](https://jessems.github.io/mh17-reconstruction/#/story/rim-check)
+The [opening view](https://jessems.github.io/mh17-reconstruction/) looks along the fitted lines, which compresses the apparent distance to the cockpit. Choose **Side view** to see the separation or **Aircraft** to locate the cockpit. Drag to rotate, turn off **Lines to fit** to inspect the photographed panels, or select a mark to see its record.
 
 The [interactive site](https://jessems.github.io/mh17-reconstruction/) needs no installation. For offline use, extract either [release ZIP](https://github.com/jessems/mh17-reconstruction/releases/latest) and open `index.html` in a recent browser. Keep the folder together. The [illustrated overview](https://jessems.github.io/mh17-reconstruction/overview.html) works without JavaScript.
 

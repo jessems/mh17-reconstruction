@@ -209,6 +209,16 @@ function bindBend(c, rows) {
 }
 
 function figure(f, i) {
+  if (f.type === 'mapped') {
+    const placed = Object.values(D.sites).filter(s => s.x)
+    const angles = placed.filter(s => s.axes).length
+    return `<figure class="map-key">
+      <figcaption>${esc(f.title)} <a href="#/openings">Explore all ${placed.length}</a></figcaption>
+      <div class="key"><span><i></i>${angles} with angles</span><span><i class="hollow"></i>${placed.length - angles} with positions only</span></div>
+      <label><input type="checkbox" data-show-fit checked><span>Lines to fit</span></label>
+      <p>${inlineText(f.note)}</p>
+    </figure>`
+  }
   if (f.type === 'clearance') return clearanceControls()
   if (f.type === 'photos') return `<figure data-fig="${i}"><figcaption>${esc(f.title || D.names[f.site] + ' in ' + D.photos[f.site].length + ' photographs')}</figcaption>${crops(f.site)}</figure>`
   if (f.type === 'choices') {
@@ -314,12 +324,44 @@ function bindCorner() {
 }
 
 // ---------- pages
+// The three views share a single fit. The side view exposes the depth
+// compressed by the opening camera. The last view locates the cockpit.
+function bindMapped(start) {
+  const side = D.story.chapters.find(c => c.id === 'origin').stage
+  const views = [
+    ['Cockpit', start],
+    ['Side view', {...start, view: 'fit', yaw: side.yaw, pitch: side.pitch, shell: side.shell}],
+    ['Aircraft', {view: 'aircraft', yaw: 52, pitch: 14, shell: 1}]
+  ]
+  const lines = $('[data-show-fit]', column)
+  if (!stage.ok) { lines.closest('label').hidden = true; return }
+  controls.innerHTML = `<div role="group" aria-label="Camera view">${views.map(([name, state]) =>
+    `<button type="button" data-camera-view="${state.view}">${name}</button>`).join('')}</div>`
+  const buttons = $$('[data-camera-view]', controls)
+  let showLines = start.rays
+  function choose(i) {
+    const state = views[i][1]
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)))
+    lines.disabled = state.view === 'aircraft'
+    lines.checked = !lines.disabled && showLines
+    $('#caption').textContent = lines.disabled ? 'Drag to rotate' : 'Drag to rotate · Select a mark to inspect it'
+    stage.set({...state, rays: lines.checked, fits: lines.checked})
+  }
+  buttons.forEach((button, i) => button.onclick = () => choose(i))
+  lines.onchange = () => {
+    showLines = lines.checked
+    stage.set({rays: showLines, fits: showLines}, {merge: true, keepCamera: true})
+  }
+  choose(0)
+}
+
 function layout(kind) {
   page.className = kind
   stageBox.hidden = kind !== 'split'
   viewer.hidden = kind !== 'study' && kind !== 'corner'
   viewer.onclick = null
   viewer.replaceChildren()
+  controls.onchange = null
   controls.replaceChildren(); $('#caption').textContent = ''
 }
 const pages = {
@@ -332,12 +374,13 @@ const pages = {
   story(id, selection) {
     const all = D.story.chapters, n = Math.max(0, all.findIndex(c => c.id === id)), c = all[n]
     layout(c.stage.shared || c.stage.later || c.stage.spacing || c.stage.colour || c.stage.rear || c.stage.centres || c.stage.perspective || c.stage.rimCheck || c.stage.axisCheck || c.stage.layerCheck || c.stage.widthCheck || c.stage.fieldCheck || c.stage.corner || c.stage.stripTilt || c.stage.ringShift ? 'corner' : 'split')
-    if (c.stage.view === 'fit') page.classList.add('fit-page')
+    if (c.stage.view === 'fit' || c.stage.view === 'mapped') page.classList.add('fit-page')
     if (c.scope) page.classList.add('welcome')
     column.innerHTML = `<div class="story"><h1>${esc(c.title)}</h1>
       ${c.scope ? `<p class="mission">${esc(D.story.mission)} <a href="${esc(D.story.repository)}" target="_blank" rel="noopener">Source on GitHub</a></p>` : ''}
       <div class="text">${c.text.map(t => `<p>${inlineText(t)}</p>`).join('')}</div>
       ${c.figure ? figure(c.figure, 0) : ''}
+      ${c.more ? `<p>${inlineText(c.more)}</p>` : ''}
       ${c.stage.red && stage.ok ? redControls() : ''}
       ${c.stage.bend && stage.ok ? bendControls() : ''}
       ${c.stage.rimCheck ? rimControls() : ''}
@@ -363,7 +406,8 @@ const pages = {
       <div class="steps"><label><span aria-hidden="true">${n + 1} of ${all.length}</span><select id="chapter-jump" aria-label="Choose a chapter">${all.map((x, i) => `<option value="${x.id}" ${i === n ? 'selected' : ''}>${i + 1}. ${esc(x.title)}</option>`).join('')}</select></label>${n ? `<a class="btn" href="#/story/${all[n - 1].id}">Back</a>` : ''}${n < all.length - 1 ? `<a class="btn main" href="#/story/${all[n + 1].id}">${n ? 'Next' : 'Begin'}</a>` : `<a class="btn main" href="#/openings">Explore the openings</a>`}</div></div>`
     const jump = $('#chapter-jump')
     jump.onchange = () => go('story', jump.value)
-    if (c.stage.shared) bindShared()
+    if (c.stage.view === 'mapped') bindMapped(c.stage)
+    else if (c.stage.shared) bindShared()
     else if (c.stage.later) bindLater(selection)
     else if (c.stage.spacing) bindSpacing()
     else if (c.stage.colour) bindColour(selection)
@@ -380,7 +424,7 @@ const pages = {
     else if (c.stage.stripTilt) bindTilt()
     else if (!c.stage.red && !c.stage.bend) stage.set?.({...c.stage})
     if (c.figure?.type === 'clearance') bindClearance(c.stage)
-    if (stage.ok) $('#caption').textContent = c.stage.caption || ''
+    if (stage.ok && c.stage.view !== 'mapped') $('#caption').textContent = c.stage.caption || ''
     const rows = $$('[data-row]', column)
     const press = j => rows.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.row === j)))
     if (c.stage.red && stage.ok) bindRed(c, rows)
@@ -579,6 +623,10 @@ async function boot() {
   $('#camera').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.dataset.zoom ? stage.zoom(+b.dataset.zoom) : stage.reset() }
   addEventListener('hashchange', route)
   route()
+  if (stage.ok) stage.ready.then(() => {
+    stage.redraw()
+    requestAnimationFrame(() => $('.opening-preview')?.remove())
+  })
 }
 boot().catch(e => {
   column.innerHTML = `<h1>The page could not start</h1><p>${esc(e.message)}</p><p>Try a current version of Chrome, Firefox or Safari, or <a href="overview.html">read the illustrated overview without JavaScript</a>.</p>`

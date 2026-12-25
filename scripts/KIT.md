@@ -4,6 +4,8 @@ An open-source, reproducible, independently verifiable investigation of MH17 coc
 
 [Five-page overview](overview.pdf) · [Browser version](overview.html) · [Main findings and corrections](FINDINGS.md)
 
+The [opening view](index.html#/story/question) shows 62 mapped cockpit features. The blue lines connect 31 marks with measured angles to a point the model assumes they share. Choose **Side view** to see the depth, hide **Lines to fit** to inspect the panels or select any mark to open its record.
+
 Open [index.html](index.html) in a recent browser. No server or accounts are needed. Read [the findings](FINDINGS.md), then choose **Reproduce** to look up an image and see how a measurement was made. Start with [P10 in two photographs](index.html#/story/rim-check). The question is whether the nearby metal predicts the position of an edge when the observer moves.
 
 For a fresh measurement, give a reader [read-centres.html](read-centres.html) on its own. Save the CSV before using [the comparison viewer](index.html#/story/centres). [CENTRES.md](CENTRES.md) explains how to use those coordinates in new fits. Try [the two rows near P10](SPACING.md) to check whether the centre choices matter.

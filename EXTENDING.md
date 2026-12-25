@@ -104,6 +104,12 @@ python -m unittest discover -s reproduction/tests
 
 For the interactive checks and PDF export set the environment variable `CHROME` to a local Chromium executable. For instance, on a Linux system with Chromium at `/usr/bin/chromium`, run `export CHROME=/usr/bin/chromium` before the checks. Without it the command reports that it skipped the browser part. The JavaScript suites run one at a time.
 
+## Refresh the opening view
+
+The opening camera in `project/story.json` looks along the lines fitted to all 31 openings with measured angles. The camera changes their apparent length. The coordinates, measured angles and fitted point are shared with [the comparison chapter](index.html#/story/origin). **Side view** shows the separation from another angle.
+
+If the cockpit, opening camera or markers change, set `CHROME` as above and run `npm run cover`. The [capture script](scripts/opening-preview.mjs) waits for the photographed surfaces, hides the controls and captures the real 3D view in `project/preview.png`. This still appears in the README and while the interactive page loads. The normal build embeds the saved image and needs no browser. The calculations never use the preview.
+
 ## Update the five-page overview
 
 Edit `src/hub/overview.mjs` and its styles. Rebuild with `npm run build` or `npm run build:all`. This writes both the opening summary in the main viewer and `overview.html`. With `CHROME` set, use `npm run print` to replace `overview.pdf` from that HTML. The print check enforces five A4 pages, checks the margins and rejects local machine links and requests to the network. Read the printed pages after changing words, photographs or captions. PDF metadata can change on a fresh print.

@@ -1,8 +1,14 @@
-# MH17 reconstruction · Verification record for v1.0.0
+# MH17 reconstruction · Verification record for v1.1.0
 
 **25 December 2026** · [Interactive project](https://jessems.github.io/mh17-reconstruction/) · [Five-page overview](https://jessems.github.io/mh17-reconstruction/overview.pdf) · [Findings and corrections](../FINDINGS.md) · [Reproduction guide](../REPRODUCE.md)
 
-## Viewing the fitted point
+## Opening the cockpit map
+
+The [first screen](https://jessems.github.io/mh17-reconstruction/) shows all 62 placed features and draws lines from the 31 with measured angles to the same point used by the first row of chapter 15. The opening camera looks along the lines, so the point appears closer to the cockpit than it does from the side. Choose **Side view** to inspect that separation, then **Aircraft** to see the whole airframe. Return to **Cockpit** to inspect a mark.
+
+The [browser check](../scripts/stage-test.mjs) verifies the preview without JavaScript, the initial fit with WebGL disabled at five screen sizes, the line switch, highlighting, camera changes, reset and opening a feature record. It checks the rendered pixels to catch an empty scene or controls covering the point or its label. The [preview](../project/preview.png) is a still captured from the working 3D view. [How to regenerate it](../EXTENDING.md)
+
+## Comparing the fits
 
 Open [Do the directions meet at one point?](https://jessems.github.io/mh17-reconstruction/#/story/origin) or choose chapter 15. The blue point and lines should move when you change rows. Each line is drawn from an opening to the selected fit. The intersection is imposed by the drawing. The change between rows is the observation of interest.
 
@@ -16,16 +22,16 @@ The browser checks tested all five rows at 390 × 844, 320 × 568, 568 × 320 an
 
 | Extract first | Supplied files checked | Contents |
 |---|---:|---|
-| [Research kit](https://github.com/jessems/mh17-reconstruction/releases/download/v1.0.0/MH17-research-kit.zip) | 1,161 | Interactive story, notes, tables, selected photographs and Python calculations |
-| [Full project](https://github.com/jessems/mh17-reconstruction/releases/download/v1.0.0/MH17-project.zip) | 2,336 | Also includes the editable viewers, supporting files and build programs |
+| [Research kit](https://github.com/jessems/mh17-reconstruction/releases/download/v1.1.0/MH17-research-kit.zip) | 1,161 | Interactive story, notes, tables, selected photographs and Python calculations |
+| [Full project](https://github.com/jessems/mh17-reconstruction/releases/download/v1.1.0/MH17-project.zip) | 2,337 | Also includes the editable viewers, supporting files and build programs |
 
 Both archives passed the external checksum and ZIP integrity checks. After extraction, `python reproduction/verify_bundle.py` verified the files listed inside each ZIP. Counts exclude the lists themselves. The extracted kit passed offline browser checks both with WebGL available and with WebGL disabled. The checks covered 233 pages, 1,449 distinct links, the 3D view and local photo identification. These checks cover local files. External links can change.
 
-All 32 JavaScript test suites passed in the extracted project, including the reading exercise on 48 crops. The full project was installed using `npm ci` with global Node package search disabled. The drawing library used in nine earlier tests is now pinned in the lockfile. Rebuilding the interactive project with `node scripts/hub.mjs` left all the supplied hashes intact. [Build instructions](../EXTENDING.md)
+All 32 JavaScript test suites passed in the extracted project, including the reading exercise on 48 crops. The full project was installed using `npm ci` with global Node package search disabled. Rebuilding the interactive project with `node scripts/hub.mjs` left all the supplied hashes intact. [Build instructions](../EXTENDING.md)
 
 ## Checking the measurements
 
-The measurement runs were made in separate extractions. We verified their code, project inputs, supplied readings and reference tables against the published kit. The browser renderer plays no part in the measurement programs. All 46 Python tests passed.
+This release changes the opening view. It retains the [v1.0.0 measurement results](https://github.com/jessems/mh17-reconstruction/blob/v1.0.0/releases/VERIFICATION.md). We checked the programs, inputs, readings and reference tables against the recorded runs and regenerated both source and table records. The browser renderer plays no part in the measurement programs. All 46 Python tests passed.
 
 | Run in the CSV | What was used | Commands | Comparisons | Distinct tables | Byte differences |
 |---|---|---:|---:|---:|---:|
