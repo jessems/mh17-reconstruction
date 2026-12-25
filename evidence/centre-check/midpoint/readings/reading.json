@@ -1,0 +1,24 @@
+{
+  "files_sha256": {
+    "changes.csv": "984cc9abb7d05fdde09d113a1c7c1fc36d78c432aea541c44ccd8bccb464f181",
+    "design.json": "7dd943a460f956f0c2dc0d55bbc9fb5d7e67be7753953e5e2a89aac35cf2c99b",
+    "marks.csv": "8bdbbdf6bc93c5e170f28eee7bdca4453a06133c5838df2285edfd0ffa11d4cc",
+    "readings.csv": "f0bce613c5c52a506261054f241d9d89f3696132cadb3a1f7efda4999e59d0b6",
+    "repeats.csv": "73cb4c4aed0060581bbd6549b40e50947ce42ff24e9d5dfeb0e7ec753af2c765",
+    "session.csv": "b98a6768da0cf3eb4a28f85a1aceb544841f1378f9d04badcc3ca2b2d43bed47",
+    "windows.csv": "a3baebd5898b74856ec856723cefadb3a4cfdf1a19721b58d6942942910051e0"
+  },
+  "missing": [],
+  "primary_states": {
+    "read": 39
+  },
+  "schema": 1,
+  "selection_seed": 17072014,
+  "source_sha256": {
+    "centres.py": "3a565a695d76f01db0db7cd84030a407a1e7ebd78b18c84e5529f6f7fd5b81eb",
+    "design.json": "7dd943a460f956f0c2dc0d55bbc9fb5d7e67be7753953e5e2a89aac35cf2c99b",
+    "marks.csv": "be2aaa3007de04851d61a652a0308e4f1154b392b5b5c1b528b5a6b9cb789ba3",
+    "windows.csv": "a3baebd5898b74856ec856723cefadb3a4cfdf1a19721b58d6942942910051e0"
+  },
+  "strict": false
+}

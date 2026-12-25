@@ -1,0 +1,11 @@
+comparison,ratio,control_median,control_low,control_high,share_of_controls_as_low
+up-forward end against sides,1.217,0.973,0.658,1.363,0.854
+down-aft end against sides,0.878,0.956,0.643,1.351,0.354
+up-forward against down-aft end,1.386,1.023,0.635,1.662,0.858
+chance of noticing 30% shelter at one end,0.446,,,,
+chance of noticing 50% shelter at one end,0.831,,,,
+chance of noticing 70% shelter at one end,0.991,,,,
+"share of end marks the raised edges would hide, paths from up and forward, 65 deg from square",0.012,,,,
+"share of end marks the raised edges would hide, paths from down and aft, 65 deg from square",0.008,,,,
+"share of end marks the raised edges would hide, paths from up and forward, 75 deg from square",0.056,,,,
+"share of end marks the raised edges would hide, paths from down and aft, 75 deg from square",0.023,,,,

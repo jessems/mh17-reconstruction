@@ -1,0 +1,217 @@
+{
+  "photographer": "Jeroen Akkermans",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "training_photos": [
+    "J007",
+    "J009",
+    "J012",
+    "J014",
+    "J015"
+  ],
+  "separate_photo": "C",
+  "frames": {
+    "J007": {
+      "source": "https://www.flickr.com/photos/jeroenakkermans/14726319534/",
+      "sha256": "80385709aa271e78322cef8bd47f5fa07aae9916e2d02bad418d6662aaa1ea42",
+      "full_size": [
+        4608,
+        2592
+      ],
+      "local_time": "2014:07:23 13:53:39",
+      "focal_mm": 4.1,
+      "equivalent_mm": 23,
+      "crop_xywh": [
+        2930,
+        465,
+        700,
+        580
+      ],
+      "rgb_sha256": "da9dd1e0da007a78f3b91fdd40c74f47f3e480e9bc5be10a7c526543f2e7997c",
+      "edge_box_and_row": [
+        428,
+        205,
+        509,
+        317,
+        249
+      ]
+    },
+    "J009": {
+      "source": "https://www.flickr.com/photos/jeroenakkermans/14542018920/",
+      "sha256": "66acafac399dad4631fdd54cd5ce2620b051e1a4c7a6e3b57b6e7ce79e451a41",
+      "full_size": [
+        4608,
+        2592
+      ],
+      "local_time": "2014:07:23 13:53:54",
+      "focal_mm": 4.1,
+      "equivalent_mm": 23,
+      "crop_xywh": [
+        730,
+        850,
+        1530,
+        1270
+      ],
+      "rgb_sha256": "a98989f9fe0e4e77c3a9b2c7cd9d6dbdb0352bd77efcc90e068cb920f0ff75fd",
+      "edge_box_and_row": [
+        769,
+        465,
+        961,
+        683,
+        553
+      ]
+    },
+    "J012": {
+      "source": "https://www.flickr.com/photos/jeroenakkermans/14542021030/",
+      "sha256": "5ad09e1d5c162c086ff67a3a91f6796ac0ebb894102f1c527192d570a0357f95",
+      "full_size": [
+        4608,
+        2592
+      ],
+      "local_time": "2014:07:23 13:53:34",
+      "focal_mm": 4.1,
+      "equivalent_mm": 23,
+      "crop_xywh": [
+        3340,
+        600,
+        500,
+        400
+      ],
+      "rgb_sha256": "d1620bd6691578c043d3ae0d9a87e104bca03b2aeabf350057b41f5e26b6d5a5",
+      "edge_box_and_row": [
+        293,
+        130,
+        336,
+        202,
+        158
+      ]
+    },
+    "J014": {
+      "source": "https://www.flickr.com/photos/jeroenakkermans/14728386872/",
+      "sha256": "f7cf27b16bfdac5eed788a0bd1627d924a6ddc78b9238c24b580860db50c757b",
+      "full_size": [
+        4608,
+        2592
+      ],
+      "local_time": "2014:07:23 13:54:53",
+      "focal_mm": 4.1,
+      "equivalent_mm": 23,
+      "crop_xywh": [
+        1831,
+        535,
+        579,
+        495
+      ],
+      "rgb_sha256": "cabd975d0e65fc733169edc7843bfb89bbe2781a46fff98f61b6e4b3fa409339",
+      "edge_box_and_row": [
+        284,
+        170,
+        327,
+        251,
+        209
+      ]
+    },
+    "J015": {
+      "source": "https://www.flickr.com/photos/jeroenakkermans/14542234227/",
+      "sha256": "813d450f2013d4100f8276242ed17af93a4f39e19affa9f0f996b420422c3fcc",
+      "full_size": [
+        4608,
+        2592
+      ],
+      "local_time": "2014:07:23 13:53:47",
+      "focal_mm": 4.1,
+      "equivalent_mm": 23,
+      "crop_xywh": [
+        1640,
+        645,
+        680,
+        480
+      ],
+      "rgb_sha256": "b338c56fc2966c18706ea0a5676bf45d90070e8353a69f4162c8e548e65bb91d",
+      "edge_box_and_row": [
+        380,
+        140,
+        457,
+        244,
+        186
+      ]
+    },
+    "C": {
+      "source": "C in reproduction/sources.json",
+      "sha256": "1d33817c7c09bcee1e5bbe86b7db58303dd61e431923f6e3ebba40658ef3cccc",
+      "full_size": [
+        2000,
+        1345
+      ],
+      "crop_xywh": [
+        1130,
+        250,
+        210,
+        179
+      ],
+      "rgb_sha256": "008587fa58e9a0f11e8bcadd2ca4aaee72cc455831a8273f0a453ad29c09c20f",
+      "edge_box_and_row": [
+        106,
+        79,
+        129,
+        113,
+        94
+      ],
+      "web_copy": {
+        "sha256": "ed70c9bc6e4a2b8e6afc6b68cadbef7b12256dab164c5352dab60682d98f5b2b",
+        "rgb_sha256": "345561e1f967c04fc2bea3651776d080e267055b2679e28ef43768a8dc3c0407"
+      }
+    }
+  },
+  "planes": {
+    "sides": [
+      "A1",
+      "A2",
+      "L",
+      "R",
+      "B1",
+      "B4"
+    ],
+    "near": [
+      "A2",
+      "L",
+      "R",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "outer": [
+      "A1",
+      "A2",
+      "L3",
+      "L",
+      "R",
+      "R3",
+      "B1",
+      "B4",
+      "C1",
+      "C2"
+    ],
+    "row": [
+      "L",
+      "R",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "all": [
+      "L",
+      "R",
+      "A1",
+      "A2",
+      "L3",
+      "R3",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "C1",
+      "C2"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH17: what the damage photographs show</title>
+<meta name="description" content="/*MISSION*/ Explore public photographs, check the 3D reconstruction and repeat the measurements.">
+<meta property="og:title" content="MH17 | What the damage photographs show">
+<meta property="og:description" content="/*MISSION*/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jessems.github.io/mh17-reconstruction/project/preview.png">
+<meta property="og:image:alt" content="The reconstruction viewer showing a measurement near the cockpit window.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="#/story/question">MH17 <span>what the damage photographs show</span></a>
+  <button id="sections-toggle" aria-controls="sections" aria-expanded="false"><span>Story</span> Sections</button>
+  <nav id="sections" aria-label="Sections">
+    <a href="#/story" data-tab="story">Story</a>
+    <a href="#/overview" data-tab="overview">Overview</a>
+    <a href="#/openings" data-tab="openings">Openings</a>
+    <a href="#/studies" data-tab="studies">Studies</a>
+    <a href="#/questions" data-tab="questions">Discrepancies</a>
+    <a href="#/reproduce" data-tab="reproduce">Reproduce</a>
+    <a href="#/extend" data-tab="extend">Extend</a>
+  </nav>
+</header>
+<main id="main" class="wide" tabindex="-1">
+  <section id="column" aria-live="polite">
+    <div class="intro">
+      <h1>/*QUESTION*/</h1>
+      <p class="mission">/*MISSION*/ <a href="/*REPO*/">Source on GitHub</a></p>
+      <p id="loading">Loading the interactive reconstruction…</p>
+      <noscript><style>#loading{display:none}</style><p>The interactive model requires JavaScript. The overview works without it.</p></noscript>
+      <p><a href="overview.html">Read the illustrated overview</a> · <a href="overview.pdf">Download the PDF</a></p>
+    </div>
+  </section>
+  <section id="stage" aria-label="3D model" hidden>
+    <canvas class="gl"></canvas>
+    <canvas class="marks" tabindex="0" role="img" aria-label="3D cockpit. Drag to rotate, scroll to zoom, arrow keys to rotate, plus and minus to zoom."></canvas>
+    <div id="controls"></div>
+    <p id="caption"></p>
+    <div id="camera"><button data-zoom="0.8" aria-label="Zoom in">+</button><button data-zoom="1.25" aria-label="Zoom out">−</button><button data-reset>Reset view</button></div>
+  </section>
+  <section id="viewer" hidden></section>
+</main>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

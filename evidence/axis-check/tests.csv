@@ -1,0 +1,35 @@
+test,page,left,right,tilt,roll,outcome,angled,ideal
+DB196,15,80,82,0.0,1.815,no passage,False,
+DB197,16,89,91,0.0,2.891,no passage,False,
+DB198,19,112,114,0.0,-0.327,no passage,False,
+DB199,20,121,123,0.0,-0.008,numeric exit,False,
+DB200,22,138,140,0.0,-2.9,lodged,False,
+DB201,23,147,149,44.8,30.22,numeric exit,True,15.914776
+DB202,25,163,165,44.8,29.128,numeric exit,True,15.316846
+DB203,27,179,181,44.8,30.263,numeric exit,True,15.938377
+DB204,29,198,200,44.8,33.061,no passage,True,17.483787
+DB205,31,214,216,44.8,2.048,numeric exit,True,1.056816
+DB206,33,230,232,44.8,90.761,no passage,True,85.81279
+DB207,37,259,261,44.8,92.109,numeric exit,True,78.770601
+DB208,39,276,278,44.8,55.945,numeric exit,True,31.235039
+DB209,41,293,295,44.8,64.846,no passage,True,37.644968
+DB210,43,310,312,44.8,60.854,numeric exit,True,34.639997
+DB211,45,327,329,44.8,60.241,no passage,True,34.199652
+DB212,48,352,354,44.8,58.14,no passage,True,32.725164
+DB213,52,382,384,44.8,-0.026,no passage,True,0.013415
+DB214,55,406,408,44.8,,passage without speed,True,
+DB215,56,415,417,44.8,-4.491,no passage,True,2.318271
+DB216,60,447,449,44.8,24.917,no passage,True,13.03482
+DB217,63,471,473,30.6,1.781,numeric exit,True,1.282079
+DB218,66,496,498,30.6,-1.014,numeric exit,True,0.729896
+DB219,67,505,507,30.6,-4.551,no passage,True,3.277829
+DB220,71,537,539,30.6,61.315,numeric exit,True,50.616873
+DB221,73,555,557,30.6,59.494,numeric exit,True,48.650485
+DB222,76,580,582,30.6,61.502,no passage,True,50.821983
+DB223,79,604,606,30.6,94.794,numeric exit,True,82.47113
+DB224,82,629,631,30.6,88.614,exit described,True,87.812307
+DB225,85,654,656,30.6,87.945,no passage,True,86.75815
+DB226,89,685,687,0.5,-3.009,no passage,False,
+DB227,93,716,718,0.5,,numeric exit,False,
+DB228,96,740,742,0.5,62.551,no passage,False,
+DB229,100,772,774,0.5,67.622,numeric exit,False,

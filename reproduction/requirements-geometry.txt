@@ -1,0 +1,3 @@
+-r requirements.txt
+# Added for the five nose-ring scripts and full-aircraft camera work.
+opencv-python-headless==5.1.0.95

@@ -1,0 +1,27 @@
+{
+ "D302": {
+  "credit": "Dutch Safety Board, MH17 crash, p. 64, Figure 21. Extracted JPEG object 302 from the report.",
+  "url": "https://www.mot.gov.my/en/Documents/MH17.pdf#page=64",
+  "sha256": "25e3e5eac0fc2c7ef81bc06ae5d71c994799cf081522c68bb2181b52d080a116"
+ },
+ "N087": {
+  "credit": "Jeroen Akkermans, 12 November 2014. Crop from the red strip study.",
+  "url": "https://www.flickr.com/photos/jeroenakkermans/16658814837/",
+  "sha256": "fc81918b1de6a9f9583a19e3fe7e6a64d00af2edf958fcf4618a30a6b20ee36d"
+ },
+ "note": "All picks in crop pixels, origin at the centre of the top left pixel. The numbers in pose refer to R numbers in src/red-strip.json. Local pairs are x,y in N087 followed by x,y in D302. These are exploratory manual readings of apparent centres. No rim or paint contact in either control set.",
+ "pose": {
+  "2":[453.6,242.2], "4":[434,221.7], "5":[428.1,236.3], "6":[425.9,217.7],
+  "7":[425.7,224.1], "8":[412,213.8], "9":[407.3,246], "11":[389.4,253.2],
+  "12":[375.2,227.5], "13":[366.8,224.7], "14":[372,252.1], "15":[375.6,269.9],
+  "16":[373,203.6], "17":[362.8,180.5], "18":[335,184.2], "20":[336,254.8],
+  "21":[305,168], "22":[284,180], "23":[271.3,210.2], "25":[274,256.8],
+  "26":[319.5,272.1], "27":[289,268.8]
+ },
+ "local": [
+  [182,624,284.5,124.5], [55,610,282.6,97.4], [57,541,307.6,95.9],
+  [315,641,285,157.8], [240,545,314,137], [269,620,290.5,145.4],
+  [198,660,272,129.5], [296,600,300,151.4], [200,486,335,125],
+  [85,425,347,97], [225,457,347,129.4], [187,457,343.8,120.5]
+ ]
+}

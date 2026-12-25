@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MH17 · P10 rim and deformation tests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#eef4fb);font:14px/1.45 var(--font-sans,system-ui,sans-serif);--a:var(--chart-1,#efb753);--b:var(--chart-2,#51d4ca);--rule:color-mix(in srgb,currentColor 18%,transparent)}.full{background:#101b26;color-scheme:dark;max-width:1100px;padding:18px;margin:auto}
+h2,h3,p{margin:0}h2{font-size:20px;letter-spacing:-.4px}h3{font-size:15px}p{margin:7px 0}small,.muted{font-size:12px;color:color-mix(in srgb,currentColor 75%,transparent)}
+.bar,.key{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:9px 0}.key{font-size:12px;gap:12px}
+button,select{font:inherit;font-size:13px;background:transparent;color:inherit;cursor:pointer;padding:5px 8px;border:1px solid var(--rule);border-radius:6px;max-width:100%}option{color:#1b2c39;background:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}svg{display:block;max-width:100%;width:100%;border-radius:6px}.pair svg{max-height:220px}#arc{background:#142334;cursor:pointer;height:244px}.full #arc{height:320px}#arc.hide polyline,#photo.hide polygon{display:none}#photo{cursor:pointer}
+.key i{width:10px;height:9px;display:inline-block;margin-right:4px;border-radius:2px}
+.row{width:100%;display:grid;grid-template-columns:112px 1fr 43px 43px;align-items:center;gap:6px;text-align:left;font-variant-numeric:tabular-nums;font-size:12px;padding:4px;border-color:transparent}.row b{font-weight:500}.row span{text-align:right}.row i{display:block;margin:3px 0;height:5px;border-radius:2px}.row[aria-pressed=true],.row:hover{border-color:var(--rule);background:color-mix(in srgb,currentColor 6%,transparent)}
+.grid:first-of-type{--a:#ef9d31;--b:#29c4b7}.study{margin-top:22px;padding-top:15px;border-top:1px solid var(--rule)}canvas{display:block;width:100%;height:350px;border-radius:9px;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 40% 40%,#23374b,#09141f)}a{color:#6bd5df}
+@media(max-width:660px){.grid{grid-template-columns:1fr;gap:11px}.full{padding:10px}.row{padding:3px;grid-template-columns:100px auto 40px 40px}.full #arc,#arc{height:230px}canvas{height:285px}}
+</style><body class="CLASS">
+<h2 class="heading">How high is the upper rim of P10?</h2>
+<p>Use two photographs to estimate one height for a short section of the rim. Check where it lands in the third photograph.</p>
+<div class="grid"><section>
+<svg id="arc" role="img" aria-label="P10 photo with predicted upper edge positions"></svg>
+<div class="bar"><button id="overlay">Hide lines</button><button id="closeup">Zoom in</button><span id="caption" class="muted"></span></div>
+<p id="result"></p>
+</section><section>
+<h3>Median distance to the traced edge</h3>
+<p class="muted">Select a row. Rows show starting photo → test photo. The remaining photo sets the height. Shorter bars mean a closer prediction, in pixels.</p>
+<div class="key"><span><i style="background:var(--a)"></i>Flat plane</span><span><i style="background:var(--b)"></i>Raised rim</span></div>
+<div id="errors"></div><small id="brightness"></small>
+</section></div>
+<p class="muted">One segment of one opening. These checks share the same three photos and camera calibration. Height is relative to the nearby sheet at the frontal scale. Photographs by Jeroen Akkermans, 23 July 2014.</p>
+<!--STUDY-->
+<section class="study">
+<h2>Does allowing the sheet to change shape improve prediction?</h2>
+<p>The height test above covers only part of P10. This separate test compares simplified changes to the whole outline at 17 locations. Each model must choose one rule for all of them.</p>
+<div class="bar"><select id="trial" aria-label="Contour model"><option value="combined">Extension or narrowing</option><option value="extend">Extension only</option><option value="redistribute">Constant area</option><option value="visible">Reduced visible size</option></select>
+<select id="mode" aria-label="Placement"><option value="front">Frontal scale</option><option value="fixedScale">Earlier scale (+25%)</option></select>
+<select id="method" aria-label="Origin"><option value="point">Shared point</option><option value="parallel">Parallel paths</option></select></div>
+<p class="muted" id="explain"></p>
+<div class="grid"><section><h3>Mean overlap on omitted views</h3>
+<div class="key"><span><i style="background:var(--a)"></i>Clean cut</span><span><i style="background:var(--b)"></i>Rule allowed</span></div>
+<div id="chart"></div><p id="delta"></p>
+<small>Each bar averages 51 predictions. Higher scores indicate better contour agreement. They are not probabilities of identifying a weapon.</small></section>
+<section><h3>Inspect a prediction</h3><div class="bar"><select id="site" aria-label="Site"></select><select id="view" aria-label="Omitted view"><option>J007</option><option>J012</option><option>J015</option></select>
+<select id="display" aria-label="Display fit"><option value="selected">Rule allowed</option><option value="clean">Clean cut</option></select></div>
+<div class="pair"><svg id="photo" role="img" aria-label="Source crop with rim trace" viewBox="0 0 288 288"></svg><svg id="cut" viewBox="-1.12 -1.12 2.24 2.24" role="img" aria-label="Measured and predicted contours"></svg></div>
+<p id="match"></p><p id="setting" class="muted"></p><small>The solid outline is the measured boundary. The dashed line is the prediction, centred on the observed opening. Tap the photograph to hide the trace.</small>
+</section></div>
+<div class="bar"><button id="reset">Overview</button><button id="zoom">Cockpit</button><span id="where"></span></div>
+<canvas id="scene" aria-label="Photo-textured cockpit, sites and model point"></canvas>
+<p class="muted">Drag to rotate, scroll to zoom or select a mark. Links meet by construction. The origin is refitted for each omitted photo. Locations are conditional on the panel placement and shape model.</p>
+<p><a href="DEFORMATION.md">Method and limitations</a> · <a href="evidence/deform/summary.csv">All scores</a> · <a href="evidence/deform/selected.csv">Omission tests</a> · <a href="profile-origin.html">Original shape comparison</a></p></section>
+<!--STUDY-->
+<script>/*JS*/</script></body></html>

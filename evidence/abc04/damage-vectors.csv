@@ -1,0 +1,16 @@
+method,start,end,observed_dx,observed_dy,predicted_dx,predicted_dy,error_px
+X16-projective,upper,middle,6.0,54.5,1.32046,55.03866,4.71044
+X16-projective,upper,small,4.0,84.0,-0.82947,83.9849,4.82949
+X16-projective,middle,small,-2.0,29.5,-2.14993,28.94624,0.57369
+X16-affine,upper,middle,6.0,54.5,1.37825,55.48656,4.72587
+X16-affine,upper,small,4.0,84.0,-0.71828,83.69639,4.72804
+X16-affine,middle,small,-2.0,29.5,-2.09654,28.20983,1.29377
+H12-projective,upper,middle,6.0,54.5,1.15592,54.50651,4.84409
+H12-projective,upper,small,4.0,84.0,-1.1728,83.70879,5.18099
+H12-projective,middle,small,-2.0,29.5,-2.32871,29.20228,0.4435
+H12-affine,upper,middle,6.0,54.5,1.22299,55.10951,4.81574
+H12-affine,upper,small,4.0,84.0,-1.03407,83.32323,5.07936
+H12-affine,middle,small,-2.0,29.5,-2.25706,28.21372,1.31171
+omit-ABC04-3D,upper,middle,6,54,5.44735,54.21667,0.59361
+omit-ABC04-3D,upper,small,4,84,4.49575,82.34526,1.7274
+omit-ABC04-3D,middle,small,-2,30,-0.95159,28.12859,2.14507

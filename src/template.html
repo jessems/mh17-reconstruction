@@ -1,0 +1,426 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Guided investigation and 3D reconstruction</title>
+<style>
+:root{color-scheme:dark;--ink:#eef5fc;--muted:#a3b6c7;--ice:#74e5ec;--orange:#ffb369;--line:#304152;--panel:#101c29}
+*{box-sizing:border-box}body{margin:0;background:#08111b;font:14px/1.45 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1900px;margin:auto}
+header,.row,.bar,.group,.track,.tools,.dock,.layerbar,.caption{display:flex;align-items:center;gap:8px}
+header,.bar,.row,.layerbar,.caption{justify-content:space-between}
+header{padding:18px 24px;background:#0b1520;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(18px,2vw,26px);font-weight:520;letter-spacing:-.03em}
+h1 b{font-weight:770}h1 i{font-style:normal;margin:0 11px;color:#587087}
+.meta,.tag,.kicker,.percent{font:11px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
+.meta{margin-top:4px}
+button,select,a,input{font:inherit;color:inherit}
+option{background:#142537;color:#eef5fa}button,select{appearance:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:8px 11px;background:#152332;line-height:1.25;font-size:13px;white-space:nowrap}
+button:disabled{opacity:.45;cursor:default}button:hover,select:hover{background:#233849;color:white;border-color:#5d7a8e}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+select{padding-right:26px;background:#152332 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23abc4d8' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center}
+[hidden]{display:none!important}
+.stage{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 47%,#253e53 0%,#142537 50%,#0b1723 92%);overflow:hidden;height:clamp(520px,calc(100dvh - 241px),1100px)}
+.stage::before{position:absolute;inset:0;content:"";background:linear-gradient(#9bc7ec0c 1px,transparent 1px),linear-gradient(90deg,#9bc7ec0c 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+canvas,#pins{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#pins{pointer-events:none}
+.pin{position:absolute;pointer-events:auto;padding:6px 9px;line-height:1.25;background:#0b1825f5;border:1px solid #455c6e;border-radius:5px;font-weight:570;color:#e9f0f5;font-size:12px;box-shadow:0 2px 5px #04111e22}
+.pin:before,.layer:before{content:'';display:inline-block;vertical-align:1px;margin-right:7px;width:7px;height:7px;border-radius:50%;background:var(--tint,var(--orange))}
+.pin:after{content:' +';color:var(--tint);margin-left:4px}.pin:hover,.pin.active{border-color:var(--tint);color:var(--tint);background:#0a1622}
+.bar{position:absolute;left:19px;right:19px;top:16px;pointer-events:none;align-items:start}
+.bar>*{pointer-events:auto}
+.group{gap:5px}
+#estimate{color:var(--ice);font-weight:620}
+.bar .group{background:#0a1420ce;border:1px solid var(--line);padding:3px;border-radius:9px}
+.bar .group>*{border:0;background-color:transparent}
+.bar .group>button:hover{background:#23394d}
+.bar .group>select:hover{background-color:#23394d}
+.bar option{background:#112131;color:white}
+.tools{position:absolute;right:19px;bottom:18px;gap:5px}
+.tools button{font-size:17px;min-width:34px;padding:6px 8px;background:#0e1a28e8}
+.tools button:first-child{font-size:12px;height:35px}
+#hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:12px;color:#c0d0df;white-space:nowrap;background:#0e1a28da;border-radius:6px;padding:5px 10px;pointer-events:none}
+aside{position:absolute;right:14px;top:69px;bottom:64px;width:clamp(286px,25%,355px);background:#0c1724f7;border:1px solid #405569;padding:15px;border-radius:12px;overflow:auto;box-shadow:0 10px 40px #0003;overscroll-behavior:contain}
+aside .tag{color:var(--orange)}h2{font-weight:610;font-size:18px;letter-spacing:-.3px;margin:4px 0 10px}
+#close{font-size:18px;padding:1px 6px;border:0;background:transparent;color:var(--muted)}
+#photo{display:block;position:relative;aspect-ratio:1.55;width:100%;padding:0;overflow:hidden;border-radius:5px;background:#060e17}
+svg{display:block;width:100%;height:100%}
+.expand{position:absolute;top:5px;right:5px;background:#0b1623dd;border-radius:5px;font-size:12px;padding:4px 7px}
+.photos{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.photos button,#focus{font-size:12px;padding:5px 8px}
+button.active,.photos button.active{background:#15343f;color:var(--ice);border-color:#356a73}
+a{color:var(--ice);text-underline-offset:2px}
+.credit{font-size:11px;color:var(--muted);margin-bottom:8px}
+aside p{font-size:13px;color:#d6e3f1;margin:9px 0;line-height:1.5}
+#focus{margin-top:3px}
+footer{padding:14px 22px 15px;border-top:1px solid var(--line);background:#0d1824}
+.dock{gap:18px}
+#play{display:flex;align-items:center;gap:8px;padding:10px 13px;background:var(--ice);border-color:transparent;color:#07171f;font-weight:630;min-width:125px;justify-content:center}
+#play:hover{background:#abf0f4}
+.track{flex:1;min-width:0;gap:13px}
+input{accent-color:var(--ice);cursor:pointer;min-width:40px;width:100%;margin:0}
+.track small{font:12px system-ui;color:#c6d8e7;white-space:nowrap}
+#summary{font-size:12px;color:#afc4d6;text-align:right}
+#summary b{color:var(--ice);font-weight:550}
+.layerbar{margin-top:12px;gap:12px}
+#layers{display:flex;flex-wrap:wrap;gap:6px}
+.layer{font-size:12px;padding:7px 10px;border-radius:20px}
+.layer[aria-pressed="false"]{color:#9bb0c4;background:transparent}
+.layer[aria-pressed="false"]:before{background:none;border:1px solid #738c9f;box-sizing:border-box}
+.layer[aria-pressed="true"]{background:#1b2e3f;border-color:#40576d;color:var(--ink)}
+.caption{color:var(--muted);font-size:12px;margin-top:11px;flex-wrap:wrap;gap:3px}
+.note{color:#cfdeea}
+dialog{width:min(760px,95%);max-height:92dvh;border-radius:12px;border:1px solid #415061;background:#101a26;color:var(--ink);padding:0}
+dialog::backdrop{background:#020812d9}
+dialog .row{position:sticky;top:0;padding:12px 18px;background:#101a26;z-index:2;border-bottom:1px solid var(--line)}
+dialog h3{font-weight:580;font-size:16px}
+#reader{padding:15px 22px 22px;line-height:1.6}#reader h3{color:var(--ice);margin:20px 0 7px}
+#reader p{margin-bottom:10px;color:#d0dce9}
+#viewer{width:min(1150px,97%)}#zoomPhoto{height:min(63dvh,80vw);overflow:auto;background:#07101a}#caption{padding:14px 18px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}td,th{text-align:right;padding:5px 3px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+@media(max-width:940px){#hint{display:none}header{padding:14px 16px}.stage{height:clamp(470px,64vw,615px)}.dock{gap:11px}.bar{left:12px;right:12px;top:12px}footer{padding:12px 15px}.layerbar{flex-wrap:wrap;gap:9px}.layer{font-size:11px;padding:7px 9px}.tools{right:12px;bottom:12px}.bar button,.bar select{font-size:12px}#summary{text-align:left}.caption{font-size:11px}.track{gap:8px}.track small{font-size:11px}aside{top:61px;bottom:56px}.pin{font-size:11px}}
+@media(max-width:630px){header{padding:11px 9px}.meta{font-size:9px;letter-spacing:.04em}.tail{display:none}h1{font-size:16px}h1 i{margin:0 5px}header button{padding:6px;font-size:11px}#view{max-width:104px}#estimate{max-width:97px}.stage{height:clamp(385px,100vw,470px)}.bar{left:7px;right:7px;top:8px;gap:4px}.bar .group{gap:0}.bar .group>*{font-size:11px;padding:7px 5px}.bar select{padding-right:19px!important;background-position:right 4px center}.tools{gap:4px}.tools button{font-size:16px;padding:5px;min-width:30px}.tools button:first-child{height:32px}.pin{font-size:10px;padding:6px}.pin:before{margin-right:4px;width:6px;height:6px}#play{padding:9px;min-width:99px;font-size:12px}.dock{flex-wrap:wrap}.dock .track{flex:1}.track small{font-size:10px}#summary{font-size:11px;width:100%}footer{padding:10px}.layerbar{margin-top:8px}.layer{padding:6px 8px}#layers{gap:5px}.caption{font-size:11px}.group button,.group select{padding:6px;font-size:11px}.group select{padding-right:24px}aside{position:relative;inset:auto;display:block;width:100%;max-height:none;border-radius:0;background:#101e2c;box-shadow:none;border:0;border-top:1px solid var(--line)}aside h2{margin-top:0}#photo{width:45%;float:left;margin:0 12px 7px 0;aspect-ratio:1}aside p{font-size:12px}.credit{font-size:10px}.photos button{font-size:11px;padding:4px 6px}.expand{font-size:10px}#viewer .row{padding:8px}#photoTitle{font-size:12px}#viewer button{padding:6px;font-size:11px}#reader{padding:12px}table{font-size:11px}}
+@media(max-width:370px){.bar button{font-size:10px!important}.meta{font-size:8px}h1{font-size:14px}.bar .group{padding:2px}.bar .group select{font-size:10px}#view,#estimate{max-width:88px}#play{min-width:88px;padding:7px}}
+#mode{font-weight:650;color:var(--ice)}
+#traces,#pairing,#traceTools,#scanSelect{display:flex;align-items:center;gap:5px}
+#traceTools{margin-top:12px;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#traces button,#pairing button,#pairing select,#scanSelect button{font-size:12px;padding:7px 10px}
+#pairing select{padding-right:26px;max-width:170px}
+#traces button,#scanSelect button{background:#111e2c;color:#aabecd}
+#traces button.active,#scanSelect button.active{color:white;border-color:var(--tint,var(--ice));background:#203648}
+#traces button:before,#scanSelect button:before{background:var(--tint);content:'';display:inline-block;margin-right:5px;border-radius:50%;width:7px;height:7px}
+#traces button:first-child:before,#scanSelect button:first-child:before{display:none}
+#scanSelect{justify-content:center;flex-wrap:wrap;background:#0b1723;padding:10px}
+#traces small,#pairing small{font-size:12px;color:#b7cadb;margin-right:5px}
+#readout{position:absolute;top:74px;right:20px;border:1px solid #48617599;border-radius:10px;padding:13px 15px;background:#0b1724ee;width:242px;box-shadow:0 4px 16px #040d171c}
+#readout .kicker{font-size:10px;color:#a9c2d4;letter-spacing:.1em}
+#stats{display:flex;gap:8px;margin:8px 0 12px}
+#stats div{flex:1;font-size:11px;line-height:1.25;color:#abc2d6}
+#stats strong{font-weight:570;display:block;font-size:18px;color:white;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+#readout button{font-size:11px;padding:6px 8px}
+#spreadChart{height:76px;border-top:1px solid var(--line);margin:10px 0 6px}
+#activeResult{font-size:12px;color:#c4d5e4;min-height:18px}
+#activeResult b{color:var(--ice);font-weight:560}
+#trackTag{position:absolute;font-size:11px;top:0;left:0;color:#ffdfad;background:#0d1c2bea;padding:5px 8px;pointer-events:none;border:1px solid #655848;border-radius:5px}
+#method .trace-table td:first-child{font-weight:bold}
+#method .trace-table td,#method .trace-table th{font-variant-numeric:tabular-nums}
+@media(max-width:940px){#readout{width:209px;padding:11px;top:62px;right:12px}#stats strong{font-size:16px}#traces button,#pairing button,#pairing select{font-size:11px;padding:7px 8px}#pairing select{padding-right:23px}#traceTools{gap:6px}#traces small,#pairing small{display:none}#activeResult{font-size:11px}.bar .group{gap:1px}}
+@media(max-width:630px){#readout{right:7px;top:55px;width:153px;padding:8px;pointer-events:none}#readout .kicker{font-size:9px;letter-spacing:.05em}#stats strong{font-size:12px}#stats{gap:3px;margin:4px 0 6px}#stats div{font-size:10px}#activeResult{font-size:10px;min-height:0}#spreadChart{display:none}#readout button{pointer-events:auto;font-size:10px;margin-top:6px;padding:4px 6px}#scanSelect{gap:3px;padding:7px 3px}#scanSelect button{font-size:10px;padding:6px}#traceTools{margin-top:7px}#traces{width:100%;justify-content:space-between;gap:3px}#traces button{flex:auto;padding:7px 4px}#pairing small{display:inline}#pairing{width:100%}#pairing small{margin-right:auto;font-size:11px}#trackTag{font-size:10px;padding:4px 6px}#mode{max-width:109px}#trackTag{max-width:115px}.bar .group{gap:0}}
+@media(max-width:370px){#mode{max-width:98px}#pairing small{display:none}#readout{width:146px}#readout .row{gap:3px}#readout button{padding:5px 4px}#stats strong{font-size:11px}#stats div{font-size:9px}}
+#pairBody td button{padding:5px 8px;font-size:12px}
+@media(max-width:575px){.map .bar{flex-wrap:wrap;align-items:flex-start}.map .bar .group:first-child{flex-wrap:wrap}.map #origin{padding-right:4px}.map #mode{max-width:104px}.map #estimate{max-width:95px}.map #view{max-width:95px}.map .bar .group:last-child{margin-left:auto}.map #pins{margin-top:0}#pairBody{padding:10px!important}#pairBody table{font-size:10px}#pairBody td button{font-size:10px;padding:4px}}
+@media(max-width:443px){.map .bar{align-items:flex-end}.map .bar .group:first-child{max-width:168px}.map .bar #mode{width:100%;max-width:100%}.map .bar #estimate{max-width:93px}.map .bar .group:last-child{align-self:flex-start}.map .bar #view{max-width:83px}.map .bar{flex-wrap:nowrap}}
+#micLabels{position:absolute;inset:0;pointer-events:none}
+.micLabel{position:absolute;left:0;top:0;background:#091827f5;border:1px solid var(--mic);font-weight:600;font-size:12px;padding:6px 9px;color:#edf6ff;pointer-events:auto;box-shadow:0 2px 8px #05101f38}
+.micLabel span{color:var(--mic);margin-right:6px}
+#cvrBadge{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#08131fd9;color:#d2e0ed;pointer-events:none;padding:5px 9px;font-size:11px;border-radius:6px;white-space:nowrap}
+#switchAudio{color:#f5cd8d}
+#cvrFoot .row{flex-wrap:wrap}
+#cvrFoot h3{font-size:14px;font-weight:650}
+#cvrFoot h3 span{font-weight:450;color:#bccee0}
+#cvrFoot .row button,#cvrDialog button{font-size:12px;padding:6px 10px}
+#micCards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+#micCards button{border:1px solid #344a60;padding:7px;background:#112235;text-align:left;border-radius:7px;min-width:0}
+#micCards button:hover,#micCards button:focus-visible{border-color:var(--mic)}
+#micCards b{display:block;font-size:11px;font-weight:550;color:var(--mic);margin-bottom:6px}
+#micCards b span{color:#b5c9de;float:right;font-weight:400}
+#micCards svg{width:100%;height:49px;border-radius:3px;background:#a8a9aa}
+.microNote{font-size:12px;color:#afc2d4;margin-top:10px}
+#cvrDialog{width:min(840px,97%)}
+.audioBody{padding:12px 18px 18px;line-height:1.55;font-size:13px;color:#c8daea}
+.audioBody p{margin:10px 0}
+.audioBody>.row{padding:0 0 9px;position:static}
+.audioBody b{color:#eff8ff}
+#cvrPlots{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;margin:12px 0}
+#cvrPlots figure{margin:0;padding:0;min-width:0}
+#cvrPlots svg{height:auto;background:#a8a9aa;border-radius:4px}
+#cvrPlots figcaption{color:var(--mic);margin-bottom:5px;font-weight:570;font-size:12px}
+#cvrPlots figcaption span{float:right;font-weight:440;color:#c2d4e7}
+#cvrPlots.enlarge{grid-template-columns:1fr}
+#cvrPlots.enlarge svg{height:104px}
+#cvrPlots.enlarge image{image-rendering:pixelated}
+#orderMatch{font-size:13px;color:var(--ice)}
+.soundInputs{display:flex;gap:30px;margin:12px 0}
+.soundInputs label{flex:1;font-size:12px;color:#c2d1df}
+.soundInputs output{color:white;font-variant-numeric:tabular-nums;float:right}
+.soundInputs input{display:block;margin-top:6px}
+#modelTimes{color:#e0eaf4;font:12px/1.5 ui-monospace,monospace}
+@media(max-width:940px){#micCards{gap:6px}#micCards b{font-size:10px}#micCards svg{height:44px}.microNote{font-size:11px}#cvrBadge{bottom:14px}#cvrFoot .row button{font-size:11px}}
+@media(max-width:630px){.micLabel{font-size:10px;padding:5px 6px}#cvrFoot h3{font-size:12px}#micCards button{padding:4px}#micCards b span{display:none}#micCards svg{height:38px}#micCards{gap:4px}#cvrBadge{font-size:9px;bottom:52px}.audioBody{padding:8px 10px;font-size:12px}#cvrPlots{grid-template-columns:1fr}#cvrPlots figcaption{font-size:11px}.soundInputs{gap:15px;flex-wrap:wrap}.soundInputs label{min-width:128px;font-size:10px}#modelTimes{font-size:11px}#orderMatch{order:3;width:100%;font-size:12px}#cvrFoot .row button{padding:5px 7px}#cvrDialog .row{padding:8px}#cvrDialog button{font-size:11px;padding:5px}#cvrFoot .row{gap:5px}#cvrOrder .row h3 span{font-size:10px}}
+@media(max-width:370px){#cvrOrder .row h3 span{display:none}#cvrFoot .row button{font-size:10px}#micCards b{font-size:9px}.soundInputs{gap:7px}}
+#issues{color:#ffcf90}
+#issueDialog .row{flex-wrap:wrap}
+#filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+#filters select{font-size:12px}
+#issueCount{margin-left:auto;font-size:11px;color:#abc1d2}
+#issueDialog article{padding:12px 18px;color:#bed1e0;line-height:1.5;font-size:13px}
+#issueList{margin-top:12px}
+#issueList details{padding:11px 0;border-top:1px solid var(--line)}
+#issueList summary{color:#eef7ff;font-size:14px;cursor:pointer;font-weight:540}
+#issueList summary b{font:11px/1.6 monospace;color:#ffcf90;display:inline-block;width:94%}
+#issueList p{margin:9px 0 0}
+#issueList p:last-child{font-size:11px;overflow-wrap:anywhere;color:#a9bbcd}
+@media(min-width:941px){.audioMode .stage{height:clamp(515px,calc(100dvh - 280px),1100px)}}
+@media(max-width:630px){#actions{flex-direction:column;align-items:stretch;gap:3px}#actions button{font-size:10px;padding:4px 6px}#issueDialog .row{padding:8px}#issueDialog article{padding:10px}#filters{gap:4px}#filters select{font-size:11px;padding:6px 21px 6px 6px}#issueCount{margin:0}}
+#priorWork{padding:7px 12px;background:#362921;color:#ffe2b5;font-size:12px;text-align:center}
+.photoMode canvas{width:calc(58% - 24px)}
+#photoCard{position:absolute;top:70px;bottom:16px;right:18px;width:42%;display:grid;grid-template-rows:auto 1fr 1fr;min-height:0;gap:8px}
+#photoCard .row{color:#dbe9f7;font-size:12px}
+.crop{position:relative;min-height:0;overflow:hidden;background:#091623;border:1px solid #536778;border-radius:9px;padding:0;display:block}
+.crop:hover{border-color:var(--ice)}.crop svg,.crop img{width:100%;height:100%;display:block}
+.crop span{position:absolute;top:6px;left:6px;padding:4px 7px;border-radius:5px;background:#071423e8;color:white;font-size:11px}
+#scene .crop span:last-child{bottom:6px;right:6px;top:auto;left:auto;font:11px ui-monospace,monospace;color:#e1f6ff}
+.photoMode .tools{right:45%}
+#locatorText{position:absolute;left:19px;top:75px;pointer-events:none;background:#0b1925de;border:1px solid #364959;border-radius:7px;padding:8px 11px;font-size:12px;color:#c6d6e5}
+#locatorText b{color:#ffce89}
+main:not(.photoMode) #locatorText{display:none}
+#photoFoot .row{flex-wrap:wrap}
+#photoFoot h3{font-size:16px;font-weight:560}#photoFoot h3 b{color:var(--ice)}
+#photoFoot p{color:#c9d8e5;font-size:13px;margin-top:7px}
+#photoFoot strong{color:#fff}
+#photoFoot .kicker{margin-top:7px;font-size:10px}
+#photoFoot select{min-width:158px;font-variant-numeric:tabular-nums}
+#photoFoot .group button{font-size:15px;padding:6px 10px}
+#photoDialog{width:min(1100px,97%)}
+#panelView{background:#081321;height:min(58dvh,660px);overflow:auto}
+#panelView svg{display:block;width:100%;height:100%}
+#panelView [data-locus]{cursor:pointer}
+#panelCaption{padding:10px 16px 16px;font-size:13px}
+#panelCaption p{margin:6px 0}
+#panelBar{display:flex;flex-wrap:wrap;gap:7px;padding:9px 14px}
+#panelBar button{font-size:12px}
+#photoDialog .row h3{font-size:15px}
+#panelBar select{margin-left:auto}
+@media(max-width:940px){#locatorText{left:12px;top:65px;font-size:11px}#photoCard{right:12px;top:61px;bottom:12px;gap:6px}.crop span{font-size:10px}#photoCard .row{font-size:11px}#photoFoot p{font-size:12px}.photoMode .tools{right:44.5%}#photoFoot h3{font-size:14px}}
+@media(max-width:630px){.photoMode .stage{height:460px}.photoMode canvas{width:100%;height:62%}.photoMode .tools{right:9px;bottom:40%}#locatorText{left:8px;top:54px;padding:5px 7px;font-size:10px}#photoCard{left:8px;right:8px;top:62%;bottom:8px;width:auto;grid-template-rows:auto 1fr;grid-template-columns:1fr 1fr}#photoCard .row{grid-column:1/-1;font-size:10px}#photoFoot .group{width:100%}#photoFoot select{flex:1;font-size:12px}.crop span,#scene .crop span:last-child{font-size:9px;line-height:1.3;padding:3px 4px}.crop span{left:4px;top:4px}#scene .crop span:last-child{left:auto;top:auto;bottom:4px;right:4px}#photoFoot .kicker{letter-spacing:.03em}#photoFoot .row{gap:6px}#panelBar{gap:5px;padding:7px}#panelBar select{margin-left:0;flex:auto;font-size:12px}#panelBar button{padding:6px;font-size:11px}#panelView{height:45dvh}#panelCaption{padding:7px 10px;font-size:12px}.photoMode #view{max-width:85px}#photoDialog .row{padding:9px}#photoDialog .row button{font-size:12px}#photoDialog .row h3{font-size:13px}}
+@media(max-width:370px){.photoMode #mode{max-width:73px}.photoMode #view{max-width:75px}#photoImage,#photoCheck{padding-left:3px;padding-right:3px}}
+#layerDialog{width:min(990px,97%);background:#0b1622;max-height:94dvh}
+#layerDialog .row{background:#101e2b}
+#layerDialog h3{font-size:17px;letter-spacing:-.02em}
+#layerBody{padding:13px 18px 16px}
+#layerTabs,#layerToolbar,#layerLegend{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#layerTabs button,#layerToolbar button,#layerToolbar select{font-size:12px}
+#layerTabs{border-bottom:1px solid var(--line);margin:0 0 12px;gap:15px}
+#layerTabs button{background:none;border:none;border-radius:0;padding:1px 0 9px;color:#aabbce;border-bottom:2px solid transparent}
+#layerTabs .active{border-color:var(--ice);color:var(--ice)}
+#layerToolbar{margin-bottom:10px}
+#layerToolbar select{font-weight:580}
+#layerMarks{margin-left:auto}
+#layerPanels.span{grid-auto-flow:row;gap:6px}#layerPanels.span svg{height:clamp(94px,20vw,173px)}
+#layerPanels{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.layerFrame{margin:0;border-radius:7px;background:#131f2c;border:1px solid #334657;overflow:hidden}
+.layerFrame svg{display:block;width:100%;background:#06121e;height:clamp(195px,29vw,306px)}
+.layerFrame figcaption{display:flex;justify-content:space-between;gap:6px;padding:8px 10px;font-size:12px;flex-wrap:wrap}
+.layerFrame b{font-weight:580}
+#layerLegend{padding-top:8px;font-size:11px;gap:6px 15px;color:#bed0df}
+#layerLegend i{display:inline-block;width:9px;height:9px;border:2px solid var(--tag);margin-right:5px;border-radius:2px}
+#layerSummary{margin-top:11px;padding:10px 12px;background:#122333;border-left:3px solid var(--ice);border-radius:3px 7px 7px 3px}
+#layerSummary b{color:var(--ice);font-weight:600}
+#layerSummary p{font-size:13px;color:#d9e6ef;margin:5px 0 0}
+#layerExplain{font-size:12px;color:#abc1d4;margin-top:10px}
+#layerExplain summary{cursor:pointer;color:#bde4f4}
+#layerSensitivity{font-size:12px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:470px;margin:11px 0}
+#layerSensitivity b{grid-column:1/-1;color:#ecf6fb}
+#layerSensitivity i{background:#203344;border-radius:2px;overflow:hidden}
+#layerSensitivity i::before{display:block;content:"";height:8px;width:var(--pct);background:#72cfda}
+#layerExplain p{margin:7px 0 0}
+#layerOpen{background:#1d3a48;color:#a0f6fc;border-color:#37677a;font-size:13px;font-weight:550}
+.layerActions{display:flex;align-items:center;gap:9px}
+#layerDialog button.active{color:var(--ice)}
+@media(max-width:630px){
+#layerDialog .row{padding:9px 10px}#layerDialog h3{font-size:14px}#layerDialog .row button{font-size:11px;padding:6px}
+#layerBody{padding:10px}#layerTabs{gap:4px 12px;display:grid;grid-template-columns:1fr 1fr}#layerTabs button{padding-bottom:5px;text-align:left}#layerToolbar{gap:5px}#layerToolbar button,#layerToolbar select{font-size:11px;padding:6px 7px}#layerToolbar select{padding-right:24px;flex:1;min-width:0}#layerMarks{margin-left:0}
+#layerSet{min-width:144px!important}#layerPanels{gap:5px}.layerFrame svg{height:clamp(136px,44vw,217px)}.layerFrame figcaption{padding:5px 6px;font-size:10px;gap:3px}
+#layerPanels.three{grid-auto-flow:row;grid-template-columns:1fr 1fr}#layerPanels.three .layerFrame:last-child{grid-column:1/-1}
+#layerPanels.three svg{height:116px}
+#layerSummary{font-size:13px;padding:7px 9px}#layerSummary p{font-size:12px}#layerLegend{font-size:10px;gap:5px 8px}#layerTabs button{font-size:11px}.layerActions{justify-content:space-between;width:100%}
+#layerOpen{padding:6px 8px;font-size:11px}#photoFoot .row{gap:7px}}
+#pathPlot{margin-top:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:11px;font-variant-numeric:tabular-nums}
+#pathPlot span{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;flex-wrap:wrap;color:#bacddf}
+#pathPlot strong{color:var(--ink);font-weight:570}
+#pathPlot i{display:block;margin-top:5px;height:4px;border-radius:6px;background:linear-gradient(to right,var(--bar) var(--amount),#24384a var(--amount))}
+#pathPlot small{grid-column:1/-1;font-size:11px;color:#a9bdcc}
+#layerPanels.paths .layerFrame svg{height:clamp(196px,33vw,316px)}
+#layerPanels.paths .layerFrame figcaption span{color:#bacddf}
+#layerPanels.paths.three .layerFrame svg{height:clamp(158px,28vw,298px)}
+#layerToolbar:has(#pathCase:not([hidden])){gap:6px}
+@media(max-width:630px){
+ #layerTabs{grid-template-columns:repeat(3,1fr);gap:5px}#layerTabs button{white-space:normal}
+ #layerPanels.paths .layerFrame svg{height:clamp(123px,37vw,221px)}
+ #layerPanels.paths.three .layerFrame svg{height:130px}
+ #layerPanels.paths.three .layerFrame:last-child svg{height:114px}
+ #layerToolbar #pathCase:not([hidden]){flex-basis:100%}
+ #pathPlot{gap:8px}#pathPlot span{font-size:11px;display:grid}
+}
+#layerPanels.backCheck .layerFrame svg{height:clamp(175px,29vw,302px)}
+#layerPanels.backCheck .layerFrame figcaption{font-variant-numeric:tabular-nums}
+@media(max-width:630px){
+ #layerPanels.backCheck .layerFrame svg{height:clamp(100px,34vw,201px)}
+ #layerToolbar:has(#shadowView:not([hidden])){gap:4px}
+ #layerToolbar:has(#shadowView:not([hidden])) button{font-size:11px;padding:6px 5px}
+}
+#pathPlot.streak{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px}
+#pathPlot.streak svg{display:block;height:51px;width:100%}
+#pathPlot.streak small{text-align:center}
+#pathPlot.streak i{margin-bottom:4px}
+#streakStep{display:flex;justify-content:center;gap:4px;margin-top:6px}
+#streakStep button{font-size:11px;padding:4px 9px}
+#layerPanels.streakPixels svg image{image-rendering:pixelated}
+#layerPanels.triple{grid-template-columns:1fr 1fr 1.28fr;gap:6px}
+#layerPanels.triple .layerFrame:last-child{border-color:#ffca78}
+#layerPanels.triple .layerFrame svg{height:clamp(177px,29vw,300px)}
+#pathPlot.triple{gap:4px 10px}
+#pathPlot.triple small{text-align:center}
+@media(max-width:630px){
+ #layerPanels.triple{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+ #layerPanels.triple .layerFrame:last-child{grid-column:1/-1}
+ #layerPanels.triple .layerFrame svg{height:106px}
+ #layerPanels.triple .layerFrame:last-child svg{height:145px}
+ #layerPanels.triple .layerFrame figcaption{padding:4px 6px}
+ #layerToolbar:has(#threePoint:not([hidden])){gap:4px}
+ #layerToolbar:has(#threePoint:not([hidden])) button{font-size:10px;padding:6px 4px}
+ #layerToolbar #threePoint,#layerToolbar #threeTarget{flex:1 1 70px;min-width:0;padding-left:4px;padding-right:13px;font-size:10px}
+}
+#layerPanels.relief{grid-template-columns:repeat(3,minmax(0,1fr))}
+#layerPanels.relief .layerFrame:last-child{border-color:var(--line)}
+#layerPanels.relief .layerFrame svg{height:clamp(128px,18vw,209px)}
+#pathPlot.relief{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:630px){
+ #layerPanels.relief{grid-template-columns:1fr 1fr}
+ #layerPanels.relief .layerFrame svg{height:100px}
+ #layerPanels.relief .layerFrame:last-child svg{height:127px}
+ #layerToolbar:has(#reliefMode:not([hidden])){gap:4px}
+ #layerToolbar:has(#reliefMode:not([hidden])) button{font-size:10px;padding:6px 4px}
+ #layerToolbar #reliefMode{min-width:88px;padding:6px 3px}
+}
+#nativeRow{width:100%;accent-color:var(--ice);margin:5px 0 0}
+#pathPlot.nativeChart svg{width:100%;display:block;height:54px;margin:4px 0}
+#layerPanels.nativeGap .layerFrame svg{height:clamp(132px,29vw,255px)}
+@media(max-width:630px){
+ #layerToolbar:has(#nativeMode:not([hidden])){gap:4px}
+ #layerToolbar:has(#nativeMode:not([hidden])) button{font-size:10px;padding:6px 4px}
+ #layerToolbar #nativeMode{min-width:88px;padding:6px 3px}
+ #pathPlot.nativeChart svg{height:41px}
+ #pathPlot.nativeChart span{font-size:10px}
+}
+#nativeMode,#reliefMode,#threePoint,#threeTarget,#streakMode,#gapMode{color:var(--ice)}
+#gapRead{display:block}
+#gapRow{width:100%;display:block;margin:2px 0;height:15px;accent-color:var(--ice);cursor:pointer}
+#pathPlot.gapChart{display:block;text-align:center;margin:7px 0 0}
+#pathPlot.gapChart span{display:flex;justify-content:space-between}
+#gapBars{display:flex;gap:2px;margin:2px 0}
+#gapBars button{position:relative;flex:1;min-width:0;background:#162b3c;height:39px;padding:0;border:none;border-radius:2px}
+#gapBars button[aria-pressed=true]{outline:1px solid #fff;background:#27445c}
+#gapBars i{position:absolute;left:13%;width:74%;border-radius:1px;margin:0}
+#gapBars button:hover{background:#365368}
+@media(max-width:630px){#layerToolbar:has(#gapMode:not([hidden])){gap:4px}#layerToolbar:has(#gapMode:not([hidden])) button{font-size:11px;padding:6px 5px}#layerToolbar #gapMode{width:105px;flex:none}#gapBars button{height:32px}#pathPlot.gapChart span{font-size:10px}}
+@media(max-width:630px){#layerToolbar #streakMode:not([hidden]){flex:none;width:107px}#layerToolbar:has(#streakMode:not([hidden])){gap:4px}#layerToolbar:has(#streakMode:not([hidden])) button{padding:6px 5px;font-size:11px}}
+@media(max-width:630px){#pathPlot.streak span{display:flex;gap:1px 5px}#pathPlot.streak svg{height:34px}#streakStep button{font-size:10px;padding:4px 6px}}
+</style></head>
+<body><main>
+<header><div><h1><b>MH17</b><i>/</i>Damage reconstruction</h1><div class="meta">17 July 2014 · Boeing 777-200ER<span class="tail"> · Forward fuselage</span></div></div>
+<div class="group" id="actions"><button id="issues">Discrepancies</button><button id="notes">Method &amp; sources</button></div></header>
+<div id="priorWork" hidden>Archive · Uses published interpretations. Excluded from the photographic analysis.</div>
+<div id="scene">
+<section class="stage" aria-label="Interactive aircraft reconstruction">
+<canvas tabindex="0" aria-label="3D aircraft. Drag or use arrow keys to orbit. Use plus or minus to zoom, Shift-drag to pan or Home to reset."></canvas>
+<div id="pins"></div>
+<div id="micLabels" hidden></div>
+<div id="cvrBadge" hidden>Illustrative layout</div>
+<div id="trackTag" hidden></div>
+<div id="locatorText"><b>3D locator</b> · approximate placement</div>
+<div id="photoCard" hidden>
+  <div class="row"><b id="cropTitle"></b><span>Open either photo ↗</span></div>
+  <button class="crop" id="cropA" aria-label="Inspect photograph A"></button>
+  <button class="crop" id="cropB" aria-label="Inspect photograph B"></button>
+</div>
+<div id="readout">
+<div class="kicker">Closest approach</div><div id="stats"></div>
+<div id="activeResult"></div><div id="spreadChart"></div>
+<div class="row"><button id="near">Inspect fit</button><button id="match">View scan</button></div>
+</div>
+<div class="bar"><div class="group"><select id="mode" aria-label="Analysis mode"><option value="photos">Photos</option><optgroup label="Archive · excluded from findings"><option value="cvr">Recorder</option><option value="lines">Trajectories</option><option value="map">Damage map</option></optgroup></select><button id="photoCheck" hidden>Marks</button><button id="switchAudio" hidden>Test sources</button><button id="pairInfo">Pairings</button>
+<select id="estimate" hidden aria-label="Detonation estimate"></select><button id="origin" hidden>Details</button></div>
+<div class="group"><select id="view" aria-label="Camera position"><option value="home">Cockpit</option><option value="cluster">Closest fit</option><option value="wide">Full section</option><option value="left">Left</option><option value="front">Front</option><option value="top">Top</option><option value="right">Right</option><option value="detail">Window detail</option><option value="underside">Under nose</option><option value="free" disabled>Orbit</option></select><button id="photoImage" hidden>Full photos</button><button id="openPlots" hidden>Plots</button><button id="archive">Photos</button></div></div>
+<div id="hint">Drag to orbit · Select a label to inspect the evidence</div>
+<div class="tools"><button id="reset">Reset view</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div>
+<aside hidden aria-label="Evidence inspector"><div class="row"><span class="tag"></span><button id="close" aria-label="Close evidence">×</button></div><h2 id="headline"></h2>
+<button id="photo" aria-label="Enlarge photograph"></button><div class="photos"></div><div class="credit"></div><div id="finding"></div>
+<div class="row"><select id="catalog" aria-label="Inspect a different site"></select><button id="focus">Locate in 3D</button></div></aside>
+</section></div>
+<footer>
+<div id="photoFoot" hidden>
+  <div class="row"><div class="layerActions"><h3>Two views of <b>one panel</b></h3><button id="layerOpen">Path checks ↗</button></div>
+   <div class="group"><button id="prevCheck" aria-label="Previous feature">‹</button><select id="feature" aria-label="Photo feature"></select><button id="nextCheck" aria-label="Next feature">›</button></div>
+  </div>
+  <p id="photoObservation" aria-live="polite"></p>
+  <p><strong>Source distance is unresolved.</strong> Two views can locate a mark on this face. A direction needs an additional constraint, such as a corresponding strike on another layer.</p>
+  <div class="kicker">13 alignment points · 14 checks · no assumed paths</div>
+</div>
+<div id="cvrFoot" hidden>
+  <div id="cvrOrder">
+    <div class="row"><h3>Peak 2 <span>· Reported arrival order</span></h3><button id="plotLink">Inspect waveforms ↗</button></div>
+    <div id="micCards"></div>
+    <p class="microNote">The area and captain channels form the first group. Their exact time difference is unknown. Only the area channel shows peak 1.</p>
+  </div>
+  <div id="cvrTest" hidden>
+    <div class="row"><select id="soundSource" aria-label="Test source"><option value="six">Six-axis fit</option><option value="nlr">NLR estimate</option><option value="right">Right reflection</option><option value="below">Lower reflection</option><option value="inside">Inside example</option></select><b id="orderMatch" aria-live="polite"></b><button id="testHelp">Assumptions</button></div>
+    <div class="soundInputs"><label>Observer aft <output id="aftValue"></output><input id="obsAft" type="range" min="0.4" max="1.6" step="0.01" value="1"></label>
+    <label>Channel bias <output id="biasValue"></output><input id="micBias" type="range" min="0" max="1.5" step="0.01" value="0"></label></div>
+    <p id="modelTimes"></p>
+    <p class="microNote">Direct paths at an assumed 340 m/s. The test uses arrival order only. The displayed delays are hypothetical.</p>
+  </div>
+</div>
+<div class="dock"><button id="play">▶ &nbsp;Trace back</button><div class="track"><small>Damage</small><input id="trace" type="range" min="0" max="100" value="100" aria-label="Extend possible paths from the damage to the estimate"><small>Origin</small></div><div id="summary" aria-live="polite"></div></div>
+<div id="traceTools"><div id="traces" role="group" aria-label="Highlight a trajectory"></div>
+<div id="pairing"><small>Pairing by endpoint error</small><button id="prevPair" aria-label="Previous pairing">‹</button><select id="pairs" aria-label="One-to-one pairing ranked by endpoint error"></select><button id="nextPair" aria-label="Next pairing">›</button></div></div>
+<div class="layerbar" hidden><div id="layers"></div><select id="test" aria-label="Geometric comparison"><option value="0">Published fit</option><option value="1">Mirror left / right</option><option value="2">Mirror above / below</option></select></div>
+<div class="caption"><span class="note">Lines show possible paths to an estimated origin. The slider shows distance along the paths.</span><span>Approximate geometry · Left and right as seen facing forward</span></div>
+</footer></main>
+<dialog id="layerDialog" aria-labelledby="pathTitle">
+<div class="row"><h3 id="pathTitle">MH17 · Testing possible paths</h3><button data-close>3D view ×</button></div>
+<section id="layerBody">
+<nav id="layerTabs" aria-label="Photographic evidence"><button data-study="paths">Flickr checks</button><button data-study="frame">Window frame</button><button data-study="nested">Exposed layers</button><button data-study="field">Field photo</button><button data-study="outside">Outside reports</button></nav>
+<div id="layerToolbar">
+<select id="pathCase" aria-label="Flickr comparison" hidden>
+<option value="fold">01 · Align the torn edges</option><option value="pitch">02 · Missing fastener?</option><option value="stud">03 · Frame details</option><option value="seam">04 · July overlap</option><option value="grid">05 · Marks inside P06</option><option value="strip">06 · Straight-line test</option><option value="limits">07 · Other layers</option><option value="reverse">08 · P06 from behind</option><option value="rows">09 · Test the rows at P06</option><option value="streak">10 · Thin detail at P06</option><option value="gap">11 · Across the gap</option><option value="three">12 · Three-view check</option><option value="relief">13 · Depth at P06</option><option value="native">14 · Original pixels</option></select>
+<select id="nativeMode" aria-label="Full resolution test" hidden><option value="gap">Gap in 114</option><option value="spots">Bright spots</option><option value="fourth">Photo 112</option></select>
+<select id="reliefMode" aria-label="Compare parts of the dark patch" hidden><option value="edge">Right edge</option><option value="point">Centre picks</option><option value="dark">Dark pixels</option></select>
+<select id="threePoint" aria-label="Feature to compare" hidden><option value="last">Lower spot</option><option value="first">Upper spot</option><option value="weak">Faint spots</option><option value="extra">Extra row</option><option value="line">Whole line</option></select>
+<select id="threeTarget" aria-label="Photo to predict" hidden><option value="J007">Test 111</option><option value="J012">Test 110</option><option value="J008">Test 114</option></select>
+<select id="gapMode" aria-label="Gap test" hidden><option value="down">Top down</option><option value="up">Bottom up</option><option value="without_190">Skip row 190</option><option value="quadratic_down">Peak centres</option><option value="compare">Photo 112</option></select>
+<select id="streakMode" aria-label="Thin detail comparison" hidden><option value="align">Align photos</option><option value="peaks">Pixel rows</option><option value="lines">Extend lines</option><option value="gaps">Test gaps</option></select>
+<button id="pathAlt" hidden></button><button id="shadowView" hidden></button>
+<select id="layerSet" aria-label="Select frame marks"><option value="centre">Centre · C1–C3</option><option value="tear">Right · torn mark</option><option value="round">Right · round mark</option><option value="span">Across the frame</option><optgroup id="layerMore" label="Other combinations"></optgroup></select>
+<select id="outsidePair" aria-label="Choose outside photographs" hidden><option value="frame">Frame detail</option><option value="panel">Panel in field</option><option value="edge">Folded edge</option></select>
+<select id="layerField" aria-label="Feature in third view" hidden></select>
+<button id="layerMarks">Hide marks</button><button id="layerLine">Test line</button><button id="layerFull">Context</button>
+</div>
+<div id="layerPanels"></div>
+<div id="layerLegend"></div>
+<div id="pathPlot" hidden></div>
+<input id="nativeRow" type="range" min="859" max="872" value="866" aria-label="Row in original photo 114" hidden>
+<label id="gapRead" hidden><input type="range" min="184" max="206" value="192" step="1" id="gapRow" aria-label="Photo 114 pixel row"></label>
+<div id="streakStep"  hidden role="group" aria-label="Select pixel row"><button data-step="-1">One above</button><button data-step="0">Centre row</button><button data-step="1">One below</button></div>
+<div id="layerSummary" aria-live="polite"></div>
+<details id="layerExplain"><summary>Measurement, assumptions and sources</summary><div></div></details>
+</section></dialog>
+<dialog id="photoDialog">
+  <div class="row"><h3>Same face in two photographs</h3><button data-close>Close ×</button></div>
+  <div id="panelBar"><button id="panelA">Photo A</button><button id="panelB">Photo B</button><button id="panelZoom">Enlarge</button><button id="panelToggle">Hide marks</button><select id="panelChoice" aria-label="Landmark to inspect"></select></div>
+  <div id="panelView"></div><div id="panelCaption"></div>
+</dialog>
+<dialog id="viewer"><div class="row"><h3 id="photoTitle"></h3><div class="group"><button id="overlay">Marks</button><button id="bigger">Zoom</button><button data-close>Close ×</button></div></div><div id="scanSelect" hidden></div><div id="zoomPhoto"></div><div id="caption"></div></dialog>
+<dialog id="pairDialog"><div class="row"><h3>Matching the scan views</h3><button data-close>Close ×</button></div><div id="pairBody" style="padding:16px 18px"></div></dialog>
+<dialog id="cvrDialog"><div class="row"><h3>Recorder evidence</h3><button data-close>Close ×</button></div>
+<div class="audioBody">
+<div class="row"><span>DSB · Figure 9</span><div class="group"><button id="cvrZoom">Zoom</button><button id="cvrMarks">Marks</button></div></div>
+<div id="cvrPlots"></div>
+<p id="cvrExplain"></p>
+<p><b>Reading the scale.</b> The outer labels appear to be 1811.800 and 1811.840 s. They span about 195 pixels. The report describes 4 ms per image and the appendix 40 ms. The printed ticks support 40 ms <em>between those labels</em>, with additional plot area on both sides.</p>
+<p><b>Why use only the order?</b> The two pilot markers are about two pixels apart. The result changes with the threshold, and comparing the pilot trace shapes gives a different lag. The screenshots cannot establish precise travel times.</p>
+<div id="plotSources"></div>
+</div></dialog>
+<dialog id="issueDialog"><div class="row"><h3>Discrepancy log</h3><button data-close>Close ×</button>
+<div id="filters"><select id="issueStatus" aria-label="Issue status"><option value="">All statuses</option><option>Open</option><option>Explained</option></select><select id="issueTopic" aria-label="Issue topic"><option value="">All topics</option><option value="AIR">Aircraft photos</option><option value="SITE">Wreckage sites</option><option value="PHOTO">Photos</option><option value="CVR">Recorder</option><option value="GEO">Geometry</option><option value="MAT">Material</option></select><span id="issueCount"></span></div></div>
+<article>The photo analysis uses entries marked PHOTO. Earlier comparisons are archived. Only entries marked “Source conflict” identify incompatible source statements. The log also records differences between models, limits of the data and resolved questions. Filenames identify accompanying project files.<div id="issueList"></div></article></dialog>
+<dialog id="method"><div class="row"><h3>Method &amp; sources</h3><button class="group" data-close>Close ×</button></div><div id="reader"></div></dialog>
+<script>/*BUNDLE*/</script></body></html>

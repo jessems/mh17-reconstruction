@@ -1,0 +1,1123 @@
+reader,seed,scale,family,model,held,site,score
+earlier,0,measured,9N314M,point,J007,U03,0.6461
+earlier,0,measured,9N314M,point,J007,U07,0.82781
+earlier,0,measured,9N314M,point,J007,P07,0.88904
+earlier,0,measured,9N314M,point,J007,P10,0.6979
+earlier,0,measured,9N314M,point,J007,Below P10,0.79564
+earlier,0,measured,9N314M,point,J007,P11,0.78116
+earlier,0,measured,9N314M,point,J007,H1,0.75177
+earlier,0,measured,9N314M,point,J007,H2,0.77548
+earlier,0,measured,9N314M,point,J007,T01,0.76568
+earlier,0,measured,9N314M,point,J007,T02,0.68755
+earlier,0,measured,9N314M,point,J007,V1,0.60828
+earlier,0,measured,9N314M,point,J007,V2,0.71739
+earlier,0,measured,9N314M,point,J007,R1,0.73293
+earlier,0,measured,9N314M,point,J007,R2,0.8658
+earlier,0,measured,9N314M,point,J007,E01,0.70151
+earlier,0,measured,9N314M,point,J007,E05,0.71767
+earlier,0,measured,9N314M,point,J007,E06,0.80368
+earlier,0,measured,9N314M,parallel,J007,U03,0.68401
+earlier,0,measured,9N314M,parallel,J007,U07,0.82896
+earlier,0,measured,9N314M,parallel,J007,P07,0.7992
+earlier,0,measured,9N314M,parallel,J007,P10,0.67109
+earlier,0,measured,9N314M,parallel,J007,Below P10,0.75131
+earlier,0,measured,9N314M,parallel,J007,P11,0.74471
+earlier,0,measured,9N314M,parallel,J007,H1,0.71726
+earlier,0,measured,9N314M,parallel,J007,H2,0.70271
+earlier,0,measured,9N314M,parallel,J007,T01,0.69124
+earlier,0,measured,9N314M,parallel,J007,T02,0.64059
+earlier,0,measured,9N314M,parallel,J007,V1,0.70186
+earlier,0,measured,9N314M,parallel,J007,V2,0.7847
+earlier,0,measured,9N314M,parallel,J007,R1,0.79549
+earlier,0,measured,9N314M,parallel,J007,R2,0.80844
+earlier,0,measured,9N314M,parallel,J007,E01,0.73217
+earlier,0,measured,9N314M,parallel,J007,E05,0.58792
+earlier,0,measured,9N314M,parallel,J007,E06,0.78658
+earlier,0,measured,9N314M,point,J012,U03,0.71972
+earlier,0,measured,9N314M,point,J012,U07,0.82307
+earlier,0,measured,9N314M,point,J012,P07,0.8113
+earlier,0,measured,9N314M,point,J012,P10,0.64176
+earlier,0,measured,9N314M,point,J012,Below P10,0.76478
+earlier,0,measured,9N314M,point,J012,P11,0.84368
+earlier,0,measured,9N314M,point,J012,H1,0.62536
+earlier,0,measured,9N314M,point,J012,H2,0.75601
+earlier,0,measured,9N314M,point,J012,T01,0.68172
+earlier,0,measured,9N314M,point,J012,T02,0.63214
+earlier,0,measured,9N314M,point,J012,V1,0.70221
+earlier,0,measured,9N314M,point,J012,V2,0.72887
+earlier,0,measured,9N314M,point,J012,R1,0.78889
+earlier,0,measured,9N314M,point,J012,R2,0.83395
+earlier,0,measured,9N314M,point,J012,E01,0.71816
+earlier,0,measured,9N314M,point,J012,E05,0.65649
+earlier,0,measured,9N314M,point,J012,E06,0.66257
+earlier,0,measured,9N314M,parallel,J012,U03,0.71622
+earlier,0,measured,9N314M,parallel,J012,U07,0.83615
+earlier,0,measured,9N314M,parallel,J012,P07,0.71152
+earlier,0,measured,9N314M,parallel,J012,P10,0.60901
+earlier,0,measured,9N314M,parallel,J012,Below P10,0.72628
+earlier,0,measured,9N314M,parallel,J012,P11,0.828
+earlier,0,measured,9N314M,parallel,J012,H1,0.59735
+earlier,0,measured,9N314M,parallel,J012,H2,0.68223
+earlier,0,measured,9N314M,parallel,J012,T01,0.6984
+earlier,0,measured,9N314M,parallel,J012,T02,0.61491
+earlier,0,measured,9N314M,parallel,J012,V1,0.70682
+earlier,0,measured,9N314M,parallel,J012,V2,0.79175
+earlier,0,measured,9N314M,parallel,J012,R1,0.75148
+earlier,0,measured,9N314M,parallel,J012,R2,0.82574
+earlier,0,measured,9N314M,parallel,J012,E01,0.70217
+earlier,0,measured,9N314M,parallel,J012,E05,0.53352
+earlier,0,measured,9N314M,parallel,J012,E06,0.66558
+earlier,0,measured,9N314M,point,J015,U03,0.68861
+earlier,0,measured,9N314M,point,J015,U07,0.74026
+earlier,0,measured,9N314M,point,J015,P07,0.79332
+earlier,0,measured,9N314M,point,J015,P10,0.69411
+earlier,0,measured,9N314M,point,J015,Below P10,0.77765
+earlier,0,measured,9N314M,point,J015,P11,0.70285
+earlier,0,measured,9N314M,point,J015,H1,0.59113
+earlier,0,measured,9N314M,point,J015,H2,0.74046
+earlier,0,measured,9N314M,point,J015,T01,0.69021
+earlier,0,measured,9N314M,point,J015,T02,0.66734
+earlier,0,measured,9N314M,point,J015,V1,0.50293
+earlier,0,measured,9N314M,point,J015,V2,0.66616
+earlier,0,measured,9N314M,point,J015,R1,0.57783
+earlier,0,measured,9N314M,point,J015,R2,0.82489
+earlier,0,measured,9N314M,point,J015,E01,0.51722
+earlier,0,measured,9N314M,point,J015,E05,0.54225
+earlier,0,measured,9N314M,point,J015,E06,0.44465
+earlier,0,measured,9N314M,parallel,J015,U03,0.6598
+earlier,0,measured,9N314M,parallel,J015,U07,0.72583
+earlier,0,measured,9N314M,parallel,J015,P07,0.80998
+earlier,0,measured,9N314M,parallel,J015,P10,0.67689
+earlier,0,measured,9N314M,parallel,J015,Below P10,0.71656
+earlier,0,measured,9N314M,parallel,J015,P11,0.70341
+earlier,0,measured,9N314M,parallel,J015,H1,0.56951
+earlier,0,measured,9N314M,parallel,J015,H2,0.74718
+earlier,0,measured,9N314M,parallel,J015,T01,0.70943
+earlier,0,measured,9N314M,parallel,J015,T02,0.64758
+earlier,0,measured,9N314M,parallel,J015,V1,0.48739
+earlier,0,measured,9N314M,parallel,J015,V2,0.67146
+earlier,0,measured,9N314M,parallel,J015,R1,0.52453
+earlier,0,measured,9N314M,parallel,J015,R2,0.77974
+earlier,0,measured,9N314M,parallel,J015,E01,0.52984
+earlier,0,measured,9N314M,parallel,J015,E05,0.54085
+earlier,0,measured,9N314M,parallel,J015,E06,0.45706
+earlier,0,measured,9N314,point,J007,U03,0.614
+earlier,0,measured,9N314,point,J007,U07,0.81584
+earlier,0,measured,9N314,point,J007,P07,0.82667
+earlier,0,measured,9N314,point,J007,P10,0.81796
+earlier,0,measured,9N314,point,J007,Below P10,0.79413
+earlier,0,measured,9N314,point,J007,P11,0.7776
+earlier,0,measured,9N314,point,J007,H1,0.74544
+earlier,0,measured,9N314,point,J007,H2,0.80568
+earlier,0,measured,9N314,point,J007,T01,0.74531
+earlier,0,measured,9N314,point,J007,T02,0.67216
+earlier,0,measured,9N314,point,J007,V1,0.59398
+earlier,0,measured,9N314,point,J007,V2,0.71453
+earlier,0,measured,9N314,point,J007,R1,0.75941
+earlier,0,measured,9N314,point,J007,R2,0.86664
+earlier,0,measured,9N314,point,J007,E01,0.72681
+earlier,0,measured,9N314,point,J007,E05,0.73489
+earlier,0,measured,9N314,point,J007,E06,0.78795
+earlier,0,measured,9N314,parallel,J007,U03,0.61356
+earlier,0,measured,9N314,parallel,J007,U07,0.83415
+earlier,0,measured,9N314,parallel,J007,P07,0.87334
+earlier,0,measured,9N314,parallel,J007,P10,0.7307
+earlier,0,measured,9N314,parallel,J007,Below P10,0.68718
+earlier,0,measured,9N314,parallel,J007,P11,0.79784
+earlier,0,measured,9N314,parallel,J007,H1,0.78513
+earlier,0,measured,9N314,parallel,J007,H2,0.71907
+earlier,0,measured,9N314,parallel,J007,T01,0.66291
+earlier,0,measured,9N314,parallel,J007,T02,0.61307
+earlier,0,measured,9N314,parallel,J007,V1,0.69793
+earlier,0,measured,9N314,parallel,J007,V2,0.80131
+earlier,0,measured,9N314,parallel,J007,R1,0.6799
+earlier,0,measured,9N314,parallel,J007,R2,0.79473
+earlier,0,measured,9N314,parallel,J007,E01,0.71955
+earlier,0,measured,9N314,parallel,J007,E05,0.60504
+earlier,0,measured,9N314,parallel,J007,E06,0.6997
+earlier,0,measured,9N314,point,J012,U03,0.65061
+earlier,0,measured,9N314,point,J012,U07,0.81252
+earlier,0,measured,9N314,point,J012,P07,0.78942
+earlier,0,measured,9N314,point,J012,P10,0.73596
+earlier,0,measured,9N314,point,J012,Below P10,0.75471
+earlier,0,measured,9N314,point,J012,P11,0.86429
+earlier,0,measured,9N314,point,J012,H1,0.65155
+earlier,0,measured,9N314,point,J012,H2,0.82494
+earlier,0,measured,9N314,point,J012,T01,0.7775
+earlier,0,measured,9N314,point,J012,T02,0.61139
+earlier,0,measured,9N314,point,J012,V1,0.57646
+earlier,0,measured,9N314,point,J012,V2,0.71425
+earlier,0,measured,9N314,point,J012,R1,0.79611
+earlier,0,measured,9N314,point,J012,R2,0.85284
+earlier,0,measured,9N314,point,J012,E01,0.69985
+earlier,0,measured,9N314,point,J012,E05,0.60336
+earlier,0,measured,9N314,point,J012,E06,0.73514
+earlier,0,measured,9N314,parallel,J012,U03,0.66093
+earlier,0,measured,9N314,parallel,J012,U07,0.81924
+earlier,0,measured,9N314,parallel,J012,P07,0.78107
+earlier,0,measured,9N314,parallel,J012,P10,0.70669
+earlier,0,measured,9N314,parallel,J012,Below P10,0.71081
+earlier,0,measured,9N314,parallel,J012,P11,0.85933
+earlier,0,measured,9N314,parallel,J012,H1,0.53931
+earlier,0,measured,9N314,parallel,J012,H2,0.73293
+earlier,0,measured,9N314,parallel,J012,T01,0.66313
+earlier,0,measured,9N314,parallel,J012,T02,0.59601
+earlier,0,measured,9N314,parallel,J012,V1,0.70879
+earlier,0,measured,9N314,parallel,J012,V2,0.76944
+earlier,0,measured,9N314,parallel,J012,R1,0.71714
+earlier,0,measured,9N314,parallel,J012,R2,0.80745
+earlier,0,measured,9N314,parallel,J012,E01,0.69999
+earlier,0,measured,9N314,parallel,J012,E05,0.52727
+earlier,0,measured,9N314,parallel,J012,E06,0.57997
+earlier,0,measured,9N314,point,J015,U03,0.63347
+earlier,0,measured,9N314,point,J015,U07,0.76946
+earlier,0,measured,9N314,point,J015,P07,0.70195
+earlier,0,measured,9N314,point,J015,P10,0.7503
+earlier,0,measured,9N314,point,J015,Below P10,0.82824
+earlier,0,measured,9N314,point,J015,P11,0.82247
+earlier,0,measured,9N314,point,J015,H1,0.36668
+earlier,0,measured,9N314,point,J015,H2,0.74759
+earlier,0,measured,9N314,point,J015,T01,0.62159
+earlier,0,measured,9N314,point,J015,T02,0.63597
+earlier,0,measured,9N314,point,J015,V1,0.56801
+earlier,0,measured,9N314,point,J015,V2,0.6628
+earlier,0,measured,9N314,point,J015,R1,0.56941
+earlier,0,measured,9N314,point,J015,R2,0.80618
+earlier,0,measured,9N314,point,J015,E01,0.593
+earlier,0,measured,9N314,point,J015,E05,0.56387
+earlier,0,measured,9N314,point,J015,E06,0.44359
+earlier,0,measured,9N314,parallel,J015,U03,0.65558
+earlier,0,measured,9N314,parallel,J015,U07,0.73052
+earlier,0,measured,9N314,parallel,J015,P07,0.67448
+earlier,0,measured,9N314,parallel,J015,P10,0.70241
+earlier,0,measured,9N314,parallel,J015,Below P10,0.81373
+earlier,0,measured,9N314,parallel,J015,P11,0.80489
+earlier,0,measured,9N314,parallel,J015,H1,0.35981
+earlier,0,measured,9N314,parallel,J015,H2,0.75562
+earlier,0,measured,9N314,parallel,J015,T01,0.63263
+earlier,0,measured,9N314,parallel,J015,T02,0.63342
+earlier,0,measured,9N314,parallel,J015,V1,0.55733
+earlier,0,measured,9N314,parallel,J015,V2,0.65134
+earlier,0,measured,9N314,parallel,J015,R1,0.62708
+earlier,0,measured,9N314,parallel,J015,R2,0.76486
+earlier,0,measured,9N314,parallel,J015,E01,0.60112
+earlier,0,measured,9N314,parallel,J015,E05,0.5641
+earlier,0,measured,9N314,parallel,J015,E06,0.44644
+earlier,0,measured,3 boxes,point,J007,U03,0.65396
+earlier,0,measured,3 boxes,point,J007,U07,0.85104
+earlier,0,measured,3 boxes,point,J007,P07,0.88295
+earlier,0,measured,3 boxes,point,J007,P10,0.82434
+earlier,0,measured,3 boxes,point,J007,Below P10,0.79751
+earlier,0,measured,3 boxes,point,J007,P11,0.79458
+earlier,0,measured,3 boxes,point,J007,H1,0.76257
+earlier,0,measured,3 boxes,point,J007,H2,0.80392
+earlier,0,measured,3 boxes,point,J007,T01,0.76149
+earlier,0,measured,3 boxes,point,J007,T02,0.6803
+earlier,0,measured,3 boxes,point,J007,V1,0.60939
+earlier,0,measured,3 boxes,point,J007,V2,0.68229
+earlier,0,measured,3 boxes,point,J007,R1,0.72889
+earlier,0,measured,3 boxes,point,J007,R2,0.86541
+earlier,0,measured,3 boxes,point,J007,E01,0.70043
+earlier,0,measured,3 boxes,point,J007,E05,0.70809
+earlier,0,measured,3 boxes,point,J007,E06,0.81432
+earlier,0,measured,3 boxes,parallel,J007,U03,0.6485
+earlier,0,measured,3 boxes,parallel,J007,U07,0.79607
+earlier,0,measured,3 boxes,parallel,J007,P07,0.80173
+earlier,0,measured,3 boxes,parallel,J007,P10,0.76081
+earlier,0,measured,3 boxes,parallel,J007,Below P10,0.7589
+earlier,0,measured,3 boxes,parallel,J007,P11,0.71916
+earlier,0,measured,3 boxes,parallel,J007,H1,0.68896
+earlier,0,measured,3 boxes,parallel,J007,H2,0.76979
+earlier,0,measured,3 boxes,parallel,J007,T01,0.65593
+earlier,0,measured,3 boxes,parallel,J007,T02,0.65858
+earlier,0,measured,3 boxes,parallel,J007,V1,0.68855
+earlier,0,measured,3 boxes,parallel,J007,V2,0.7308
+earlier,0,measured,3 boxes,parallel,J007,R1,0.76069
+earlier,0,measured,3 boxes,parallel,J007,R2,0.82595
+earlier,0,measured,3 boxes,parallel,J007,E01,0.72733
+earlier,0,measured,3 boxes,parallel,J007,E05,0.72987
+earlier,0,measured,3 boxes,parallel,J007,E06,0.76994
+earlier,0,measured,3 boxes,point,J012,U03,0.71976
+earlier,0,measured,3 boxes,point,J012,U07,0.82243
+earlier,0,measured,3 boxes,point,J012,P07,0.79971
+earlier,0,measured,3 boxes,point,J012,P10,0.75781
+earlier,0,measured,3 boxes,point,J012,Below P10,0.76511
+earlier,0,measured,3 boxes,point,J012,P11,0.85265
+earlier,0,measured,3 boxes,point,J012,H1,0.6305
+earlier,0,measured,3 boxes,point,J012,H2,0.81807
+earlier,0,measured,3 boxes,point,J012,T01,0.75842
+earlier,0,measured,3 boxes,point,J012,T02,0.62277
+earlier,0,measured,3 boxes,point,J012,V1,0.68688
+earlier,0,measured,3 boxes,point,J012,V2,0.70966
+earlier,0,measured,3 boxes,point,J012,R1,0.78198
+earlier,0,measured,3 boxes,point,J012,R2,0.8502
+earlier,0,measured,3 boxes,point,J012,E01,0.71762
+earlier,0,measured,3 boxes,point,J012,E05,0.64575
+earlier,0,measured,3 boxes,point,J012,E06,0.66603
+earlier,0,measured,3 boxes,parallel,J012,U03,0.7211
+earlier,0,measured,3 boxes,parallel,J012,U07,0.81469
+earlier,0,measured,3 boxes,parallel,J012,P07,0.77488
+earlier,0,measured,3 boxes,parallel,J012,P10,0.69392
+earlier,0,measured,3 boxes,parallel,J012,Below P10,0.69763
+earlier,0,measured,3 boxes,parallel,J012,P11,0.86366
+earlier,0,measured,3 boxes,parallel,J012,H1,0.57623
+earlier,0,measured,3 boxes,parallel,J012,H2,0.72621
+earlier,0,measured,3 boxes,parallel,J012,T01,0.66601
+earlier,0,measured,3 boxes,parallel,J012,T02,0.58969
+earlier,0,measured,3 boxes,parallel,J012,V1,0.70693
+earlier,0,measured,3 boxes,parallel,J012,V2,0.77287
+earlier,0,measured,3 boxes,parallel,J012,R1,0.70503
+earlier,0,measured,3 boxes,parallel,J012,R2,0.80756
+earlier,0,measured,3 boxes,parallel,J012,E01,0.69655
+earlier,0,measured,3 boxes,parallel,J012,E05,0.54283
+earlier,0,measured,3 boxes,parallel,J012,E06,0.69998
+earlier,0,measured,3 boxes,point,J015,U03,0.68461
+earlier,0,measured,3 boxes,point,J015,U07,0.74065
+earlier,0,measured,3 boxes,point,J015,P07,0.78457
+earlier,0,measured,3 boxes,point,J015,P10,0.63335
+earlier,0,measured,3 boxes,point,J015,Below P10,0.78473
+earlier,0,measured,3 boxes,point,J015,P11,0.70191
+earlier,0,measured,3 boxes,point,J015,H1,0.59568
+earlier,0,measured,3 boxes,point,J015,H2,0.7981
+earlier,0,measured,3 boxes,point,J015,T01,0.68673
+earlier,0,measured,3 boxes,point,J015,T02,0.66834
+earlier,0,measured,3 boxes,point,J015,V1,0.50626
+earlier,0,measured,3 boxes,point,J015,V2,0.66575
+earlier,0,measured,3 boxes,point,J015,R1,0.58304
+earlier,0,measured,3 boxes,point,J015,R2,0.82566
+earlier,0,measured,3 boxes,point,J015,E01,0.52011
+earlier,0,measured,3 boxes,point,J015,E05,0.54034
+earlier,0,measured,3 boxes,point,J015,E06,0.44427
+earlier,0,measured,3 boxes,parallel,J015,U03,0.71501
+earlier,0,measured,3 boxes,parallel,J015,U07,0.73562
+earlier,0,measured,3 boxes,parallel,J015,P07,0.79477
+earlier,0,measured,3 boxes,parallel,J015,P10,0.69416
+earlier,0,measured,3 boxes,parallel,J015,Below P10,0.81662
+earlier,0,measured,3 boxes,parallel,J015,P11,0.79944
+earlier,0,measured,3 boxes,parallel,J015,H1,0.36058
+earlier,0,measured,3 boxes,parallel,J015,H2,0.75795
+earlier,0,measured,3 boxes,parallel,J015,T01,0.63194
+earlier,0,measured,3 boxes,parallel,J015,T02,0.63761
+earlier,0,measured,3 boxes,parallel,J015,V1,0.55754
+earlier,0,measured,3 boxes,parallel,J015,V2,0.62413
+earlier,0,measured,3 boxes,parallel,J015,R1,0.62775
+earlier,0,measured,3 boxes,parallel,J015,R2,0.76289
+earlier,0,measured,3 boxes,parallel,J015,E01,0.60285
+earlier,0,measured,3 boxes,parallel,J015,E05,0.56485
+earlier,0,measured,3 boxes,parallel,J015,E06,0.44163
+earlier,0,measured,3 disks,point,J007,U03,0.49791
+earlier,0,measured,3 disks,point,J007,U07,0.87752
+earlier,0,measured,3 disks,point,J007,P07,0.64124
+earlier,0,measured,3 disks,point,J007,P10,0.44449
+earlier,0,measured,3 disks,point,J007,Below P10,0.83218
+earlier,0,measured,3 disks,point,J007,P11,0.54635
+earlier,0,measured,3 disks,point,J007,H1,0.57647
+earlier,0,measured,3 disks,point,J007,H2,0.59856
+earlier,0,measured,3 disks,point,J007,T01,0.64249
+earlier,0,measured,3 disks,point,J007,T02,0.67247
+earlier,0,measured,3 disks,point,J007,V1,0.5311
+earlier,0,measured,3 disks,point,J007,V2,0.68932
+earlier,0,measured,3 disks,point,J007,R1,0.56062
+earlier,0,measured,3 disks,point,J007,R2,0.71117
+earlier,0,measured,3 disks,point,J007,E01,0.46528
+earlier,0,measured,3 disks,point,J007,E05,0.83069
+earlier,0,measured,3 disks,point,J007,E06,0.81074
+earlier,0,measured,3 disks,parallel,J007,U03,0.69446
+earlier,0,measured,3 disks,parallel,J007,U07,0.63451
+earlier,0,measured,3 disks,parallel,J007,P07,0.77868
+earlier,0,measured,3 disks,parallel,J007,P10,0.54175
+earlier,0,measured,3 disks,parallel,J007,Below P10,0.7684
+earlier,0,measured,3 disks,parallel,J007,P11,0.54492
+earlier,0,measured,3 disks,parallel,J007,H1,0.61676
+earlier,0,measured,3 disks,parallel,J007,H2,0.53834
+earlier,0,measured,3 disks,parallel,J007,T01,0.53691
+earlier,0,measured,3 disks,parallel,J007,T02,0.43606
+earlier,0,measured,3 disks,parallel,J007,V1,0.57553
+earlier,0,measured,3 disks,parallel,J007,V2,0.71841
+earlier,0,measured,3 disks,parallel,J007,R1,0.63343
+earlier,0,measured,3 disks,parallel,J007,R2,0.69116
+earlier,0,measured,3 disks,parallel,J007,E01,0.62039
+earlier,0,measured,3 disks,parallel,J007,E05,0.68418
+earlier,0,measured,3 disks,parallel,J007,E06,0.74959
+earlier,0,measured,3 disks,point,J012,U03,0.73212
+earlier,0,measured,3 disks,point,J012,U07,0.686
+earlier,0,measured,3 disks,point,J012,P07,0.76105
+earlier,0,measured,3 disks,point,J012,P10,0.61724
+earlier,0,measured,3 disks,point,J012,Below P10,0.6126
+earlier,0,measured,3 disks,point,J012,P11,0.68363
+earlier,0,measured,3 disks,point,J012,H1,0.55266
+earlier,0,measured,3 disks,point,J012,H2,0.67906
+earlier,0,measured,3 disks,point,J012,T01,0.52019
+earlier,0,measured,3 disks,point,J012,T02,0.3959
+earlier,0,measured,3 disks,point,J012,V1,0.53962
+earlier,0,measured,3 disks,point,J012,V2,0.72815
+earlier,0,measured,3 disks,point,J012,R1,0.60544
+earlier,0,measured,3 disks,point,J012,R2,0.79776
+earlier,0,measured,3 disks,point,J012,E01,0.52454
+earlier,0,measured,3 disks,point,J012,E05,0.67972
+earlier,0,measured,3 disks,point,J012,E06,0.62271
+earlier,0,measured,3 disks,parallel,J012,U03,0.68889
+earlier,0,measured,3 disks,parallel,J012,U07,0.62941
+earlier,0,measured,3 disks,parallel,J012,P07,0.71297
+earlier,0,measured,3 disks,parallel,J012,P10,0.47157
+earlier,0,measured,3 disks,parallel,J012,Below P10,0.78874
+earlier,0,measured,3 disks,parallel,J012,P11,0.59387
+earlier,0,measured,3 disks,parallel,J012,H1,0.52642
+earlier,0,measured,3 disks,parallel,J012,H2,0.50343
+earlier,0,measured,3 disks,parallel,J012,T01,0.54149
+earlier,0,measured,3 disks,parallel,J012,T02,0.38795
+earlier,0,measured,3 disks,parallel,J012,V1,0.62427
+earlier,0,measured,3 disks,parallel,J012,V2,0.69259
+earlier,0,measured,3 disks,parallel,J012,R1,0.70403
+earlier,0,measured,3 disks,parallel,J012,R2,0.68684
+earlier,0,measured,3 disks,parallel,J012,E01,0.6762
+earlier,0,measured,3 disks,parallel,J012,E05,0.57869
+earlier,0,measured,3 disks,parallel,J012,E06,0.65833
+earlier,0,measured,3 disks,point,J015,U03,0.50855
+earlier,0,measured,3 disks,point,J015,U07,0.81989
+earlier,0,measured,3 disks,point,J015,P07,0.66348
+earlier,0,measured,3 disks,point,J015,P10,0.47502
+earlier,0,measured,3 disks,point,J015,Below P10,0.64328
+earlier,0,measured,3 disks,point,J015,P11,0.64123
+earlier,0,measured,3 disks,point,J015,H1,0.30792
+earlier,0,measured,3 disks,point,J015,H2,0.45516
+earlier,0,measured,3 disks,point,J015,T01,0.61574
+earlier,0,measured,3 disks,point,J015,T02,0.62668
+earlier,0,measured,3 disks,point,J015,V1,0.48433
+earlier,0,measured,3 disks,point,J015,V2,0.63841
+earlier,0,measured,3 disks,point,J015,R1,0.56796
+earlier,0,measured,3 disks,point,J015,R2,0.74884
+earlier,0,measured,3 disks,point,J015,E01,0.41522
+earlier,0,measured,3 disks,point,J015,E05,0.52465
+earlier,0,measured,3 disks,point,J015,E06,0.46065
+earlier,0,measured,3 disks,parallel,J015,U03,0.62826
+earlier,0,measured,3 disks,parallel,J015,U07,0.62753
+earlier,0,measured,3 disks,parallel,J015,P07,0.81677
+earlier,0,measured,3 disks,parallel,J015,P10,0.61392
+earlier,0,measured,3 disks,parallel,J015,Below P10,0.4859
+earlier,0,measured,3 disks,parallel,J015,P11,0.60254
+earlier,0,measured,3 disks,parallel,J015,H1,0.55356
+earlier,0,measured,3 disks,parallel,J015,H2,0.51503
+earlier,0,measured,3 disks,parallel,J015,T01,0.64682
+earlier,0,measured,3 disks,parallel,J015,T02,0.49135
+earlier,0,measured,3 disks,parallel,J015,V1,0.45511
+earlier,0,measured,3 disks,parallel,J015,V2,0.68122
+earlier,0,measured,3 disks,parallel,J015,R1,0.53144
+earlier,0,measured,3 disks,parallel,J015,R2,0.72281
+earlier,0,measured,3 disks,parallel,J015,E01,0.45318
+earlier,0,measured,3 disks,parallel,J015,E05,0.51493
+earlier,0,measured,3 disks,parallel,J015,E06,0.41746
+earlier,0,measured,Square8,point,J007,U03,0.63646
+earlier,0,measured,Square8,point,J007,U07,0.76764
+earlier,0,measured,Square8,point,J007,P07,0.79018
+earlier,0,measured,Square8,point,J007,P10,0.41468
+earlier,0,measured,Square8,point,J007,Below P10,0.87135
+earlier,0,measured,Square8,point,J007,P11,0.81475
+earlier,0,measured,Square8,point,J007,H1,0.82479
+earlier,0,measured,Square8,point,J007,H2,0.41339
+earlier,0,measured,Square8,point,J007,T01,0.42806
+earlier,0,measured,Square8,point,J007,T02,0.41319
+earlier,0,measured,Square8,point,J007,V1,0.63981
+earlier,0,measured,Square8,point,J007,V2,0.6254
+earlier,0,measured,Square8,point,J007,R1,0.80793
+earlier,0,measured,Square8,point,J007,R2,0.82582
+earlier,0,measured,Square8,point,J007,E01,0.70864
+earlier,0,measured,Square8,point,J007,E05,0.63966
+earlier,0,measured,Square8,point,J007,E06,0.75202
+earlier,0,measured,Square8,parallel,J007,U03,0.63607
+earlier,0,measured,Square8,parallel,J007,U07,0.76113
+earlier,0,measured,Square8,parallel,J007,P07,0.78579
+earlier,0,measured,Square8,parallel,J007,P10,0.40903
+earlier,0,measured,Square8,parallel,J007,Below P10,0.85828
+earlier,0,measured,Square8,parallel,J007,P11,0.80879
+earlier,0,measured,Square8,parallel,J007,H1,0.8212
+earlier,0,measured,Square8,parallel,J007,H2,0.40591
+earlier,0,measured,Square8,parallel,J007,T01,0.42708
+earlier,0,measured,Square8,parallel,J007,T02,0.3976
+earlier,0,measured,Square8,parallel,J007,V1,0.63566
+earlier,0,measured,Square8,parallel,J007,V2,0.61321
+earlier,0,measured,Square8,parallel,J007,R1,0.8078
+earlier,0,measured,Square8,parallel,J007,R2,0.86458
+earlier,0,measured,Square8,parallel,J007,E01,0.71773
+earlier,0,measured,Square8,parallel,J007,E05,0.65096
+earlier,0,measured,Square8,parallel,J007,E06,0.66758
+earlier,0,measured,Square8,point,J012,U03,0.70164
+earlier,0,measured,Square8,point,J012,U07,0.78256
+earlier,0,measured,Square8,point,J012,P07,0.63424
+earlier,0,measured,Square8,point,J012,P10,0.34576
+earlier,0,measured,Square8,point,J012,Below P10,0.77176
+earlier,0,measured,Square8,point,J012,P11,0.87586
+earlier,0,measured,Square8,point,J012,H1,0.72622
+earlier,0,measured,Square8,point,J012,H2,0.39511
+earlier,0,measured,Square8,point,J012,T01,0.44609
+earlier,0,measured,Square8,point,J012,T02,0.39475
+earlier,0,measured,Square8,point,J012,V1,0.6076
+earlier,0,measured,Square8,point,J012,V2,0.6073
+earlier,0,measured,Square8,point,J012,R1,0.61417
+earlier,0,measured,Square8,point,J012,R2,0.81308
+earlier,0,measured,Square8,point,J012,E01,0.68375
+earlier,0,measured,Square8,point,J012,E05,0.56946
+earlier,0,measured,Square8,point,J012,E06,0.70953
+earlier,0,measured,Square8,parallel,J012,U03,0.67237
+earlier,0,measured,Square8,parallel,J012,U07,0.80164
+earlier,0,measured,Square8,parallel,J012,P07,0.70892
+earlier,0,measured,Square8,parallel,J012,P10,0.38511
+earlier,0,measured,Square8,parallel,J012,Below P10,0.86689
+earlier,0,measured,Square8,parallel,J012,P11,0.7738
+earlier,0,measured,Square8,parallel,J012,H1,0.75315
+earlier,0,measured,Square8,parallel,J012,H2,0.40711
+earlier,0,measured,Square8,parallel,J012,T01,0.44908
+earlier,0,measured,Square8,parallel,J012,T02,0.38166
+earlier,0,measured,Square8,parallel,J012,V1,0.61427
+earlier,0,measured,Square8,parallel,J012,V2,0.59922
+earlier,0,measured,Square8,parallel,J012,R1,0.6155
+earlier,0,measured,Square8,parallel,J012,R2,0.81421
+earlier,0,measured,Square8,parallel,J012,E01,0.69879
+earlier,0,measured,Square8,parallel,J012,E05,0.59736
+earlier,0,measured,Square8,parallel,J012,E06,0.73294
+earlier,0,measured,Square8,point,J015,U03,0.67902
+earlier,0,measured,Square8,point,J015,U07,0.74727
+earlier,0,measured,Square8,point,J015,P07,0.71267
+earlier,0,measured,Square8,point,J015,P10,0.4684
+earlier,0,measured,Square8,point,J015,Below P10,0.66183
+earlier,0,measured,Square8,point,J015,P11,0.80458
+earlier,0,measured,Square8,point,J015,H1,0.50975
+earlier,0,measured,Square8,point,J015,H2,0.39839
+earlier,0,measured,Square8,point,J015,T01,0.50973
+earlier,0,measured,Square8,point,J015,T02,0.50266
+earlier,0,measured,Square8,point,J015,V1,0.62958
+earlier,0,measured,Square8,point,J015,V2,0.62385
+earlier,0,measured,Square8,point,J015,R1,0.55385
+earlier,0,measured,Square8,point,J015,R2,0.81742
+earlier,0,measured,Square8,point,J015,E01,0.4642
+earlier,0,measured,Square8,point,J015,E05,0.54533
+earlier,0,measured,Square8,point,J015,E06,0.41116
+earlier,0,measured,Square8,parallel,J015,U03,0.68052
+earlier,0,measured,Square8,parallel,J015,U07,0.74574
+earlier,0,measured,Square8,parallel,J015,P07,0.69385
+earlier,0,measured,Square8,parallel,J015,P10,0.47354
+earlier,0,measured,Square8,parallel,J015,Below P10,0.65898
+earlier,0,measured,Square8,parallel,J015,P11,0.81523
+earlier,0,measured,Square8,parallel,J015,H1,0.51126
+earlier,0,measured,Square8,parallel,J015,H2,0.38957
+earlier,0,measured,Square8,parallel,J015,T01,0.49373
+earlier,0,measured,Square8,parallel,J015,T02,0.47836
+earlier,0,measured,Square8,parallel,J015,V1,0.64248
+earlier,0,measured,Square8,parallel,J015,V2,0.63016
+earlier,0,measured,Square8,parallel,J015,R1,0.57644
+earlier,0,measured,Square8,parallel,J015,R2,0.85205
+earlier,0,measured,Square8,parallel,J015,E01,0.4775
+earlier,0,measured,Square8,parallel,J015,E05,0.54293
+earlier,0,measured,Square8,parallel,J015,E06,0.40674
+earlier,0,measured,Box13,point,J007,U03,0.53115
+earlier,0,measured,Box13,point,J007,U07,0.81113
+earlier,0,measured,Box13,point,J007,P07,0.77981
+earlier,0,measured,Box13,point,J007,P10,0.58759
+earlier,0,measured,Box13,point,J007,Below P10,0.69679
+earlier,0,measured,Box13,point,J007,P11,0.69842
+earlier,0,measured,Box13,point,J007,H1,0.75596
+earlier,0,measured,Box13,point,J007,H2,0.5974
+earlier,0,measured,Box13,point,J007,T01,0.69835
+earlier,0,measured,Box13,point,J007,T02,0.66367
+earlier,0,measured,Box13,point,J007,V1,0.77047
+earlier,0,measured,Box13,point,J007,V2,0.69574
+earlier,0,measured,Box13,point,J007,R1,0.77468
+earlier,0,measured,Box13,point,J007,R2,0.82969
+earlier,0,measured,Box13,point,J007,E01,0.65703
+earlier,0,measured,Box13,point,J007,E05,0.50632
+earlier,0,measured,Box13,point,J007,E06,0.70033
+earlier,0,measured,Box13,parallel,J007,U03,0.55443
+earlier,0,measured,Box13,parallel,J007,U07,0.78538
+earlier,0,measured,Box13,parallel,J007,P07,0.7863
+earlier,0,measured,Box13,parallel,J007,P10,0.57614
+earlier,0,measured,Box13,parallel,J007,Below P10,0.68071
+earlier,0,measured,Box13,parallel,J007,P11,0.7176
+earlier,0,measured,Box13,parallel,J007,H1,0.76019
+earlier,0,measured,Box13,parallel,J007,H2,0.58829
+earlier,0,measured,Box13,parallel,J007,T01,0.68955
+earlier,0,measured,Box13,parallel,J007,T02,0.6467
+earlier,0,measured,Box13,parallel,J007,V1,0.76869
+earlier,0,measured,Box13,parallel,J007,V2,0.7091
+earlier,0,measured,Box13,parallel,J007,R1,0.78702
+earlier,0,measured,Box13,parallel,J007,R2,0.81782
+earlier,0,measured,Box13,parallel,J007,E01,0.6627
+earlier,0,measured,Box13,parallel,J007,E05,0.50986
+earlier,0,measured,Box13,parallel,J007,E06,0.70729
+earlier,0,measured,Box13,point,J012,U03,0.65272
+earlier,0,measured,Box13,point,J012,U07,0.76625
+earlier,0,measured,Box13,point,J012,P07,0.68608
+earlier,0,measured,Box13,point,J012,P10,0.55517
+earlier,0,measured,Box13,point,J012,Below P10,0.70931
+earlier,0,measured,Box13,point,J012,P11,0.76071
+earlier,0,measured,Box13,point,J012,H1,0.73654
+earlier,0,measured,Box13,point,J012,H2,0.57719
+earlier,0,measured,Box13,point,J012,T01,0.66251
+earlier,0,measured,Box13,point,J012,T02,0.54874
+earlier,0,measured,Box13,point,J012,V1,0.74049
+earlier,0,measured,Box13,point,J012,V2,0.70326
+earlier,0,measured,Box13,point,J012,R1,0.68963
+earlier,0,measured,Box13,point,J012,R2,0.85335
+earlier,0,measured,Box13,point,J012,E01,0.6805
+earlier,0,measured,Box13,point,J012,E05,0.45499
+earlier,0,measured,Box13,point,J012,E06,0.82586
+earlier,0,measured,Box13,parallel,J012,U03,0.6964
+earlier,0,measured,Box13,parallel,J012,U07,0.75598
+earlier,0,measured,Box13,parallel,J012,P07,0.72546
+earlier,0,measured,Box13,parallel,J012,P10,0.54001
+earlier,0,measured,Box13,parallel,J012,Below P10,0.69206
+earlier,0,measured,Box13,parallel,J012,P11,0.76415
+earlier,0,measured,Box13,parallel,J012,H1,0.74582
+earlier,0,measured,Box13,parallel,J012,H2,0.59771
+earlier,0,measured,Box13,parallel,J012,T01,0.69283
+earlier,0,measured,Box13,parallel,J012,T02,0.60084
+earlier,0,measured,Box13,parallel,J012,V1,0.74634
+earlier,0,measured,Box13,parallel,J012,V2,0.70202
+earlier,0,measured,Box13,parallel,J012,R1,0.72098
+earlier,0,measured,Box13,parallel,J012,R2,0.82478
+earlier,0,measured,Box13,parallel,J012,E01,0.66764
+earlier,0,measured,Box13,parallel,J012,E05,0.41871
+earlier,0,measured,Box13,parallel,J012,E06,0.79738
+earlier,0,measured,Box13,point,J015,U03,0.71143
+earlier,0,measured,Box13,point,J015,U07,0.76075
+earlier,0,measured,Box13,point,J015,P07,0.72649
+earlier,0,measured,Box13,point,J015,P10,0.56999
+earlier,0,measured,Box13,point,J015,Below P10,0.52539
+earlier,0,measured,Box13,point,J015,P11,0.81809
+earlier,0,measured,Box13,point,J015,H1,0.51154
+earlier,0,measured,Box13,point,J015,H2,0.55541
+earlier,0,measured,Box13,point,J015,T01,0.63616
+earlier,0,measured,Box13,point,J015,T02,0.75343
+earlier,0,measured,Box13,point,J015,V1,0.71361
+earlier,0,measured,Box13,point,J015,V2,0.70723
+earlier,0,measured,Box13,point,J015,R1,0.56133
+earlier,0,measured,Box13,point,J015,R2,0.73289
+earlier,0,measured,Box13,point,J015,E01,0.44315
+earlier,0,measured,Box13,point,J015,E05,0.68451
+earlier,0,measured,Box13,point,J015,E06,0.35588
+earlier,0,measured,Box13,parallel,J015,U03,0.65131
+earlier,0,measured,Box13,parallel,J015,U07,0.75921
+earlier,0,measured,Box13,parallel,J015,P07,0.68889
+earlier,0,measured,Box13,parallel,J015,P10,0.62336
+earlier,0,measured,Box13,parallel,J015,Below P10,0.77977
+earlier,0,measured,Box13,parallel,J015,P11,0.748
+earlier,0,measured,Box13,parallel,J015,H1,0.47043
+earlier,0,measured,Box13,parallel,J015,H2,0.60829
+earlier,0,measured,Box13,parallel,J015,T01,0.71857
+earlier,0,measured,Box13,parallel,J015,T02,0.64906
+earlier,0,measured,Box13,parallel,J015,V1,0.66782
+earlier,0,measured,Box13,parallel,J015,V2,0.70522
+earlier,0,measured,Box13,parallel,J015,R1,0.53997
+earlier,0,measured,Box13,parallel,J015,R2,0.73632
+earlier,0,measured,Box13,parallel,J015,E01,0.45621
+earlier,0,measured,Box13,parallel,J015,E05,0.71182
+earlier,0,measured,Box13,parallel,J015,E06,0.37172
+earlier,0,measured,20mm,point,J007,U03,0.2859
+earlier,0,measured,20mm,point,J007,U07,0.64493
+earlier,0,measured,20mm,point,J007,P07,0.5266
+earlier,0,measured,20mm,point,J007,P10,0.49417
+earlier,0,measured,20mm,point,J007,Below P10,0.60296
+earlier,0,measured,20mm,point,J007,P11,0.39803
+earlier,0,measured,20mm,point,J007,H1,0.55567
+earlier,0,measured,20mm,point,J007,H2,0.53099
+earlier,0,measured,20mm,point,J007,T01,0.62949
+earlier,0,measured,20mm,point,J007,T02,0.45193
+earlier,0,measured,20mm,point,J007,V1,0.63759
+earlier,0,measured,20mm,point,J007,V2,0.5608
+earlier,0,measured,20mm,point,J007,R1,0.48623
+earlier,0,measured,20mm,point,J007,R2,0.57164
+earlier,0,measured,20mm,point,J007,E01,0.38392
+earlier,0,measured,20mm,point,J007,E05,0.23459
+earlier,0,measured,20mm,point,J007,E06,0.34301
+earlier,0,measured,20mm,parallel,J007,U03,0.28125
+earlier,0,measured,20mm,parallel,J007,U07,0.64124
+earlier,0,measured,20mm,parallel,J007,P07,0.52543
+earlier,0,measured,20mm,parallel,J007,P10,0.49067
+earlier,0,measured,20mm,parallel,J007,Below P10,0.59893
+earlier,0,measured,20mm,parallel,J007,P11,0.39524
+earlier,0,measured,20mm,parallel,J007,H1,0.5727
+earlier,0,measured,20mm,parallel,J007,H2,0.51297
+earlier,0,measured,20mm,parallel,J007,T01,0.6103
+earlier,0,measured,20mm,parallel,J007,T02,0.44182
+earlier,0,measured,20mm,parallel,J007,V1,0.65084
+earlier,0,measured,20mm,parallel,J007,V2,0.54528
+earlier,0,measured,20mm,parallel,J007,R1,0.47788
+earlier,0,measured,20mm,parallel,J007,R2,0.55989
+earlier,0,measured,20mm,parallel,J007,E01,0.40594
+earlier,0,measured,20mm,parallel,J007,E05,0.2498
+earlier,0,measured,20mm,parallel,J007,E06,0.36869
+earlier,0,measured,20mm,point,J012,U03,0.39757
+earlier,0,measured,20mm,point,J012,U07,0.63507
+earlier,0,measured,20mm,point,J012,P07,0.51521
+earlier,0,measured,20mm,point,J012,P10,0.46524
+earlier,0,measured,20mm,point,J012,Below P10,0.57485
+earlier,0,measured,20mm,point,J012,P11,0.42818
+earlier,0,measured,20mm,point,J012,H1,0.66209
+earlier,0,measured,20mm,point,J012,H2,0.54473
+earlier,0,measured,20mm,point,J012,T01,0.64342
+earlier,0,measured,20mm,point,J012,T02,0.38971
+earlier,0,measured,20mm,point,J012,V1,0.65933
+earlier,0,measured,20mm,point,J012,V2,0.56581
+earlier,0,measured,20mm,point,J012,R1,0.53396
+earlier,0,measured,20mm,point,J012,R2,0.54921
+earlier,0,measured,20mm,point,J012,E01,0.35167
+earlier,0,measured,20mm,point,J012,E05,0.18862
+earlier,0,measured,20mm,point,J012,E06,0.41116
+earlier,0,measured,20mm,parallel,J012,U03,0.38923
+earlier,0,measured,20mm,parallel,J012,U07,0.62624
+earlier,0,measured,20mm,parallel,J012,P07,0.51123
+earlier,0,measured,20mm,parallel,J012,P10,0.46432
+earlier,0,measured,20mm,parallel,J012,Below P10,0.57288
+earlier,0,measured,20mm,parallel,J012,P11,0.42537
+earlier,0,measured,20mm,parallel,J012,H1,0.6841
+earlier,0,measured,20mm,parallel,J012,H2,0.52393
+earlier,0,measured,20mm,parallel,J012,T01,0.62251
+earlier,0,measured,20mm,parallel,J012,T02,0.37344
+earlier,0,measured,20mm,parallel,J012,V1,0.67317
+earlier,0,measured,20mm,parallel,J012,V2,0.55133
+earlier,0,measured,20mm,parallel,J012,R1,0.52264
+earlier,0,measured,20mm,parallel,J012,R2,0.53726
+earlier,0,measured,20mm,parallel,J012,E01,0.37674
+earlier,0,measured,20mm,parallel,J012,E05,0.20412
+earlier,0,measured,20mm,parallel,J012,E06,0.44272
+earlier,0,measured,20mm,point,J015,U03,0.35489
+earlier,0,measured,20mm,point,J015,U07,0.63196
+earlier,0,measured,20mm,point,J015,P07,0.52283
+earlier,0,measured,20mm,point,J015,P10,0.57037
+earlier,0,measured,20mm,point,J015,Below P10,0.49825
+earlier,0,measured,20mm,point,J015,P11,0.50772
+earlier,0,measured,20mm,point,J015,H1,0.27799
+earlier,0,measured,20mm,point,J015,H2,0.48069
+earlier,0,measured,20mm,point,J015,T01,0.54038
+earlier,0,measured,20mm,point,J015,T02,0.44897
+earlier,0,measured,20mm,point,J015,V1,0.53945
+earlier,0,measured,20mm,point,J015,V2,0.59968
+earlier,0,measured,20mm,point,J015,R1,0.56055
+earlier,0,measured,20mm,point,J015,R2,0.57156
+earlier,0,measured,20mm,point,J015,E01,0.26104
+earlier,0,measured,20mm,point,J015,E05,0.38056
+earlier,0,measured,20mm,point,J015,E06,0.2189
+earlier,0,measured,20mm,parallel,J015,U03,0.35185
+earlier,0,measured,20mm,parallel,J015,U07,0.62927
+earlier,0,measured,20mm,parallel,J015,P07,0.52107
+earlier,0,measured,20mm,parallel,J015,P10,0.56748
+earlier,0,measured,20mm,parallel,J015,Below P10,0.49814
+earlier,0,measured,20mm,parallel,J015,P11,0.50497
+earlier,0,measured,20mm,parallel,J015,H1,0.28329
+earlier,0,measured,20mm,parallel,J015,H2,0.47039
+earlier,0,measured,20mm,parallel,J015,T01,0.5299
+earlier,0,measured,20mm,parallel,J015,T02,0.43748
+earlier,0,measured,20mm,parallel,J015,V1,0.54876
+earlier,0,measured,20mm,parallel,J015,V2,0.59367
+earlier,0,measured,20mm,parallel,J015,R1,0.57015
+earlier,0,measured,20mm,parallel,J015,R2,0.5583
+earlier,0,measured,20mm,parallel,J015,E01,0.27095
+earlier,0,measured,20mm,parallel,J015,E05,0.39727
+earlier,0,measured,20mm,parallel,J015,E06,0.2283
+earlier,0,measured,23mm,point,J007,U03,0.22087
+earlier,0,measured,23mm,point,J007,U07,0.52801
+earlier,0,measured,23mm,point,J007,P07,0.45895
+earlier,0,measured,23mm,point,J007,P10,0.53197
+earlier,0,measured,23mm,point,J007,Below P10,0.55107
+earlier,0,measured,23mm,point,J007,P11,0.35913
+earlier,0,measured,23mm,point,J007,H1,0.46294
+earlier,0,measured,23mm,point,J007,H2,0.60263
+earlier,0,measured,23mm,point,J007,T01,0.63378
+earlier,0,measured,23mm,point,J007,T02,0.42965
+earlier,0,measured,23mm,point,J007,V1,0.5473
+earlier,0,measured,23mm,point,J007,V2,0.53674
+earlier,0,measured,23mm,point,J007,R1,0.43703
+earlier,0,measured,23mm,point,J007,R2,0.50568
+earlier,0,measured,23mm,point,J007,E01,0.32561
+earlier,0,measured,23mm,point,J007,E05,0.19977
+earlier,0,measured,23mm,point,J007,E06,0.29627
+earlier,0,measured,23mm,parallel,J007,U03,0.2214
+earlier,0,measured,23mm,parallel,J007,U07,0.52648
+earlier,0,measured,23mm,parallel,J007,P07,0.45835
+earlier,0,measured,23mm,parallel,J007,P10,0.53215
+earlier,0,measured,23mm,parallel,J007,Below P10,0.55108
+earlier,0,measured,23mm,parallel,J007,P11,0.35923
+earlier,0,measured,23mm,parallel,J007,H1,0.46524
+earlier,0,measured,23mm,parallel,J007,H2,0.6
+earlier,0,measured,23mm,parallel,J007,T01,0.63105
+earlier,0,measured,23mm,parallel,J007,T02,0.42747
+earlier,0,measured,23mm,parallel,J007,V1,0.54909
+earlier,0,measured,23mm,parallel,J007,V2,0.53557
+earlier,0,measured,23mm,parallel,J007,R1,0.43606
+earlier,0,measured,23mm,parallel,J007,R2,0.50549
+earlier,0,measured,23mm,parallel,J007,E01,0.32747
+earlier,0,measured,23mm,parallel,J007,E05,0.20086
+earlier,0,measured,23mm,parallel,J007,E06,0.29988
+earlier,0,measured,23mm,point,J012,U03,0.30975
+earlier,0,measured,23mm,point,J012,U07,0.52075
+earlier,0,measured,23mm,point,J012,P07,0.4471
+earlier,0,measured,23mm,point,J012,P10,0.50069
+earlier,0,measured,23mm,point,J012,Below P10,0.5238
+earlier,0,measured,23mm,point,J012,P11,0.38577
+earlier,0,measured,23mm,point,J012,H1,0.55626
+earlier,0,measured,23mm,point,J012,H2,0.60576
+earlier,0,measured,23mm,point,J012,T01,0.63139
+earlier,0,measured,23mm,point,J012,T02,0.37685
+earlier,0,measured,23mm,point,J012,V1,0.57551
+earlier,0,measured,23mm,point,J012,V2,0.52759
+earlier,0,measured,23mm,point,J012,R1,0.48039
+earlier,0,measured,23mm,point,J012,R2,0.48309
+earlier,0,measured,23mm,point,J012,E01,0.30346
+earlier,0,measured,23mm,point,J012,E05,0.16377
+earlier,0,measured,23mm,point,J012,E06,0.36362
+earlier,0,measured,23mm,parallel,J012,U03,0.3102
+earlier,0,measured,23mm,parallel,J012,U07,0.51851
+earlier,0,measured,23mm,parallel,J012,P07,0.44536
+earlier,0,measured,23mm,parallel,J012,P10,0.50118
+earlier,0,measured,23mm,parallel,J012,Below P10,0.52371
+earlier,0,measured,23mm,parallel,J012,P11,0.38569
+earlier,0,measured,23mm,parallel,J012,H1,0.55884
+earlier,0,measured,23mm,parallel,J012,H2,0.6029
+earlier,0,measured,23mm,parallel,J012,T01,0.62945
+earlier,0,measured,23mm,parallel,J012,T02,0.37335
+earlier,0,measured,23mm,parallel,J012,V1,0.57747
+earlier,0,measured,23mm,parallel,J012,V2,0.52656
+earlier,0,measured,23mm,parallel,J012,R1,0.47919
+earlier,0,measured,23mm,parallel,J012,R2,0.48272
+earlier,0,measured,23mm,parallel,J012,E01,0.30565
+earlier,0,measured,23mm,parallel,J012,E05,0.16507
+earlier,0,measured,23mm,parallel,J012,E06,0.36854
+earlier,0,measured,23mm,point,J015,U03,0.28817
+earlier,0,measured,23mm,point,J015,U07,0.53224
+earlier,0,measured,23mm,point,J015,P07,0.44727
+earlier,0,measured,23mm,point,J015,P10,0.61245
+earlier,0,measured,23mm,point,J015,Below P10,0.42943
+earlier,0,measured,23mm,point,J015,P11,0.45484
+earlier,0,measured,23mm,point,J015,H1,0.23374
+earlier,0,measured,23mm,point,J015,H2,0.53069
+earlier,0,measured,23mm,point,J015,T01,0.52897
+earlier,0,measured,23mm,point,J015,T02,0.42757
+earlier,0,measured,23mm,point,J015,V1,0.46908
+earlier,0,measured,23mm,point,J015,V2,0.55729
+earlier,0,measured,23mm,point,J015,R1,0.48693
+earlier,0,measured,23mm,point,J015,R2,0.51651
+earlier,0,measured,23mm,point,J015,E01,0.22134
+earlier,0,measured,23mm,point,J015,E05,0.32294
+earlier,0,measured,23mm,point,J015,E06,0.19509
+earlier,0,measured,23mm,parallel,J015,U03,0.28825
+earlier,0,measured,23mm,parallel,J015,U07,0.53129
+earlier,0,measured,23mm,parallel,J015,P07,0.44612
+earlier,0,measured,23mm,parallel,J015,P10,0.61283
+earlier,0,measured,23mm,parallel,J015,Below P10,0.4293
+earlier,0,measured,23mm,parallel,J015,P11,0.45496
+earlier,0,measured,23mm,parallel,J015,H1,0.23406
+earlier,0,measured,23mm,parallel,J015,H2,0.52992
+earlier,0,measured,23mm,parallel,J015,T01,0.52831
+earlier,0,measured,23mm,parallel,J015,T02,0.42627
+earlier,0,measured,23mm,parallel,J015,V1,0.46955
+earlier,0,measured,23mm,parallel,J015,V2,0.55719
+earlier,0,measured,23mm,parallel,J015,R1,0.48765
+earlier,0,measured,23mm,parallel,J015,R2,0.51572
+earlier,0,measured,23mm,parallel,J015,E01,0.2216
+earlier,0,measured,23mm,parallel,J015,E05,0.32331
+earlier,0,measured,23mm,parallel,J015,E06,0.19576
+earlier,0,measured,25mm,point,J007,U03,0.18692
+earlier,0,measured,25mm,point,J007,U07,0.44809
+earlier,0,measured,25mm,point,J007,P07,0.41105
+earlier,0,measured,25mm,point,J007,P10,0.55979
+earlier,0,measured,25mm,point,J007,Below P10,0.5176
+earlier,0,measured,25mm,point,J007,P11,0.33893
+earlier,0,measured,25mm,point,J007,H1,0.39443
+earlier,0,measured,25mm,point,J007,H2,0.63826
+earlier,0,measured,25mm,point,J007,T01,0.63105
+earlier,0,measured,25mm,point,J007,T02,0.41959
+earlier,0,measured,25mm,point,J007,V1,0.46515
+earlier,0,measured,25mm,point,J007,V2,0.52735
+earlier,0,measured,25mm,point,J007,R1,0.41208
+earlier,0,measured,25mm,point,J007,R2,0.46512
+earlier,0,measured,25mm,point,J007,E01,0.27762
+earlier,0,measured,25mm,point,J007,E05,0.1702
+earlier,0,measured,25mm,point,J007,E06,0.25375
+earlier,0,measured,25mm,parallel,J007,U03,0.18725
+earlier,0,measured,25mm,parallel,J007,U07,0.44734
+earlier,0,measured,25mm,parallel,J007,P07,0.41031
+earlier,0,measured,25mm,parallel,J007,P10,0.55997
+earlier,0,measured,25mm,parallel,J007,Below P10,0.51748
+earlier,0,measured,25mm,parallel,J007,P11,0.3389
+earlier,0,measured,25mm,parallel,J007,H1,0.39487
+earlier,0,measured,25mm,parallel,J007,H2,0.63781
+earlier,0,measured,25mm,parallel,J007,T01,0.63077
+earlier,0,measured,25mm,parallel,J007,T02,0.41907
+earlier,0,measured,25mm,parallel,J007,V1,0.46537
+earlier,0,measured,25mm,parallel,J007,V2,0.52717
+earlier,0,measured,25mm,parallel,J007,R1,0.41196
+earlier,0,measured,25mm,parallel,J007,R2,0.46536
+earlier,0,measured,25mm,parallel,J007,E01,0.27762
+earlier,0,measured,25mm,parallel,J007,E05,0.17018
+earlier,0,measured,25mm,parallel,J007,E06,0.25448
+earlier,0,measured,25mm,point,J012,U03,0.26218
+earlier,0,measured,25mm,point,J012,U07,0.4403
+earlier,0,measured,25mm,point,J012,P07,0.38632
+earlier,0,measured,25mm,point,J012,P10,0.53303
+earlier,0,measured,25mm,point,J012,Below P10,0.49244
+earlier,0,measured,25mm,point,J012,P11,0.36201
+earlier,0,measured,25mm,point,J012,H1,0.47306
+earlier,0,measured,25mm,point,J012,H2,0.64369
+earlier,0,measured,25mm,point,J012,T01,0.617
+earlier,0,measured,25mm,point,J012,T02,0.38129
+earlier,0,measured,25mm,point,J012,V1,0.48949
+earlier,0,measured,25mm,point,J012,V2,0.51219
+earlier,0,measured,25mm,point,J012,R1,0.45593
+earlier,0,measured,25mm,point,J012,R2,0.44351
+earlier,0,measured,25mm,point,J012,E01,0.25895
+earlier,0,measured,25mm,point,J012,E05,0.13988
+earlier,0,measured,25mm,point,J012,E06,0.31227
+earlier,0,measured,25mm,parallel,J012,U03,0.26246
+earlier,0,measured,25mm,parallel,J012,U07,0.44097
+earlier,0,measured,25mm,parallel,J012,P07,0.38707
+earlier,0,measured,25mm,parallel,J012,P10,0.53227
+earlier,0,measured,25mm,parallel,J012,Below P10,0.49253
+earlier,0,measured,25mm,parallel,J012,P11,0.36222
+earlier,0,measured,25mm,parallel,J012,H1,0.47462
+earlier,0,measured,25mm,parallel,J012,H2,0.64206
+earlier,0,measured,25mm,parallel,J012,T01,0.61603
+earlier,0,measured,25mm,parallel,J012,T02,0.37902
+earlier,0,measured,25mm,parallel,J012,V1,0.49016
+earlier,0,measured,25mm,parallel,J012,V2,0.51182
+earlier,0,measured,25mm,parallel,J012,R1,0.45541
+earlier,0,measured,25mm,parallel,J012,R2,0.44378
+earlier,0,measured,25mm,parallel,J012,E01,0.25918
+earlier,0,measured,25mm,parallel,J012,E05,0.13987
+earlier,0,measured,25mm,parallel,J012,E06,0.31347
+earlier,0,measured,25mm,point,J015,U03,0.2454
+earlier,0,measured,25mm,point,J015,U07,0.4555
+earlier,0,measured,25mm,point,J015,P07,0.38442
+earlier,0,measured,25mm,point,J015,P10,0.64259
+earlier,0,measured,25mm,point,J015,Below P10,0.37016
+earlier,0,measured,25mm,point,J015,P11,0.42313
+earlier,0,measured,25mm,point,J015,H1,0.19902
+earlier,0,measured,25mm,point,J015,H2,0.56978
+earlier,0,measured,25mm,point,J015,T01,0.54289
+earlier,0,measured,25mm,point,J015,T02,0.43388
+earlier,0,measured,25mm,point,J015,V1,0.40027
+earlier,0,measured,25mm,point,J015,V2,0.53136
+earlier,0,measured,25mm,point,J015,R1,0.42427
+earlier,0,measured,25mm,point,J015,R2,0.49274
+earlier,0,measured,25mm,point,J015,E01,0.18834
+earlier,0,measured,25mm,point,J015,E05,0.27458
+earlier,0,measured,25mm,point,J015,E06,0.16931
+earlier,0,measured,25mm,parallel,J015,U03,0.24587
+earlier,0,measured,25mm,parallel,J015,U07,0.45417
+earlier,0,measured,25mm,parallel,J015,P07,0.38271
+earlier,0,measured,25mm,parallel,J015,P10,0.64296
+earlier,0,measured,25mm,parallel,J015,Below P10,0.36961
+earlier,0,measured,25mm,parallel,J015,P11,0.42297
+earlier,0,measured,25mm,parallel,J015,H1,0.19913
+earlier,0,measured,25mm,parallel,J015,H2,0.56951
+earlier,0,measured,25mm,parallel,J015,T01,0.54287
+earlier,0,measured,25mm,parallel,J015,T02,0.43326
+earlier,0,measured,25mm,parallel,J015,V1,0.40041
+earlier,0,measured,25mm,parallel,J015,V2,0.5313
+earlier,0,measured,25mm,parallel,J015,R1,0.42476
+earlier,0,measured,25mm,parallel,J015,R2,0.49257
+earlier,0,measured,25mm,parallel,J015,E01,0.18835
+earlier,0,measured,25mm,parallel,J015,E05,0.27466
+earlier,0,measured,25mm,parallel,J015,E06,0.16982
+earlier,0,measured,27mm,point,J007,U03,0.15987
+earlier,0,measured,27mm,point,J007,U07,0.385
+earlier,0,measured,27mm,point,J007,P07,0.35606
+earlier,0,measured,27mm,point,J007,P10,0.57305
+earlier,0,measured,27mm,point,J007,Below P10,0.47156
+earlier,0,measured,27mm,point,J007,P11,0.31599
+earlier,0,measured,27mm,point,J007,H1,0.33862
+earlier,0,measured,27mm,point,J007,H2,0.65453
+earlier,0,measured,27mm,point,J007,T01,0.6095
+earlier,0,measured,27mm,point,J007,T02,0.40957
+earlier,0,measured,27mm,point,J007,V1,0.39887
+earlier,0,measured,27mm,point,J007,V2,0.50871
+earlier,0,measured,27mm,point,J007,R1,0.38317
+earlier,0,measured,27mm,point,J007,R2,0.42349
+earlier,0,measured,27mm,point,J007,E01,0.23809
+earlier,0,measured,27mm,point,J007,E05,0.1458
+earlier,0,measured,27mm,point,J007,E06,0.2175
+earlier,0,measured,27mm,parallel,J007,U03,0.16059
+earlier,0,measured,27mm,parallel,J007,U07,0.38417
+earlier,0,measured,27mm,parallel,J007,P07,0.35473
+earlier,0,measured,27mm,parallel,J007,P10,0.57324
+earlier,0,measured,27mm,parallel,J007,Below P10,0.47122
+earlier,0,measured,27mm,parallel,J007,P11,0.3159
+earlier,0,measured,27mm,parallel,J007,H1,0.33889
+earlier,0,measured,27mm,parallel,J007,H2,0.65445
+earlier,0,measured,27mm,parallel,J007,T01,0.60966
+earlier,0,measured,27mm,parallel,J007,T02,0.40902
+earlier,0,measured,27mm,parallel,J007,V1,0.39894
+earlier,0,measured,27mm,parallel,J007,V2,0.50858
+earlier,0,measured,27mm,parallel,J007,R1,0.38326
+earlier,0,measured,27mm,parallel,J007,R2,0.42404
+earlier,0,measured,27mm,parallel,J007,E01,0.23786
+earlier,0,measured,27mm,parallel,J007,E05,0.14568
+earlier,0,measured,27mm,parallel,J007,E06,0.21815
+earlier,0,measured,27mm,point,J012,U03,0.22408
+earlier,0,measured,27mm,point,J012,U07,0.37939
+earlier,0,measured,27mm,point,J012,P07,0.33466
+earlier,0,measured,27mm,point,J012,P10,0.55369
+earlier,0,measured,27mm,point,J012,Below P10,0.45414
+earlier,0,measured,27mm,point,J012,P11,0.33565
+earlier,0,measured,27mm,point,J012,H1,0.40738
+earlier,0,measured,27mm,point,J012,H2,0.65863
+earlier,0,measured,27mm,point,J012,T01,0.59308
+earlier,0,measured,27mm,point,J012,T02,0.3826
+earlier,0,measured,27mm,point,J012,V1,0.42032
+earlier,0,measured,27mm,point,J012,V2,0.49034
+earlier,0,measured,27mm,point,J012,R1,0.42871
+earlier,0,measured,27mm,point,J012,R2,0.40036
+earlier,0,measured,27mm,point,J012,E01,0.22257
+earlier,0,measured,27mm,point,J012,E05,0.12006
+earlier,0,measured,27mm,point,J012,E06,0.26897
+earlier,0,measured,27mm,parallel,J012,U03,0.22481
+earlier,0,measured,27mm,parallel,J012,U07,0.3786
+earlier,0,measured,27mm,parallel,J012,P07,0.33328
+earlier,0,measured,27mm,parallel,J012,P10,0.55416
+earlier,0,measured,27mm,parallel,J012,Below P10,0.45396
+earlier,0,measured,27mm,parallel,J012,P11,0.33552
+earlier,0,measured,27mm,parallel,J012,H1,0.40728
+earlier,0,measured,27mm,parallel,J012,H2,0.65891
+earlier,0,measured,27mm,parallel,J012,T01,0.59363
+earlier,0,measured,27mm,parallel,J012,T02,0.3828
+earlier,0,measured,27mm,parallel,J012,V1,0.42034
+earlier,0,measured,27mm,parallel,J012,V2,0.49036
+earlier,0,measured,27mm,parallel,J012,R1,0.4288
+earlier,0,measured,27mm,parallel,J012,R2,0.40045
+earlier,0,measured,27mm,parallel,J012,E01,0.2223
+earlier,0,measured,27mm,parallel,J012,E05,0.11994
+earlier,0,measured,27mm,parallel,J012,E06,0.26899
+earlier,0,measured,27mm,point,J015,U03,0.21034
+earlier,0,measured,27mm,point,J015,U07,0.39062
+earlier,0,measured,27mm,point,J015,P07,0.33006
+earlier,0,measured,27mm,point,J015,P10,0.64819
+earlier,0,measured,27mm,point,J015,Below P10,0.3175
+earlier,0,measured,27mm,point,J015,P11,0.38671
+earlier,0,measured,27mm,point,J015,H1,0.17088
+earlier,0,measured,27mm,point,J015,H2,0.59406
+earlier,0,measured,27mm,point,J015,T01,0.55349
+earlier,0,measured,27mm,point,J015,T02,0.43001
+earlier,0,measured,27mm,point,J015,V1,0.34345
+earlier,0,measured,27mm,point,J015,V2,0.50192
+earlier,0,measured,27mm,point,J015,R1,0.37009
+earlier,0,measured,27mm,point,J015,R2,0.45683
+earlier,0,measured,27mm,point,J015,E01,0.16174
+earlier,0,measured,27mm,point,J015,E05,0.23587
+earlier,0,measured,27mm,point,J015,E06,0.14706
+earlier,0,measured,27mm,parallel,J015,U03,0.21091
+earlier,0,measured,27mm,parallel,J015,U07,0.39037
+earlier,0,measured,27mm,parallel,J015,P07,0.32943
+earlier,0,measured,27mm,parallel,J015,P10,0.6484
+earlier,0,measured,27mm,parallel,J015,Below P10,0.31752
+earlier,0,measured,27mm,parallel,J015,P11,0.38686
+earlier,0,measured,27mm,parallel,J015,H1,0.17101
+earlier,0,measured,27mm,parallel,J015,H2,0.59403
+earlier,0,measured,27mm,parallel,J015,T01,0.5535
+earlier,0,measured,27mm,parallel,J015,T02,0.42954
+earlier,0,measured,27mm,parallel,J015,V1,0.3434
+earlier,0,measured,27mm,parallel,J015,V2,0.50182
+earlier,0,measured,27mm,parallel,J015,R1,0.37016
+earlier,0,measured,27mm,parallel,J015,R2,0.4568
+earlier,0,measured,27mm,parallel,J015,E01,0.16149
+earlier,0,measured,27mm,parallel,J015,E05,0.23531
+earlier,0,measured,27mm,parallel,J015,E06,0.14708
+earlier,0,measured,30mm,point,J007,U03,0.12969
+earlier,0,measured,30mm,point,J007,U07,0.31152
+earlier,0,measured,30mm,point,J007,P07,0.28811
+earlier,0,measured,30mm,point,J007,P10,0.57181
+earlier,0,measured,30mm,point,J007,Below P10,0.38485
+earlier,0,measured,30mm,point,J007,P11,0.27224
+earlier,0,measured,30mm,point,J007,H1,0.27444
+earlier,0,measured,30mm,point,J007,H2,0.65147
+earlier,0,measured,30mm,point,J007,T01,0.5651
+earlier,0,measured,30mm,point,J007,T02,0.39759
+earlier,0,measured,30mm,point,J007,V1,0.32321
+earlier,0,measured,30mm,point,J007,V2,0.46949
+earlier,0,measured,30mm,point,J007,R1,0.33583
+earlier,0,measured,30mm,point,J007,R2,0.35921
+earlier,0,measured,30mm,point,J007,E01,0.19299
+earlier,0,measured,30mm,point,J007,E05,0.11825
+earlier,0,measured,30mm,point,J007,E06,0.17677
+earlier,0,measured,30mm,parallel,J007,U03,0.12992
+earlier,0,measured,30mm,parallel,J007,U07,0.31151
+earlier,0,measured,30mm,parallel,J007,P07,0.28798
+earlier,0,measured,30mm,parallel,J007,P10,0.5719
+earlier,0,measured,30mm,parallel,J007,Below P10,0.38496
+earlier,0,measured,30mm,parallel,J007,P11,0.27236
+earlier,0,measured,30mm,parallel,J007,H1,0.27465
+earlier,0,measured,30mm,parallel,J007,H2,0.65149
+earlier,0,measured,30mm,parallel,J007,T01,0.56522
+earlier,0,measured,30mm,parallel,J007,T02,0.39709
+earlier,0,measured,30mm,parallel,J007,V1,0.3231
+earlier,0,measured,30mm,parallel,J007,V2,0.46934
+earlier,0,measured,30mm,parallel,J007,R1,0.33586
+earlier,0,measured,30mm,parallel,J007,R2,0.35951
+earlier,0,measured,30mm,parallel,J007,E01,0.19267
+earlier,0,measured,30mm,parallel,J007,E05,0.11797
+earlier,0,measured,30mm,parallel,J007,E06,0.17679
+earlier,0,measured,30mm,point,J012,U03,0.18165
+earlier,0,measured,30mm,point,J012,U07,0.30728
+earlier,0,measured,30mm,point,J012,P07,0.27092
+earlier,0,measured,30mm,point,J012,P10,0.56903
+earlier,0,measured,30mm,point,J012,Below P10,0.38194
+earlier,0,measured,30mm,point,J012,P11,0.2912
+earlier,0,measured,30mm,point,J012,H1,0.32994
+earlier,0,measured,30mm,point,J012,H2,0.65684
+earlier,0,measured,30mm,point,J012,T01,0.55403
+earlier,0,measured,30mm,point,J012,T02,0.38206
+earlier,0,measured,30mm,point,J012,V1,0.34045
+earlier,0,measured,30mm,point,J012,V2,0.4501
+earlier,0,measured,30mm,point,J012,R1,0.38634
+earlier,0,measured,30mm,point,J012,R2,0.3332
+earlier,0,measured,30mm,point,J012,E01,0.18022
+earlier,0,measured,30mm,point,J012,E05,0.0972
+earlier,0,measured,30mm,point,J012,E06,0.21772
+earlier,0,measured,30mm,parallel,J012,U03,0.18188
+earlier,0,measured,30mm,parallel,J012,U07,0.30714
+earlier,0,measured,30mm,parallel,J012,P07,0.27076
+earlier,0,measured,30mm,parallel,J012,P10,0.56896
+earlier,0,measured,30mm,parallel,J012,Below P10,0.38191
+earlier,0,measured,30mm,parallel,J012,P11,0.2912
+earlier,0,measured,30mm,parallel,J012,H1,0.33016
+earlier,0,measured,30mm,parallel,J012,H2,0.65675
+earlier,0,measured,30mm,parallel,J012,T01,0.55401
+earlier,0,measured,30mm,parallel,J012,T02,0.38136
+earlier,0,measured,30mm,parallel,J012,V1,0.34038
+earlier,0,measured,30mm,parallel,J012,V2,0.45003
+earlier,0,measured,30mm,parallel,J012,R1,0.3864
+earlier,0,measured,30mm,parallel,J012,R2,0.33377
+earlier,0,measured,30mm,parallel,J012,E01,0.18
+earlier,0,measured,30mm,parallel,J012,E05,0.09706
+earlier,0,measured,30mm,parallel,J012,E06,0.21795
+earlier,0,measured,30mm,point,J015,U03,0.1705
+earlier,0,measured,30mm,point,J015,U07,0.31669
+earlier,0,measured,30mm,point,J015,P07,0.26759
+earlier,0,measured,30mm,point,J015,P10,0.62436
+earlier,0,measured,30mm,point,J015,Below P10,0.2574
+earlier,0,measured,30mm,point,J015,P11,0.32253
+earlier,0,measured,30mm,point,J015,H1,0.13852
+earlier,0,measured,30mm,point,J015,H2,0.60408
+earlier,0,measured,30mm,point,J015,T01,0.55453
+earlier,0,measured,30mm,point,J015,T02,0.41895
+earlier,0,measured,30mm,point,J015,V1,0.27815
+earlier,0,measured,30mm,point,J015,V2,0.45179
+earlier,0,measured,30mm,point,J015,R1,0.30264
+earlier,0,measured,30mm,point,J015,R2,0.39473
+earlier,0,measured,30mm,point,J015,E01,0.13093
+earlier,0,measured,30mm,point,J015,E05,0.19076
+earlier,0,measured,30mm,point,J015,E06,0.11933
+earlier,0,measured,30mm,parallel,J015,U03,0.17051
+earlier,0,measured,30mm,parallel,J015,U07,0.31663
+earlier,0,measured,30mm,parallel,J015,P07,0.26766
+earlier,0,measured,30mm,parallel,J015,P10,0.62428
+earlier,0,measured,30mm,parallel,J015,Below P10,0.2574
+earlier,0,measured,30mm,parallel,J015,P11,0.32258
+earlier,0,measured,30mm,parallel,J015,H1,0.13861
+earlier,0,measured,30mm,parallel,J015,H2,0.60387
+earlier,0,measured,30mm,parallel,J015,T01,0.55383
+earlier,0,measured,30mm,parallel,J015,T02,0.41836
+earlier,0,measured,30mm,parallel,J015,V1,0.27812
+earlier,0,measured,30mm,parallel,J015,V2,0.45173
+earlier,0,measured,30mm,parallel,J015,R1,0.3031
+earlier,0,measured,30mm,parallel,J015,R2,0.39522
+earlier,0,measured,30mm,parallel,J015,E01,0.13084
+earlier,0,measured,30mm,parallel,J015,E05,0.19061
+earlier,0,measured,30mm,parallel,J015,E06,0.11948

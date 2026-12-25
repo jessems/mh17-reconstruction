@@ -1,0 +1,32 @@
+{
+  "H03": {
+    "image": "H03.jpg",
+    "credit": "Bloomberg \u00b7 side view",
+    "url": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/ij2uz76j2qzM/v1/1200x779.jpg",
+    "size": [
+      1200,
+      779
+    ],
+    "sha256": "0866fb3ebebbb4359c40d47879f4d29af8e407d366bfced429b88865be2d3f1f"
+  },
+  "D381": {
+    "image": "../dsb33.jpg",
+    "credit": "DSB photo \u00b7 PDF p. 79",
+    "url": "https://www.onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf#page=79",
+    "size": [
+      1224,
+      842
+    ],
+    "sha256": "6b791a853d1e937b8d046396c84f25222b95eb8ea483aae0e00c702f5d4850b2"
+  },
+  "N64": {
+    "image": "../010.jpg",
+    "credit": "NLR photo \u00b7 PDF p. 19",
+    "url": "https://www.onderzoeksraad.nl/wp-content/uploads/2023/11/3ae49217f73breport_mh17_crash_appendix_nlr.pdf#page=19",
+    "size": [
+      999,
+      836
+    ],
+    "sha256": "fe4967750a8e75cb1cb2872746e7904ce38982ea6587e3661ed40f479bf4781e"
+  }
+}

@@ -1,0 +1,10 @@
+view,mark,first,second,first_state,second_state,difference_px
+J015,s1,T05,T24,read,read,0.0
+J007,l1,T07,T25,read,read,0.0
+J012,l1,T17,T35,read,read,0.0
+J015,l1,T20,T38,read,read,24.744949
+J012,s1,T14,T40,read,read,0.0
+J012,r3,T03,T43,read,read,0.0
+J007,s1,T23,T44,read,read,0.0
+J007,r3,T16,T46,read,read,13.400093
+J015,r3,T33,T48,read,read,0.0

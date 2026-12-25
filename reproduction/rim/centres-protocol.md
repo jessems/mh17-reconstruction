@@ -1,0 +1,10 @@
+# A second way to place the round marks
+
+This exploratory procedure was specified after inspecting the contact sheet and before comparing its centre picks with the saved positions. The crop origins already depend on earlier centre estimates. This is a check of point placement within selected windows. These photographs are familiar.
+
+1. Read only the anonymous tiles, their identifiers, side lengths and hashes. Treat each window separately. Use grey values from Pillow and a Gaussian blur of one native pixel.
+2. Allow candidate centres on the whole-pixel grid in the central 40% of the width and height. Do not reward proximity to the middle. Try long radii of 14%, 17%, 20% and 23% of the side. Try minor-to-major ratios of 1, 0.8 and 0.65 with the major axis at 0, 45, 90 or 135 degrees. Use each circular candidate once.
+3. At 24 equal angular steps around each ellipse, take the brightness difference between the points 1.5 pixels inside and outside along the normal. Use bilinear interpolation. Take absolute values and cap them at 20 levels. Pair opposite points, keep the weaker contrast of each pair, and average those 12 numbers. A strong line on only one side should earn little credit.
+4. Take the highest mean. Refine the centre within a pixel on a quarter-pixel grid. Vary each radius by −1, 0 or +1 pixel at fixed orientation. Ties go to the first candidate in the code. Keep every result, including the weakest and least repeatable.
+5. As a control, also take the centre of each crop without reading its pixels. This retains the selection information in the windows. Apply the same coordinate conversion and camera-free perspective test to both sets, using first appearances only.
+6. Report distances from earlier readings and differences between repeat windows in the same photograph. Compare the allowance for 13 marks with the allowance after including the nine edge points, and count the one-for-one replacements. Keep both positive and negative results. Do not call repetitions new observations or interpret the differences as a probability.

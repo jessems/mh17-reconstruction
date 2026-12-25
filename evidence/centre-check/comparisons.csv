@@ -1,0 +1,3 @@
+method,first,median_change_px,max_change_px,repeat_exact,median_repeat_px,max_repeat_px,triangle_larger,extra_allowance,one_larger,one_equal,one_smaller,centres_rms_px,edge_improves,limit
+oval,39,4.031129,15.495967,7,0.0,24.744949,1,5,46,17,15,2.776618909,6,0
+midpoint,39,7.382412,12.747549,0,14.764823,16.278821,1,4,48,15,15,4.114268013,4,1

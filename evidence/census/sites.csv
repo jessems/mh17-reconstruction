@@ -1,0 +1,326 @@
+id,group,appearance,earlier_area,views,max_error_px,max_omitted_px,x,y,z,note
+P10,Panel,O,model,J012 J007 J015,1.41,2.23,-1.7318509,0.6573755,1.3178999,Three manual outlines in the original test. The long axis of a rim has no arrow.
+Below P10,Panel,O,model,J012 J007 J015,0.68,1.43,-1.6988313,0.7103172,1.3439337,Three manual outlines in the original test. The long axis of a rim has no arrow.
+P11,Panel,O,model,J012 J007 J015,0.79,1.47,-1.656351,0.6576208,1.4445182,Three manual outlines in the original test. The long axis of a rim has no arrow.
+H1,Panel,O,model,J012 J007 J015,1.0,1.96,-1.5115438,0.3965294,1.8190199,Three manual outlines in the original test. The long axis of a rim has no arrow.
+H2,Panel,O,model,J012 J007 J015,0.82,2.63,-1.4629727,0.3713617,1.9095765,Three manual outlines in the original test. The long axis of a rim has no arrow.
+V1,Panel,O,model,J012 J007 J015,0.56,2.71,-1.3928466,0.703083,1.8791261,Three manual outlines in the original test. The long axis of a rim has no arrow.
+V2,Panel,O,model,J012 J007 J015,0.83,2.75,-1.3539506,0.6604186,1.935068,Three manual outlines in the original test. The long axis of a rim has no arrow.
+R1,Panel,O,model,J012 J007 J015,1.35,2.45,-1.3343633,0.8181486,1.918619,Three manual outlines in the original test. The long axis of a rim has no arrow.
+R2,Panel,O,model,J012 J007 J015,0.77,1.72,-1.2151673,0.9083601,2.0579332,Three manual outlines in the original test. The long axis of a rim has no arrow.
+P01,Panel,O,-,J012 J014 J008 J010,1.89,8.54,-2.3039023,0.734286,0.4794154,Bright background and an irregular raised rim on the long strip.
+L01,Panel,T,-,J012 J008,5.87,,-2.2598974,0.7573846,0.4194967,Semicircular loss running into the strip seam.
+L02,Panel,O,-,J012 J014 J010,5.35,14.7,-2.3429749,0.8620664,0.4120796,Small bright opening in the green lower layer.
+P02,Panel,O,-,J012 J014 J008 J010,6.23,21.26,-2.223482,0.8173359,0.566319,Green background through an irregular notch beside round fittings.
+L03,Panel,T,-,J012 J014 J008 J010,9.22,25.51,-2.1458814,0.7708058,0.6871003,Cutout on the horizontal joint. The seam opens here.
+L04,Panel,T,-,J012 J008,2.51,,-2.1115407,0.8196588,0.7094976,Dark triangle beside a lifted tongue under the seam.
+L05,Panel,T,-,J012 J008 J010,3.7,19.91,-2.2082006,0.8982581,0.6097981,Irregular gap at the left edge of a larger tear.
+P03,Panel,T,-,J012 J014 J008 J010,6.12,38.46,-2.1368366,0.9026031,0.630934,Recess connected to the surrounding broken edge.
+P04,Panel,T,-,J012 J014 J008 J010,13.18,15.62,-2.0532748,0.9828544,0.6986934,Rounded upper lobe with a split into the lower break.
+L06,Panel,T,-,J012 J008 J010,10.71,34.13,-2.045339,1.0478751,0.6566941,Material missing at the lower sheet edge.
+L07,Panel,D,-,J012,,,,,,Small dark spot above the more distinct P05 rim.
+P05,Panel,O,-,J012 J014 J008 J010,4.58,13.29,-1.977351,1.1455211,0.7460254,"Compact sloping dark opening, close to the sheet edge."
+L08a,Panel,F,-,J012,,,,,,Round seat in a short line at the edge.
+L08b,Panel,F,-,J012,,,,,,Neighbouring round seat. A regular pitch could explain the pair.
+L09,Panel,T,-,J012 J007 J015 J014 J008 J010,13.08,18.51,-1.9478774,1.1013697,0.8039378,Round opening contiguous with exposed backing and torn edges.
+P14a,Panel,T,-,J012 J008,2.09,,-1.9278024,1.1953078,0.7958212,Break at the red and grey boundary linked to the lower split.
+L11,Panel,T,-,J012,,,,,,Dark lobe on the edge of the vertical rupture.
+C10,Panel,D,-,J012 J015 J008 J010,9.26,9.61,-1.7608158,1.1864762,1.1016618,Small mark directly above the larger opening in the red panel.
+P12,Panel,O,-,J012 J015 J008 J010,2.87,4.04,-1.7231623,1.2316859,1.1298305,Forked opening in red paint close to the fold.
+C11,Panel,D,-,J012 J015 J014 J010,1.97,8.53,-1.741224,1.3365125,1.0334993,Small triangular depression in red paint.
+P13,Panel,T,-,J012 J015 J014 J008 J010,5.28,11.73,-1.6632629,1.3826114,1.1599847,Ragged lower rim near a split. J012 clips its lower edge.
+L14,Panel,T,-,J015 J014 J008 J010,14.13,45.89,-1.5901145,1.4740561,1.2185498,Dark break with multiple flaps below P13.
+C12,Panel,O,-,J015 J014 J010,1.3,2.86,-1.7570249,1.4540065,0.887591,Broad opening with a pale inner rim low in the left red patch.
+L15,Panel,D,-,J015 J014,0.38,,-1.8198718,1.2030358,0.84586,Dark fleck beside a torn edge in red.
+L16,Panel,T,-,J015 J014 J010,6.06,12.8,-1.8617834,1.2956557,0.799385,Long slit following the red edge under the overlapping layer.
+U01,Panel,D,-,J012 J007 J015,5.28,9.65,-2.2294445,0.4571539,0.7959192,Vertical recess near the broken top of the upright.
+U02,Panel,O,-,J012 J007 J015 J014,9.48,10.22,-2.1816485,0.4675866,0.8359546,Upper of two irregular dark pockets across the upright.
+U03,Panel,O,-,J012 J007 J015,2.14,6.15,-2.1685534,0.5238877,0.8192792,Lower horizontal pocket in the upright.
+C03,Panel,O,1,J012 J007 J015 J014 J008 J010,12.77,13.13,-2.0787565,0.717585,0.8274762,Dark rounded opening with peeled silver material.
+U04,Panel,F,-,J012 J007,2.1,,-1.9916994,0.6450442,0.9016818,Round opening in the trim near its end.
+U05,Panel,F,-,J012 J007 J015 J014 J010,1.2,1.92,-1.9485671,0.6439768,0.9606718,Round opening on the trim line.
+U07,Panel,O,2,J012 J007 J015 J014 J010,3.16,4.07,-1.9245557,0.6004043,1.0607555,Wide damaged rim beside a round trim hole. May involve an existing fitting.
+U08,Panel,F,-,J012 J007,0.6,,-1.5993431,0.2176585,1.711454,Round end position in the window strip.
+P06,Panel,T,3,J012 J007 J015 J014 J008 J010,12.33,22.84,-1.9961898,0.8401518,0.8429699,Large vertical break exposing a green layer and a circular seat.
+U10,Panel,T,-,J012 J007 J015 J008,21.85,38.61,-1.9849987,0.9077295,0.8294342,Lower dark recess continuous with the vertical break.
+P07,Panel,O,-,J012 J007 J015 J014 J008 J010,3.12,7.97,-1.8629191,0.9671474,1.0038286,Sloping narrow rim. Pale material fills part of the opening.
+U23,Panel,D,-,J012 J007 J015,1.04,2.19,-1.8738381,0.8536792,1.0276191,Round patch near regular fastener marks. No clear through-view.
+U11,Panel,T,4,J012 J007 J015 J014 J008 J010,9.67,18.31,-1.8254483,0.6538769,1.1936004,Lifted triangular fold exposing a pale green layer.
+U12,Panel,T,5,J012 J007 J015 J008 J010,2.97,4.49,-1.7928803,0.7476211,1.2133421,Upper dark lobe of the rupture next to insulation.
+P09,Panel,T,-,J012 J007 J015 J014 J008 J010,17.38,48.5,-1.8121897,0.8189549,1.1393326,Lower branch of the same jagged rupture. No independent strike count.
+U13,Panel,T,-,J012 J007 J015 J008 J010,12.87,28.24,-1.6730875,0.8786346,1.3087542,Open edge beneath a seam. Exposed folded material.
+U14,Panel,D,-,J012 J007 J015,6.27,17.81,-1.7307722,0.6863745,1.3115567,Small dark circle directly under the P10 lip. Could be the lip shadow.
+U15,Panel,T,-,J012 J007 J015 J014 J010,3.66,8.53,-1.7577031,0.5130548,1.3653666,Green exposed area against the lower edge of the sill.
+U16,Panel,T,6,J012 J007 J015 J014 J010,8.59,11.4,-1.6411152,0.4365045,1.5387689,Split cluster with several exposed layers below the trim.
+U17,Panel,T,-,J012 J007 J015,1.88,7.95,-1.6948618,0.466309,1.4905096,Left lobe of the split cluster.
+U18,Panel,T,-,J012 J007 J015,5.03,25.65,-1.6667924,0.4460366,1.5192836,Central lobe adjoining the same broken patch.
+U19,Panel,T,-,J012 J007 J015 J014 J008 J010,10.16,14.92,-1.4826366,0.7377399,1.7130385,Vegetation visible through the broad break under hanging strips.
+U20,Panel,D,-,J012 J007,0.46,,-1.4668757,0.6732145,1.8004172,Tiny dark speck beside the broad break.
+U21,Panel,D,-,J012 J007,0.11,,-1.4735569,0.6048171,1.8134839,Small isolated point with uncertain rim.
+U22,Panel,D,-,J012 J007 J015 J014,1.64,2.13,-1.3338559,0.5397699,2.0276186,Small dark point in a line of circular seats.
+T01,Panel,O,7,J012 J007 J015 J014 J010 J009,3.45,6.8,-1.5301731,0.2325755,1.8767372,Left opening of upper pair with bent lower lip.
+T02,Panel,O,8,J012 J007 J015 J014 J010 J009,3.23,8.94,-1.4916943,0.1875877,1.9708493,Right opening of upper pair exposes green material and a round fitting.
+T03,Panel,T,9,J012 J007 J015 J014 J010 J009,14.46,40.38,-1.4287827,0.0443332,2.1654689,Long opening with several lobes. Leaves are visible behind it.
+T04,Panel,F,-,J012 J007 J015 J014 J009,3.11,4.99,-1.3731,-0.0017087,2.2527388,Small round endpoint contiguous with the long opening.
+T05,Panel,T,10,J012 J007 J015 J014 J010 J009,7.38,13.59,-1.3982264,0.2292797,2.1275891,Broad opening with a folded upper edge and a narrow trailing crack.
+T06,Panel,T,-,J012 J007 J015 J014 J009,6.28,11.17,-1.331245,0.2135997,2.2339644,Far end of the crack. Neighbouring circular head remains visible.
+T07,Panel,D,-,J012 J007 J015 J014 J009,18.44,20.04,-1.4918975,-0.0297004,2.0979618,Recess at the top. Dark marks and scratches around the rim.
+T08,Panel,D,-,J012 J007 J015 J014 J009,6.67,7.57,-1.4642979,-0.0226733,2.141537,"Round pit above the long opening, close to other circular seats."
+T09,Panel,F,-,J012 J015 J014,1.37,4.04,-1.681285,-0.1063924,1.8801107,Round opening near the upper broken edge.
+T10,Panel,F,-,J012 J015 J014,2.22,4.36,-1.6499406,-0.1196165,1.919845,Small round end of a line on the upper edge.
+T11,Panel,D,-,J012 J007 J015,29.19,216.76,-1.5708955,0.0593867,1.8739388,Short dark score high on the sheet.
+T12,Panel,D,-,J012 J007 J015 J014,3.16,4.32,-1.444426,0.1261753,2.1062909,Scuff near a row of rivets.
+E01,Panel,O,11,J012 J007 J015 J014 J010,1.6,2.26,-1.1626064,0.3208135,2.5548751,Narrow upright opening with green material visible in J015.
+E02,Panel,D,-,J012 J007 J015 J014 J010,3.16,5.65,-1.1270614,0.3296581,2.5896002,Diagonal dark score with a bright edge beside E01.
+E03,Panel,T,-,J012 J007 J015 J014 J010,7.65,12.17,-1.0801398,0.447599,2.6241552,Vegetation at the ragged sheet boundary.
+E04,Panel,D,-,J012 J007 J015 J014,3.09,6.5,-1.1345368,0.240891,2.6068834,Upper edge split in the narrow projection.
+E05,Panel,O,12,J012 J007 J015 J014 J010,2.5,3.4,-1.0442239,0.6285423,2.6226329,Upper red slot. A thin metallic bridge separates the two visible lobes.
+E06,Panel,O,12,J012 J007 J015 J014 J010,3.73,5.38,-1.044854,0.6615009,2.6183379,Lower red lobe with a bright folded face. One connected defect remains possible.
+E07,Panel,O,13,J012 J007 J014 J010,3.14,6.12,-1.0796503,0.9919589,2.3523657,Large red opening. Vegetation visible from one side and an edge nearly hides it from another.
+E08,Panel,T,-,J012 J007 J014 J010,63.61,90.84,-1.0224272,1.0916508,2.5542432,Long sheet separation adjacent to regular exposed fastener rows.
+E09,Panel,O,-,J012 J014 J010,1.6,5.17,-1.1576297,1.1892152,2.0801866,Slender lower opening near the left edge of the right red panel.
+E10,Panel,T,-,J012 J007 J015 J014 J008 J010,15.49,21.1,-1.3047074,0.9836996,1.9102839,Scalloped open edge beside foliage.
+E11,Panel,T,-,J012 J014 J008 J010,4.92,9.09,-1.1560007,1.2623476,2.0824832,Lower edge notch adjacent to the stripe.
+E12,Panel,T,-,J012 J014 J010,5.47,15.78,-0.886181,0.7490877,2.921983,Long split starting at the outer red edge.
+E13,Panel,T,-,J012 J010,5.93,,-0.8798213,1.2185953,2.7320987,Stripe corner with distorted material near regular attachment points.
+E14,Panel,F,-,J012,,,,,,Top of exposed staggered lines of round holes. Repeated spacing suggests hardware.
+P14b,Panel,D,-,J012 J007 J008,28.1,70.6,-1.922995,1.0969652,0.8558402,Alternate round recess near the paint break. P14a and P14b are competing identifications.
+P08,Panel,F,-,J012 J007 J015,0.51,1.6,-1.93585,0.6149871,1.0406212,"Round opening beside the broken sill rim, possibly part of a fitting."
+L17,Panel,T,-,J012,,,,,,"Short vertical slit on the projecting arm, continuous with the top edge."
+L18,Panel,T,-,J012 J008,7.62,,-2.0980685,0.9468404,0.6570433,A bent point below P03 with green backing visible.
+L19,Panel,F,-,J012 J007,0.3,,-2.0132763,0.8633115,0.8243803,Left round seat on the exposed layer under the vertical break.
+C08,Panel,F,-,J012 J007 J008,1.07,3.57,-1.9787733,0.8534773,0.8766606,Right round seat on the same exposed layer.
+L20,Panel,F,-,J012,,,,,,Small dark circle with a pale rim beside insulation.
+L21,Panel,F,-,J012,,,,,,Round recess at the split beside exposed backing.
+L22,Panel,T,-,J012,,,,,,Fold or cut at the torn edge of the red area.
+L23,Panel,F,-,J012,,,,,,"Faint circle in red, one of several along a row."
+L24,Panel,T,-,J012 J008,8.06,,-2.2573527,0.9405091,0.5754929,Lower edge loss near the end of the green layer.
+U24,Panel,T,-,J012 J007 J015,3.71,12.23,-1.6700703,0.5021072,1.5030966,Lower edge of folded metal beneath U17.
+U25,Panel,T,-,J012 J007 J015,13.93,29.99,-1.6308906,0.4589866,1.565033,Narrow extension of U16 under a bent strip.
+E15,Panel,F,-,J012,,,,,,Round seat in the neighbouring staggered row.
+E16,Panel,F,-,J012,,,,,,Round point along the raised seam.
+E17,Panel,F,-,J012,,,,,,Bright rim in red above the paint transition.
+E18,Panel,F,-,J012,,,,,,Faint seat along the raised seam.
+E19,Panel,F,-,J012,,,,,,Round point next to the change of paint.
+E20,Panel,F,-,J012,,,,,,Round position on the boundary with blue.
+E21,Panel,F,-,J012,,,,,,Round point near the blue edge of the seam.
+E22,Panel,F,-,J012,,,,,,Dark circular seat in blue.
+E23,Panel,F,-,J012,,,,,,Round point beneath a bright fleck in blue.
+E24,Panel,F,-,J012,,,,,,Dark seat near the curved lower edge.
+E25,Panel,F,-,J012,,,,,,Round point continuing the second row.
+E26,Panel,F,-,J012,,,,,,Dark round point where the row curves.
+E27,Panel,F,-,J012,,,,,,Round point on the blue fold.
+E28,Panel,F,-,J012,,,,,,Circular position on the outer blue strip.
+E29,Panel,F,-,J012,,,,,,Bright round seat on the outer blue strip.
+E30,Panel,F,-,J012,,,,,,Round position immediately above the distorted metal.
+E31,Panel,F,-,J012,,,,,,Small opening at the far edge of the blue strip.
+E32,Panel,F,-,J012,,,,,,Bright circular point near the edge.
+E33,Panel,T,-,J012,,,,,,Tear at the lower edge of the blue strip.
+N001a,November,O,-,N001,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N003a,November,O,-,N003 N099,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N003b,November,T,-,N003 N099,,,,,,The split opens into petal-like flaps in N099. The adjacent circular opening provides a comparison.
+N003c,November,F,-,N003 N099,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N004a,November,T,-,N004 N063,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N005a,November,T,-,N005,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N005b,November,T,-,N005,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N005c,November,D,-,N005,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N006a,November,O,-,N006,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N007a,November,D,-,N007,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N007b,November,D,-,N007,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N007c,November,D,-,N007,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N007d,November,D,-,N007,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N007e,November,D,-,N007,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N007f,November,D,-,N007 N011,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N007g,November,D,-,N007 N011,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N008a,November,O,-,N008,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N009a,November,O,-,N009,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N009b,November,D,-,N009,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N011a,November,D,-,N011,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N011b,November,D,-,N011,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N011c,November,D,-,N011,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N012a,November,T,-,N012 N015,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N014a,November,O,-,N014,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N014b,November,O,-,N014,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N014c,November,D,-,N014 N082,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N014d,November,D,-,N014 N082,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N014e,November,D,-,N014 N082,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N014f,November,D,-,N014 N082,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N014g,November,D,-,N014 N061,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N014h,November,D,-,N014,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N014i,November,F,-,N014,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N015a,November,D,-,N015,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N015b,November,D,-,N015,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N015c,November,D,-,N015,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N015d,November,D,-,N015,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N015e,November,D,-,N015,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N020a,November,O,-,N020,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N020b,November,O,-,N020,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N020c,November,D,-,N020,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N021a,November,O,-,N021,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N021b,November,O,-,N021,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N021c,November,D,-,N021,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N022a,November,D,-,N022,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N023a,November,O,-,N023,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N025a,November,F,-,N025 N026,,,,,,The rounded lobe fits a missing position in the fastener row in both views. The tear extends across a bend.
+N025b,November,O,-,N025,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N025c,November,T,-,N025 N026,,,,,,Lower extension of the same joint tear as N025a. The bend puts it on another surface.
+N027a,November,O,-,N027 N034,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N027b,November,T,-,N027 N034,,,,,,A thin connection between adjacent lobes is visible in both views. A count depends on grouping.
+N027c,November,D,-,N027 N034,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N027d,November,D,-,N027 N034,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N027e,November,O,-,N027 N034,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N027f,November,O,-,N027 N034,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N027g,November,O,-,N027,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N027h,November,D,-,N027 N034,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N028a,November,O,-,N028 N030,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N028b,November,O,-,N028 N030,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N028c,November,O,-,N028 N030,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N028d,November,O,-,N028 N030,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N028e,November,T,-,N028 N030,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N028f,November,O,-,N028 N030,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N028g,November,D,-,N028 N030,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N028h,November,F,-,N028,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N029a,November,D,-,N029,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N029b,November,O,-,N029,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N029c,November,T,-,N029,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N029d,November,O,-,N029,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N029e,November,O,-,N029,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N029f,November,O,-,N029,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N029g,November,T,-,N029,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N029h,November,T,-,N029,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N029i,November,O,-,N029,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N029j,November,O,-,N029,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N029k,November,O,-,N029,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N029l,November,D,-,N029,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N029m,November,T,-,N029,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N029n,November,T,-,N029,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N032a,November,F,-,N032,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N033a,November,O,-,N033,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N033b,November,O,-,N033,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N033c,November,O,-,N033,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N033d,November,O,-,N033,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N033e,November,T,-,N033,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N035a,November,O,-,N035,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N035b,November,O,-,N035,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N038a,November,T,-,N038,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N041a,November,O,-,N041,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N041b,November,F,-,N041,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N041c,November,F,-,N041,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N041d,November,F,-,N041,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N041e,November,F,-,N041,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N041f,November,F,-,N041,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N041g,November,F,-,N041,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N041h,November,F,-,N041,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N045a,November,D,-,N045,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N046a,November,T,-,N046 N096 N095,,,,,,A crack connects this side to N046b. The background changes across views.
+N046b,November,T,-,N046 N096 N095,,,,,,The pointed right lobe shares a crack with the left lobe. Counting these as separate events is unwarranted.
+N047a,November,O,-,N047,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N048a,November,O,-,N048,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N049a,November,O,-,N049,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N049b,November,T,-,N049,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N050a,November,T,-,N050,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N051a,November,O,-,N051,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N051b,November,D,-,N051,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N051c,November,O,-,N051,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N051d,November,T,-,N051,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N051e,November,O,-,N051,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N051f,November,O,-,N051,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N051g,November,O,-,N051,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N051h,November,T,-,N051,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N051i,November,D,-,N051,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N052a,November,O,-,N052,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N052b,November,O,-,N052,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N052c,November,O,-,N052,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N052d,November,T,-,N052,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N052e,November,T,-,N052,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N053a,November,O,-,N053 N054,,,,,,"The white patch, hardware and strip recur with reversed orientation. The bright centre alone gives no depth."
+N055a,November,O,-,N055,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N057a,November,O,-,N057 N058,,,,,,The opening shows a narrow strip across it. The two hand-held views have different backgrounds.
+N057b,November,O,-,N057 N058,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N057c,November,D,-,N057 N058,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N057d,November,O,-,N057,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N057e,November,O,-,N057,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N057f,November,D,-,N057,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N057g,November,D,-,N057,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N059a,November,O,-,N059,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N059b,November,O,-,N059,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N059c,November,O,-,N059,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N059d,November,O,-,N059,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N059e,November,T,-,N059,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N059f,November,O,-,N059,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N060a,November,D,-,N060 N061,,,,,,Bright central material within a dark oval. The surrounding paint loss is larger than the bright feature.
+N061a,November,D,-,N061,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N061b,November,D,-,N061,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N062a,November,O,-,N062,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N062b,November,D,-,N062,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N062c,November,T,-,N062,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N063a,November,T,-,N063,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N066a,November,O,-,N066,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N068a,November,T,-,N068,,,,,,Broad jagged edge above a separate round aperture. An adjoining face and a deep shadow obscure the back.
+N068b,November,F,-,N068,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N068c,November,T,-,N068,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N068d,November,F,-,N068,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N068e,November,T,-,N068,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N069a,November,F,-,N069,,,,,,The rounded part lies near an extrapolated fastener position. The row fit is sensitive to which heads are included.
+N070a,November,T,-,N070,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N070b,November,F,-,N070,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N070c,November,O,-,N070,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N071a,November,T,-,N071,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N071b,November,O,-,N071,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N071c,November,F,-,N071,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N071d,November,F,-,N071,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N071e,November,F,-,N071,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N071f,November,F,-,N071,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N072a,November,T,-,N072,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N072b,November,T,-,N072,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N072c,November,T,-,N072,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N073a,November,T,-,N073,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N073b,November,D,-,N073,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N073c,November,O,-,N073,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N073d,November,D,-,N073,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N073e,November,F,-,N073,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+N074a,November,O,-,N074,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N074b,November,O,-,N074,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N075a,November,O,-,N075,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N076a,November,O,-,N076,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N076b,November,O,-,N076,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N076c,November,T,-,N076,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N077a,November,O,-,N077,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N077b,November,O,-,N077,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N081a,November,T,-,N081,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N085a,November,T,-,N085 N086,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N085b,November,D,-,N085 N086,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N086a,November,O,-,N086,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N086b,November,T,-,N086,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N086c,November,T,-,N086,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N087a,November,D,-,N087,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N087b,November,D,-,N087,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N087c,November,D,-,N087,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N087d,November,D,-,N087,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N087e,November,D,-,N087,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N087f,November,O,-,N087,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N088a,November,D,-,N088,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N090a,November,O,-,N090,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N090b,November,T,-,N090,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N090c,November,T,-,N090,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N090d,November,O,-,N090,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N091a,November,T,-,N091,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N093a,November,T,-,N093,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N097a,November,D,-,N097,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N097b,November,D,-,N097,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain."
+N097c,November,O,-,N097,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N097d,November,T,-,N097,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected."
+N098a,November,O,-,N098,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown.
+N098b,November,F,-,N098,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible."
+Front-upper,Front,D,-,H12 ABC04,,,,,,Two camera tests miss on opposite sides. The identity remains tentative.
+Front-middle,Front,D,-,H12 ABC04,,,,,,The larger dark patch repeats beside a fitting. No view through it is established.
+Front-small,Front,D,-,H12 ABC04,,,,,,Four pixels at grey below 120 in ABC04. Too small to resolve a rim.
+Roof-round,Roof,F,-,X16-roof D295 L08 D590,,,,,,"Regular shape, spacing or nearby hardware makes a pre-existing aperture plausible. These are earlier roof landmarks in different assemblies."
+Roof-open,Roof,O,-,X16-roof D295 L08 D590,,,,,,A distinct rim or opening is visible. Its cause and depth remain unknown. These are earlier roof landmarks in different assemblies.
+Roof-scuff,Roof,D,-,X16-roof D295 L08 D590,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain. These are earlier roof landmarks in different assemblies."
+Roof-pit,Roof,D,-,X16-roof D295 L08 D590,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain. These are earlier roof landmarks in different assemblies."
+Roof-tear,Roof,T,-,X16-roof D295 L08 D590,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected. These are earlier roof landmarks in different assemblies."
+Roof-branch,Roof,T,-,X16-roof D295 L08 D590,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected. These are earlier roof landmarks in different assemblies."
+Roof-flap,Roof,T,-,X16-roof D295 L08 D590,,,,,,"An irregular edge, fold or split complicates the apparent opening. Lobes can be connected. These are earlier roof landmarks in different assemblies."
+Roof-spot,Roof,D,-,X16-roof D295 L08 D590,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain. These are earlier roof landmarks in different assemblies."
+Roof-recess,Roof,D,-,X16-roof D295 L08 D590,,,,,,"A recess, streak or contrast change is visible. A through-opening is uncertain. These are earlier roof landmarks in different assemblies."

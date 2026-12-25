@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>MH17 · Aircraft and cockpit evidence</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152939,#eaf4fa));--text:var(--muted-foreground,light-dark(#465d6c,#afc6d3));--panel:var(--secondary,light-dark(#edf3f6,#182f40));--line:var(--border,light-dark(#c4d4da,#304b60));--on:var(--primary,light-dark(#006b64,#81e6de))}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1360px;font:13px/1.4 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+canvas{display:block;width:100%;border-radius:var(--radius,10px)}#plane{height:clamp(310px,51vw,620px)}#plane,#field{touch-action:none;cursor:grab}#plane:active,#field:active{cursor:grabbing}
+nav,.bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.bar{justify-content:space-between;margin:8px 0 12px}
+button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 9px;border-radius:7px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--on);color:var(--on)}:focus-visible{outline:2px solid var(--on);outline-offset:2px}input{vertical-align:middle;accent-color:var(--on)}
+label,small,p{font-size:12px;color:var(--text)}p,h2{margin:0}h2{font-size:13px;font-weight:600}section{display:grid;grid-template-columns:1fr 1fr 1.13fr;gap:10px;margin:13px 0 9px}
+article{min-width:0}article canvas{height:clamp(135px,18vw,255px);margin:6px 0}footer{font-size:11px;color:var(--text);margin:10px 0}
+@media(max-width:610px){section{grid-template-columns:1fr 1fr}article:last-child{grid-column:1/-1}article:last-child canvas{height:190px}nav button{padding:6px 7px}h2{font-size:12px}}
+#paired:not([hidden]){display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:10px 0;align-items:center}
+#enlarge{height:clamp(253px,32vw,455px);touch-action:none;cursor:grab}
+#options{display:grid;gap:8px;padding:4px 0}#options input[type=range]{display:block;width:100%;margin:5px 0}
+#options select{font:inherit;color:var(--ink);padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:5px}
+#options output{font-weight:600;color:var(--ink)}#options h2{font-size:15px}
+@media(max-width:570px){#paired:not([hidden]){grid-template-columns:1fr;gap:5px}#options{gap:6px}#options h2{font-size:14px}}
+#compare:not([hidden]){display:grid;gap:9px;margin:11px 0}
+.sets{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.sets label{font-weight:600;color:var(--ink)}.sets input{margin:0 4px 0 0}
+#compare select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px;font:inherit;font-size:12px;color:var(--ink)}
+#sectionPlot{height:clamp(220px,31vw,360px);touch-action:pan-y;cursor:crosshair}
+#station{width:100%;margin:0}#compare button{font-size:11px;padding:4px 7px}
+#allDepth{width:110px}#lineInfo{font-size:12px}
+</style></head><body>
+<div id="originTools" hidden><div class="bar"><nav aria-label="Measurement"><label>Use <select id="measure" style="font:inherit;padding:5px"><option>Three tip pairs</option><option>J007 rims</option><option>J012 rims</option><option>J015 rims</option></select></label></nav><label>Allow <input id="turn" type="range" min="0" max="6" step=".01" value="1"><output id="limit"></output></label></div></div>
+<div id="depthTools" hidden><div class="bar"><b>Three tip pairs · 3D trial</b><label>Depth <input id="depthSlider" type="range" min="-25" max="25" step=".5" value="12"> in row spacings</label></div></div>
+<canvas id="plane" tabindex="0" role="img" aria-label="Orbit the aircraft reference with the arrow keys or by dragging. The ring locates the cockpit area."></canvas>
+<div id="gapTools" hidden>
+<div class="bar"><nav><button id="skinFit">On skin</button><button id="initialFit">Original fit</button><button id="otherFit">Omit Z97 nose</button><button id="faceView">Face on</button><button id="edgeView">Edge on</button></nav>
+<nav><label><input type="checkbox" id="piece" checked> Field mesh</label><label><input type="checkbox" id="extensions" checked> Axes</label></nav></div>
+<p id="gapRead" style="margin-bottom:9px"></p>
+<canvas id="gapChart" role="img" style="height:clamp(162px,24vw,246px)" aria-label="Original fit and 25 alternate placements. One puts the group inside the fuselage skin."></canvas></div>
+<div id="compare" hidden>
+<div class="sets" id="readings">
+<label><input id="g0" type="checkbox" checked style="accent-color:#009e88">Tips</label>
+<label><input id="g1" type="checkbox" checked style="accent-color:#e67c21">J007 rims</label>
+<label><input id="g2" type="checkbox" checked style="accent-color:#4788f2">J012 rims</label>
+<label><input id="g3" type="checkbox" checked style="accent-color:#df618e">J015 rims</label>
+<select id="holePick" aria-label="Openings"><option>All three openings</option><option>P10</option><option>Lower</option><option>P11</option></select></div>
+<div class="sets"><select id="extensionMode" aria-label="Extrapolation"><option>Surface axes</option><option>Fitted 3D paths</option></select>
+<label><input type="checkbox" id="normals">Four depth lines</label>
+<label id="commonDepth" hidden>Trial depth <input id="allDepth" type="range" min="-5" max="5" step=".05" value="1"><output id="trialRead"></output></label>
+<button id="swapScale">Cockpit close-up</button><button id="inspect">Check contact</button></div>
+<p id="lineInfo"></p>
+<canvas id="sectionPlot" role="img" aria-label="Projected lines in the panel plane with transverse distances enlarged"></canvas>
+<input id="station" type="range" min="-55" max="55" step=".01" value="-41" aria-label="Cross-section in units of row spacing">
+<div class="sets"><button id="atTips">Tip fit</button><button id="atZero">Openings</button><button id="atMin">Narrowest of all 12</button><span id="spread" aria-live="polite"></span></div>
+</div>
+<div id="paired" hidden>
+<canvas id="enlarge" tabindex="0" role="img" aria-label="Rotate a close view of the cockpit, three opening centres and the trial origin"></canvas>
+<div id="options">
+<h2>Trial shared origin</h2>
+<label>Fit <select id="basisChoice"><option>Three tip pairs</option><option>J007 rims</option><option>J012 rims</option><option>J015 rims</option></select></label>
+<label>Trial depth　<output id="metres"></output><input id="standOff" type="range" min="-5" max="5" step=".05" value="1"></label>
+<p id="offset" aria-live="polite"></p>
+<p>Gold shows an example depth along the dashed line. The photos leave depth open. White marks the projection at zero depth. Teal marks the openings.</p>
+<label id="checksLabel"><input type="checkbox" id="shifts"> Show 7 window checks</label>
+</div></div>
+<div class="bar"><nav aria-label="Viewpoint"><button id="all">All lines</button><button id="gap">Check contact</button><button id="shared">Plane + origin</button><button id="origin">Origin fit</button><button id="depth">Panel</button><button id="three">Aircraft</button><button id="port">Left</button><button id="top">Top</button><button id="nose">Cockpit fit</button></nav>
+<nav aria-label="Display"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset</button><label><input id="marks" type="checkbox" checked> Guides</label></nav></div>
+<p id="explain"></p>
+<section>
+<article><h2>01　Mounted cockpit</h2><canvas id="mounted" aria-label="Photograph H03 with the matching group of openings circled"></canvas><p>The group sits below the left side windows in the later assembly.</p></article>
+<article><h2>02　Recovered panel</h2><canvas id="field" tabindex="0" aria-label="Rotate the separate panel mesh by dragging or pressing arrow keys"></canvas><p>Drag to rotate the panel. Its placement on the aircraft uses a provisional scale of 30 mm per row spacing.</p></article>
+<article><h2>03　Opening detail</h2><canvas id="closeup" aria-label="July close-up with three tip spans and the measured stripe beside P11"></canvas><p>Teal joins the picked tips. The gold stripe beside P11 has no verified second strike.</p></article>
+</section>
+<footer>H03 · Bloomberg　 /　 J010 and J007 · Jeroen Akkermans, 23 July 2014　 /　 Images compressed for display.</footer>
+<script>/*STATUS*/</script></body></html>

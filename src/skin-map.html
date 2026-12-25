@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Sheet relief</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#e2edf3);font:14px/1.44 system-ui,sans-serif;color-scheme:dark}
+html{background:var(--background,#09131c)}main{width:98%;max-width:1120px;margin:auto;padding:10px 0}
+header,.line,.tools,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
+header,.line{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:clamp(19px,3vw,26px);letter-spacing:-.025em}h2{font-size:14px}
+.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#87e0d5;font-weight:650}
+p{margin:5px 0 12px}section p{color:#bfcedb}
+button,select{background:#142734;border:1px solid #355064;padding:6px 10px;border-radius:6px;font:inherit;font-size:13px;color:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#8fd4d2}button[aria-pressed=true]{color:#ffdb91;background:#382e20;border-color:#c19549}
+input{accent-color:#78dccc;vertical-align:middle;margin:0 4px 0 0}
+section{color:#e2edf3;background:#0f1f2c;border:1px solid #263b4b;border-radius:10px;overflow:hidden}
+.panels{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin:11px 0}
+.line,.legend{padding:8px 12px;font-size:12px;color:#c2d6e1}h2{color:#f0f6f8}
+canvas{display:block;width:100%;height:clamp(245px,34vw,415px);background:#071019}
+#scene{touch-action:none;cursor:grab}#scene:active{cursor:grabbing}
+.gold{color:#ffca71}.aqua{color:#78e5d1}
+.gradient{display:inline-block;width:55px;height:8px;background:linear-gradient(90deg,#5271bc,#76e3d3,#fbf6a4);margin:0 4px}
+.compare{padding:12px 14px}.compare p{margin:8px 0 0}
+#chart{height:133px;background:transparent}
+small,footer{font-size:12px;color:#9eb7c8}footer{margin-top:10px}
+@media(max-width:610px){.panels{grid-template-columns:1fr}canvas{height:260px}.tools{gap:5px}button,select{padding:6px 7px}#photo{height:216px}}
+</style></head>
+<body><main>
+<header><h1>How far do the edges stand out?</h1><span class="tag">MH17 · July sill study</span></header>
+<p>Only the upper arc of P10 stands well above the nearby surface. Its identity as an attached metal rim remains uncertain.</p>
+<div class="tools" aria-label="Choose a boundary">
+<button id="P10">P10 upper arc</button><button id="lower">Below P10</button><button id="upper11">P11 upper</button><button id="lower11">P11 lower</button>
+</div>
+<div class="panels">
+<section>
+<div class="line"><h2>3D surface</h2><div class="tools"><label><input type="checkbox" id="gray">Photo tones</label>
+<select aria-label="Depth scale" id="factor"><option value="3">3× depth</option><option value="1">True scale</option></select><button id="reset">Reset</button></div></div>
+<canvas id="scene" tabindex="0" aria-label="Rotate the July point cloud by dragging or using the arrow keys"></canvas>
+<div class="legend"><span>Drag to rotate</span><span id="ramp">Farther <i class="gradient"></i> Nearer</span><span class="gold">● Edge</span><span>○ Local fit</span></div>
+</section>
+<section>
+<div class="line"><h2>Projected edge</h2><div class="tools"><label><input type="checkbox" checked id="marks">Marks</label>
+<select id="camera" aria-label="July view"><option>J007</option><option>J012</option><option>J015</option><option>J014</option><option selected>J008</option></select></div></div>
+<canvas id="photo" aria-label="Photograph with fitted edge samples projected in gold"></canvas>
+<div class="legend"><label id="shiftlabel"><input type="checkbox" id="shift" checked>Texture alignment</label><span id="caption"></span><span>© Jeroen Akkermans</span></div>
+</section>
+</div>
+<section class="compare">
+<div class="line" style="padding:0"><h2>Height toward the cameras</h2><small>Unit = one spacing between upper-row marks</small></div>
+<canvas id="chart" aria-label="Fitted edge heights in gold and predicted nearby surface in green, relative to the same reference plane"></canvas>
+<div class="legend" style="padding:0"><span class="gold">● Fitted edge</span><span class="aqua">● Nearby surface</span><span>Gap = edge minus surface</span></div>
+<p id="finding" aria-live="polite"></p>
+</section>
+<footer>J008 alignment shifts predictions 6.5 pixels left and 2 up using 167 exterior patches. The lower test in J008 uses an edge fit that omits that photo. The 3D surface uses 30,802 matched locations in four other photos. The 3D view samples every second row and column. Blank areas include masked openings and uncertain matches. A local plane estimates the surface across each gap. The photos show the recovered shape at the scene. They cannot establish when it formed, a flight direction or a shared origin.</footer>
+</main>
+<script>
+const {m,photos}=/*DATA*/
+const el=id=>document.getElementById(id)
+const ids=['P10','lower','upper11','lower11'],labels=['P10 arc','Below P10','P11 upper','P11 lower']
+const notes=[
+ 'Texture alignment reduces the median J008 miss from 6.5 to 2.0 pixels. Overlapping material could also produce this boundary.',
+ 'Most of the apparent height follows the local rise of the panel. With J008 omitted from the edge fit, the median miss in that view drops from 7.3 to 2.4 pixels after texture alignment.',
+ 'The sign of this small gap changes when we vary the surface fit. The edge itself is also sensitive to the tracing.',
+ 'Changing the surface fit can reverse this gap. The two P11 edges give no reliable direction of displacement.'
+]
+const imgs={}, gold='#ffca71',aqua='#78e5d1',white='#f3f7fa'
+let active='P10',yaw=-.32,tilt=.72,drag=null
+const [ox,oy,step,unit]=m.grid
+const cloud=m.cloud.map(([x,y,h,g])=>[ox+step*x,oy+step*y,unit*h,g])
+function prepare(id){
+ const c=el(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,window.devicePixelRatio||1)
+ c.width=Math.round(w*d);c.height=Math.round(h*d)
+ const ctx=c.getContext('2d');ctx.scale(d,d)
+ return [ctx,w,h]
+}
+function dot(c,x,y,r,fill,stroke='#08121b'){
+ c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=fill;c.fill();c.lineWidth=1.25;c.strokeStyle=stroke;c.stroke()
+}
+function line(c,a,b,color,width=1){
+ c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()
+}
+function color(z){
+ const a=Math.min(1,Math.max(0,(z+.16)/.4))
+ const p=a<.5?[82,113,188]:[118,227,211],q=a<.5?[118,227,211]:[251,246,164]
+ return 'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*(a<.5?a*2:2*a-1))).join(',')+')'
+}
+function scene(){
+ const [c,w,h]=prepare('scene'),f=+el('factor').value, gray=el('gray').checked
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt)
+ const s=.92*Math.min(w/(6.4*Math.abs(cy)+4.8*Math.abs(sy)),h/((4.8*Math.abs(cy)+6.4*Math.abs(sy))*ct+.8*f*Math.abs(st)))
+ function project([x,y,z]){
+  x-=.7;y-=.6;z*=f
+  const v=x*sy+y*cy
+  return [w/2+s*(x*cy-y*sy),h/2+s*(v*ct-z*st),v*st+z*ct]
+ }
+ const size=Math.max(1.45,s*.042)
+ const pts=cloud.map(p=>[...project(p),p[2],p[3]]).sort((a,b)=>a[2]-b[2])
+ for(const [x,y,depth,z,g] of pts){
+  c.fillStyle=gray?'rgb('+[g,g,g].join(',')+')':color(z)
+  c.fillRect(x-size/2,y-size/2,size,size)
+ }
+ const r=m.regions[active],a=project(r.median),b=project([r.median[0],r.median[1],r.surface])
+ line(c,a,b,white,2)
+ dot(c,b[0],b[1],5,'#0f1f2c',white)
+ for(const p of r.points){const [x,y]=project(p);dot(c,x,y,r.points.length===1?5:3,gold)}
+ el('ramp').hidden=gray
+}
+function photo(){
+ const [c,w,h]=prepare('photo'),id=el('camera').value,p=photos[id],img=imgs[id]
+ if(!img.complete||!img.naturalWidth)return
+ const check=id==='J008'&&(active==='P10'||active==='lower'),lower=check&&active==='lower'
+ el('shiftlabel').hidden=!check
+ const shifted=check&&el('shift').checked
+ const [dx,dy]=shifted?m.translation:[0,0]
+ const pts=lower?m.lowTest:m.regions[active].projected[id],s=Math.max(w/p.w,h/p.h)*(check?3.6:1.5)
+ const offset=(axis,sz,n)=>Math.min(0,Math.max(sz-n*s,sz/2-s*(.5+pts.reduce((v,q)=>v+q[axis],0)/pts.length)))
+ const x=offset(0,w,p.w),y=offset(1,h,p.h)
+ c.drawImage(img,x,y,p.w*s,p.h*s)
+ if(el('marks').checked)for(const [u,v] of pts)dot(c,x+s*(u+dx+.5),y+s*(v+dy+.5),pts.length===1?4.5:2.2,gold)
+ const observed=el('marks').checked&&(lower?m.lowEdge:active==='P10'&&(shifted?m.shiftPeaks:m.observed[id]))
+ if(observed)for(const [u,v] of observed)dot(c,x+s*(u+.5),y+s*(v+.5),2.7,'transparent',aqua)
+ el('caption').textContent=id+(observed?' · Gold prediction / teal '+(lower?'dark edge':'contrast peak'):' · '+p.w+' × '+p.h+' px crop')+(check?' · '+(lower?(shifted?'2.4':'7.3'):(shifted?'2.0':'6.5'))+' px median miss':'')
+}
+const signed=x=>(x<0?'−':'+')+Math.abs(x).toFixed(3)
+function chart(){
+ const [c,w]=prepare('chart'),l=79,r=w-60,map=z=>l+(r-l)*z/.30
+ c.font='12px system-ui'
+ for(let i=0;i<=3;i++){
+  const x=map(i/10)
+  line(c,[x,20],[x,131],'#355064')
+  c.fillStyle='#a1b9c9';c.textAlign='center';c.fillText(i===0?'0':(i/10).toFixed(1),x,13)
+ }
+ c.textAlign='right';c.fillText('Gap',w-2,13)
+ ids.forEach((key,i)=>{
+  const selected=key===active,o=m.regions[key],y=34+27*i
+  if(selected){c.fillStyle='rgba(255,202,113,.07)';c.fillRect(0,y-12,w,24)}
+  c.fillStyle=selected?white:'#bfcedb';c.textAlign='left';c.fillText(labels[i],2,y+4)
+  const a=map(o.surface),b=map(o.median[2])
+  line(c,[a,y],[b,y],white,2)
+  dot(c,a,y,4.5,aqua);dot(c,b,y,4.5,gold)
+  c.fillStyle=selected?gold:white;c.textAlign='right';c.fillText(signed(o.residual),w-2,y+4)
+ })
+}
+function paint(){
+ const o=m.regions[active]
+ for(const key of ids)el(key).setAttribute('aria-pressed',String(key===active))
+ el('finding').textContent=labels[ids.indexOf(active)]+' measures '+signed(o.median[2])+' above the reference plane. The local surface predicts '+signed(o.surface)+'. '+notes[ids.indexOf(active)]
+ scene();photo();chart()
+}
+for(const key of ids)el(key).onclick=()=>{active=key;paint()}
+for(const key of ['camera','marks','shift'])el(key).onchange=photo
+for(const key of ['gray','factor'])el(key).onchange=scene
+const canvas=el('scene')
+function rotate(x,y){yaw+=x;tilt=Math.min(1.56,Math.max(-1.56,tilt+y));scene()}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+canvas.onpointermove=e=>{if(drag){rotate((e.clientX-drag[0])*.01,(drag[1]-e.clientY)*.01);drag=[e.clientX,e.clientY]}}
+canvas.onlostpointercapture=()=>{drag=null}
+canvas.onkeydown=e=>{const d={ArrowUp:[0,.1],ArrowDown:[0,-.1],ArrowLeft:[-.1,0],ArrowRight:[.1,0]}[e.key];if(d){e.preventDefault();rotate(...d)}}
+el('reset').onclick=()=>{yaw=-.32;tilt=.72;el('factor').value='3';el('gray').checked=false;scene()}
+for(const [key,p] of Object.entries(photos)){
+ const img=imgs[key]=new Image()
+ img.onload=photo;img.src=p.src
+}
+window.addEventListener('resize',paint)
+paint()
+</script></body></html>

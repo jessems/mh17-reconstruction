@@ -1,0 +1,25 @@
+area,views,allowance,frame,first,last,candidate_planes,missing,first_flat,last_flat,both_flat,min_delta,max_delta,equal_depth
+gap,3,2.5,G D E S,U,F,3446,,excluded,excluded,excluded,-0.2113326,0.0744218,possible
+gap,3,4,G D E S,U,F,5021,,excluded,excluded,excluded,-0.3032867,0.1694408,possible
+gap,3,6,G D E S,U,F,5152,,excluded,excluded,excluded,-0.4249239,0.2969322,possible
+gap,3,8,G D E S,U,F,6385,,excluded,possible,excluded,-0.5454505,0.4253479,possible
+gap,4,2.5,G D E S,U,F,5414,,excluded,excluded,excluded,-0.186209,0.0654975,possible
+gap,4,4,G D E S,U,F,8577,,excluded,excluded,excluded,-0.2790636,0.1613844,possible
+gap,4,6,G D E S,U,F,7708,,excluded,excluded,excluded,-0.4016649,0.2902054,possible
+gap,4,8,G D E S,U,F,9148,,excluded,possible,excluded,-0.523152,0.4203207,possible
+high,3,2.5,b c e f,H2a,H2b,1238,H2b,excluded,no_fit,no_fit,,,no_fit
+high,3,4,b c e f,H2a,H2b,2202,,possible,excluded,excluded,0.1603315,0.5117424,excluded
+high,3,6,b c e f,H2a,H2b,4000,,possible,excluded,excluded,0.0286902,0.735782,excluded
+high,3,8,b c e f,H2a,H2b,4442,,possible,possible,possible,-0.0968871,0.9070475,possible
+high,4,2.5,b c e f,H2a,H2b,1465,H2a H2b,no_fit,no_fit,no_fit,,,no_fit
+high,4,4,b c e f,H2a,H2b,4807,H2b,excluded,no_fit,no_fit,,,no_fit
+high,4,6,b c e f,H2a,H2b,7706,,possible,excluded,excluded,0.1086299,0.6434883,excluded
+high,4,8,b c e f,H2a,H2b,8676,,possible,possible,excluded,-0.0169864,0.8109859,possible
+side,3,2.5,pock2 r3 r5 t4,V2a,V2c,1389,,possible,excluded,excluded,-0.2821069,-0.0434844,excluded
+side,3,4,pock2 r3 r5 t4,V2a,V2c,3618,,possible,excluded,excluded,-0.3868285,0.0757687,possible
+side,3,6,pock2 r3 r5 t4,V2a,V2c,5659,,possible,possible,possible,-0.5206675,0.2423013,possible
+side,3,8,pock2 r3 r5 t4,V2a,V2c,5238,,possible,possible,possible,-0.6475571,0.4185332,possible
+side,4,2.5,pock2 r3 r5 t4,V2a,V2c,1814,,possible,excluded,excluded,-0.2799992,-0.0457976,excluded
+side,4,4,pock2 r3 r5 t4,V2a,V2c,6672,,possible,excluded,excluded,-0.3847797,0.0734029,possible
+side,4,6,pock2 r3 r5 t4,V2a,V2c,10145,,possible,possible,possible,-0.5185969,0.2396274,possible
+side,4,8,pock2 r3 r5 t4,V2a,V2c,10786,,possible,possible,possible,-0.6453392,0.415106,possible

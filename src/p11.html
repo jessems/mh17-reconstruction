@@ -1,0 +1,229 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Sightlines through P11</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+main{max-width:1050px;margin:auto}
+small,.muted,summary{font-size:12px;color:var(--muted-foreground,#8596a7)}
+header,.row,.controls,figcaption,.caption{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+header{padding:4px 0 9px}strong{font-weight:620}
+button,select{font:inherit;color:inherit;font-size:12px;padding:6px 9px;border-radius:7px;border:1px solid var(--border,#536778);background:transparent;cursor:pointer;max-width:100%}
+option{color:#172933;background:#fff}button:hover,select:hover{border-color:#439a96}
+select:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #39b6b2;outline-offset:3px}
+figure{margin:0;min-width:0}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photo{background:#12202c;border-radius:8px;position:relative;overflow:hidden;display:block}
+.photo img,.photo canvas{width:100%;display:block}.photo canvas{position:absolute;inset:0}
+figcaption{margin-top:5px;font-size:12px;justify-content:start;gap:6px}
+.dot{border-radius:50%;height:10px;width:10px;background:var(--c);box-shadow:0 0 0 1px #4c627955 inset}
+.photoLabel{font-size:11px;color:var(--muted-foreground,#8296a5)}
+.off{opacity:.42}p{margin:8px 0 12px}#photoNote{min-height:36px;font-size:13px}
+.scene{display:grid;grid-template-columns:1.22fr 1fr;background:#0e1b26;color:#e4eef3;border-radius:var(--radius,12px);padding:16px;gap:12px}
+.scene>div{min-width:0}.scene>div+div{border-left:1px solid #344958;padding-left:12px}
+.scene small{color:#afc5d5}.scene strong{font-size:13px}.scene canvas{display:block;width:100%;height:242px}
+#space{touch-action:none;cursor:grab}#space:active{cursor:grabbing}
+.scene button{color:#d5e6ef;border-color:#43596a;font-size:11px;padding:3px 7px}
+.caption{font-size:11px;line-height:1.25;color:#aac2d1}
+#shared{color:#fff;font:500 12px var(--font-mono,monospace)}
+.controls{padding:12px 0 6px;gap:8px 14px}
+label{font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.controls label select{min-width:86px}
+.slider{display:flex;gap:10px;align-items:center;margin:5px 0 8px;flex-wrap:wrap}
+.slider label{font-size:13px;font-weight:580}input[type=range]{flex:1;min-width:90px;accent-color:#41ada1;cursor:pointer}
+output{font:600 14px var(--font-mono,monospace);font-variant-numeric:tabular-nums;min-width:36px}
+#explanation{border-top:1px solid var(--border,#425667);padding-top:9px;margin-bottom:4px}
+details{margin:10px 0 4px}summary{cursor:pointer}footer{margin-top:9px;font-size:11px;color:var(--muted-foreground,#8296a5)}
+#extra{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+#extra img{width:100%;border-radius:5px;display:block}#extra figure{font-size:12px}
+@media(max-width:640px){
+ .photos{gap:5px}figcaption{font-size:11px}.photoLabel{display:none}
+ .controls{justify-content:start;gap:6px 10px}
+ .controls select{padding:6px 4px}#extra{grid-template-columns:repeat(3,1fr)}
+ .scene{grid-template-columns:1fr;padding:16px;gap:12px}
+ .scene>div+div{padding:10px 0 0;border-top:1px solid #344958;border-left:none}
+ .scene canvas{height:178px}.slider label{width:100%}header{gap:4px}
+}
+</style></head>
+<body><main>
+<header><strong>P11 · Three views through one opening</strong>
+<label>Photos <select id="layer"><option value="outlines">Traced edges</option><option value="spots">Bright spots</option><option value="green">Green pixels</option><option value="plain">Unmarked</option></select></label></header>
+<div class="photos" id="strip"></div>
+<p id="photoNote"></p>
+<div class="scene">
+ <div>
+ <div class="row"><strong>Camera sightlines in 3D</strong><button id="reset">Reset angle</button></div>
+ <canvas id="space" tabindex="0" aria-label="Rotate the view through P11 with the arrow keys or by dragging"></canvas>
+ <div class="caption">Drag to rotate · Dashed edges at the sheet</div>
+ </div>
+ <div>
+ <div class="row"><strong>Slice behind the sheet</strong><span id="shared"></span></div>
+ <canvas id="slice" aria-label="Cross section of the selected views, with shared area in white"></canvas>
+ <div class="caption">White shows where the selected views overlap</div>
+ </div>
+</div>
+<div class="controls">
+<label>Views<select id="use"><option value="012">All three</option><option value="01">J007 + J012</option><option value="02">J007 + J015</option><option value="12">J012 + J015</option></select></label>
+<label>Edge allowance<select id="width"><option value="0">As traced</option><option value="2.5" selected>±2.5 px</option><option value="3">±3 px</option><option value="4">±4 px</option><option value="10">±10 px</option></select></label>
+<button id="beyond">Just beyond overlap</button>
+</div>
+<div class="slider"><label for="depth">Depth in row spacings</label><input id="depth" type="range" min="0" max="1.40" step="0.01" value="0.13"><output id="value" for="depth"></output></div>
+<p id="explanation" aria-live="polite"></p>
+<small>One spacing is the median distance between neighbouring round centres in the reference row. The sheet is approximated by a plane. The coloured regions show possible lines of sight, with no assumed second surface.</small>
+<details><summary>Five other views and measurement limits</summary><div id="extra"></div>
+<p>J008 looks across the edge. J010 has little contrast inside. The narrow dark opening in J014 lacks a clear pair of corresponding marks. J013 and J060 differ by about half a degree. Their predicted shift for one spacing of depth is less than half a pixel.</p>
+<p>Each outline is enclosed in a convex polygon after correcting for lens distortion. Widening the edge allowance enlarges that polygon in both pixel directions. This deliberately allows some points outside the actual opening. Overlap is necessary for a common point, but occlusion can still hide it. The bounds keep the camera fits fixed.</p>
+<p>The spot comparison always uses all three photographs. A visible bright patch can be a reflection. The green mask uses pixels at least eight intensity levels greener than both red and blue, after trimming two pixels from the traced boundary. These colours cannot identify a material.</p></details>
+<footer>Jeroen Akkermans · 23 July 2014 · Donetsk 111, 110 and 112 · Original pixels enlarged for inspection</footer>
+</main>
+<script>
+const {model:M,photos,displayCrops,matches}=/*P11*/
+if(window.frameElement?.id==='aperture')document.body.style.color='#deecf5'
+const $=id=>document.getElementById(id),cols=['#4ae3c0','#ffbd63','#a9a2ff'],ids=M.views
+const set=(id,t)=>$(id).textContent=t
+const legends=['Donetsk 111','Donetsk 110','Donetsk 112']
+const line=(ctx,poly,color,fill=null,weight=1.5,close=true)=>{
+ if(!poly.length)return
+ ctx.beginPath();poly.forEach(([x,y],i)=>i===0?ctx.moveTo(x,y):ctx.lineTo(x,y))
+ if(close)ctx.closePath()
+ if(fill){ctx.fillStyle=fill;ctx.fill()}
+ if(color){ctx.lineWidth=weight;ctx.strokeStyle=color;ctx.stroke()}
+}
+const cards=ids.map((name,i)=>{
+ const fig=document.createElement('figure'),wrap=document.createElement('div'),photo=new Image(),mark=document.createElement('canvas'),cap=document.createElement('figcaption')
+ photo.alt=name+' native crop of P11';photo.src=photos[name];wrap.className='photo';wrap.append(photo,mark)
+ cap.innerHTML='<span class="dot" style="--c:'+cols[i]+'"></span><b>'+name+'</b> <span class="photoLabel">'+legends[i]+'</span>'
+ fig.append(wrap,cap);$('strip').append(fig)
+ return {fig,mark}
+})
+for(const [n,src] of Object.entries(photos))if(!ids.includes(n)){
+ const item=document.createElement('figure'),image=new Image()
+ image.src=src;image.alt=n+' field crop';item.append(image,n);$('extra').append(item)
+}
+function pictures(){
+ const mode=$('layer').value,w=$('width').value
+ cards.forEach(({mark},i)=>{
+  const n=ids[i],x=displayCrops[n],g=mark.getContext('2d')
+  mark.width=(x[2]-x[0])*4;mark.height=(x[3]-x[1])*4
+  g.scale(4,4);g.translate(.5-x[0],.5-x[1])
+  if(mode==='outlines'){
+   line(g,M.outlines[n],'#0b1a22c0',null,2);line(g,M.outlines[n],cols[i],null,.95)
+  }
+  if(mode==='green'&&i===2){
+   g.fillStyle='#60ff72b0';for(const [a,b] of M.green)g.fillRect(a-.5,b-.5,1,1)
+  }
+  if(mode==='spots'){
+   for(const [a,b] of M.peaks[n]){
+    g.beginPath();g.arc(a,b,2.7,0,Math.PI*2)
+    g.strokeStyle='#05121d';g.lineWidth=1.9;g.stroke();g.strokeStyle=cols[i];g.lineWidth=.95;g.stroke()
+   }
+   if(i===2)for(const [a,b] of M.forecast){
+    for(const [color,thick] of [['#05121d',1.85],['#fff',.95]]){
+     line(g,[[a-2.3,b],[a+2.3,b]],color,null,thick,false);line(g,[[a,b-2.3],[a,b+2.3]],color,null,thick,false)
+    }
+   }
+  }
+ })
+ const counts=matches[w]
+ set('photoNote',({
+  outlines:'The marked edges define what each camera could see. Move the depth slider to find where the three views stop overlapping.',
+  plain:'These are unmarked crops at different magnifications. The green detail visible in J015 has no verified match in the other views.',
+  spots:'Circles mark two highlights in each image. Pairing them in vertical order in J007 and J012 predicts the white crosses in J015, 20.4 and 22.5 pixels from its circled spots.',
+  green:'J015 contains 271 selected green pixels. '+(counts?'At ±'+w+' px, '+counts[0]+' fit the upper pair of pale spots and '+counts[1]+' fit the lower pair.':'Select ±2.5, ±3 or ±4 px to test the two pale spot pairs against these pixels.')+' A fit only makes a match possible.'
+ })[mode])
+}
+function section(rays,z){return rays.map(([x,y,u,v])=>[x+z*u,y+z*v])}
+function intersect(subject,clip){
+ let result=subject
+ for(let i=0;i<clip.length&&result.length;i++){
+  const [x,y]=clip[i],[a,b]=clip[(i+1)%clip.length]
+  const side=([u,v])=>(a-x)*(v-y)-(b-y)*(u-x)
+  const p=result;result=[]
+  for(let j=0;j<p.length;j++){
+   const v=p[j],u=p[(j+p.length-1)%p.length],d=side(v),e=side(u)
+   if((e>=0)!==(d>=0))result.push([u[0]+(v[0]-u[0])*e/(e-d),u[1]+(v[1]-u[1])*e/(e-d)])
+   if(d>=0)result.push(v)
+  }
+ }
+ return result
+}
+function area(p){return Math.abs(p.reduce((v,[x,y],i)=>{const q=p[(i+1)%p.length];return v+x*q[1]-y*q[0]},0))/2}
+function context(name){
+ const c=$(name),w=c.clientWidth,h=c.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1)
+ c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)
+ const g=c.getContext('2d');g.scale(dpr,dpr)
+ g.lineJoin=g.lineCap='round';g.font='11px system-ui'
+ return [g,w,h]
+}
+function drawSlice(groups,common){
+ const [g,w,h]=context('slice'),all=groups.flatMap(q=>q.ring)
+ const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),lo=Math.min(...xs),hi=Math.max(...xs),top=Math.min(...ys),bot=Math.max(...ys)
+ const mx=(lo+hi)/2,my=(top+bot)/2,s=Math.min((w-24)/Math.max(1.4,hi-lo),(h-30)/Math.max(1.25,bot-top))
+ const plot=([x,y])=>[w/2+(x-mx)*s,h/2+(y-my)*s]
+ for(let i=-20;i<=20;i++){
+  const d=i*.25
+  for(const p of [[[d,-5],[d,5]],[[-5,d],[5,d]]])line(g,p.map(plot),i?'#20323f':'#365161',null,1,false)
+ }
+ for(const {ring,color} of groups)line(g,ring.map(plot),color,color+'2a',2)
+ line(g,common.map(plot),'white','#f5fcffeb',1)
+ set('shared',area(common)>1e-7?'Overlap':'No overlap')
+}
+let yaw=-1.06,tilt=.32
+function drawSpace(groups,z,limit,common){
+ const [g,w,h]=context('space'),far=Math.max(.68,z,Math.min(limit+.18,1.4))
+ const co=Math.cos(yaw),si=Math.sin(yaw),cw=Math.cos(tilt),sw=Math.sin(tilt)
+ function transform([x,y,t]){
+  const d=t-far*.48
+  return [co*x-si*d,cw*y+sw*(si*x+co*d)]
+ }
+ const at=(poly,d)=>poly.map(([x,y])=>[x,y,d])
+ const plane=groups.flatMap(q=>at(section(q.r,0),0))
+ const back=groups.flatMap(q=>at(section(q.r,far),far))
+ const vertices=[...plane,...back].map(transform),xs=vertices.map(q=>q[0]),ys=vertices.map(q=>q[1])
+ const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys)
+ const s=Math.min((w-40)/Math.max(1.3,r-l),(h-39)/Math.max(1.15,b-t))
+ function plot(p){const [x,y]=transform(p);return [w/2+s*(x-(l+r)/2),h/2+s*(y-(t+b)/2)]}
+ for(const q of groups){
+  const start=at(section(q.r,0),0).map(plot),end=at(section(q.r,far),far).map(plot)
+  line(g,end,q.color+'73',null,1)
+  for(let i=0;i<start.length;i++){
+   const j=(i+1)%start.length
+   line(g,[start[i],end[i],end[j],start[j]],null,q.color+'12')
+   line(g,[start[i],end[i]],q.color+'68',null,.8,false)
+  }
+  g.setLineDash([4,3]);line(g,start,q.color,null,1.5);g.setLineDash([])
+ }
+ for(const {ring,color} of groups)line(g,at(ring,z).map(plot),color,color+'43',1.9)
+ line(g,at(common,z).map(plot),'white','#f6fdffed',1)
+ const a=plot([0,0,0]),d=plot([0,0,z])
+ for(const [p,label,pos] of [[a,'Sheet',11],[d,'Slice',h-4]]){
+  g.textAlign='center';g.fillStyle='#b9cddd';g.fillText(label,Math.max(20,Math.min(w-20,p[0])),pos)
+ }
+}
+function active(){
+ const ix=Array.from($('use').value,Number),w=$('width').value
+ const limit=M.bounds[w][ix.map(i=>ids[i]).join('+')]
+ return {ix,w,limit}
+}
+function draw(){
+ const {ix,w,limit}=active(),z=+$('depth').value
+ const groups=ix.map(i=>{const r=M.rays[w][ids[i]];return {r,ring:section(r,z),color:cols[i]}})
+ const common=groups.map(e=>e.ring).reduce(intersect)
+ drawSpace(groups,z,limit,common);drawSlice(groups,common)
+ cards.forEach(({fig},i)=>fig.classList.toggle('off',!ix.includes(i)))
+ set('value',z.toFixed(2))
+ set('explanation','The selected views can share a point up to '+limit.toFixed(2)+' row spacings behind the reference plane. '+(z>limit?'At this depth, the selected cameras would see different patches.':'At this depth, a shared point is possible. The photographs do not establish a match.'))
+}
+function change(){
+ const {limit}=active();$('depth').max=Math.max(1.4,limit+.1).toFixed(2);pictures();draw()
+}
+$('depth').oninput=draw;$('width').onchange=$('use').onchange=change;$('layer').onchange=pictures
+$('beyond').onclick=()=>{$('depth').value=(active().limit+.07).toFixed(2);draw()}
+let drag
+const c=$('space')
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,tilt];c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])/95;tilt=Math.max(-1.48,Math.min(1.48,drag[3]+(e.clientY-drag[1])/115));draw()}}
+c.onlostpointercapture=c.onpointercancel=c.onpointerup=()=>{drag=null}
+c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));tilt+=.1*((e.key==='ArrowDown')-(e.key==='ArrowUp'));draw()}}
+$('reset').onclick=()=>{yaw=-1.06;tilt=.32;draw()}
+change();new ResizeObserver(draw).observe(c)
+</script></body></html>

@@ -1,0 +1,22 @@
+{
+  "name": "mh17-damage-photographs",
+  "private": true,
+  "description": "An open-source, reproducible, independently verifiable investigation of MH17 cockpit damage.",
+  "license": "MIT",
+  "repository": "github:jessems/mh17-reconstruction",
+  "homepage": "https://jessems.github.io/mh17-reconstruction/",
+  "scripts": {
+    "build": "node scripts/hub.mjs",
+    "print": "node scripts/print-overview.mjs",
+    "build:all": "node --max-old-space-size=900 scripts/build.mjs",
+    "check": "node scripts/check-hub.mjs",
+    "new-study": "node scripts/new-study.mjs",
+    "check:all": "node scripts/check-all.mjs",
+    "test": "node scripts/check-hub.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "esbuild": "0.25.0",
+    "playwright-core": "1.59.1"
+  }
+}

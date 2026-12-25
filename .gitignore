@@ -1,0 +1,11 @@
+__pycache__/
+/rerun/
+/.venv/
+/node_modules/
+/research/
+/releases/*
+!/releases/VERIFICATION.md
+!/releases/table-checks.csv
+!/releases/source-checks.csv
+!/releases/SHA256SUMS.txt
+/.ruff_cache/

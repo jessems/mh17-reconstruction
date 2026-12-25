@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MH17: repeat tracings and rim heights</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15191d;color:#e6ecf0;font:15px/1.5 Lato,system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
+h1{font-size:20px;margin:0 0 4px;font-weight:600}p{margin:0 0 12px;color:#a9b6be}
+#pic{display:block;width:100%;height:auto;background:#000}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+button,select{font:inherit;color:inherit;background:#262d33;border:1px solid #3c464e;padding:5px 10px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#e6ecf0;color:#15191d;border-color:#e6ecf0}:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
+label{display:flex;gap:8px;align-items:center;padding:3px 0}i{width:18px;height:4px;display:inline-block}
+h2{font-size:15px;margin:14px 0 6px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:3px 4px;border-bottom:1px solid #2d353b;font-weight:400}td:first-child,th:first-child{text-align:left}th{color:#a9b6be}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+</style><main><section><h1 id="name"></h1><p id="say"></p><div class="row" id="views"></div><svg id="pic" viewBox="0 0 800 800" role="img" aria-label="Photograph of the opening with outlines"></svg></section>
+<aside><h2><label for="site">Opening</label></h2><select id="site"></select>
+<h2>Outlines</h2><div id="lines"></div><h2>Rim height</h2><label><input type="checkbox" id="h" checked> Show measured edges</label>
+<p><span style="color:#ffb347">▲ raised</span> and <span style="color:#6fc3ff">▼ sunken</span> edges, in mm from the nearby sheet at the frontal scale. Both methods must agree. An unlabelled edge lies within 0.75 mm of the sheet, or the methods did not both give a clear answer.</p>
+<h2>Overlap</h2><table id="t"></table></aside></main><script>
+const D=/*DATA*/;const C={earlier:'#ffe14d',readerA:'#4de1ff',readerB:'#ff6bf0'},N={earlier:'Earlier outline',readerA:'Reader A',readerB:'Reader B'},V=['J007','J012','J015'];
+let site='P10',view='J007',on=new Set(Object.keys(C));const $=i=>document.getElementById(i),svg=$('pic');
+$('site').innerHTML=Object.keys(D.sites).map(k=>`<option>${k}</option>`).join('');$('site').value=site;
+$('views').innerHTML=V.map(v=>`<button data-v="${v}">${v}</button>`).join('');
+$('lines').innerHTML=Object.keys(C).map(k=>`<label><input type="checkbox" data-r="${k}" checked><i style="background:${C[k]}"></i>${N[k]}</label>`).join('');
+function draw(){const s=D.sites[site],p=s[view];$('name').textContent=site+' in '+view;$('say').textContent=D.say[site];
+document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+let h=`<image href="${p.img}" width="800" height="800"/>`;
+for(const k of Object.keys(C))if(on.has(k))h+=`<polygon points="${p.lines[k].join(' ')}" fill="none" stroke="${C[k]}" stroke-width="3"/>`;
+if($('h').checked)for(const m of p.marks){const c=m.h>0?'#ffb347':'#6fc3ff';h+=`<polyline points="${m.arc.join(' ')}" fill="none" stroke="${c}" stroke-width="12" stroke-opacity=".75"/><text x="${m.at[0]}" y="${m.at[1]}" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="700" fill="${c}" stroke="#000" stroke-width="6" paint-order="stroke">${m.h>0?'▲':'▼'} ${Math.abs(m.h).toFixed(1)}</text>`}
+svg.innerHTML=h;$('t').innerHTML='<tr><th>Pair</th><th>Overlap</th><th>Axis</th></tr>'+p.pairs.map(q=>`<tr><td>${N[q[0]]} / ${N[q[1]]}</td><td>${Math.round(q[2]*100)}%</td><td>${Math.round(q[3])}°</td></tr>`).join('')}
+$('site').onchange=e=>{site=e.target.value;draw()};$('views').onclick=e=>{if(e.target.dataset.v){view=e.target.dataset.v;draw()}};
+$('lines').onchange=e=>{on[e.target.checked?'add':'delete'](e.target.dataset.r);draw()};$('h').onchange=draw;draw()</script></html>

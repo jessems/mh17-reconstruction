@@ -1,0 +1,3496 @@
+[
+  {
+    "id": "PHOTO-203",
+    "type": "Viewing conditions",
+    "status": "Open",
+    "title": "The two smaller marks look green in J016 and dark in other views",
+    "record": "In J016 the only two green groups of at least eight pixels in the selected rectangle lie at Below P10 and P11. The same rule finds no green pixels in the three measurement circles in J014. The slot also contains green in J015. Its sightlines can meet those of either J016 green patch at different depths.",
+    "impact": "A feature can change colour with the view. Light through a gap, an edge, a surface behind it, reflection and processing remain possible. The photographs also differ in focus and exposure.",
+    "check": "Look for a recognisable feature behind the metal that can be followed into and out of a mark in two views. Use those two views to predict its position in a third photograph before matching it.",
+    "refs": [
+      "laterDoc",
+      "laterPositions",
+      "laterDiscs",
+      "laterPatches",
+      "laterSearch",
+      "sharedDoc",
+      "sharedBounds"
+    ]
+  },
+  {
+    "id": "PHOTO-202",
+    "type": "Image boundary",
+    "status": "Explained",
+    "title": "The dark patch in J015 extends beyond the shared P10 outline",
+    "record": "At a cutoff of 90 after smoothing, the largest dark area in the J015 box spans 125.64 pixels. Restricting the pixels to the part inside all three traces reduces that to 92.85. The selected area extends beyond the common part of the traces.",
+    "impact": "The unrestricted measure includes dark pixels outside the shared outline. The restricted span exceeds the 90.51 pixel diagonal of the S1 square by only 2.34 pixels. A shadow, another layer or a small change of window could matter. Neither distance measures an object's width.",
+    "check": "Use Dark span in J015. Change Measure in between Search box and Inside all 3 traces. Compare the endpoints, then try other brightness cutoffs.",
+    "refs": [
+      "spacingDoc",
+      "spacingDark",
+      "spacingRuns",
+      "spacingDraw"
+    ]
+  },
+  {
+    "id": "PHOTO-201",
+    "type": "Existing pattern",
+    "status": "Open",
+    "title": "Two rows lead to P10, but their predicted positions differ",
+    "record": "Extending S and L separately lands inside the three P10 outlines in each July close-up. The predicted positions in J015 differ by 18.20 pixels. In J012, with perspective allowed, one more step along each fits the earlier centres best. With ellipse centres half a step on L works at 3.4 pixels per coordinate, just below 3.5 for a full step.",
+    "impact": "A pre-existing fitting position is possible. This would complicate a count of separate strikes. We have no evidence that either row had to continue. A point inside the trace can even lie on a pale part of the image.",
+    "check": "Seek a detailed view of this joint undamaged, matched to the surrounding row positions. A reverse view might show a bore or hardware. Repeat the centre readings before looking at the proposed alignment.",
+    "refs": [
+      "spacingDoc",
+      "spacingFit",
+      "spacingNext",
+      "spacingSteps",
+      "centreDoc"
+    ]
+  },
+  {
+    "id": "PHOTO-200",
+    "type": "Colour selection",
+    "status": "Open",
+    "title": "A looser definition of darkness can reverse the local result at P10",
+    "record": "Using only J, at a cutoff of 60 a 239-pixel area at P10 is separate from a 57-pixel neighbour. At 100 both are part of a 374-pixel area. Its median colour difference from the background is 42.8 compared with 30.8 nearby.",
+    "impact": "The three marks rank closest to the background in 63 of 80 settings using both July images. Using J alone gives 10 of 80. A green patch is compatible with a gap. Its size and what can be seen through it remain uncertain.",
+    "check": "Select Show a failure in the colour test. Change only the brightness cutoff. Seek a photograph of a recognisable pattern behind the metal and test whether its edges continue through a mark.",
+    "refs": [
+      "colourMethod",
+      "colourGroups",
+      "colourAll",
+      "colourFits",
+      "fieldCheck"
+    ]
+  },
+  {
+    "id": "PHOTO-199",
+    "type": "Colour measurement",
+    "status": "Explained",
+    "title": "A pixel can pass the green test but miss the background colour",
+    "record": "At (627, 314) in B, green exceeds both other channels by at least 15. The pixel is 7.81 RGB units from the reference colour. The range covering 95% of the background samples ends at 6.93.",
+    "impact": "The first rule selects a green tint at any brightness. The second asks how closely all three channels match the measured background. At P11, 46 of 48 positions pass the green cutoff but only nine fall within the background range.",
+    "check": "Inspect (624, 310), which passes both tests. Compare the two background rectangles separately and examine the pixels that fail the July selection.",
+    "refs": [
+      "colourMethod",
+      "colourGrid",
+      "colourReference",
+      "colourGroups",
+      "colourPress"
+    ]
+  },
+  {
+    "id": "PHOTO-198",
+    "type": "Image matching",
+    "status": "Explained",
+    "title": "A looser texture search finds a much worse map",
+    "record": "At the 0.90 distance ratio the search accepts 10 of 626 candidate pairs on the post. Reprojecting the nine distinct pairs gives a miss of up to 279.09 pixels in J058.",
+    "impact": "The same candidates contain 67 pairs consistent with the map fitted at 0.80, at 64 distinct locations. With those pairs the largest miss falls to 1.72 pixels. The search missed a better map. We tried this comparison after seeing the failure.",
+    "check": "Apply the saved map without refitting and count all pairs within the same tolerance. Check individual texture matches against both crops. Agreement with a map alone cannot prove a match.",
+    "refs": [
+      "rearAudit",
+      "rearMatch",
+      "rearMaps",
+      "rearDepth"
+    ]
+  },
+  {
+    "id": "PHOTO-197",
+    "type": "Visibility",
+    "status": "Open",
+    "title": "A post probably hides the centre of T02 in the rear photograph J075",
+    "record": "All 204 centre estimates land inside a marked patch of concrete. The closest is 20.7 pixels inside. The largest miss on withheld landmarks is 17.2 pixels. The main prediction sits 210.7 pixels beyond the area enclosed by those landmarks.",
+    "impact": "An alignment error could grow across that gap. The second view, J058, puts some predictions outside the photograph. The absence of an identifiable mark behind T02 tells us little about how many layers were affected.",
+    "check": "Find a rear view with visible reference points on both sides of T02. Withhold the site when placing that camera. Check what lies between the camera and the predicted position before inspecting the surface.",
+    "refs": [
+      "rearAudit",
+      "rearCheck",
+      "rearOmissions",
+      "rearDepth",
+      "rearPlane",
+      "layerCheck"
+    ]
+  },
+  {
+    "id": "PHOTO-196",
+    "type": "Landmark selection",
+    "status": "Open",
+    "title": "An ellipse moves by almost 25 pixels on two crops of one mark",
+    "record": "Two windows on J015 l1 put the fitted centre 24.74 pixels apart in the same photograph. Seven of nine repeated marks agree exactly. The simple triangle test separates the edge from the worst control in just one of six comparisons using the ellipse readings.",
+    "impact": "The 3D edge prediction still improves in all six close views. Using crop middles without reading the marks also yields four improvements. Counts alone are weak evidence for the height of the P10 edge.",
+    "check": "Give readers only read-centres.html. Save confidence flags and missing readings. Compare first appearances with repeats and run the same tests without moving any point in response to a fit.",
+    "refs": [
+      "centreDoc",
+      "centreCompare",
+      "centreRepeats",
+      "flatPerspective",
+      "flatSwaps"
+    ]
+  },
+  {
+    "id": "PHOTO-195",
+    "type": "Source copy",
+    "status": "Explained",
+    "title": "The same press photograph arrived with two different sets of pixels",
+    "record": "The same image URL returned 2,252,995 and 2,190,551 byte JPEGs. The second response reported resizing service input and output at the same dimensions. The asset URL supplied the larger file. We registered both hashes.",
+    "impact": "Both versions give the same six overlaps for the July alignment. Of 3,068 placements, 290 change one count by one pixel. One alternative fit gives 13 qualifying positions in place of 14. C and C-web are a single exposure.",
+    "check": "Repeat field, rim and layers with --press C-web in a separate directory. Compare the tables. Keep both versions separate and reject unrecognised files.",
+    "refs": [
+      "fieldCheck",
+      "pressCopies",
+      "pressCatalog",
+      "pressMethod"
+    ]
+  },
+  {
+    "id": "PHOTO-194",
+    "type": "Depth check",
+    "status": "Open",
+    "title": "The additional views of P10 give different support for the height",
+    "record": "With cameras fitted to 13 surrounding centres, lifting the upper edge improves all six close-view predictions. J008 and J014 improve too, but still miss by 5.8 to 9.3 pixels. In the AFP photograph a plane through the highest centre wins for two of three starting views.",
+    "impact": "The sign of the displacement has more support than its size. The 4.5 mm estimate uses a different camera fit, an estimate of the local surface and a scale for the panel.",
+    "check": "Remeasure the controls in the oblique views on both sides of the tested arc where possible. Compare the held-out errors of the controls with the edge. Avoid choosing a pose for its fit to that edge.",
+    "refs": [
+      "rimReview",
+      "rimCompare",
+      "rimCameras",
+      "rimOther",
+      "rimTry"
+    ]
+  },
+  {
+    "id": "PHOTO-193",
+    "type": "Calibration",
+    "status": "Explained",
+    "title": "A visible hole can remain without full passage",
+    "record": "DB209 was one of three tilted panels where both outline readings missed vertical by over 50°. The report records no complete passage. DB224 has a described exit and DB223 a measured exit speed.",
+    "impact": "Selecting on a visible hole mixes different outcomes. For DB223 the two dark areas lie over 50° from vertical at one of the six cutoffs. The nominal reference also depends on camera orientation.",
+    "check": "Use both photographs, change the brightness cutoff and select the rows with a measured exit. Compare the counts with two readings of a single exposure.",
+    "refs": [
+      "axisCheck",
+      "axisCases",
+      "axisPairs",
+      "axisSelect"
+    ]
+  },
+  {
+    "id": "PHOTO-192",
+    "type": "Edge identity",
+    "status": "Open",
+    "title": "The green corner at T02 is less distinct in the sixth photo",
+    "record": "With the twelve surrounding marks aligned, the 3D prediction misses the manual choice of G in the AFP photo by 0.6 pixels. A brightness cutoff of 75 locates the low point of the green edge 8.4 pixels away from that choice.",
+    "impact": "The manual match in the weaker view cannot be treated as a subpixel confirmation. The new camera fit and depth order use only the other five exposures.",
+    "check": "Have readers locate both boundaries in the AFP photograph before showing predictions or giving them an enlargement from another view. Compare disagreement with the gain from depth.",
+    "refs": [
+      "layerCheck",
+      "layerC",
+      "layerEdges",
+      "layerStarts"
+    ]
+  },
+  {
+    "id": "PHOTO-191",
+    "type": "Calibration",
+    "status": "Explained",
+    "title": "The proposed lower bound on hole size used two different denominators",
+    "record": "The ratio 0.9215 is 28.568 pixels divided by 31 pixels in a print of two holes. The other test series divides by a measured block width. An earlier summary pooled all 24 cases.",
+    "impact": "We withdraw the exclusion based on 0.92. At the fitted scale, 13 of 17 sites have all nine readings below the historical 18.4 mm threshold. Removing reader A changes the count to 14.",
+    "check": "Inspect both printed holes, the duplicate on the next page and the ruler ticks in the block photographs. Any proposed physical limit would need evidence under conditions comparable to these marks.",
+    "refs": [
+      "widthAudit",
+      "knownDoc",
+      "widthPrint",
+      "widthBlock",
+      "widthOmit"
+    ]
+  },
+  {
+    "id": "PHOTO-190",
+    "type": "Image alignment",
+    "status": "Open",
+    "title": "One corner controls the prediction of the narrow slot",
+    "record": "The two field photographs give 66 and 71 dark samples of 111 at the narrow green patch. Leaving out t4 at the lower right reduces the counts to 4 and 2. The nearby landmarks also become less accurate.",
+    "impact": "The three features recur, but how closely the outlines match depends on the chosen map. Seven sill screws and four nearby surface marks give 52 and 73 dark samples without t4. All these fits share the same photographs.",
+    "check": "Have another reader place the landmarks with the three interiors hidden. Test the transfer against the unused marks and compare all placements before adjusting any overlay.",
+    "refs": [
+      "fieldCheck",
+      "fieldAnchors",
+      "fieldFits",
+      "fieldSensitivity"
+    ]
+  },
+  {
+    "id": "PHOTO-189",
+    "type": "Surface orientation",
+    "status": "Open",
+    "title": "The upper paint line has a better length but a worse position in X16",
+    "record": "The visible white/red boundary spans about 56 pixels in X16. The corner plane gives 62 pixels, but its two ends miss by 30 and 24 pixels. The middle plane gives 34 pixels with misses of 25 and 8 pixels.",
+    "impact": "The field model also misses the nearby rim break. Aligning on the break cuts the lip error to 3.1 pixels, with 8.0 pixels left at the tear. Between mounted views, the rim alone predicts the paint and four fold details within two H12 pixels. A shared placement error and a change in the piece remain possible.",
+    "check": "Check independently matched details at intermediate positions down the rim. Compare their signed errors with nearby features on the sheet before changing the placement.",
+    "refs": [
+      "ringShift",
+      "shiftLines",
+      "shiftDepth",
+      "shiftPair",
+      "shiftRefit",
+      "tiltDoc",
+      "tiltMounted",
+      "tiltDisplay",
+      "tiltOmit",
+      "paintCorner",
+      "redDoc"
+    ]
+  },
+  {
+    "id": "PHOTO-188",
+    "type": "Surface orientation",
+    "status": "Open",
+    "title": "The red strip has a different width and upper corner in the intact fit",
+    "record": "The fitted intact red band spans 34.6 cm at the seam. The field plane gives 30.4 cm. The angles between the seam and upper paint edge are 112.7° and 96.4°. At the lower edge they agree within 1.5°.",
+    "impact": "A fit can preserve local distances without recovering the original bearing of R03. The upper corner lies beyond the field stereo controls, and the two intact cameras also disagree on position.",
+    "check": "A later close-up shows the same turn at the lip. The extended plane misses its corner by 17.2 pixels. Matching 12 nearby details misses by 1.5 pixels. Compare the two surface fits against an independent side view of the unmounted strip, and check the width on the intact left side.",
+    "refs": [
+      "tiltDoc",
+      "paintCorner",
+      "cornerTrace",
+      "cornerTest",
+      "cornerSpan",
+      "noseCurve",
+      "noseCorners",
+      "noseChecks",
+      "noseTrials",
+      "redDoc"
+    ]
+  },
+  {
+    "id": "PHOTO-187",
+    "type": "Feature identity",
+    "status": "Open",
+    "title": "The red and blue paint meet along a line with two ends",
+    "record": "The old nose-ring control sits near the start in H03, inside the stripe in H12 and beyond its far end in X16. With the near end left out of the placement fit, the field pair predicts it about 60 pixels from the old X16 pick and 2 to 4 pixels from the measured start.",
+    "impact": "A single control mixes several locations. The earlier camera studies retain their inputs. The red-strip study excludes both nose-ring controls from its H03 camera fit.",
+    "check": "Match both ends separately, predict each in a third view and repeat the side-camera fit with those controls removed and replaced.",
+    "refs": [
+      "redDoc",
+      "redEdge",
+      "oldPaint",
+      "sideDoc"
+    ]
+  },
+  {
+    "id": "PHOTO-186",
+    "type": "Surface orientation",
+    "status": "Open",
+    "title": "The nearby point fits the roof angles but may be behind the metal",
+    "record": "The first point lies behind the surface at all seven gouges on both the mounted and fitted roofs. The refitted point gives three on the mounted roof and two on the fit to intact photographs. The two lines dip 1.3 and 4.1 mm below the fitted surface.",
+    "impact": "Agreement in projected direction alone cannot establish a direct approach from outside.",
+    "check": "Measure the transverse seam in a second intact view with distinct fasteners. Its bend along the aircraft and the curvature across the roof both affect the apparent arc.",
+    "refs": [
+      "greyDoc",
+      "greyTest",
+      "curvatureDoc",
+      "curvatureTest",
+      "curvaturePlace"
+    ]
+  },
+  {
+    "id": "PHOTO-185",
+    "type": "Feature identity",
+    "status": "Explained",
+    "title": "Two front views put the roof pit beyond the paint line",
+    "record": "The end of the line in X16 is 37 pixels from the old pit reading. Matching the end in X16 and D590 predicts it in H12 within a pixel. The old fit puts it 12 pixels away.",
+    "impact": "The new roof study uses the paint line end. The earlier opening studies and their fit displays retain the old registration for comparison.",
+    "check": "Use the end of the same line in all views. Compare the roof with this control corrected and removed.",
+    "refs": [
+      "greyDoc",
+      "greyPit",
+      "greyTest",
+      "roofDoc"
+    ]
+  },
+  {
+    "id": "PHOTO-180",
+    "type": "Camera registration",
+    "status": "Explained",
+    "title": "The side photograph seemed to disagree with the corrected panel by 46 pixels",
+    "record": "One pixel of error in H12 becomes about 17 in H03 when parts are located from the front pair alone. Solving the three photographs together gives a typical miss of 2 pixels and moves the panel by at most 2.4 cm. Five of 21 matches did not show the same point.",
+    "impact": "The side view supports the corrected placement. It cannot fix the placement without the front pair.",
+    "check": "Match the upper joint behind the window again. It still misses by 12 pixels.",
+    "refs": [
+      "placeDoc",
+      "sideDoc",
+      "sideFits"
+    ]
+  },
+  {
+    "id": "PHOTO-179",
+    "type": "Feature identity",
+    "status": "Explained",
+    "title": "Nine matched details miss by about 16 pixels at any panel size",
+    "record": "Six of twelve front marks were on the wrong feature and miss by 14 to 39 pixels. With 18 corrected openings, one rigid panel fits both front photographs with a typical miss of 1.0 pixel.",
+    "impact": "The earlier frontal placements were off by up to 14 cm at the smaller size and 55 cm at the larger one. Results that depend on the panel's place were rerun.",
+    "check": "Have an independent reader match the openings again without seeing the fit.",
+    "refs": [
+      "placeDoc",
+      "placeOld",
+      "placeLeft"
+    ]
+  },
+  {
+    "id": "PHOTO-178",
+    "type": "Deformation",
+    "status": "Explained",
+    "title": "Laying all 13 window screws over the hangar row gives a much smaller panel",
+    "record": "The full row gives 0.458 m per July unit and misses by 2.4 pixels. The straight part, screws 4 to 12, gives 0.574 and misses by 0.6 pixels.",
+    "impact": "Screws 1, 2 and 13 sit about half a gap off the line in the July photographs, so the strip is bent at both ends. The full-row value was not used.",
+    "check": "Repeat with an independent reader picking the screws.",
+    "refs": [
+      "scaleDoc",
+      "scaleData",
+      "scaleLine"
+    ]
+  },
+  {
+    "id": "PHOTO-177",
+    "type": "Model discrimination",
+    "status": "Open",
+    "title": "The shape score prefers blocks on holes made by bullets",
+    "record": "On six .30-calibre test holes a mix of blocks averages 84% overlap and a round shape 76%. On 18 holes made by a known block, a mix of other blocks scores 86% and the true block 85%.",
+    "impact": "A higher overlap for small-element sets on the MH17 panel does not identify what made the openings.",
+    "check": "Repeat with test holes made at fragment speeds, and penalise families that can take many shapes.",
+    "refs": [
+      "knownDoc",
+      "knownShapes",
+      "profileDoc"
+    ]
+  },
+  {
+    "id": "PHOTO-176",
+    "type": "Edge identity",
+    "status": "Open",
+    "title": "Readers disagree on what counts as the opening at T01 and T02",
+    "record": "Reader A included a green area below the dark area. Reader B and the earlier outline left it out. Overlap falls to between 36% and 54%. At T02 the round detail D is inside A’s outline and outside the other two in all three exposures.",
+    "impact": "The visible upper and green corners at T02 have different depths. Either a fold or separate pieces could explain them. The measurements cannot yet identify a complete opening in the outer sheet.",
+    "check": "Find a cross-section or a view registered on the opposite face. Test whether the green patch continues under the upper sheet. T01 needs its own depth test.",
+    "refs": [
+      "retraceDoc",
+      "retraceAgree",
+      "retraceView",
+      "layerCheck",
+      "layerTraces",
+      "layerFit"
+    ]
+  },
+  {
+    "id": "PHOTO-175",
+    "type": "Edge identity",
+    "status": "Open",
+    "title": "The earlier outline below P10 includes a strip in J015 that both new readers excluded",
+    "record": "Both readers stopped at a pale strip across the opening. The earlier outline continued past it to a bright area. Overlap is about 30% and the long axis turns by 39° to 44°.",
+    "impact": "The bearing of this opening in J015 depends on whether the strip lies in front of the opening or is part of the sheet.",
+    "check": "Measure the depth of the strip against the sheet on both sides of it.",
+    "refs": [
+      "retraceDoc",
+      "retraceAgree",
+      "retraceView"
+    ]
+  },
+  {
+    "id": "PHOTO-174",
+    "type": "Local relief",
+    "status": "Open",
+    "title": "V1 and E01 have sunken edges while nine other openings have raised ones",
+    "record": "Four sections of V1 lie 2.0 to 3.3 mm below the nearby sheet and one section of E01 lies 3.5 mm below it. Nine openings have at least one raised section. T02 has both.",
+    "impact": "The panel does not show one consistent bending direction, so the edges do not establish a direction of travel.",
+    "check": "Repeat the measurement on damage of known direction, and look for a rear view of V1 or T02.",
+    "refs": [
+      "rimDoc",
+      "rimSectors",
+      "retraceView"
+    ]
+  },
+  {
+    "id": "PHOTO-173",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "Fitting an extra deformation rule still leaves range unstable",
+    "record": "With the frontal 9N314M templates, the first search selects extension in the three-view fit, gaining under 0.02 percentage points in training. The omitted-view score falls from 71.1% to 70.6%. Omitting J012 still puts the point about 50 m from the group.",
+    "impact": "Outline distortion and angle can compensate for one another. The extra fit parameter does not recover a stable distance.",
+    "check": "Constrain relative depth on a separate layer and measure a second contact before using the fitted range physically.",
+    "refs": [
+      "deformDoc",
+      "deformData",
+      "deformChecks"
+    ]
+  },
+  {
+    "id": "PHOTO-172",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "Lengthening alone cannot account for the narrow traced widths",
+    "record": "At the frontal scale, the median lower bound on the missing fraction of a 20 mm disk is about 22%. The earlier scale reduces it to about 8%.",
+    "impact": "A failure to see a full diameter could reflect folded material, scale, occlusion or the absence of such a cut. Uniform reduction of a profile is indistinguishable from changing its size.",
+    "check": "Recover a reliable local scale and compare both faces of an opening.",
+    "refs": [
+      "deformDoc",
+      "deformStrip"
+    ]
+  },
+  {
+    "id": "PHOTO-171",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "The raised upper arc of P10 changes the apparent boundary between views",
+    "record": "Across six ordered tests, a single fitted height predicts the omitted trace with median errors of 0.26–1.09 native pixels. The plane used in the profile study gives 2.70–13.74 pixels.",
+    "impact": "The short visible arc is displaced relative to its surroundings. A planar silhouette cannot fully describe it. Attachment and the timing of the displacement remain unresolved.",
+    "check": "Recover a continuous texture track from the arc onto the surrounding sheet or find a registered reverse view.",
+    "refs": [
+      "deformDoc",
+      "deformPair",
+      "deformContrast",
+      "deformView"
+    ]
+  },
+  {
+    "id": "PHOTO-170",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "The fitted origin moves from nearby to effectively parallel",
+    "record": "With the 9N314M templates at frontal scale, the finite point sits 2.08 m from the 17-site centre. Omitting J012 moves it to 50.34 m. Repeating the search gives 72.36 m for that omission.",
+    "impact": "Point predictions average only 0.62 percentage points above the parallel fit. A range along the bearing remains poorly constrained.",
+    "check": "Identify contacts on separate layers with a known registration and enough separation to measure inclination.",
+    "refs": [
+      "profileDoc",
+      "profileFits",
+      "profileView"
+    ]
+  },
+  {
+    "id": "PHOTO-169",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "Bow-tie assignments can lose the waist entirely",
+    "record": "The frontal 9N314M fit assigns five sites to a model bow-tie. Three produce convex silhouettes. A plain block substituted for the bow-tie in the mixture yields 71.7% mean omitted-view overlap against 71.1% for the waisted set.",
+    "impact": "A selected label cannot establish the original cross-section. P10 fits the block control better across the withheld photographs.",
+    "check": "Test independently measured element contours, recover the hidden rim and compare both faces before interpreting a waist.",
+    "refs": [
+      "profileDoc",
+      "profileProj",
+      "profileData"
+    ]
+  },
+  {
+    "id": "PHOTO-168",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "Most traced widths fall below an ideal full-calibre 20 mm cut",
+    "record": "Across all three views and four plane choices, 15 of 17 openings stay narrower than 20 mm at frontal scale and 14 at the earlier scale.",
+    "impact": "Intact full-width circular cuts are a poor match for most traces. Folding, material loss, secondary fragments, uncertain scale and occlusion limit interpretation.",
+    "check": "Establish a scale reference on this panel and measure the unobscured through-opening at both faces.",
+    "refs": [
+      "profileDoc",
+      "profileWidths",
+      "profileData"
+    ]
+  },
+  {
+    "id": "PHOTO-167",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "Similar shape scores leave the passing object unidentified",
+    "record": "The projected ellipse averages 79.1% overlap and the rounded slot 78.2% over 17 panel sites. At P10 an ellipse leads in two omitted views and a diamond beats it in J015. The three P10 traces overlap each other by 80.3% on average.",
+    "impact": "Different profiles reproduce similar outlines. A clean circular section at another tilt can also produce an ellipse. A high score alone cannot identify the original object.",
+    "check": "Seek a second registered contact that fixes the path independently, and re-trace the rims blind to candidate profiles.",
+    "refs": [
+      "outlineDoc",
+      "outlineData",
+      "outlineView"
+    ]
+  },
+  {
+    "id": "PHOTO-166",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "Matching a bearing fails to reproduce the shape of an ideal round cut",
+    "record": "At P10 the joint front fit predicts a 1.06 ratio of span to width for a circular cylinder cutting a flat sheet. The observed range is 1.90–2.46. All 17 original sites exceed the corresponding front predictions over three views and four plane choices.",
+    "impact": "An angular fit alone cannot establish the shape of the passing object. Tearing, occlusion, the fitted point and the circular cutting assumption can all contribute to the discrepancy.",
+    "check": "Measure an independently matched path through a second layer and inspect both faces of its opening for bent or missing material.",
+    "refs": [
+      "shapeDoc",
+      "shapeData",
+      "shapeView"
+    ]
+  },
+  {
+    "id": "PHOTO-165",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "The apparent left window match depends on the fitted frame",
+    "record": "Excluding both windows gives a 2.1° left gap error at the front placement. Omitting spatial groups of guide points raises it to 29.8°. Keeping only the two-view guides raises it to 69.3°.",
+    "impact": "A close angular match depends on uncertain frame geometry. The right gap has smaller changes but also fits the parallel comparison.",
+    "check": "Recover independent landmarks across the left window, including the damaged corner.",
+    "refs": [
+      "jointDoc",
+      "jointWindows",
+      "jointView"
+    ]
+  },
+  {
+    "id": "PHOTO-164",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "The combined point changes side under regional weighting",
+    "record": "Equal site weight puts the point 5.69 nominal metres left. Equal region weight puts it 4.87 metres right. Dropping E05 alone moves it 8.02 metres.",
+    "impact": "The position depends strongly on sampling and individual features. Neither weighting rule is independently justified.",
+    "check": "Constrain surfaces and preselect comparable physical mark types before fitting another point.",
+    "refs": [
+      "jointDoc",
+      "jointFits",
+      "jointView"
+    ]
+  },
+  {
+    "id": "PHOTO-163",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "The combined point fails to predict three omitted regions closely",
+    "record": "The front placement gives 21.2° average error in sample. Omitting a region at a time gives 54.2° across 31 sites, compared with 43.1° for parallel lines. The ranking reverses at the side placement.",
+    "impact": "The apparent convergence does not transfer reliably across parts. The placements are alternative reconstructions of the same evidence.",
+    "check": "Obtain independent registration constraints for the July panel and check correspondence across parts.",
+    "refs": [
+      "jointDoc",
+      "jointFits",
+      "jointView"
+    ]
+  },
+  {
+    "id": "PHOTO-162",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "Two new panel outlines change orientation across photographs",
+    "record": "The P01 and P12 trials span 68.3° and 88.2° across views. Both spans exceed 67° at every tested mesh radius.",
+    "impact": "The estimated local surface and the traced boundaries cannot supply a repeatable axis at these two positions.",
+    "check": "Trace each contour independently and obtain direct local depth measurements before assigning directional weight.",
+    "refs": [
+      "jointDoc",
+      "jointDetail",
+      "jointView"
+    ]
+  },
+  {
+    "id": "PHOTO-161",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "The same panel orientation transfers differently across curved surfaces",
+    "record": "At the brown roof streak the projected reference row gives 8–23° errors. Rotating the reference plane to the roof gives 1–12° errors.",
+    "impact": "A row angle needs a convention on another surface. Agreement under one convention does not identify a path.",
+    "check": "Recover corresponding structural reference directions on the roof before using this comparison as a physical model.",
+    "refs": [
+      "roofDoc",
+      "roofReadings",
+      "roofPred"
+    ]
+  },
+  {
+    "id": "PHOTO-160",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "Apparent small roof matches depend on the dark boundary",
+    "record": "The round mark in the native AP image gives 9–54° point errors across cutoffs. The small pit in D590 gives 1–24°.",
+    "impact": "A low angular error at one cutoff may be a shadow or rim effect.",
+    "check": "Resolve the material boundary in another close oblique image.",
+    "refs": [
+      "roofDoc",
+      "roofPixels",
+      "roofPred"
+    ]
+  },
+  {
+    "id": "PHOTO-159",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "The point lies near the roof tangent plane",
+    "record": "The baseline fitted point lies 2.8° behind the exterior roof tangent at the main opening. Changes to local guides and the panel fit span −15.3° to +7.9°.",
+    "impact": "An exterior approach is sensitive to orientation. The reconstructed tangent cannot establish the original side of arrival.",
+    "check": "Measure the local slope on the original material and check its position against an intact neighbouring surface.",
+    "refs": [
+      "roofDoc",
+      "roofSide"
+    ]
+  },
+  {
+    "id": "PHOTO-158",
+    "type": "Geometry",
+    "status": "Open",
+    "title": "The panel point misses the main roof opening in five views",
+    "record": "With the panel fit frozen, manual outlines miss by 27–60°. Matching just the visible background gives 37–53°. Detached camera fits miss the centre by 9.6 and 16.9 px.",
+    "impact": "The main opening provides no independent confirmation of the left panel fit. Its silhouette includes folded metal.",
+    "check": "Match material corners of both edges in an independently calibrated camera.",
+    "refs": [
+      "roofDoc",
+      "roofReadings",
+      "roofCal",
+      "roofPixels"
+    ]
+  },
+  {
+    "id": "PHOTO-157",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "U03 has a near-normal prediction",
+    "record": "Hiding the forward group gives a 74.2° mean bearing error at U03. The predicted line is only 2.8° from the fitted sheet normal. Keeping the line fixed and changing the local radius gives 74–87° errors.",
+    "impact": "Only 4.9% of the unit line remains after projection. The bearing is ill-conditioned, although the tested radius changes do not recover a match.",
+    "check": "Measure the material immediately around U03 from another viewpoint and test the same predicted direction.",
+    "refs": [
+      "predictionDoc",
+      "predictionReplay",
+      "predictionSites"
+    ]
+  },
+  {
+    "id": "PHOTO-156",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "The best point depends on which part of the panel is hidden",
+    "record": "Hiding the P10 group moves the angle-based fit by 0.03 m, while hiding the far edge moves it by 3.57 m. The point predicts four regions better than parallel lines but has a higher overall hidden error, 21.65° versus 19.43°.",
+    "impact": "The preferred model changes with the local surface estimates. The same photographs underlie all folds.",
+    "check": "Test on a new region with independently measured normals and known registration.",
+    "refs": [
+      "predictionDoc",
+      "predictionScores",
+      "predictionFits",
+      "predictionView"
+    ]
+  },
+  {
+    "id": "PHOTO-155",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Distance and bearing fits put their points 2.93 m apart",
+    "record": "Allowing a tilt for each reading lowers the distance RMS by 4 mm and moves the cross 22 cm. Minimizing angular error moves the result 2.93 m from the original cross.",
+    "impact": "Extended outline axes do not give a unique origin. The answer depends on what is being minimized.",
+    "check": "Check physical alignment with a second independently located contact.",
+    "refs": [
+      "predictionDoc",
+      "predictionFits",
+      "predictionView"
+    ]
+  },
+  {
+    "id": "PHOTO-154",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "The left screen changes its apparent bearing with the frame fit",
+    "record": "Two readings of the broken area differ by only 4.2° on the combined guide. Refitting the guide with different corner subsets moves the angular mismatch with the free panel fit through 15–72°.",
+    "impact": "Both readings depend on the same frame plane. Agreement between them understates the depth ambiguity.",
+    "check": "Measure the left frame from a calibrated oblique view and hold the damaged area out of that fit.",
+    "refs": [
+      "assemblyDoc",
+      "assemblySensitivity",
+      "assemblySurfaces"
+    ]
+  },
+  {
+    "id": "PHOTO-153",
+    "status": "Open",
+    "type": "Image reading",
+    "title": "The roof opening gives two different axes",
+    "record": "The D590 and H16 outlines differ by 37.8° after projection onto the fitted roof tangent. The D590 centre misses by 28 px when estimated from the two frontal images.",
+    "impact": "A folded edge or changed silhouette can rotate a measured outline. A reliable 3D direction is missing.",
+    "check": "Match individual rim corners across an additional oblique view before interpreting the dark area.",
+    "refs": [
+      "assemblyDoc",
+      "assemblyDirections",
+      "assemblyChecks"
+    ]
+  },
+  {
+    "id": "PHOTO-152",
+    "status": "Open",
+    "type": "Correspondence",
+    "title": "The right sill fork and folded cover have uneven support",
+    "record": "S2 misses D590 by 16.4 px even with that view in the fit. C1 fits three photos within 1.3 px but misses ABC04 by 8.6 px. S1 misses ABC04 by only 0.9 px yet misses D590 by 59 px when that image is withheld.",
+    "impact": "A low miss in one view cannot establish a precise 3D contact. S2 remains disputed.",
+    "check": "Identify the same material corner on both sides of each split and check a third camera baseline.",
+    "refs": [
+      "assemblyDoc",
+      "assemblyChecks",
+      "assemblyView"
+    ]
+  },
+  {
+    "id": "PHOTO-151",
+    "status": "Open",
+    "type": "Measurement",
+    "title": "Two frontal checks nearly coincide",
+    "record": "In X16 the P11 and below-P10 picks are only 4.1 native pixels apart, about 1.4 in H16. The same two readings are 6.0 pixels apart in H12.",
+    "impact": "The six held-out pixel readings cover three nearby marks in two views. They give limited independent depth information.",
+    "check": "Check the two labels against the full-resolution frontal photograph with the July readings hidden.",
+    "refs": [
+      "assemblyDoc",
+      "assemblyRegistration",
+      "assemblyView"
+    ]
+  },
+  {
+    "id": "PHOTO-150",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Two frontal fits place the closest point half a metre apart",
+    "record": "Keeping the earlier scale increases the withheld P10 group RMS from 8.37 to 9.66 px. The closest point of the same 51 panel axes moves 51.1 cm and one mapped position moves 63.6 cm.",
+    "impact": "The frontal photographs leave the detached panel scale and depth weakly constrained. A smaller nominal line miss follows directly from shrinking the panel.",
+    "check": "Obtain an independent scale or measure a calibrated oblique view that spans the left frame and the panel.",
+    "refs": [
+      "assemblyDoc",
+      "assemblyRegistration",
+      "assemblyClosest"
+    ]
+  },
+  {
+    "id": "PHOTO-149",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "A single location strongly affects the 51-line fit",
+    "record": "Omitting E01 moves the closest point by 19.4 cm and lowers the trial RMS gap from 20.03 cm to 14.97 cm. Its withheld centre error is only 2.26 pixels.",
+    "impact": "Centre repeatability does not establish the orientation of a path. E01 remains in the wider test.",
+    "check": "Check the folded rim and the layer visible in J015 with a distinct rear contact.",
+    "refs": [
+      "censusObs",
+      "censusFit",
+      "censusAxes"
+    ]
+  },
+  {
+    "id": "PHOTO-148",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Shuffling measured bearings changes the comparison with arbitrary directions",
+    "record": "With all 17 sites, 472 of 20000 uniform-direction runs fit as closely as the measured arrangement. Preserving the observed bearing distribution gives 8704 of 20000. Removing the two red lobes raises the second fraction to 62.635%.",
+    "impact": "A preferred orientation can mimic convergence. A selected 12-site subset stands out but the result does not persist in the wider set.",
+    "check": "Use independent sites chosen without reference to their directions. Check panel grouping and correlated tears.",
+    "refs": [
+      "censusControl",
+      "censusDoc",
+      "expandedView"
+    ]
+  },
+  {
+    "id": "PHOTO-147",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Three additional rim axes repeat better than the other five",
+    "record": "T01, T02 and U03 keep their maximum spread below ten degrees at three plane radii. E01 reaches 22.78 degrees. The E05 and E06 local surfaces depend strongly on radius.",
+    "impact": "Adding only the three most repeatable new outlines shifts the trial closest point by 27 cm. Adding all eight gives a different fit. The selection rule was evaluated after inspecting the outlines.",
+    "check": "Repeat the outlines independently and verify sheet normals and a second contact.",
+    "refs": [
+      "censusAxes",
+      "censusFit",
+      "expandedView"
+    ]
+  },
+  {
+    "id": "PHOTO-146",
+    "status": "Open",
+    "type": "Registration",
+    "title": "The number of usable panel locations depends on pixel tolerance",
+    "record": "Of 76 proposed matches with at least three July views, 22, 40 and 51 pass paired fit and withheld limits of 3/6, 6/12 and 9/18 pixels respectively. T11 misses by 216.76 px in one withheld view.",
+    "impact": "The reference locations are provisional. A region, a seat or a moving edge can appear consistent without identifying a penetration.",
+    "check": "Use unambiguous edge corners in independent views and retain the failing readings.",
+    "refs": [
+      "censusSites",
+      "censusObs",
+      "censusView"
+    ]
+  },
+  {
+    "id": "PHOTO-145",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Two earlier targets disagree with the wider panel photographs",
+    "record": "The earlier twin reading in J007 was about 321 working pixels below the upper red slot. The former small group mixed picks around both branches of a rupture. The prior maximum fit errors were 231.09 and 80.43 px.",
+    "impact": "The new E05 and E06 centres have worst withheld errors of 3.40 and 5.38 px. U12 has 4.49 px while the lower P09 branch has 48.50 px. Old readings remain in the archive.",
+    "check": "Verify whether the red bridge connects both lobes on the opposite face. Keep the lower rupture branch out of the point fit.",
+    "refs": [
+      "oldPanel",
+      "censusSites",
+      "censusObs"
+    ]
+  },
+  {
+    "id": "PHOTO-144",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Free tilts move the closest point without materially lowering the gaps",
+    "record": "Extending 27 surface axes from nine trial positions puts the least-squares point near V1 with 10.15 cm RMS separation. Optimizing each tilt separately changes the RMS to 10.11 cm but moves the point by about 23 cm.",
+    "impact": "The position depends strongly on the imposed depth model. No common crossing or physical source is established.",
+    "check": "Identify an independent second mark associated with a particular opening, and establish relative depth and movement.",
+    "refs": [
+      "nineDoc",
+      "convergence",
+      "convergenceFit",
+      "lineFit"
+    ]
+  },
+  {
+    "id": "PHOTO-143",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "A common point barely improves on parallel directions across nine openings",
+    "record": "With all 27 July outline readings the smallest maximum angular corrections are approximately 19.97° for one shared point and 20.10° for parallel paths. Selecting five openings with spread under 6° changes both results.",
+    "impact": "The openings alone cannot identify an origin. The test assumes a connection between surface shape and travel direction.",
+    "check": "Re-evaluate using independently paired contacts and measured surface normals.",
+    "refs": [
+      "nineDoc",
+      "nineFit",
+      "nineView"
+    ]
+  },
+  {
+    "id": "PHOTO-142",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Ordinary fasteners align better than the rear spot for eight centres",
+    "record": "In the main fit a line from each opening centre to the best of nine fasteners fits the three outline directions better than the proposed rear spot in eight cases. At P10 the spot wins by less than one degree.",
+    "impact": "The geometry permits coincidental alignments. The fasteners have nine chances to improve the fit.",
+    "check": "Look for a second damaged site with independently established correspondence and material continuity.",
+    "refs": [
+      "nineDoc",
+      "nineTargets"
+    ]
+  },
+  {
+    "id": "PHOTO-141",
+    "status": "Open",
+    "type": "Registration",
+    "title": "The post obscures candidate locations in the wider J075 view",
+    "record": "The projected centres of H1 and H2 fall inside the approximate concrete post silhouette across 32 rear camera fits. At H1 the closest prediction is roughly a pixel from the estimated edge.",
+    "impact": "A missing match on this face cannot establish what lies behind the post. Camera registration and hand placement of the edge are uncertain.",
+    "check": "Use a further reverse view clear of the post and the fastened strip.",
+    "refs": [
+      "nineDoc",
+      "nineReverse",
+      "nineWide"
+    ]
+  },
+  {
+    "id": "PHOTO-140",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Averaging the R1 directions hides a missed crossing",
+    "record": "R1 reaches the main 82-point strip footprint in all 32 camera placements under the average direction. The individual J015 direction misses in all 32.",
+    "impact": "A mean outline can conceal disagreement about whether a straight continuation is geometrically possible.",
+    "check": "Identify which boundary J015 records and measure the surrounding sheet from another angle.",
+    "refs": [
+      "nineDoc",
+      "nineAngles",
+      "nineView"
+    ]
+  },
+  {
+    "id": "PHOTO-139",
+    "status": "Open",
+    "type": "Registration",
+    "title": "H1 and H2 overlap a window guide in the trial placement",
+    "record": "Both centres and all 36 traced vertices land behind an approximate window guide when viewed along the model’s lateral axis. J007 shows sheet metal around both openings.",
+    "impact": "The guide and the trial placement disagree. Neither establishes the exact positions relative to the intact window. The close-up hides the guide without moving the traces.",
+    "check": "Register the sill and the upper pair to measured window edges in a calibrated view.",
+    "refs": [
+      "additionalRims",
+      "extraPlacement",
+      "rimViewer"
+    ]
+  },
+  {
+    "id": "PHOTO-138",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Six transferred outlines agree less well in J015",
+    "record": "For all six added openings the projected J007 region overlaps the hand trace less in J015 than in J012. R2 falls from 84.7% to 46.5% of the union. Its projected centre misses by 12.59 native pixels in J015.",
+    "impact": "The local plane may miss the relief. A different visible edge, pose error or tracing choices could also change the overlap. Angular spread cannot be attributed to impact.",
+    "check": "Repeat the tracings independently and test with a camera fit that excludes these regions.",
+    "refs": [
+      "additionalRims",
+      "extraChecks",
+      "rimViewer"
+    ]
+  },
+  {
+    "id": "PHOTO-137",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "J008 can show the fitted strip nearly edge-on",
+    "record": "An 18 px strip in J007 gives median signed J008 width −1.03 px in the rim-constrained model. Across three tangent assumptions 7–12 of 15 local projections reverse orientation.",
+    "impact": "Missing matches in J008 cannot establish a material break. Visibility depends on the proposed shape.",
+    "check": "Test the disputed band from an intermediate camera angle with known visible surface detail.",
+    "refs": [
+      "junction",
+      "junctionview",
+      "cvisible"
+    ]
+  },
+  {
+    "id": "PHOTO-136",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Fitting exterior texture does not require the surface to reach the rim",
+    "record": "In 32 of 39 comparisons a simple ramp scores above a constant exterior height. With individually optimized slopes, the median omitted-view score is 0.571 for reaching the rim and 0.609 for ending at least 0.06 spacing lower. The order reverses with a different strip width and distance.",
+    "impact": "The outer texture supports a slope but does not uniquely fix the inner connection.",
+    "check": "Track recognizable material across the unsampled twelve-pixel band.",
+    "refs": [
+      "junction",
+      "cmodels",
+      "cfit"
+    ]
+  },
+  {
+    "id": "PHOTO-135",
+    "status": "Open",
+    "type": "Registration",
+    "title": "A rear strip may obscure P10 without meeting it",
+    "record": "Across 32 camera fits the measured strip hull remains at least 0.450 spacing from the fitted arc. The two rear projections of raised and local heights are only 4.0–14.7 px apart, below the scale of the withheld mark misses.",
+    "impact": "The reverse photographs cannot discriminate the two heights. Unmeasured extensions of the strip remain possible.",
+    "check": "Find shared detail on both faces to improve registration before identifying a back rim.",
+    "refs": [
+      "junction",
+      "cback",
+      "creverse"
+    ]
+  },
+  {
+    "id": "PHOTO-134",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "The rounded end of P10 is sensitive to the camera placement",
+    "record": "At 2 px allowance, right-edge rows 416–421 fit all 25 settings. The entire turn fits six. At threshold 80 a change in J008 alignment lowers the worst bottom miss from 3.83 to 1.97 px.",
+    "impact": "There is no stable gap or unique intersection with the sheet at the tip.",
+    "check": "Measure a persistent endpoint feature in a closer oblique photograph.",
+    "refs": [
+      "junction",
+      "cend",
+      "cturn"
+    ]
+  },
+  {
+    "id": "PHOTO-133",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "The bright streak beside P10 is interrupted",
+    "record": "Five outer samples of a pale streak repeat across four views. In the intervening segment none of five samples clears the same low contrast test. A separate dark spot projects within 0.44 px in J014 across the tested aperture sizes.",
+    "impact": "The reliable spot is outside the rim. A visible trace connecting it continuously to the edge is missing.",
+    "check": "Look for the same surface detail under another lighting angle.",
+    "refs": [
+      "junction",
+      "cphoto",
+      "cmark"
+    ]
+  },
+  {
+    "id": "PHOTO-132",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "The measured width of P11 changes with the edge definition",
+    "record": "J008 gives 19.88 px at the strongest gradients, 23.72 at grey level 150 and 16.77 at local half contrast. The first favours the edge fit and the second favours the plane.",
+    "impact": "A common image translation cannot settle which of these boundaries traces the metal.",
+    "check": "Identify physical marks that fix the two sides under different lighting.",
+    "refs": [
+      "slottest",
+      "slotwidth",
+      "five"
+    ]
+  },
+  {
+    "id": "PHOTO-131",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Small views disagree on the right edge below P10",
+    "record": "Corrected five-photo fits give about +0.064 to +0.069 spacing over nearby texture, compared with +0.034 before alignment. J010 favours the raised edge while J013 and J060 favour the nearby surface across six registrations.",
+    "impact": "Only four to five vertical pixels cover the test region in the small views. Two views are nearly duplicates.",
+    "check": "Acquire another close oblique image with a persistent mark on this boundary.",
+    "refs": [
+      "lowertest",
+      "lowerreg",
+      "five"
+    ]
+  },
+  {
+    "id": "PHOTO-130",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "A common P10 boundary tolerates a small change of the anchor trace",
+    "record": "At moderate smoothing, all 15 selected positions clear the four-photo contrast test at the original trace and at offsets of one or two pixels either way. At four pixels 11 or 8 remain, at eight none.",
+    "impact": "The images support a narrow band of possible edges. The test does not establish point identity or physical attachment.",
+    "check": "Find texture continuing across the apparent boundary on a second face.",
+    "refs": [
+      "five",
+      "arcview",
+      "arcjoint"
+    ]
+  },
+  {
+    "id": "PHOTO-129",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Widening the height search reveals competing edges",
+    "record": "With the original search bounds all six stations 33–38 have four peak heights within 0.06 spacing. The wide search retains three. J014 changes at 34 and 35 and J008 at 36.",
+    "impact": "A strongest brightness change can switch to a different feature when the search range changes.",
+    "check": "Transfer each candidate to high resolution views at a new angle.",
+    "refs": [
+      "five",
+      "peaktest",
+      "arcwide",
+      "arcview"
+    ]
+  },
+  {
+    "id": "PHOTO-128",
+    "status": "Open",
+    "type": "Registration",
+    "title": "The texture correction varies with the image region",
+    "record": "An affine correction improves transfer to the P10 neighbourhood in nine of nine settings. On omitted quadrants it loses to constant shift in two of nine settings.",
+    "impact": "The local adjustment may absorb depth or texture errors and cannot be applied as a new global calibration.",
+    "check": "Test on separate physical points on both sides of the opening.",
+    "refs": [
+      "five",
+      "arctiles",
+      "marksfit"
+    ]
+  },
+  {
+    "id": "PHOTO-127",
+    "status": "Open",
+    "type": "Registration",
+    "title": "J008 landmark corrections have several possible causes",
+    "record": "Eleven candidate marks all lie left of the original projections. Omitted-mark RMS is 3.89 px after a pose fit, 3.93 after rotation only and 3.98 after a mean image shift.",
+    "impact": "The improvement from allowing camera translation is small. The aligned image alone cannot identify the camera motion.",
+    "check": "Measure additional secure off-plane landmarks farther from P10.",
+    "refs": [
+      "marksfit",
+      "arcpose",
+      "five"
+    ]
+  },
+  {
+    "id": "PHOTO-126",
+    "status": "Open",
+    "type": "Registration",
+    "title": "A single image shift reduces two separate edge misses in J008",
+    "record": "A translation estimated from 167 exterior texture patches reduces the median P10 contrast miss from 6.5 to 2.0 pixels. Below P10 the median miss drops from 7.30 to 2.37 pixels with J008 omitted from the edge fit.",
+    "impact": "The two misses share an alignment component. All nine P10 brightness peaks still lie on one side of the prediction. The shift could absorb camera, surface or patch errors.",
+    "check": "Test the same correction against separately measured physical detail in the frame and a fresh camera fit.",
+    "refs": [
+      "smap",
+      "smapview",
+      "smapreg",
+      "smaparc",
+      "ltop",
+      "llower"
+    ]
+  },
+  {
+    "id": "PHOTO-125",
+    "status": "Open",
+    "type": "Registration",
+    "title": "The oblique photo initially prefers a flat panel",
+    "record": "Over 225 checks the J008 median texture score is 0.258 on the flat reference and 0.217 on the recovered surface. J010, J013 and J060 favour the recovered surface.",
+    "impact": "The result depends on camera alignment. On a smaller common test region the order reverses after fitting a translation farther away.",
+    "check": "Repeat with a camera solution fitted to new nearby controls and the original lens model checked separately.",
+    "refs": [
+      "smap",
+      "smaptests",
+      "smapreg"
+    ]
+  },
+  {
+    "id": "PHOTO-124",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Local texture disagrees with a lower reference mark",
+    "record": "At l3 the median surface exceeds the triangulated mark height by 0.093 spacing. At l1 and l2 the masks and matching filters leave no samples within 0.12 spacing.",
+    "impact": "The reference marks do not verify the surface everywhere. A protrusion, mismatched feature or camera error could affect a local comparison.",
+    "check": "Resolve the l3 centre against adjacent metal in another angle.",
+    "refs": [
+      "smap",
+      "smapref"
+    ]
+  },
+  {
+    "id": "PHOTO-123",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "The P11 edge difference depends on the reference surface and tracing",
+    "record": "The edges differ by 0.060 spacing. A local slope accounts for 0.045 in one texture fit and 0.020 in the wider fit. Changing the selected outlines or brightness can reverse the remaining difference in the first test.",
+    "impact": "These readings cannot establish a direction of travel.",
+    "check": "Measure continuous exterior detail across both tips and identify repeatable marks on the edges.",
+    "refs": [
+      "lslot",
+      "smap",
+      "smapsurface"
+    ]
+  },
+  {
+    "id": "PHOTO-122",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "The apparent rise below P10 largely tracks its surroundings",
+    "record": "The right edge measures +0.145 spacing above the common plane. Nearby texture predicts +0.111. Allowing eight pixels per coordinate admits the common plane on all 23 rows.",
+    "impact": "A small residual cannot identify a rolled lip or the material behind the silhouette.",
+    "check": "Trace both sides with texture fixed to the edge and improve camera alignment.",
+    "refs": [
+      "llower",
+      "smap",
+      "smapsurface"
+    ]
+  },
+  {
+    "id": "PHOTO-121",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Smoothing can select another apparent P10 edge",
+    "record": "J014 agrees with the upper arc to half a pixel at 1.3 pixels of smoothing. At 2 pixels, three of nine stations switch to a contrast peak 10–11.75 pixels away.",
+    "impact": "The visible outline may combine multiple physical boundaries.",
+    "check": "Follow persistent texture from the outer sheet to the arc in another close oblique photo.",
+    "refs": [
+      "ltop",
+      "smap",
+      "smapview"
+    ]
+  },
+  {
+    "id": "PHOTO-120",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Rear strip coverage changes with texture selection",
+    "record": "Fixing the projected crossing, the 82-match flat footprint admits common heights of 6.05–7.10 spacings. The 76-match footprint gives no overlap. Across 32 camera fits, 25 and 8 respectively admit a height.",
+    "impact": "The footprint fills gaps between matches. Presence or absence of coverage does not locate a physical source.",
+    "check": "Obtain a continuous surface measurement and tie both faces to shared controls.",
+    "refs": [
+      "rpath",
+      "rpathview",
+      "rbound",
+      "rcentres"
+    ]
+  },
+  {
+    "id": "PHOTO-119",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "The projected paths fit fastener centres more easily than the dark spot",
+    "record": "For the main camera placement the smallest allowance connecting a tip midpoint to the rear spot while reconciling all 18 axes is 12.90 degrees. Two round centres require only 6.27 and 6.39 degrees in separate tests.",
+    "impact": "A small adjustment can also fit comparison points without evidence of damage.",
+    "check": "Check the physical rim of any proposed contact and validate the camera placement independently.",
+    "refs": [
+      "rpath",
+      "rcontrols",
+      "jigjoint"
+    ]
+  },
+  {
+    "id": "PHOTO-118",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Unrelated endpoints also give a crossing inside P10",
+    "record": "A line through the tentative inner speck and rear spot crosses just 0.057 px inside the J015 outline. Three of nine fastener centres and 23 of 82 texture matches also give crossings inside all three outlines.",
+    "impact": "A crossing alone is weak evidence for a physical connection. Only 52 of 81 one-pixel perturbations keep the proposed pair inside.",
+    "check": "Independently identify physical damage at each endpoint before pairing them.",
+    "refs": [
+      "rpath",
+      "rpathview",
+      "rpair",
+      "rshift"
+    ]
+  },
+  {
+    "id": "PHOTO-117",
+    "status": "Open",
+    "type": "Visibility",
+    "title": "The green detail disappears in the fourth view",
+    "record": "J015 gives 271 green pixels. None of the 534 pixels in the J014 trace passes the same test. At half a spacing behind the plane, zero project inside J014 but eight come within 2.5 px.",
+    "impact": "The visibility changes with depth. The absent colour cannot identify a second contact or establish that material moved.",
+    "check": "Seek a third angle with a clear common region at the proposed depth.",
+    "refs": [
+      "rslot",
+      "rslotdepth"
+    ]
+  },
+  {
+    "id": "PHOTO-116",
+    "status": "Open",
+    "type": "Depth",
+    "title": "The lower pale edge can lie on the sheet",
+    "record": "With a 2.5 px allowance the 25 compatible rows require depth. At 4 px, 23 of 27 rows permit zero depth. The shared viewing region misses the strip in 32 of 33 fits.",
+    "impact": "The apparent edge may be relief near the rim or a changing silhouette.",
+    "check": "Check the boundary from a closer direction that separates overlapping edges.",
+    "refs": [
+      "rlower",
+      "rlstrip"
+    ]
+  },
+  {
+    "id": "PHOTO-115",
+    "status": "Open",
+    "type": "Correspondence",
+    "title": "Several specks can match the reading through P10",
+    "record": "A tentative pair misses by 0.63 and 0.92 px in two views. Three J012 peaks at the tested blur allow a fit behind the plane within three pixels per view. Its J015 prediction is 6.87 px beyond the trace.",
+    "impact": "The feature could be texture on the pale patch. Its depth does not establish a separate impact.",
+    "check": "Identify the same feature in a third unobstructed view.",
+    "refs": [
+      "rp10",
+      "rp10svg"
+    ]
+  },
+  {
+    "id": "PHOTO-114",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "The apparent meeting distance depends on angle allowance",
+    "record": "Combining 18 measured axes requires a maximum turn of at least 5.935 degrees. At 6 degrees the permitted stations are +11.38 through +12.14 spacings. At 8 degrees both sides allow unbounded distances. Three single-control omissions rule out a crossing at 6 degrees.",
+    "impact": "This tests consistency of repeated shape measurements. Choosing an allowance just above the minimum creates a narrow interval even with no calibrated direction errors.",
+    "check": "Require an independent second contact or depth measurement to test any physical path.",
+    "refs": [
+      "jigtips",
+      "jigjoint",
+      "jigranges",
+      "jigdrop",
+      "origin"
+    ]
+  },
+  {
+    "id": "PHOTO-113",
+    "status": "Open",
+    "type": "Measurement",
+    "title": "Two tracings of one image change the lower axis",
+    "record": "Two outlines of the lower opening overlap by 76% of their union but give bearings of 35.02 and 45.98 degrees in the July plane. The P11 difference is 2.38 degrees.",
+    "impact": "The smallest common turn is 0.40 degrees for A and 1.80 for B. The second solution is close to parallel. Neither reading has an independent accuracy guarantee.",
+    "check": "Check the upper-left spur of the lower opening from a view with a distinguishable rear edge.",
+    "refs": [
+      "jigtips",
+      "jigtrials",
+      "sightview"
+    ]
+  },
+  {
+    "id": "PHOTO-112",
+    "status": "Open",
+    "type": "Correspondence",
+    "title": "The lower opening centre agrees more closely than its tips",
+    "record": "In the close view the projected tip midpoint misses by 1.95 px. The two selected ends miss by 5.79 and 4.05 px, and the apparent bearing differs by 21.57 degrees.",
+    "impact": "Changing the control set one point at a time gives little change. A different convention for choosing ends could explain the discrepancy.",
+    "check": "Use an explicit edge definition and compare repeat tracings at native resolution.",
+    "refs": [
+      "jigtips",
+      "jigpred",
+      "sightview"
+    ]
+  },
+  {
+    "id": "PHOTO-111",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Background features change the apparent stereo direction",
+    "record": "Seven distant matches miss the dominant transformation by 161–172 px. Omitting that patch changes the direction of the line for P10 by about 18 degrees. One withheld match fails by about 295 px.",
+    "impact": "The close views contain parallax but a local flat mapping already predicts the three centres within 0.91 px. This limits depth recovery.",
+    "check": "Seek controls on the metal at different known depths beyond the opening group.",
+    "refs": [
+      "jiggeometry",
+      "jigtips"
+    ]
+  },
+  {
+    "id": "PHOTO-110",
+    "status": "Open",
+    "type": "Registration",
+    "title": "The wider jig transfer misses the narrow slot",
+    "record": "In image 96 the predicted P11 centre misses the nearest dark slot pixel by 4.06 px. P10 is too bright for that threshold. One tentative control misses by 13.50 px when held out.",
+    "impact": "The original labelling can outperform swaps while individual centres remain uncertain. Removing five controls moves one u20 prediction by 7.59 px.",
+    "check": "Check the middle circular mark and recover the uncropped exposures if possible.",
+    "refs": [
+      "jigtransfer",
+      "jigcheck",
+      "jigmap"
+    ]
+  },
+  {
+    "id": "PHOTO-109",
+    "status": "Open",
+    "type": "Correspondence",
+    "title": "The two lower marks separate on the timber jig",
+    "record": "Three views show lighter material between two distinct marks. The original assignment wins all 60 transfer tests. In the AP image the stored readings fall on one connected dark area.",
+    "impact": "The timber photos support two identities on this panel. They cannot assign the AP pixels in PHOTO-108.",
+    "check": "Use another frontal view of the same display with the separating strip visible.",
+    "refs": [
+      "jigrim",
+      "jigtransfer",
+      "sidepixels"
+    ]
+  },
+  {
+    "id": "PHOTO-108",
+    "status": "Open",
+    "type": "Correspondence",
+    "title": "Two AP readings share a single dark patch",
+    "record": "The P11 and lower readings in the original AP image are 4.12 pixels apart. Both fall in the same connected patch at all twelve settings. The H03 readings are in different patches. Both H12 readings fall on bright pixels.",
+    "impact": "Swapping the AP readings improves both three-view fits slightly. Counting them as independently resolved openings could distort the depth estimate.",
+    "check": "Trace the boundaries separately in the timber-jig images and test both possible identities. Keep the existing readings flagged.",
+    "refs": [
+      "sidefit",
+      "sidepixels",
+      "sideswaps",
+      "sightview"
+    ]
+  },
+  {
+    "id": "PHOTO-107",
+    "status": "Open",
+    "type": "Registration",
+    "title": "A small joint image error coexists with a large side prediction error",
+    "record": "With the nine nearby controls P11 fits within 2.79 px per coordinate, yet a prediction using both frontal readings misses H03 by 60.32 px. The independent 21-control camera gives 4.77 and 128.32 px respectively.",
+    "impact": "The nearby fit gives a P10 to P11 distance of 0.90 times the P10 to lower distance. The July reconstruction gives 1.99 times. Depth and correspondence remain uncertain.",
+    "check": "Use additional depth information and verify the two frontal marks before moving the panel.",
+    "refs": [
+      "sidefit",
+      "sidegeometry",
+      "sidechecks"
+    ]
+  },
+  {
+    "id": "PHOTO-106",
+    "status": "Explained",
+    "type": "Correspondence",
+    "title": "A contact sheet appears to link two camera angles",
+    "record": "Only mq met the initial automatic match threshold against both H03 and a front view. It reproduces different pictures in separate tiles. Another apparent candidate closely duplicates H16.",
+    "impact": "Neither supplies a new camera. Timber supports differ from the later assembly.",
+    "check": "Keep the individual timber-jig views separate and check ties on metal only.",
+    "refs": [
+      "leftbridge"
+    ]
+  },
+  {
+    "id": "PHOTO-105",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Flattening the July panel predicts the same side pattern",
+    "record": "The three withheld marks miss by 1.41–2.24 px in H03. Flattening the panel before refitting gives 1.36–2.11 px. All three original predictions fall to the left.",
+    "impact": "A close side match supplies little information about relief.",
+    "check": "Test the same points in a calibrated view from a substantially different angle.",
+    "refs": [
+      "fieldcamera",
+      "sidefit"
+    ]
+  },
+  {
+    "id": "PHOTO-104",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Changing the side camera reduces but leaves a mismatch",
+    "record": "With the three openings held out, 21 marks outside the panel reduce the front distances from 57–73 px to 6–10 px. Four control matches miss by over 15 px, one by 70 px.",
+    "impact": "Camera choice accounts for much of PHOTO-103. The adjusted camera still misses other marks on both sides of their predicted lines.",
+    "check": "Identify fixed corners beyond the sill in another view of the same assembly.",
+    "refs": [
+      "sideties",
+      "sidefit",
+      "sightview"
+    ]
+  },
+  {
+    "id": "PHOTO-103",
+    "status": "Open",
+    "type": "Registration",
+    "title": "The side and front maps still conflict without a shell",
+    "record": "P10, the mark below it and P11 need 27.33–27.69 px per coordinate across H03, H12 and H16, even as separate free 3D points. The front pair needs less than one pixel.",
+    "impact": "Removing the reference skin alone cannot reconcile PHOTO-95. Other nearby marks shift in the same direction.",
+    "check": "Register a left-oblique image using measured landmarks outside the panel, independently of mirrored windows.",
+    "refs": [
+      "sight",
+      "sightview",
+      "sighttest",
+      "sightoffset"
+    ]
+  },
+  {
+    "id": "PHOTO-102",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Different right windscreen guides win at different corners",
+    "record": "Adding ABC04 improves all four Z97 predictions over the front pair. The older rim fit still places both outboard corners closer to their Z97 readings.",
+    "impact": "The two studies share photographs but use different corner picks. No single guide performs best everywhere.",
+    "check": "Identify consistent seal edges in another intact view with a well resolved centre post.",
+    "refs": [
+      "sight",
+      "windowcheck",
+      "oblique"
+    ]
+  },
+  {
+    "id": "PHOTO-101",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Bulkhead predictions depend on the source of camera matches",
+    "record": "Excluding tracks seen in H18 lowers the bulkhead control median from 5.52 to 2.97 px at the 1030 px cutoff. Nearby validation gets worse.",
+    "impact": "Choosing a fit by bulkhead error alone risks hiding a local camera bias in PHOTO-98.",
+    "check": "Use independent controls around the plate and balance the distribution of matching features.",
+    "refs": [
+      "platecamera",
+      "platefit"
+    ]
+  },
+  {
+    "id": "PHOTO-100",
+    "status": "Open",
+    "type": "Registration",
+    "title": "The wide right view permits competing camera fits",
+    "record": "Omitting one forward lower window corner in NOS03 gives camera directions 140–145 degrees apart depending on starting pose.",
+    "impact": "A small fit residual at six corners does not establish an additional camera.",
+    "check": "Measure distinct roof or lower skin features beyond the two windows.",
+    "refs": [
+      "widecheck",
+      "widecamera"
+    ]
+  },
+  {
+    "id": "PHOTO-99",
+    "status": "Open",
+    "type": "Correspondence",
+    "title": "The interior spur appears between grid wires but misses an exterior prediction",
+    "record": "Two wires continue past the end of the short dark spur in NOS01. The transfer of the outside endpoint misses by 7.26 px.",
+    "impact": "The interior comparison separates a short trace from the grid. Its physical edge correspondence is unresolved.",
+    "check": "Check the gap from a calibrated view with the opposite rim visible.",
+    "refs": [
+      "insidewindow",
+      "insidetest"
+    ]
+  },
+  {
+    "id": "PHOTO-98",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Two transfers put the upper bulkhead mark on opposite sides",
+    "record": "Using the same ABC04 centre, the H16 projective transfer misses by 5.25 px to the right and the three-camera prediction misses by 4.58 px to the left. All 13 nearby 3D controls also miss to the left.",
+    "impact": "A local offset explains much of the error. The residual cannot identify a second contact or a path.",
+    "check": "Use additional views that resolve the edges and the reverse surface. Check non-planarity and local camera distortion with independent controls.",
+    "refs": [
+      "abccheck",
+      "abcplate",
+      "abcnos"
+    ]
+  },
+  {
+    "id": "PHOTO-97",
+    "status": "Open",
+    "type": "Correspondence",
+    "title": "The right windscreen gap overlaps less from the side",
+    "record": "After mapping the frame corners to a rectangle, the H12 and H16 outlines overlap by 74%. ABC04 gives 35% and 28% against the same outlines.",
+    "impact": "The gap is recognisable but perspective, uncertain corners and obstruction limit inferences about its shape. The difference cannot date a change.",
+    "check": "Resolve the lower inboard corner and trace the same exposed edges using additional full-resolution photographs.",
+    "refs": [
+      "oblique",
+      "abcgap",
+      "abcnos"
+    ]
+  },
+  {
+    "id": "PHOTO-96",
+    "status": "Open",
+    "type": "Registration",
+    "title": "Two frontal views give an unstable windscreen depth",
+    "record": "Adding ABC04 reduces the upper outboard corner miss in D590 from 66.0 to 2.4 px. The upper inboard miss grows from 2.0 to 5.4 px. The fourth corner is beyond that photo.",
+    "impact": "The new right windscreen guide predicts two of three corners better. It does not determine the left sill placement in PHOTO-95.",
+    "check": "Measure the rim with another registered view that resolves all four corners, and test the left sill separately.",
+    "refs": [
+      "oblique",
+      "abcguide",
+      "state3d"
+    ]
+  },
+  {
+    "id": "PHOTO-95",
+    "status": "Open",
+    "type": "Registration",
+    "title": "The side and front views disagree",
+    "record": "With skin contact imposed, H03 predicts the withheld openings within 2.3 px. Median errors in H12 and H16 rise to 76 and 99 working pixels.",
+    "impact": "The display places all axes on the skin by design. The aircraft-relative origin remains unresolved.",
+    "check": "Test a calibrated oblique view with visible window corners, sill and openings.",
+    "refs": [
+      "origin",
+      "skinfit",
+      "sillerrors"
+    ]
+  },
+  {
+    "id": "PHOTO-94",
+    "status": "Open",
+    "type": "Placement",
+    "title": "All 12 axes miss the reference skin in the original fit",
+    "record": "The opening group is 26 cm outside. Omitting the Z97 nose point puts it 4.6 cm inside.",
+    "impact": "Aircraft-relative paths and source coordinates are unreliable.",
+    "check": "Locate the sill against independent skin measurements.",
+    "refs": [
+      "origin",
+      "skincheck",
+      "gapskin"
+    ]
+  },
+  {
+    "id": "PHOTO-93",
+    "status": "Open",
+    "type": "Placement",
+    "title": "One rigid panel fit misses mounted details",
+    "record": "Omitted marks miss by up to 36 px in H12 and 40 in H16. Changing the cockpit fit shifts the projected origin by up to 32 cm.",
+    "impact": "The aircraft overlay is provisional.",
+    "check": "Test a calibrated side view and a known panel dimension.",
+    "refs": [
+      "origin",
+      "mountfit",
+      "mounttest"
+    ]
+  },
+  {
+    "id": "PHOTO-92",
+    "status": "Open",
+    "type": "Source distance",
+    "title": "Small rotations remove the distance limit",
+    "record": "The tip axes can meet near −41 spacings at ±0.655°. At ±1° the interval is −87.35 to −25.37. At ±1.31° both sides extend indefinitely.",
+    "impact": "The allowed angles are hypothetical. Depth remains free.",
+    "check": "Compare the fit to a path verified through two surfaces with known original positions.",
+    "refs": [
+      "origin",
+      "originview",
+      "originfits",
+      "originranges",
+      "trace"
+    ]
+  },
+  {
+    "id": "PHOTO-88",
+    "status": "Open",
+    "type": "Specificity",
+    "title": "An unmarked parallel line also lines up with P11",
+    "record": "A second stripe is visible in four photographs. Reflecting its parallel offset across the main stripe gives a control with no comparable bright trace. The control overlaps all four P11 outlines for 0.590 spacing, the main line for 0.689.",
+    "impact": "Projection inside all four outlines does little to identify which mark, if either, belongs to P11.",
+    "check": "Seek a continuous physical junction at the rim or an independently paired contact.",
+    "refs": [
+      "stripe",
+      "stripeview",
+      "companion",
+      "trmirror",
+      "trslices"
+    ]
+  },
+  {
+    "id": "PHOTO-89",
+    "status": "Open",
+    "type": "Surface tilt",
+    "title": "Most of the stripe tilt disappears against nearby material",
+    "record": "The angle is 8.57° against the round-centre plane and 0.99° against 70 surrounding texture patches with the stripe masked. The far-end depth difference changes sign across omitted photos.",
+    "impact": "A line following the bent sheet is compatible with the photographs. Neither grazing nor its cause is established.",
+    "check": "Find an oblique view showing a groove, displaced material or a distinct edge at the stripe.",
+    "refs": [
+      "stripe",
+      "trsurface",
+      "trsurfdata"
+    ]
+  },
+  {
+    "id": "PHOTO-90",
+    "status": "Open",
+    "type": "Parallax",
+    "title": "The apparent rear contact moves off the round centre",
+    "record": "A line point selected near centre 5 in J075 misses by 4.53 px there and 76.76 px in J058. The main line misses the hull of the 82 rear texture matches by 2.29 spacings.",
+    "impact": "A single projected crossing cannot supply a second physical contact. Other parts of the rear assembly remain untested.",
+    "check": "Identify a second feature that agrees at the same 3D position in both rear views.",
+    "refs": [
+      "stripe",
+      "trcontact",
+      "trpara",
+      "trsupport"
+    ]
+  },
+  {
+    "id": "PHOTO-91",
+    "status": "Open",
+    "type": "Placement",
+    "title": "The one rear-strip crossing also reverses depth elsewhere",
+    "record": "The extended line misses the measured rear patch in 31 camera placements. Nine 110% permits an intersection within the visible stripe length and places the yellow-brown section beyond the front target in a separate test.",
+    "impact": "The exception does not identify a distinct deeper strike. The fits reuse camera evidence.",
+    "check": "Resolve the order of the panel and rear strip with another independently located landmark.",
+    "refs": [
+      "trcontact",
+      "trpatch",
+      "trgrid",
+      "rlsections",
+      "rlsets"
+    ]
+  },
+  {
+    "id": "PHOTO-85",
+    "status": "Open",
+    "type": "Direction",
+    "title": "The stripe and P11 have different axes",
+    "record": "A pale stripe fits a straight 3D line across four July photographs. Its bearing on the panel differs from the P11 span by 9.51°. The gap remains 9.41° to 9.94° over 90 tests with the span fixed.",
+    "impact": "Using the long dimension of the opening as a path would disagree with the stripe. We cannot identify either as the direction of an impact.",
+    "check": "Look for an independent contact on a second layer along the extension.",
+    "refs": [
+      "trace",
+      "traceview",
+      "trsweep",
+      "trimage"
+    ]
+  },
+  {
+    "id": "PHOTO-86",
+    "status": "Open",
+    "type": "Continuity",
+    "title": "The extension fits inside P11 but the brightness breaks",
+    "record": "A segment 0.69 spacing long projects inside the four outlines. It lies 0.08 to 0.18 spacing toward the cameras from the reference plane. All four views have a contrast interruption between the rim and the fitted stripe.",
+    "impact": "An overlap in projection allows a line passing in front of the sheet. Lighting could also hide a physical connection.",
+    "check": "Find a close oblique view that shows the transition at the rim.",
+    "refs": [
+      "trace",
+      "traceview",
+      "trspans",
+      "trcontrast",
+      "trbridge"
+    ]
+  },
+  {
+    "id": "PHOTO-87",
+    "status": "Open",
+    "type": "Convergence",
+    "title": "The apparent crossing changes sides",
+    "record": "Spans cross near −28.7 spacings and rims at +10.3 to +14.4. The spans can be parallel at ±1.31°. All 12 axes span 10.95 spacings at −41 and 1.79 near the openings.",
+    "impact": "The long axes alone provide no stable common source or distance.",
+    "check": "Seek independently paired holes or captured material on separately located surfaces.",
+    "refs": [
+      "trace",
+      "traceview",
+      "traxes",
+      "trpairs",
+      "origin"
+    ]
+  },
+  {
+    "id": "PHOTO-81",
+    "status": "Open",
+    "type": "Alignment",
+    "title": "The rear pair agrees while the front location shifts",
+    "record": "The 85 strip matches have a median line error of 0.42 px after refitting. The fold held out from the front misses by 72 and 37 px. The projected diagonal is only 6.6 and 5.7 px long.",
+    "impact": "Rear agreement alone cannot locate the opposite face of the diagonal.",
+    "check": "Find a through-feature near the lower corner identifiable from both sides.",
+    "refs": [
+      "rearline",
+      "rlreg",
+      "rlhold",
+      "rlmatches"
+    ]
+  },
+  {
+    "id": "PHOTO-82",
+    "status": "Open",
+    "type": "Visibility",
+    "title": "The yellow-brown piece may hide the target",
+    "record": "Connecting the traced edges blocks J075 alone in 16 of 32 fits. Both rays miss in 13, both meet the piece first in two, and one places the piece beyond the target.",
+    "impact": "The edge order depends on the camera fit. The edges could also be different silhouettes.",
+    "check": "Look for a common physical corner on each traced edge in an oblique view.",
+    "refs": [
+      "rearline",
+      "rlview",
+      "rlsections",
+      "rlshifts",
+      "rlsets"
+    ]
+  },
+  {
+    "id": "PHOTO-83",
+    "status": "Open",
+    "type": "Depth ambiguity",
+    "title": "The visibility result changes with the same rear line checks",
+    "record": "Moving the J075 prediction 13 px right and refitting the pair makes both endpoints and the middle miss the piece. The front landmark loss rises 0.46%. Every rear line check stays fixed.",
+    "impact": "These photos cannot distinguish a hidden surface from a missing feature here.",
+    "check": "Use a new shared reference to test the shifted and original placements.",
+    "refs": [
+      "rearline",
+      "rlview",
+      "rllocked"
+    ]
+  },
+  {
+    "id": "PHOTO-84",
+    "status": "Open",
+    "type": "Direction",
+    "title": "The long rear streaks run at different angles",
+    "record": "The two longer streaks differ from the projected direction by 65° and 73°. A gap remains across 32 fits with ±4 px front picks. Some bounds reach zero at ±5 px.",
+    "impact": "Neither streak securely identifies the back of the short front line. A looser test leaves its direction unresolved.",
+    "check": "Seek a longer front feature with identifiable endpoints on the reverse.",
+    "refs": [
+      "rearline",
+      "rlangles",
+      "rlprofiles"
+    ]
+  },
+  {
+    "id": "PHOTO-77",
+    "status": "Open",
+    "type": "Local slope",
+    "title": "Two depth peaks can fit one plane",
+    "record": "The lower mark and crossing peak at −0.005 and +0.0575 spacings from the starting plane. At ±4 px a different plane fits ten picks and both peak centres. At ±2.5 px it cannot.",
+    "impact": "The apparent rise depends on which plane is used. Removing the dark spot also allows a level slope across the lower group at ±4 px.",
+    "check": "Find another reference left of the crossing that gives the same slope without using the dark spot.",
+    "refs": [
+      "texture",
+      "textureview",
+      "texsingle",
+      "texplanes",
+      "texsensitivity"
+    ]
+  },
+  {
+    "id": "PHOTO-78",
+    "status": "Open",
+    "type": "Texture match",
+    "title": "The crossing has a stronger rival in J012",
+    "record": "A shared plane aligns six boxes better than their nearby alternatives on the three-view mean. At the crossing J012 alone has 20 shifts at least as good. A depth chosen from the other views also loses there.",
+    "impact": "The local match is plausible but the diagonal cannot establish an unbroken strip of material.",
+    "check": "Trace the end of the diagonal in a clearer photograph taken from the J012 side.",
+    "refs": [
+      "texture",
+      "texresults",
+      "texpredict",
+      "texscores"
+    ]
+  },
+  {
+    "id": "PHOTO-79",
+    "status": "Open",
+    "type": "Visibility",
+    "title": "The upper mark fails on the same plane",
+    "record": "The upper mark misses by up to 6.5 px in a four-view fit. Its mean correlation falls to −0.144 on the plane that aligns the lower patches. In the oblique J008 the pale interval also reverses contrast.",
+    "impact": "The upper boundary and background can enter the same box. The colour change farther down cannot establish a physical break.",
+    "check": "Seek a close view that separates the upper marking from the rim and shows the far side.",
+    "refs": [
+      "texture",
+      "texmarks",
+      "texresults",
+      "texlight"
+    ]
+  },
+  {
+    "id": "PHOTO-80",
+    "status": "Open",
+    "type": "Fine detail",
+    "title": "The larger patch matches better than the line itself",
+    "record": "The diagonal is darker than both sides in only two views on the shared plane. No parallel offset among 161 tests gives all four. Seven of 81 endpoint variants do, with a weakest contrast under two grey levels.",
+    "impact": "The texture match does not identify this short line as a continuous scratch or a physical seam.",
+    "check": "Look for a view that resolves both flanks and the far end of the line.",
+    "refs": [
+      "texture",
+      "texline",
+      "texperturb",
+      "texwidths"
+    ]
+  },
+  {
+    "id": "PHOTO-74",
+    "status": "Open",
+    "type": "Sheet continuity",
+    "title": "The recessed corners can share a depth",
+    "record": "At ±6 px, U and F can both sit 0.368 spacings behind one plane through G, D, E and S. No plane can contain all six marks even at ±8 px.",
+    "impact": "One bent sheet and overlapping surfaces remain possible.",
+    "check": "Trace a distinctive surface mark around the lower slit from both sides.",
+    "refs": [
+      "joins",
+      "joinview",
+      "joinplanes",
+      "joinomit"
+    ]
+  },
+  {
+    "id": "PHOTO-75",
+    "status": "Open",
+    "type": "Reference choice",
+    "title": "The notch result depends on the right side",
+    "record": "H2a is closer than H2b for all nine five-view matches at ±6 px. Omitting f in the four-view test allows one plane through both picks and the other three marks.",
+    "impact": "The reduced triangle leaves the lower pick outside it.",
+    "check": "Find another clear reference beyond the lower right edge.",
+    "refs": [
+      "joins",
+      "joinchoices",
+      "joinomit"
+    ]
+  },
+  {
+    "id": "PHOTO-76",
+    "status": "Open",
+    "type": "Visibility",
+    "title": "A bright route is ambiguous in depth",
+    "record": "The route via the lower face mark reaches 81 gray levels in the first four photos and 32 in J008. A five-photo search restores 81. A one-pixel margin drops that trace to 13. Searching again gives 54.",
+    "impact": "At all three sites a different path 0.25 spacings away in places can retain the same minimum brightness.",
+    "check": "Seek texture shared along each lip and its attachment.",
+    "refs": [
+      "joins",
+      "joinroutes",
+      "joinclear",
+      "joinmargin",
+      "joinshift"
+    ]
+  },
+  {
+    "id": "PHOTO-69",
+    "status": "Open",
+    "type": "Image correspondence",
+    "title": "The lower notch splits into several marks",
+    "record": "H2b lies behind all 20 enclosing triangles at ±6 px in three views. Its prediction misses J014 by 9.0 px and the first J009 pick by 39.5 px. Nine of 96 five-view combinations fit at ±6 px. None fits at ±4 px.",
+    "impact": "The apparent depth depends on which part of the split is matched. The original five picks fail even at ±8 px.",
+    "check": "Identify the two ends of the short line separately on magnified crops, with the projected position hidden.",
+    "refs": [
+      "repeat",
+      "repeatview",
+      "repextra",
+      "repchoices",
+      "repwide"
+    ]
+  },
+  {
+    "id": "PHOTO-70",
+    "status": "Open",
+    "type": "Local relief",
+    "title": "One silver lip sits closer",
+    "record": "V2c lies closer in 151 of 151 triangles at ±4 px and 6 of 151 at ±6 px. Its prediction misses the first J008 tip by 9.6 px. Only one of two matches works at ±4 px.",
+    "impact": "A small offset on the camera side is plausible. The result depends on reading precision and may concern a different layer.",
+    "check": "Track the lip into the sheet. Compare the two bright tips in J008 with their profiles in J015.",
+    "refs": [
+      "repeat",
+      "repwide",
+      "repextra",
+      "repchoices"
+    ]
+  },
+  {
+    "id": "PHOTO-71",
+    "status": "Open",
+    "type": "Surface references",
+    "title": "A nearby surface mark also sits closer",
+    "record": "One of 24 testable reference positions lies closer at ±4 px. Removing arc leaves the sill classifications unchanged. The S1c fold straddles zero with three views and sits behind with four at ±4 px.",
+    "impact": "The sheet itself may be uneven. No second pair of recessed edges emerges in the eight comparisons.",
+    "check": "Measure adjacent sheet texture away from the arcs and bright rims.",
+    "refs": [
+      "repeat",
+      "repeated",
+      "repwide"
+    ]
+  },
+  {
+    "id": "PHOTO-72",
+    "status": "Open",
+    "type": "Image correspondence",
+    "title": "Nearby details can be mistaken for each other",
+    "record": "Nine reference readings were revised or shortened before the depth test. Seven of 69 proposed reference positions still miss by over 4 px. The high h check misses J009 by 81 px. The side blip and strand crossing miss J008 by 34 and 20 px.",
+    "impact": "A three-view match can fail in another view. A strand crossing can move across an edge with viewpoint.",
+    "check": "Retain the first readings. Recheck the reference rows and the strand independently.",
+    "refs": [
+      "repeat",
+      "repmarks",
+      "repfits",
+      "repextra"
+    ]
+  },
+  {
+    "id": "PHOTO-73",
+    "status": "Explained",
+    "type": "Traceability",
+    "title": "Different photo matches share a zero ID",
+    "record": "Image searches have no feature ID. Zero occurs 64 times among the 76 matches here and 306 times among the previous 350.",
+    "impact": "Both camera registers now include unique one-based panel rows. Repeating the fits gave identical cameras and heights.",
+    "check": "Verified every source row, excluded crop and image position.",
+    "refs": [
+      "repeat",
+      "repcal",
+      "edgeposes"
+    ]
+  },
+  {
+    "id": "PHOTO-66",
+    "status": "Open",
+    "type": "Local relief",
+    "title": "The diagonal and two corners differ in depth",
+    "record": "F and U stay behind the main triangles at ±6 px. F admits zero at ±8 px or ±4 px using U as a reference. K admits either side at ±2.5 px.",
+    "impact": "Local depth cannot establish the force or original shape.",
+    "check": "Follow the lips into the surrounding sheet in profile.",
+    "refs": [
+      "edgestudy",
+      "edgeview",
+      "edgebounds",
+      "edgetests"
+    ]
+  },
+  {
+    "id": "PHOTO-67",
+    "status": "Open",
+    "type": "Rear alignment",
+    "title": "K changes sides of the strip edge",
+    "record": "K projects 24.8 px above the margin in J058 and 32.7 px below in J075. It shifts up to 123.7 and 59.6 px across fits.",
+    "impact": "These shifts exceed the best rear match error of 17 px.",
+    "check": "Register both faces locally.",
+    "refs": [
+      "edgestudy",
+      "edgerear",
+      "edgepairs",
+      "registration"
+    ]
+  },
+  {
+    "id": "PHOTO-68",
+    "status": "Open",
+    "type": "Image correspondence",
+    "title": "Revised marks fit better",
+    "record": "Revising D and E reduces misses from 9.33 and 4.33 px to 1.24 and 1.40 px. Three lower-edge matches still miss by over 14 px.",
+    "impact": "Fit alone cannot establish continuity.",
+    "check": "Repeat the readings blind.",
+    "refs": [
+      "edgestudy",
+      "edgefits",
+      "edgeflat",
+      "edgecal"
+    ]
+  },
+  {
+    "id": "PHOTO-62",
+    "status": "Open",
+    "type": "Fracture sequence",
+    "title": "The apparent interruption moves along the diagonal",
+    "record": "Four surrounding marks transfer the selected ends and bends from J007 to J012 within 2.51 pixels. The pixel completing the dark path misses by 42.09 pixels in the main test. Fitting one 3D point gives an 11.57 px maximum miss. A narrow straight search lowers these to 1.06 and 0.46 px.",
+    "impact": "The chosen pixel depends on the search and the photograph. A fixed strip of intact material cannot be located this way. The order of opening and tearing remains unresolved.",
+    "check": "Inspect both faces at the same two corners under changing light and look for a displaced or truncated edge.",
+    "refs": [
+      "fractures",
+      "fractureview",
+      "fmatch",
+      "ftransfer",
+      "fpaths"
+    ]
+  },
+  {
+    "id": "PHOTO-63",
+    "status": "Open",
+    "type": "Oblique view",
+    "title": "Two marks compete for one dark sliver",
+    "record": "In J008 the dark widening and possible recess project near the same sliver. The two-view estimates fall within 1.1 px of its dark pixels at level 60. Using four views increases those distances to 3.3 and 5.0 px. One proposed upper rim match misses by 46.9 px and the round spot has a 12.6 px four-view error.",
+    "impact": "The oblique photograph cannot tell whether the diagonal crosses the sheet or whether a separate recess is visible. The weak surface picks cannot supply a local depth reference.",
+    "check": "Find a sharp intermediate view separating both marks and the visible lip.",
+    "refs": [
+      "fractures",
+      "fpoints",
+      "fsliver",
+      "fcrops"
+    ]
+  },
+  {
+    "id": "PHOTO-64",
+    "status": "Open",
+    "type": "Circular feature",
+    "title": "Two short traces approach a rim without a visible crossing",
+    "record": "The apparent endpoints in J009 lie 4.1 and 1.2 pixels outside a fitted circular outline. Their positions differ by about 89 degrees around the centre. Neither wider view resolves the upper contact.",
+    "impact": "A trace may pass under the face, stop nearby or be unrelated. The rim cannot establish a sequence.",
+    "check": "Look for the same two trace ends on the reverse and identify the material under the circular feature.",
+    "refs": [
+      "fractures",
+      "frim",
+      "fcrops"
+    ]
+  },
+  {
+    "id": "PHOTO-65",
+    "status": "Open",
+    "type": "Roof junction",
+    "title": "The apparent roof T has no straight pair of arms",
+    "record": "The closest pair deviates from straight by 38 to 54 degrees over three trace lengths in D295 and D611. The appearance of the lower edge changes in the lifting view.",
+    "impact": "A bend, a branch and a later break meeting a bent edge remain possible. The shape does not date either arm.",
+    "check": "Seek close views of both fracture faces at the corner and of any displaced matching surface mark.",
+    "refs": [
+      "fractures",
+      "froof",
+      "fcrops"
+    ]
+  },
+  {
+    "id": "PHOTO-61",
+    "status": "Open",
+    "type": "Roof depth",
+    "title": "Two nearly frontal photographs poorly constrain the roof depth",
+    "record": "The main roof opening fits three views within 1.1 working pixels. Omitting D590 and predicting it from the two frontal views misses by 28.0 pixels. The grey patch misses by 63.7 pixels.",
+    "impact": "Small fit errors alone cannot establish accurate depth. A nearby round mark also changes colour classification when the sampling square grows.",
+    "check": "Use a second side view to check the roof bends and identify the edges of the small round mark.",
+    "refs": [
+      "state",
+      "stateomit",
+      "statecolor"
+    ]
+  },
+  {
+    "id": "PHOTO-57",
+    "status": "Open",
+    "type": "Panel identity",
+    "title": "The July pattern transfers best to the mounted side view",
+    "record": "Thirteen marks give a median omission error of 1.22 px in H03. Widening the field tolerance from 6 to 12 px raises it to 13.62 px. The proposed edge match then misses by 109 px.",
+    "impact": "The selected pattern supports a local identification. The oblique views and rejected pairs do not support a rigid placement of the entire panel.",
+    "check": "Measure fresh correspondences on the folds and repeat with independently calibrated side views.",
+    "refs": [
+      "state",
+      "statetransfer",
+      "state3d"
+    ]
+  },
+  {
+    "id": "PHOTO-58",
+    "status": "Open",
+    "type": "Roof correspondence",
+    "title": "The roof openings resemble their backdrops but the geometric matches vary",
+    "record": "Two regions appear blue in L08 and greenish in D295. Omitting the smaller one from the transfer fit gives misses of 18.5 and 54.9 px.",
+    "impact": "The larger opening has the clearer colour change. Neither colour nor a rough position establishes an impact direction or identifies a projectile.",
+    "check": "Seek sharper views across the roof and the inner face with the same tear junctions visible.",
+    "refs": [
+      "state",
+      "statecolor",
+      "statetransfer"
+    ]
+  },
+  {
+    "id": "PHOTO-59",
+    "status": "Open",
+    "type": "Aperture alignment",
+    "title": "Green detail moves across the slot while the metal also departs from a plane",
+    "record": "Across 36 choices the median green position in J007 differs from the aligned J015 median by 124 to 183 px. A lower reference centre misses by 63 px in the main alignment. J014 has just 51 selected pixels in the main test.",
+    "impact": "The moving colour is consistent with seeing past an edge. A single depth, backing layer or impact path cannot be recovered.",
+    "check": "Track a persistent background landmark independently of colour and model the bent rim.",
+    "refs": [
+      "state",
+      "statealign",
+      "stateslot"
+    ]
+  },
+  {
+    "id": "PHOTO-60",
+    "status": "Open",
+    "type": "Visible area",
+    "title": "Different gaps in the two windscreens cannot measure total damage",
+    "record": "The two selected gaps take up about 10% and 4% of projected frame areas. The right gap appears bright in H16 and dark in H12.",
+    "impact": "Counting dark pixels would be sensitive to the background. The selected areas omit smaller gaps and have no direct time or force interpretation.",
+    "check": "Compare the unmounted panes and catalogue all detached and retained areas using separate frame controls.",
+    "refs": [
+      "state",
+      "statewindows",
+      "state3d"
+    ]
+  },
+  {
+    "id": "AIR-01",
+    "status": "Open",
+    "type": "Coverage",
+    "title": "The photographs support three local models at different scales",
+    "record": "Nine display photos registered together. Nine roadside and three yard photos support separate local reconstructions. The display poses reflect mounting and the field photos show loose pieces. The isolated underside views D309 and D621 did not register in the nine-camera display model.",
+    "impact": "Joining the clouds in one aircraft frame would require unmeasured relative scales and poses. Missing coverage does not establish that aircraft material was absent.",
+    "check": "Find overlapping views across each proposed join, with visible scale references and other landmarks held back for verification.",
+    "refs": [
+      "air",
+      "airphotos",
+      "aircams"
+    ]
+  },
+  {
+    "id": "AIR-02",
+    "status": "Open",
+    "type": "Display versus field",
+    "title": "The opening between the painted areas looks different in the hangar",
+    "record": "The sill, wide and narrow slots and several nearby marks have candidate matches in J012 and H03. Red and blue material appears in H03 in the interval below the torn edge where vegetation or background is visible in J012.",
+    "impact": "The mounted group and roadside panel cannot be treated as one unchanged rigid surface. This comparison alone cannot distinguish a separate piece, an overlap or a change in orientation.",
+    "check": "Trace the edges in further photographs of each stage. Verify joints independently of the displayed arrangement.",
+    "refs": [
+      "air",
+      "airmatch",
+      "airphotos"
+    ]
+  },
+  {
+    "id": "AIR-03",
+    "status": "Open",
+    "type": "Point stability",
+    "title": "Several photo matches predict a withheld view poorly",
+    "record": "The worst omitted-view errors reach 9.20 px on the cockpit and 28.65 px on the roadside panel. In all, 379 cockpit and 857 roadside samples exceed 3 px on at least one omission. Two-view samples have no such check.",
+    "impact": "Small residuals using all views can hide unstable depth, calibration errors and false matches. Nearby samples share cameras and image information.",
+    "check": "Use Checks ≤3 px to isolate the more consistent subset. Verify with independently calibrated views before treating distances as physical.",
+    "refs": [
+      "air",
+      "airnose",
+      "airpanel",
+      "airyard"
+    ]
+  },
+  {
+    "id": "AIR-04",
+    "status": "Open",
+    "type": "Window edges",
+    "title": "Some window readings do not agree across photos",
+    "record": "Six of 34 hand-picked window entries exceed a 6 px maximum fit error. Two entries repeat the first reading to close an outline. Eleven comparisons in H16 have a median discrepancy of 1.39 px and a maximum of 6.19 px.",
+    "impact": "Only retained readings and adjacent guide segments appear. Smooth edges can admit multiple correspondences. The guides supply no aircraft dimensions.",
+    "check": "Repeat the readings on distinct fasteners or rim corners. H16 contributed to the camera solution and is only a check on the manual point fits.",
+    "refs": [
+      "air",
+      "airrims",
+      "airguides"
+    ]
+  },
+  {
+    "id": "AIR-05",
+    "status": "Open",
+    "type": "Photo identification",
+    "title": "The 2012 Hong Kong file title and painted registration disagree",
+    "record": "The Commons file title identifies 9M-MRD. The enlarged 3,840 px view reads 9M-MRG on the rear fuselage.",
+    "impact": "X12 is excluded from model fitting, paint placement and counts of corroborating aircraft views.",
+    "check": "Check the registration in independent views of the same exposure or sequence.",
+    "refs": [
+      "whole",
+      "wholeexcluded",
+      "wholesources"
+    ]
+  },
+  {
+    "id": "AIR-06",
+    "status": "Open",
+    "type": "Paint location",
+    "title": "The left registration changes position between photographs",
+    "record": "Z98 shows the letters ahead of the left rear door. N13 shows them behind it. D792 shows an opening left of the letters. Aligning on the letters predicts its top centre 19.2 px away.",
+    "impact": "The 2013 left layout is a candidate. The opening identity, displaced fragments, opposite side in 2014 and exact placement are unresolved.",
+    "check": "Find a closer dated view of each side, then check seams, fasteners and opening edges across separate pieces.",
+    "refs": [
+      "whole",
+      "wholemark",
+      "dsb153"
+    ]
+  },
+  {
+    "id": "AIR-07",
+    "status": "Open",
+    "type": "Camera fit",
+    "title": "The rigid wing misses the photographed tips",
+    "record": "Four withheld wingtip picks miss by 16.5–20.7 px. The 2003 camera reaches the allowed inverse-range limit.",
+    "impact": "Approximate shape, wing load, moving surfaces, camera error and indistinct edges can each contribute. The photos do not identify the contribution of each.",
+    "check": "Use calibrated views and compare fixed root landmarks separately from the moving surfaces.",
+    "refs": [
+      "whole",
+      "wholefit"
+    ]
+  },
+  {
+    "id": "AIR-08",
+    "status": "Open",
+    "type": "Cockpit placement",
+    "title": "The trial fit misses the front centre post",
+    "record": "The eight side-window corners give four front checks in Z97 with misses of 1.7, 3.5, 8.5 and 14.0 px. Omitting the Z97 nose camera pick shifts a corner by 0.31 m.",
+    "impact": "The similarity fit provides a provisional reference for the mounted cockpit only. The error neither measures deformation nor bounds the position of individual pieces in flight.",
+    "check": "Add an independently scaled frontal view with distinct rim and fastener correspondences.",
+    "refs": [
+      "whole",
+      "windcheck",
+      "airguides"
+    ]
+  },
+  {
+    "id": "AIR-09",
+    "status": "Explained",
+    "type": "Threshold rounding",
+    "title": "One stored omission fell on the filter boundary",
+    "record": "Cockpit sample 960 in D590 missed by 3.000003 px. Five-place rounding recorded 3.0 and let the viewer include one more point than the full-precision check.",
+    "impact": "The export now preserves extra digits at the boundary. Both the viewer and the recomputation retain 2,101 samples.",
+    "check": "Regenerate the table and verify that sample 960 stays outside the 3 px selection.",
+    "refs": [
+      "air",
+      "airnose",
+      "whole"
+    ]
+  },
+  {
+    "id": "FIELD-01",
+    "status": "Open",
+    "type": "Identification",
+    "title": "The opening appears at opposite ends of the registration",
+    "record": "With the lettering upright in A006, the D is next to the opening. In D792 the opening is on the 9 side. A006 does not show the whole number.",
+    "impact": "These images cannot be merged on colour and lettering alone. The field mesh uses A005, A006 and A072 only.",
+    "check": "Compare edges, rivet rows and dated photos of both sides.",
+    "refs": [
+      "field",
+      "fieldphotos",
+      "fieldmrd",
+      "dsb153"
+    ]
+  },
+  {
+    "id": "FIELD-02",
+    "status": "Open",
+    "type": "Relative scale",
+    "title": "Two rib picks disagree with five skin picks",
+    "record": "In the A072 frame the ratio between the two camera baselines is 0.495–0.500 from five paint and skin readings and 0.538–0.552 from two rib readings.",
+    "impact": "The median gives a trial scale. The rib and skin are poorly tied and separate surface patches remain open.",
+    "check": "Remeasure the exposed rib from a third angle. Check feature identity and lens calibration.",
+    "refs": [
+      "field",
+      "fieldcal",
+      "fieldmrd"
+    ]
+  },
+  {
+    "id": "FIELD-03",
+    "status": "Open",
+    "type": "Surface support",
+    "title": "The MRD and yard folds are weakly constrained",
+    "record": "With blocks of depth samples withheld, 26 of 86 MRD locations lose coverage. The largest testable image misses are 125.6 px for MRD, 88.8 px at the roadside and 41.6 px in the yard.",
+    "impact": "Paint texture can appear sharp across a weak depth estimate. Missing triangles can be filtering or coverage gaps. The photographic detail does not resolve thickness.",
+    "check": "Compare the shaded relief and depth support layers. Seek overlapping views at the open boundaries.",
+    "refs": [
+      "field",
+      "fieldchecks",
+      "fieldcal"
+    ]
+  },
+  {
+    "id": "SITE-01",
+    "status": "Open",
+    "type": "Location",
+    "title": "Three camera coordinates recur across 97 photographs",
+    "record": "All 212 July files lack GPS coordinates. The 99 November files include two without positions. The other 97 have just three coordinate pairs, used 70, 24 and 3 times, and only four distinct GPS date and time combinations.",
+    "impact": "A camera may have reused an older fix. The November tags describe a possible area. Neither the exact camera centres nor the positions of photographed parts follow from them. The July scenes remain separate from both maps.",
+    "check": "Identify fixed building corners, poles and road bends in the ground photographs. Verify each proposed placement against other landmarks outside the fit.",
+    "refs": [
+      "site",
+      "siteloc"
+    ]
+  },
+  {
+    "id": "SITE-02",
+    "status": "Open",
+    "type": "Map alignment",
+    "title": "A western field edge misses by 56 m",
+    "record": "Fitting six Hrabove controls left a 38.8 m residual at the western field edge. After I dropped it, the discrepancy there grew to 56.4 m. Six separate checks changed from 6.3–27.4 m to 3.1–13.0 m.",
+    "impact": "The exclusion followed inspection of the errors. The edge may have changed, or I may have picked a different feature. The final check range gives no uniform accuracy guarantee.",
+    "check": "Find durable control points in the west and repeat both fits with an independently positioned, dated image.",
+    "refs": [
+      "site",
+      "sitecontrols",
+      "sitechecks"
+    ]
+  },
+  {
+    "id": "SITE-03",
+    "status": "Open",
+    "type": "Sparse coverage",
+    "title": "The fenced yard has little support across three views",
+    "record": "Only 3 of 15 selected yard photos registered together at 2,048 pixels. Of 337 retained points, just 13 occur in all three. The roadside model has 533 points seen in at least three views. A different yard trio also registered separately at 1,024 pixels.",
+    "impact": "A small reprojection error can coexist with fragile depth. The points include distant scenery and do not trace an outline of the wreckage.",
+    "check": "Look for wider views with a changed camera position and common static features. Check depth against a fourth image and a measured length.",
+    "refs": [
+      "site",
+      "sitecam",
+      "sitepoints"
+    ]
+  },
+  {
+    "id": "SITE-04",
+    "status": "Explained",
+    "type": "Earlier image",
+    "title": "Parallel pale rows southwest of the junction predate the crash",
+    "record": "Two groups of narrow pale roofs beside the trees are visible in both October 2012 and July 2014. The older image alignment depends heavily on this part of the scene.",
+    "impact": "The repeated pattern was already present. It cannot be counted as newly scattered wreckage. The repeated roofs alone cannot establish precise registration near the road.",
+    "check": "Compare marker 3 across dates. Use the pond and road layout to distinguish the entire group from a match to one repeated roof.",
+    "refs": [
+      "site",
+      "sitepre"
+    ]
+  },
+  {
+    "id": "SITE-05",
+    "status": "Open",
+    "type": "Timing",
+    "title": "Two satellites show a dark patch without establishing when it appeared",
+    "record": "A dark area crosses the track near the junction in the QuickBird and WorldView-1 images dated 20 July. I do not see that outline in October 2012. Parts of the 21 July view are obscured.",
+    "impact": "The 2012 comparison spans different seasons and a long interval. The views do not identify a cause, a specific part or its first contact with the ground.",
+    "check": "Seek dated imagery immediately before and after 17 July and match persistent landmarks away from the patch.",
+    "refs": [
+      "site",
+      "sitepre",
+      "sitetwin",
+      "sitelater"
+    ]
+  },
+  {
+    "id": "SITE-06",
+    "status": "Explained",
+    "type": "Duplicate observations",
+    "title": "Five roadside points each repeat a photograph",
+    "record": "In tracks 86, 303, 463, 526 and 734 the same camera frame contributes two image features about 0.13–1.00 pixels apart. Counting observations overstated the number of distinct views by one for each point.",
+    "impact": "I corrected the view counts in the point table. Each affected point still has at least three different photographs. The totals of 533 roadside and 13 yard points with three or more views are unchanged. The original camera fit still includes both observations.",
+    "check": "Count distinct photograph IDs per point. Preserve the repeated detections for the maximum error check.",
+    "refs": [
+      "site",
+      "siteobs",
+      "sitepoints"
+    ]
+  },
+  {
+    "id": "PHOTO-40",
+    "status": "Explained",
+    "type": "Sampling",
+    "title": "The apparent gap in 114 falls between two bright traces",
+    "record": "Rows 191 to 193 have a darker middle in the reduced view. All 14 original rows in that band have two local green peaks with a trough at least 37 levels below the weaker peak. Four resize filters preserve the darker middle before the final JPEG save.",
+    "impact": "A single column samples the dark interval while brighter pixels continue on both sides. This explains why the earlier single-line brightness test loses its peak. The image cannot determine how many objects produced the traces or whether any object broke.",
+    "check": "Inspect each original row. Keep the observations under PHOTO-27 to PHOTO-29 and avoid treating the bright runs as one physical line.",
+    "refs": [
+      "native",
+      "nativeprofiles",
+      "nativeresize",
+      "nativesources",
+      "gap"
+    ]
+  },
+  {
+    "id": "PHOTO-41",
+    "status": "Open",
+    "type": "Point identity",
+    "title": "Several bright spots inside the right edge can fit the same plane",
+    "record": "The original photos yield 5, 6 and 10 local peaks in the selected areas. Of 300 triples, 12 fit the nearby plane within the largest reference error. They admit 10 ordered pairs. Replacing just the lower spot in 114 changes a worst miss of 0.42 to 0.47 working pixels.",
+    "impact": "The small errors are compatible with a common surface. Multiple assignments fit and the upper and lower peaks in 110 merge with stronger smoothing. This does not settle the depth of the middle under PHOTO-36.",
+    "check": "Seek a connected outline around these peaks that can be identified independently of the fitted positions.",
+    "refs": [
+      "native",
+      "nativepeaks",
+      "nativetriples",
+      "nativepairs",
+      "nativefits",
+      "relief"
+    ]
+  },
+  {
+    "id": "PHOTO-42",
+    "status": "Open",
+    "type": "Position uncertainty",
+    "title": "The original 112 adds direct matches, yet the predicted position still varies",
+    "record": "Nine of ten direct matching settings give maps between 114 and 112. In the four fits that surround the test point, positions differ by up to 4.45 pixels in the original 112. The projected three-row region spans 4.02 to 4.16 pixels. The nearest retained feature across the fits is 285.6 original pixels away in 114.",
+    "impact": "Larger images give more matches than in PHOTO-30. The surrounding texture is too far away to resolve the identity of the traces across a tear with this method.",
+    "check": "Require local features surrounding the gap on the same visible surface before using 112 as an independent match.",
+    "refs": [
+      "native",
+      "nativefourth",
+      "nativematches",
+      "gaplocations"
+    ]
+  },
+  {
+    "id": "PHOTO-43",
+    "status": "Explained",
+    "type": "Extrapolation",
+    "title": "A low fitting error in 112 conceals a large disagreement at the gap",
+    "record": "At scales 0.66 and 1 with cutoff 0.72, five matches give a largest error of about 0.55 pixels and map the target to (202.48, 1243.24). All nine maps span 68.24 pixels. This prediction falls outside the region supported by the matches in 114.",
+    "impact": "The five points constrain a map at their own positions. Their small residuals supply no local validation across the tear. This explains why a low residual is insufficient to choose that prediction. Its actual correspondence is unknown.",
+    "check": "Retain the extreme estimate in All fits and report the subset with the target inside the convex hull separately.",
+    "refs": [
+      "native",
+      "nativefourth",
+      "nativematches"
+    ]
+  },
+  {
+    "id": "PHOTO-44",
+    "status": "Open",
+    "type": "Shape and depth",
+    "title": "Three openings share a slant but their rim measurements disagree",
+    "record": "Three selected spans lie 44–47° from a nearby row. Traced outlines give 38–50°. The two ends of the lower span miss J015 by 11.61 and 10.74 native pixels when fitted in J007 and J012. The selected lip at P10 sits within the relief range of the controls.",
+    "impact": "The coarse orientation recurs. The rims give no secure sign of travel or count of impacts.",
+    "check": "Compare independently traced rims on both faces and look for a matching contact on another layer.",
+    "refs": [
+      "cause",
+      "causereadings",
+      "causeangles",
+      "causechecks"
+    ]
+  },
+  {
+    "id": "PHOTO-45",
+    "status": "Open",
+    "type": "Possible fastener",
+    "title": "An irregular opening in the red paint overlaps a possible row position",
+    "record": "In J010 and J014, extending the left column by two intervals reaches the opening. Extending the adjacent column misses. The continuation of either column is unknown.",
+    "impact": "Tearing at an existing hole and a separate strike both remain possible. Exclude this opening from any confirmed strike count.",
+    "check": "Check the opposite face or an intact counterpart for a continuing row.",
+    "refs": [
+      "cause",
+      "causerows",
+      "causereadings"
+    ]
+  },
+  {
+    "id": "PHOTO-46",
+    "status": "Open",
+    "type": "Depth order",
+    "title": "A strip may hide the backs of three openings",
+    "record": "The fitted strip lies in front of all three centres from both rear cameras. A withheld feature misses by 71 and 38 pixels. With nine controls and a 10% longer rear focal length, P10 and P11 reverse order with the strip.",
+    "impact": "The photographs cannot establish a second contact or an intact backing.",
+    "check": "Find an oblique view that resolves both sheet edges and constrains the cameras near the openings.",
+    "refs": [
+      "behind",
+      "sensitivity",
+      "registration",
+      "compare"
+    ]
+  },
+  {
+    "id": "PHOTO-47",
+    "status": "Open",
+    "type": "Object identity",
+    "title": "The colour match depends on pixels near the selected spots",
+    "record": "Widening the exclusion radius from 11 to 20 pixels drops the channel-to-loose colour correlation from 0.267 to 0.021. Grey texture remains weak. Two channel views retain grey texture.",
+    "impact": "The loose object is a candidate. No continuous view ties the channel to P10 or P11.",
+    "check": "Seek a continuous removal sequence and a wider view with identifiable neighbouring damage.",
+    "refs": [
+      "behind",
+      "surfacecheck",
+      "compare"
+    ]
+  },
+  {
+    "id": "PHOTO-48",
+    "status": "Explained",
+    "type": "Repeat image",
+    "title": "Two published views of the open channel appear to share an exposure",
+    "record": "One transformation aligns 1,238 distinct pairs in gal6 and om144 with a median error near half a pixel across the retained matches.",
+    "impact": "Count these once. The copy supplies no additional viewing angle.",
+    "check": "Retain both files and their digests for comparison.",
+    "refs": [
+      "behind",
+      "behindfiles"
+    ]
+  },
+  {
+    "id": "PHOTO-49",
+    "status": "Open",
+    "type": "Shared visibility",
+    "title": "Three views of P11 can see different patches behind the opening",
+    "record": "The common viewing region ends 0.24 row spacings behind the fitted plane with the original traces, or 0.33 with 2.5 pixels allowed on each axis. Refitting the plane gives 0.30 to 0.38 at that allowance.",
+    "impact": "A green patch visible in only one view cannot establish a separate damaged surface. The depth bound applies only to a point common to all three views.",
+    "check": "Find an intermediate camera angle with a resolved surface pattern visible through the opening.",
+    "refs": [
+      "p11",
+      "p11model",
+      "p11limits",
+      "p11plane"
+    ]
+  },
+  {
+    "id": "PHOTO-50",
+    "status": "Open",
+    "type": "Moving highlights",
+    "title": "Two bright pairs fit closely but miss the highlights in J015",
+    "record": "Predictions from J007 and J012 miss the two J015 peaks in vertical order by 20.4 and 22.5 native pixels. With 2.5 pixels allowed per axis neither pair fits any of 271 selected green pixels. At 3 pixels five fit the lower pair.",
+    "impact": "The two-view fit could follow a raised edge, a reflection or a mistaken correspondence. No third view fixes the identity of either point.",
+    "check": "Look for a kink or textured edge that can be recognised without matching brightness.",
+    "refs": [
+      "p11",
+      "p11spots",
+      "p11green"
+    ]
+  },
+  {
+    "id": "PHOTO-51",
+    "status": "Open",
+    "type": "Viewing direction",
+    "title": "The strip projects over P11 from behind and away from it from the front",
+    "record": "The measured strip region misses P11 in all three front views for 31 of 33 camera trials. The two exceptions use nine controls, longer focal lengths and have larger stereo errors.",
+    "impact": "An obstruction in the rear photographs need not be the background visible from the front. Unmeasured portions of the strip remain possible.",
+    "check": "Locate a photograph of the strip edge and P11 together from the side.",
+    "refs": [
+      "p11",
+      "p11strip",
+      "behind"
+    ]
+  },
+  {
+    "id": "PHOTO-52",
+    "status": "Open",
+    "type": "Different openings",
+    "title": "Neighbouring openings give overlapping views but no unique colour match",
+    "record": "The green pixels in P11 and the other two openings give no cross-opening pair through a four-pixel allowance. At six pixels 69 pairings become possible between J015 at P11 and J012 below P10.",
+    "impact": "A shared line of sight to a surface remains possible. Many candidate pixel pairs use the same small patches and cannot be counted as separate observations.",
+    "check": "Seek a repeated boundary with distinctive texture in a further camera view.",
+    "refs": [
+      "p11",
+      "p11cross",
+      "p11crosspixels"
+    ]
+  },
+  {
+    "id": "PHOTO-53",
+    "status": "Open",
+    "type": "Edge identity",
+    "title": "Marks within P10 reverse their order across views",
+    "record": "One of 14,400 assignments of the five selected marks fits within 2.5 pixels per axis. At six pixels all 210 feasible assignments place A behind the reference plane and B through E in front. At eight pixels 52 assignments allow exceptions.",
+    "impact": "The depth difference depends on identifying the same five features in three views. A substitute corner or an occluded edge could invalidate the correspondence.",
+    "check": "Test a further view chosen independently of the current readings and compare persistent surface texture.",
+    "refs": [
+      "p10",
+      "p10pairs",
+      "p10texture",
+      "p10model"
+    ]
+  },
+  {
+    "id": "PHOTO-54",
+    "status": "Open",
+    "type": "Surface continuity",
+    "title": "Opposite depth signs at P10 also fit one tilted plane",
+    "record": "A single plane fails the four-view test at 3.8 pixels per axis but passes at 3.9 pixels. An explicit example tilts about 70 degrees from the surrounding sheet.",
+    "impact": "The depth signs do not establish two pieces, a fold angle or a direction of travel.",
+    "check": "Trace a material bridge or distinct overlapping edges in a closer side view.",
+    "refs": [
+      "p10",
+      "p10marks",
+      "p10tilt",
+      "p10model"
+    ]
+  },
+  {
+    "id": "PHOTO-55",
+    "status": "Open",
+    "type": "Attachment",
+    "title": "The proposed ends of the P10 strip fail a separate view check",
+    "record": "From J007 and J012 two possible right-end points miss J008 by 12.7 and 21.2 pixels. Two possible left connections miss J015 by 10.6 and 10.9 pixels.",
+    "impact": "Connecting the marks to the rim would add unsupported geometry. The ends remain open.",
+    "check": "Check both proposed connections in a view along the lower edge, including the surfaces between them.",
+    "refs": [
+      "p10",
+      "p10ends"
+    ]
+  },
+  {
+    "id": "PHOTO-56",
+    "status": "Open",
+    "type": "Possible occlusion",
+    "title": "Two proposed P10 features nearly coincide in J015",
+    "record": "The earlier lower-left mark and C are 48 pixels apart in J007 and 1.4 pixels apart in J015. Fitting only J007 and J012 places their predicted positions 2.9 pixels apart in J015.",
+    "impact": "J015 may show one edge hiding the other. Excluding J015 still puts C toward the cameras under a four-pixel allowance, while the earlier mark could lie on the reference plane.",
+    "check": "Compare the two tracks in a view that clearly separates them before claiming a junction or counting both as visible in J015.",
+    "refs": [
+      "p10",
+      "p10overlap",
+      "p10model"
+    ]
+  },
+  {
+    "id": "PHOTO-36",
+    "status": "Open",
+    "type": "Point identity",
+    "title": "The three dark centres fit a free point much better than the nearby plane",
+    "record": "The largest miss is 0.53 pixels with a free point and 4.89 pixels on the plane of five nearby marks. The largest error when holding out one mark at a time is 0.86 pixels. Aligning the dark centres increases the median spread of the right edge from 1.36 to 4.81 pixels in the scale of photo 110.",
+    "impact": "If all three centres show one fixed point, its position is inconsistent with the local plane at the scale of the reference errors. We have no unique match inside the patch. Its visible edge and centre may respond differently to a change in viewpoint.",
+    "check": "Look for the same identifiable textured corner within the patch in an additional view. Do not infer the depth of a second layer or a trajectory from these picks.",
+    "refs": [
+      "relief",
+      "planes",
+      "planechecks",
+      "edges"
+    ]
+  },
+  {
+    "id": "PHOTO-37",
+    "status": "Open",
+    "type": "Surface choice",
+    "title": "Moving the reference plane down the rows reduces the centre error",
+    "record": "A plane fitted to six lower sites gives a 1.20 pixel miss at the centre, but misses a held-out site by up to 3.58 pixels. The nearby plane gives 4.89 and 0.86 respectively. In the four-site fit without L, withholding L2 leaves nearly aligned R, R1 and R2 and the miss at L2 reaches 11.99 pixels.",
+    "impact": "The lower rows do not predict one another as closely as the nearby marks do. Extrapolation from nearly aligned controls is unstable. Bending, differing surfaces and landmark selection remain possible.",
+    "check": "Add independent points surrounding the patch on visibly continuous material. Test each on a fit which excludes it. Leave the left site in 114 unassigned.",
+    "refs": [
+      "relief",
+      "planes",
+      "planechecks",
+      "rows"
+    ]
+  },
+  {
+    "id": "PHOTO-38",
+    "status": "Explained",
+    "type": "Selection limit",
+    "title": "The right edge changes at a higher brightness cutoff",
+    "record": "The nearby sites give a narrower edge spread than centre alignment in 237 of 240 comparisons. All three reversals occur at green 120. In each, photo 114 has two upward crossings in the plane alignment and the rule selects the farther one beyond column 450. Selecting the first crossing instead gives eight different reversals, all on row 366 at green 90.",
+    "impact": "A second transition can change which edge is measured. Changing the selection rule removes the original three reversals and introduces others. The physical identity of either transition remains open.",
+    "check": "Keep the crossing counts and all cutoffs. Do not interpret correlated rows or alternate camera fits as independent votes.",
+    "refs": [
+      "relief",
+      "edges",
+      "verifyrelief"
+    ]
+  },
+  {
+    "id": "PHOTO-39",
+    "status": "Explained",
+    "type": "Correspondence limit",
+    "title": "Several points on the plane look dark in all three photographs",
+    "record": "Twelve of 169 locations pass a green cutoff of 40 under the main fit. The location one pixel right of the 110 pick passes in five of eight camera fits. Five locations including (438, 364) pass in all eight.",
+    "impact": "The darkness test admits multiple locations by construction. A dark pixel in each view is insufficient to establish the same point on a surface. The cause of the dark appearance remains open under PHOTO-36.",
+    "check": "Keep the original picks and show the alternative projections separately. Require additional texture or an identifiable boundary for any physical match.",
+    "refs": [
+      "relief",
+      "darkgrid",
+      "thirdcams"
+    ]
+  },
+  {
+    "id": "PHOTO-31",
+    "status": "Open",
+    "type": "Point identity",
+    "title": "The predicted line is close in 111 but the lower point is 6.80 pixels away",
+    "record": "The line constructed from 110 and 114 passes within 1.82 pixels of all six selected peaks in 111. The first point misses by 1.26 pixels and the last by 6.80. The largest error at nine separate checks is 2.00 pixels. Across eight camera fits the last point misses by 6.34 to 7.44 pixels.",
+    "impact": "Two stretches can have similar alignment without sharing endpoints. The lower readings are poor candidates for the same fixed point. The data still allow a continuous detail with changing visibility.",
+    "check": "Identify a stable corner or other surface detail on the proposed object in several views. Retain the distinction between point and line errors.",
+    "refs": [
+      "three",
+      "thirdchecks",
+      "thirdlines",
+      "thirdshifts"
+    ]
+  },
+  {
+    "id": "PHOTO-32",
+    "status": "Explained",
+    "type": "Selection limit",
+    "title": "The bright run in 114 extends beyond the old search window",
+    "record": "The previous box stopped after row 206. In the next row a peak at column 576 has prominence 42, above the cutoff of 30. In 111 lowering the cutoff to 15 moves the last pick from row 395 to 398, reducing the miss to 4.67 pixels.",
+    "impact": "The last accepted sample depends on a search boundary and a contrast choice. It cannot be treated as the physical end of a strand.",
+    "check": "Keep the previous picks and compare the extra row and fainter peaks separately. The nature of the detail remains open under PHOTO-27.",
+    "refs": [
+      "three",
+      "thirdextension",
+      "thirdchecks",
+      "streakpeaks"
+    ]
+  },
+  {
+    "id": "PHOTO-33",
+    "status": "Explained",
+    "type": "Projection check",
+    "title": "Predicting 110 looks accurate even when the two inputs disagree",
+    "record": "Using the lower readings in 111 and 114 predicts the reading in 110 within 0.60 pixels. The fitted point misses one of the two input readings by 4.85 pixels. Reversing the test gives a miss of 9.19 pixels in 114.",
+    "impact": "An apparently successful third view can conceal a poor fit in the first two. I do not accept that lower correspondence.",
+    "check": "Report the larger error in the two input pictures with each third-view distance. Test each view in turn.",
+    "refs": [
+      "three",
+      "thirdchecks",
+      "thirdcams"
+    ]
+  },
+  {
+    "id": "PHOTO-34",
+    "status": "Open",
+    "type": "Model sensitivity",
+    "title": "Some camera fits allow other lower matches",
+    "record": "In the main fit, 55 of 84 upper combinations and none of 40 lower combinations stay within both observed landmark error limits. The closest eligible lower combination misses by 2.18 pixels against 2.00. Three of the eight camera fits admit between two and six lower combinations.",
+    "impact": "The comparison cannot rule out every lower match. Many upper combinations fit, so the test cannot identify a unique upper match either.",
+    "check": "Use separately identifiable features and independent camera information before assigning a physical correspondence.",
+    "refs": [
+      "three",
+      "thirdtriples",
+      "thirdtraining"
+    ]
+  },
+  {
+    "id": "PHOTO-35",
+    "status": "Explained",
+    "type": "False match",
+    "title": "Two pairwise matches fail a three-view check by about 650 pixels",
+    "record": "At 1.75 times the horizontal search scale, one proposed three-photo match missed its initial prediction in 114 by 649.61 pixels. The other 215 candidates missed by less than ten pixels. This outlier prevented the first joint fit from converging.",
+    "impact": "Pairwise matches sharing a feature in 110 do not guarantee a consistent third point. I retained the rejected record and excluded it from the camera fit.",
+    "check": "The exclusion is unchanged for cutoffs from 10 to 100 pixels. The main fit also requires repeat detection at two or more scales.",
+    "refs": [
+      "three",
+      "thirddetections",
+      "thirdtraining"
+    ]
+  },
+  {
+    "id": "PHOTO-28",
+    "status": "Explained",
+    "type": "Detection threshold",
+    "title": "Four rows failed the original brightness test in 114, but the fourth has a weak peak",
+    "record": "In column 574, rows 191 to 193 are darker than both neighbours in all three channels. Row 194 is brighter. Its green values are 50, 62 and 55, giving only seven levels above the brighter neighbour. The earlier prominence cutoff was 30.",
+    "impact": "The gap in the list of peaks records a detection limit. The dark rows contain measured detail. A physical gap, a continuous object and a shadow remain separate possibilities.",
+    "check": "Inspect the three raw pixels in each row. Keep brightness and physical continuity separate in subsequent tests.",
+    "refs": [
+      "gap",
+      "gappixels",
+      "gapbounds",
+      "streakpeaks"
+    ]
+  },
+  {
+    "id": "PHOTO-29",
+    "status": "Open",
+    "type": "Fit sensitivity",
+    "title": "A perfect run of 12 predicted peaks depends on the last upper point",
+    "record": "The first seven points in photo 114 predict a peak on all 12 lower rows. Omitting row 190 gives two. Estimating peak centres between pixels gives three. In reverse the ten lower points predict six of seven upper peaks exactly and all seven within one pixel.",
+    "impact": "The top and bottom line up at pixel scale. The exact count is unstable. The same 12-row pattern also gives 15 other all-positive placements elsewhere in the green channel. Neither the selection nor the adjacent rows are independent trials.",
+    "check": "Repeat with a separately resolved outline, keeping the row selection and brightness test fixed.",
+    "refs": [
+      "gap",
+      "gapfits",
+      "gapcontrols",
+      "gappixels"
+    ]
+  },
+  {
+    "id": "PHOTO-30",
+    "status": "Open",
+    "type": "Position uncertainty",
+    "title": "Four routes to photo 112 disagree by more than the size of the gap",
+    "record": "Only four matches survive the direct 114 to 112 fit. Via 110 and 111 the four-row interval projects to 1.18 to 1.31 pixels under the original masks. Estimates of the point at row 192 are up to 2.23 pixels apart. Expanding the exclusions by 30 pixels increases the spread to 15.67 pixels.",
+    "impact": "Two original routes land on the same local green minimum. The others miss it. One route shifts to a maximum with 10 extra pixels excluded. A small fit error on the surrounding panel cannot identify this pixel. Photo 112 cannot decide what crosses the gap.",
+    "check": "Require a closer view or stable local landmarks spanning the gap before equating any of the pixels.",
+    "refs": [
+      "gap",
+      "gaplocations",
+      "gapmodels",
+      "gapmatches"
+    ]
+  },
+  {
+    "id": "PHOTO-24",
+    "status": "Open",
+    "type": "Feature identity",
+    "title": "One apparent strand in 110 separates into bright peaks in 111 and 114",
+    "record": "In 110 both selections occupy column 436 on different rows. In 111 the warm peak is four pixels left of a nearby peak. In 114 it is ten pixels right. A search on both sides finds a pair in 90 of 180 settings in 111 and 78 of 180 in 114. Six settings in 114 pick a different neighbour. No setting gives a stable pair in 110.",
+    "impact": "The apparent continuity in 110 does not establish a single wire. A short reflection, two edges or details on different surfaces can produce separate peaks. The settings reuse the same pixels.",
+    "check": "Look for a distinctive shape or endpoint that can be followed through several views independently of brightness.",
+    "refs": [
+      "streak",
+      "streakprofiles",
+      "streakpeaks",
+      "streaksearch"
+    ]
+  },
+  {
+    "id": "PHOTO-25",
+    "status": "Open",
+    "type": "Depth ambiguity",
+    "title": "The warm streak shifts much farther than the adjacent peak after alignment",
+    "record": "With the middle fixed and three local references, the apparent shifts between 111 and 114 are 9.83 and 0.31 pixels on the scale of 110. The common height spans just 1.35 pixels. In 60 of 405 changes of alignment or centre there is no shared height. In the other 345 the warm streak shifts farther.",
+    "impact": "This comparison depends on identifying the same details across views. Changing reflections or a mismatched peak could imitate a depth difference. The photos leave the depth order unresolved.",
+    "check": "Identify a common surface texture or a visible occlusion boundary across views before estimating depth.",
+    "refs": [
+      "streak",
+      "streakheight",
+      "streakalign"
+    ]
+  },
+  {
+    "id": "PHOTO-26",
+    "status": "Explained",
+    "type": "Apparent alignment",
+    "title": "The warm streak points near the right mark in only one of the two oblique views",
+    "record": "At the height of the right mark, the warm line passes 4.67 pixels right in 114 and 38.35 pixels left in 111. A line within two pixels of that mark needs at least 0.68 pixels of perpendicular leeway in 114 and 2.35 in 111.",
+    "impact": "The apparent single-view match fails a repeatability test at one pixel of leeway. These are extensions of short brightness patterns. They cannot establish contact with the right mark.",
+    "check": "Keep the two views separate and require any proposed straight link to satisfy the same test in both.",
+    "refs": [
+      "streak",
+      "streaklines",
+      "streakslack"
+    ]
+  },
+  {
+    "id": "PHOTO-27",
+    "status": "Open",
+    "type": "Continuity",
+    "title": "Including the lower dots changes the straight-line result in 114",
+    "record": "The adjacent trace has seven consecutive samples followed by four rows below the original threshold. A line reaching within two pixels of the middle can fit those seven within 0.76 pixels. Using all 17 samples requires 3.84 pixels. The last five consecutive samples alone require 1.76 pixels.",
+    "impact": "At one pixel of leeway, a connection is possible for the upper group alone. Combining the groups presumes they trace one straight detail. The photo does not establish this.",
+    "check": "The follow-up in PHOTO-28 to PHOTO-30 found aligned peaks and a contrast reversal. Photo 112 lacks sufficient detail to distinguish a bend, break or intervening edge. Look for a closer independent view.",
+    "refs": [
+      "streak",
+      "streakruns",
+      "streakpeaks",
+      "gap"
+    ]
+  },
+  {
+    "id": "PHOTO-21",
+    "status": "Open",
+    "type": "Extrapolation",
+    "title": "A close fit to the lower rows misses the middle mark in photo 114",
+    "record": "The nine sites below P06 fit with a root mean square error of 1.78 pixels in 114. Leaving out a complete row gives misses up to 4.44 pixels at those sites. The fit to all nine misses the picked middle mark by 9.22 pixels. The wider texture match misses it by 1.96 pixels. In 111 the row fit is closer than the texture match.",
+    "impact": "The most useful landmarks change with the view. Depth, bending, a mistaken match or uncertain mark centres can all affect the result. The left round mark has no secure reading in 114.",
+    "check": "Use landmarks on the exposed sheet above and below P06, then check the fit in a further oblique image.",
+    "refs": [
+      "rows",
+      "rowchecks",
+      "rowomissions"
+    ]
+  },
+  {
+    "id": "PHOTO-22",
+    "status": "Explained",
+    "type": "False match",
+    "title": "A stronger contrast pattern moves the estimate away from a visible mark",
+    "record": "In 114 the nine-site grid scores better after shifting half a column left and 0.4 of a row down. The average score on rows left out of the search also improves. The shifted estimate misses the middle mark by 34.76 pixels, the right mark by 30.70 and a point above by 26.52.",
+    "impact": "Torn edges and changes in brightness also score highly. The test rewards contrast even where it fails to recover the selected sites. I reject this shift as evidence of a more accurate location.",
+    "check": "Require independently identifiable features near P06 before accepting any grid shift.",
+    "refs": [
+      "rows",
+      "rowsearch",
+      "rowwithheld",
+      "rowchecks"
+    ]
+  },
+  {
+    "id": "PHOTO-23",
+    "status": "Open",
+    "type": "Model sensitivity",
+    "title": "The apparent improvement in the two rear views depends on how contrast is measured",
+    "record": "The original estimates differ by 7.26 pixels in 121. One contrast rule reduces the difference to 3.54, while another increases it to 10.77. Both rules select the same wrong offset in the outside check in photo 114. Across 12 settings the rear difference ranges from 3.54 to 12.91 pixels.",
+    "impact": "Close agreement between two estimates can coexist with a shared error. No repeated row of identified fasteners on the back has been established. PHOTO-18 and PHOTO-20 remain open.",
+    "check": "Use known common landmarks on the same layer in views of both faces. Test them against unused locations before narrowing the search.",
+    "refs": [
+      "rows",
+      "rowrear",
+      "rowsearch",
+      "reverse"
+    ]
+  },
+  {
+    "id": "PHOTO-18",
+    "status": "Open",
+    "type": "Position uncertainty",
+    "title": "The reverse views locate P06 too roughly to separate its three marks",
+    "record": "The middle mark in Donetsk 110 projects onto the apparent plate below the curved strip in both 120 and 121. The nearest round mark projects 8.15 and 5.74 pixels away. The largest misses at four other proposed matches are 13.24 and 8.95 pixels. In 120 the alternative C03 reading reduces the fit error and shifts P06 toward the lower edge of the plate.",
+    "impact": "The estimated area could include more than one mark. The photographs do not establish which layer is visible at the exact point, whether it was perforated or which way an object travelled.",
+    "check": "Find an unobstructed view tied to the same fastener rows on the exposed sheet and a side view that resolves the layer spacing.",
+    "refs": [
+      "reverse",
+      "reversefits",
+      "reversecontrols",
+      "reversescreen"
+    ]
+  },
+  {
+    "id": "PHOTO-19",
+    "status": "Open",
+    "type": "Visibility",
+    "title": "A bright patch near P04 appears in only one of the rear views",
+    "record": "At the same threshold, the nearest bright group to the projected P04 check lies 1.47 pixels away in 120 and 32.36 pixels away in 121. For the middle P06 mark the distances are 42.99 and 33.35 pixels.",
+    "impact": "A dark patch cannot distinguish continuous metal from a shadowed or covered opening. A bright patch could also be a reflection. The brightness check does not classify either mark.",
+    "check": "Inspect the exposed layer from both sides under controlled transmitted and reflected light.",
+    "refs": [
+      "reverse",
+      "reverselight",
+      "reversecontrols"
+    ]
+  },
+  {
+    "id": "PHOTO-20",
+    "status": "Open",
+    "type": "Image alignment",
+    "title": "Two ways of locating P06 in photo 121 disagree by 7.26 pixels",
+    "record": "Between the two rear images, 103 retained texture matches give a root mean square error of 1.33 pixels. Transferring the centre estimate from 120 into 121 misses the direct estimate from 110 by 7.26 pixels. Replacing the projective fits with affine fits shifts the centre by 38.05 pixels in 120 and 9.25 pixels in 121.",
+    "impact": "Good agreement between rear textures does not verify the identities of points picked on opposite sides of a bent panel. The two estimates share the same front photograph and possible matching errors.",
+    "check": "Measure common reference points very close to the mark on one identifiable layer. Test separate surface fits against additional unused landmarks.",
+    "refs": [
+      "reverse",
+      "reversematches",
+      "reversefits"
+    ]
+  },
+  {
+    "id": "PHOTO-13",
+    "status": "Explained",
+    "type": "Unsupported join",
+    "title": "I described 069 as adjoining 068 before establishing a match",
+    "record": "The November camera times are seven seconds apart. The openings and a nearby row look similar. The 068 to 069 fit retains four pairs, just enough to define a planar map. A fit in reverse also retains four. No distinctive shared fracture outline or stud sequence establishes a join.",
+    "impact": "I retract the adjacency claim. The relationship between these details remains unknown. I keep 072 and 091 separate as well.",
+    "check": "Reconsider adjacency only with an overlapping overview or matching structural landmarks on both sections.",
+    "refs": [
+      "paths",
+      "screen",
+      "flickr"
+    ]
+  },
+  {
+    "id": "PHOTO-14",
+    "status": "Open",
+    "type": "Fastener pattern",
+    "title": "A tear crosses a predicted fastener position",
+    "record": "In November 025 and 026, one intervening station fits a row better than zero or two. The prediction lies 1.2 and 2.9 pixels from the manually picked upper lobe centres. In 069 the corresponding offset is 6.9 pixels, but omitting a single stud can shift the estimate by 11.9 pixels.",
+    "impact": "An existing hole could account for part of the shape. Neither an impact at a fastener nor a tear during separation can be excluded. I count no extra strike from the rounded lobe.",
+    "check": "Identify the layout on an intact equivalent part and inspect both sides for displaced material and remnants of a fastener.",
+    "refs": [
+      "paths",
+      "pitch"
+    ]
+  },
+  {
+    "id": "PHOTO-15",
+    "status": "Open",
+    "type": "Depth ambiguity",
+    "title": "The lower tip moves relative to the row after image alignment",
+    "record": "After fitting 026 to 025 away from the tear, three reference heads miss by at most 2.2 pixels. The nut opening misses by 16.7 pixels and the lower tip by 22.7. Including the tear changes the tip error to 21.0 pixels.",
+    "impact": "One planar map is inadequate there. Depth, bending and extrapolation all affect the residual. Changes between views cannot measure how the metal travelled during the event.",
+    "check": "Use calibrated views with a scale and independent controls on each surface. Recover the original relation of the surfaces separately.",
+    "refs": [
+      "paths",
+      "probes",
+      "pathmatches"
+    ]
+  },
+  {
+    "id": "PHOTO-16",
+    "status": "Open",
+    "type": "Ambiguous match",
+    "title": "Three marks inside P06 do not have equal support as contacts",
+    "record": "A grid extended from the lower rows comes closer to the two round marks than to the irregular middle mark in A, J012 and J007. The largest change when one control is removed reaches 20.2 pixels in J007.",
+    "impact": "The two round marks could be fastener positions. A dark centre in the remaining mark could be a recess or shadow. No distinct through-passage or unique point on the torn outer sheet is established.",
+    "check": "I found two rear views of the assembly, Donetsk 120 and 121. They leave the opposite face of the specific mark unresolved. See PHOTO-18 through PHOTO-20. Matching intact rows across that joint remains necessary.",
+    "refs": [
+      "paths",
+      "pathgrid",
+      "photos",
+      "reverse"
+    ]
+  },
+  {
+    "id": "PHOTO-17",
+    "status": "Open",
+    "type": "Nonunique alignment",
+    "title": "A round comparison feature passes the line test in 049",
+    "record": "A line intersects the near opening, dark opening and round comparison region. Replacing the third region with a small fleck or raised tab requires 1.74 or 7.88 pixels of padding. Enlarging outlines by 25 percent admits the fleck too.",
+    "impact": "An apparent line can include hardware. The upper marks are unclassified, and their pre-damage positions are unknown.",
+    "check": "Locate the same details in an independent oblique image and confirm whether each one is an actual hole before interpreting a line.",
+    "refs": [
+      "paths",
+      "strip"
+    ]
+  },
+  {
+    "id": "PHOTO-11",
+    "status": "Explained",
+    "type": "Image provenance",
+    "title": "The frame close-up matches a photograph in the November Flickr archive",
+    "record": "External close-up H shows the tear, round rim and notch R1–R3. Separate image fits retain 32 feature matches to F and 16 to G. The accessible copy is a 4608 × 2592 JPEG reposted in a discussion. At first the photographer and date were unknown. I later matched H to Jeroen Akkermans’s Flickr image 16865084411 in the supplied archive. The photo page and camera metadata both give 10 November 2014.",
+    "impact": "The image helps distinguish neighboring edges. The shapes and their proximity do not establish that a single object made them. The posting date cannot date the damage.",
+    "check": "The 1,024-pixel working image and the repost have a grey-level correlation of 0.998 at the same size. Their source file hashes differ. Keep the earlier coordinates for the earlier measurements.",
+    "refs": [
+      "flickr",
+      "outside",
+      "outsidematches",
+      "nlr20",
+      "tno8"
+    ]
+  },
+  {
+    "id": "PHOTO-12",
+    "status": "Open",
+    "type": "Ambiguous match",
+    "title": "A third field view links the photographs but leaves a local mismatch",
+    "record": "A small red detail and a torn edge look similar in field views J and K. The projective fit retains only four feature pairs between them. Four general point pairs already suffice to determine a projective mapping. I initially linked the crops to Flickr by filename. Each crop now matches its own 1,024-pixel working image with a grey-level correlation above 0.998. This verifies the source of each crop separately.",
+    "impact": "In the working set J008 has 28 matches to J006 and 77 to J012. A fit excluding the red detail in J006 predicts it within 0.5 px in J008. The J008 to J012 fit misses by 9.4 px there. This supports the regional identification. The original gap and its relationship to P14 remain unresolved.",
+    "check": "Seek distributed controls around the red detail in all three views. The gap width before deformation cannot be read from these pictures.",
+    "refs": [
+      "flickr",
+      "outside",
+      "outsidematches",
+      "field",
+      "paths",
+      "probes"
+    ]
+  },
+  {
+    "id": "PHOTO-05",
+    "status": "Open",
+    "type": "Edge sensitivity",
+    "title": "A small shift changes the result for C1, C2 and C3",
+    "record": "No line crosses all three central outlines as traced. Expanding each by 1.47 px in F or 0.34 px in G allows a line in that image. Rectangles enclosing the outlines also admit a line. Using the centres alone requires 21.37 and 12.29 px of expansion.",
+    "impact": "The photo test cannot reliably exclude a shared path. The edges were read by hand. The brown area C3 could have another cause and the material could have moved.",
+    "check": "Repeat the outlines independently on the original pixels and inspect the exposed surfaces in calibrated close-ups. Retain the original readings for comparison.",
+    "refs": [
+      "layers",
+      "tests",
+      "nlr20",
+      "tno8"
+    ]
+  },
+  {
+    "id": "PHOTO-06",
+    "status": "Open",
+    "type": "Ambiguous match",
+    "title": "The same notch aligns with two upper marks",
+    "record": "Both the irregular tear R1 and the round mark R2 can align with R3 and R4 in each photograph. R1 also aligns with C2 and C3 across the frame. Shrinking all outlines to 75% about their centres leaves only R2 with R3 and R4. R2 lies 3.20 and 3.16 px from a midpoint between adjacent fasteners.",
+    "impact": "An ordinary fastener position remains possible for R2. Perspective can shift a midpoint. The selection of three groups of marks, the size of each outline and the origin of the brown patches all affect the interpretation.",
+    "check": "Compare the round mark with a matching undamaged frame or a measured fastener pattern. Check the edges, depth and material of the marks before treating any as connected.",
+    "refs": [
+      "layers",
+      "layerpoints",
+      "tests",
+      "nlr20",
+      "tno8"
+    ]
+  },
+  {
+    "id": "PHOTO-07",
+    "status": "Open",
+    "type": "Missing depth",
+    "title": "An opening behind torn material lacks a matching first contact",
+    "record": "In D an apparent opening and a smaller notch lie within a larger torn contour. The outer contour has no unique contact point. The separate photo E shows a curved mark on exposed material with no clear second through-hole.",
+    "impact": "The apparent nesting in D does not identify two points struck by the same object. Layer spacing and displacement remain unmeasured. D and E are separate examples.",
+    "check": "Inspect both faces of the same component and measure the original spacing and deformation relative to fixed features.",
+    "refs": [
+      "layers",
+      "dsb122",
+      "nlr17"
+    ]
+  },
+  {
+    "id": "PHOTO-08",
+    "status": "Open",
+    "type": "Registration",
+    "title": "The first P14 selection in the field photograph misses by about 30 pixels",
+    "record": "A and B predict locations 30.97 and 29.85 px from the mark at (449, 900) in C. A nearby tear at (421, 913) misses by only 2.70 and 1.06 px. I selected that alternative after inspecting the first errors.",
+    "impact": "The original correspondence is doubtful. Choosing the closer feature after seeing the fit can bias the error downwards. I retained the initial selection in all reported summary errors.",
+    "check": "Trace the paint boundary, torn edge and surrounding marks in another overlapping view without showing the predictions to the reader.",
+    "refs": [
+      "layers",
+      "field",
+      "matches"
+    ]
+  },
+  {
+    "id": "PHOTO-09",
+    "status": "Explained",
+    "type": "Control correction",
+    "title": "A repeated fastener pattern led to an incorrect first alignment",
+    "record": "I initially paired K06 in G with (176, 454) in F. A fit using only the other 15 controls predicts a position in G 69.45 px from K06 for this choice. The fastener at (42, 458) misses by 1.20 px.",
+    "impact": "The corrected match is used in the frame alignment. Both candidates remain in the measurement file. Neither enters any of the straight-line tests.",
+    "check": "Exclude K06 before fitting F to G and compare the two predictions with (89, 230) in G.",
+    "refs": [
+      "layers",
+      "layerpoints",
+      "nlr20",
+      "tno8"
+    ]
+  },
+  {
+    "id": "PHOTO-10",
+    "status": "Explained",
+    "type": "Repeated photograph",
+    "title": "Two rear views of the inlet supply one effective viewpoint",
+    "record": "The rear inlet images in DSB Figure 17 and NLR Figure 29 match after a uniform scale and translation. Excluding red annotations, the middle region withheld from the fit has a grey-level correlation of 0.978. The torn opening and a background patch both exceed 0.97.",
+    "impact": "Counting these as distinct camera angles would overstate the available evidence. The apparent correspondence between front and rear openings still needs independent verification.",
+    "check": "Compare the original photographs and reproduce the fit on the upper and lower strips alone. A new rear view with parallax or a measured survey could supply further information.",
+    "refs": [
+      "layers",
+      "inlet",
+      "dsb60",
+      "nlr30"
+    ]
+  },
+  {
+    "id": "PHOTO-01",
+    "status": "Explained",
+    "type": "Input dependency",
+    "title": "Withdrawal of the independent range claim",
+    "record": "The earlier two-view and six-axis calculations measured the directions drawn in NLR Figure 24. The subsequent 7.1 m minimum-spread calculation used those same lines. I described it as independent even though its directional inputs came from the investigators.",
+    "impact": "All three are analyses of the same illustration. The distance, residual spread, angular direction and simulations based on those lines have been excluded from the photographic finding. This resolves the provenance question. The physical distance remains open.",
+    "check": "The replacement measurement reads only the unmarked panel photographs A and B. The scripts and earlier comparison records retain the distinction.",
+    "refs": [
+      "photos",
+      "nlr27",
+      "tracks"
+    ]
+  },
+  {
+    "id": "PHOTO-02",
+    "status": "Open",
+    "type": "Missing depth",
+    "title": "Two views show one face. The next strike is unknown.",
+    "record": "Features in photographs A and B, including irregular edges and a line of fasteners, align under one approximate image mapping. Neither photograph supplies a verified corresponding strike in a second layer.",
+    "impact": "A repeat view of one opening can constrain its location. Treating it as another point along an object's path would create a spurious direction. A source distance cannot be determined from these matches.",
+    "check": "Seek calibrated views or surface measurements of two distinct layers with independently verifiable correspondence and original spacing. Repeat for a separate path before testing convergence.",
+    "refs": [
+      "nlr19",
+      "dsb79",
+      "matches",
+      "photos"
+    ]
+  },
+  {
+    "id": "PHOTO-03",
+    "status": "Explained",
+    "type": "Image contrast",
+    "title": "A reproducible dark slot in A vanishes under the same test in B",
+    "record": "P11 has 153 pixels below grey level 55 in a 25 × 25 window in A and zero in B. The feature appears green in B. Its manually identified position in B is within 0.98 px of the prediction. The dark-pixel discrepancy persists across the nine tested window and threshold combinations. C gives 132 dark pixels at the original setting. P07 gives 204, 1 and 118 in A, B and C.",
+    "impact": "A dark-pixel mask tracks contrast. The same choice can miss a visible feature against another background. The previous single-image angle cannot establish an incidence angle.",
+    "check": "Select P11 and switch between A and B with the marks hidden. Inspect the rim separately from its apparent filling.",
+    "refs": [
+      "photos",
+      "contrast",
+      "matches",
+      "layers",
+      "field"
+    ]
+  },
+  {
+    "id": "PHOTO-04",
+    "status": "Open",
+    "type": "Registration",
+    "title": "One planar mapping leaves local disagreement",
+    "record": "The median mismatch across 14 withheld features is 2.39 px. P07 differs by 6.15 px. Omitting one control at a time moves the prediction for P01 by up to 6.61 px. The largest error and the largest sensitivity concern different features.",
+    "impact": "The images alone do not separate nonplanarity, camera effects, obstructions and uncertain landmark centres. These errors are image distances and cannot measure fragment divergence.",
+    "check": "Repeat the landmark readings blinded to the first selections, and compare calibrated, overlapping views with a survey of the panel.",
+    "refs": [
+      "photos",
+      "matches"
+    ]
+  },
+  {
+    "id": "PHOTO-181",
+    "status": "Open",
+    "type": "Measurement limit",
+    "title": "The same small marks fan out in two photographs but not the third",
+    "record": "For 544 marks, angles from J007 favour a point 1.5 m away with a gain of 21.1 over parallel paths. Angles from J015 give a gain of −0.1 and effectively parallel paths.",
+    "impact": "J015 reads the front of the panel 3° to 5° flatter because it sees it about 50° from square. From good views alone it neither supports nor opposes the point. Blur accounts for part of the error and the rest is unexplained.",
+    "check": "Find what else flattens the slope in steep views, for example shading inside dents.",
+    "refs": [
+      "nearDoc",
+      "nearSame",
+      "stripDoc",
+      "stripPhotos",
+      "steepDoc",
+      "steepFrozen"
+    ]
+  },
+  {
+    "id": "PHOTO-182",
+    "status": "Open",
+    "type": "Measurement limit",
+    "title": "Four openings cross the shared slope of the small marks",
+    "record": "P01, P12, V1 and E01 miss the shared slope by more than 40°. The median over 22 openings is 19°.",
+    "impact": "One direction does not describe every opening on the panel. Some may have another cause, or outlines changed by tearing.",
+    "check": "Compare the small marks immediately around each of the four with the opening’s own outline.",
+    "refs": [
+      "smallDoc",
+      "smallOpen"
+    ]
+  },
+  {
+    "id": "PHOTO-183",
+    "status": "Explained",
+    "type": "Measurement limit",
+    "title": "The hangar photograph gives the panel’s small marks the wrong slope",
+    "record": "Marks on the mounted panel in X16 measure 2° on the sheet. The close July photographs give 155° for the long marks.",
+    "impact": "X16 sees the panel about 75° from square and stretches each mark along the aircraft. Its apparent alignment on the side windows, right skin and roof is not evidence of damage direction.",
+    "check": "Use only views within about 60° of square, and test each one on the panel first.",
+    "refs": [
+      "neighDoc",
+      "neighHangar"
+    ]
+  },
+  {
+    "id": "PHOTO-184",
+    "status": "Open",
+    "type": "Geometry",
+    "title": "Many small marks sit where the nearby point could barely reach",
+    "record": "Near the rear edge of the July panel, J015 shows 42 to 57 marks per square decimetre. The nearby point sees that metal at 84° to 87° from square. Fitted without that area, the point leaves 105 of its 424 marks facing away.",
+    "impact": "The metal there is creased. With three guesses at the earlier smooth shape, 0 to 5 marks face away instead of 105. The point survives only if the metal creased after it was marked. An even spread of marks still fits better than the point.",
+    "check": "Find evidence of the order that does not assume the point, such as flaked paint or marks cut by the crease.",
+    "refs": [
+      "steepDoc",
+      "steepAreas",
+      "steepDensity",
+      "creaseDoc",
+      "creaseShapes",
+      "creaseDensity"
+    ]
+  },
+  {
+    "id": "GEO-07",
+    "status": "Explained",
+    "type": "Archived illustration",
+    "title": "A weaker seventh line candidate lacks separate image support",
+    "record": "In the side rendering, lowering the vote cutoff from 150 to 115 added a candidate x = 0.67724 y + 793.69. In rows 18–308 with x above 815, 66 rows were farther than 2.5 px from all six stronger lines. None had a pixel above grey level 40 within one column of the rounded prediction.",
+    "impact": "The weaker candidate had support only where other traces were close. The line count describes an illustration. None of these lines enters the photographic analysis.",
+    "check": "The side rendering is retained to identify the excluded source. A count of visible lines cannot establish the number of physical fragments.",
+    "refs": [
+      "nlr27",
+      "tracks",
+      "photos"
+    ]
+  },
+  {
+    "id": "CVR-01",
+    "status": "Open",
+    "type": "Source conflict",
+    "title": "Figure 9 has two time scales",
+    "record": "The final report says 4 ms for each plot. Appendix H says 0.04 s (40 ms) for the corresponding plots. The printed outer labels appear to read 1811.800 and 1811.840 s, about 195 pixels apart. There is more trace outside those ticks.",
+    "impact": "The labels support a 40 ms tick span. Neither caption provides a reliable scale for the entire panel. The plotted order can be inspected without converting columns to time.",
+    "check": "Obtain the original export with its axis metadata or a documented correction. Preserve both captions.",
+    "refs": [
+      "dsb46",
+      "app50",
+      "markers"
+    ]
+  },
+  {
+    "id": "CVR-02",
+    "status": "Explained",
+    "type": "Time definitions",
+    "title": "The final 20 ms and the two uses of 2.3 ms",
+    "record": "The Board examined the final 20 ms. It reports a 2.1 ms first peak, a 2.3 ms interval between peaks and a 2.3 ms second peak. The plotted context can be longer than the interval analysed.",
+    "impact": "These are distinct quantities. None gives the interval from the captain’s microphone to the first officer’s. Peak 1 appears only on CAM and may have an electrical origin.",
+    "check": "Keep peak duration, inter-peak spacing and cross-channel delay in separate fields. The report does not specify the exact fiducials used for the inter-peak interval.",
+    "refs": [
+      "dsb45",
+      "dsb111",
+      "dsb112"
+    ]
+  },
+  {
+    "id": "CVR-03",
+    "status": "Open",
+    "type": "Data quality",
+    "title": "Poor CAM audio and its use for timing",
+    "record": "Appendix H describes poor or unusable audio on CAM. The second download agreed with the first. The Board reports a missing cap and says it did not affect the calculation.",
+    "impact": "Poor speech quality can coexist with a visible transient. Repeating a download checks retrieval but cannot measure microphone response, channel latency or the timing error of a transient.",
+    "check": "Request the four synchronised channels, the onset-picking procedure and an end-to-end relative delay calibration. Check the result with CAM omitted.",
+    "refs": [
+      "app50",
+      "app51",
+      "dsb111",
+      "dsb112"
+    ]
+  },
+  {
+    "id": "CVR-04",
+    "status": "Open",
+    "type": "Measurement disagreement",
+    "title": "Image markers and trace correlation give different pilot lags",
+    "record": "The main plot’s large-excursion markers put P2 1.5 pixels after P1 using the tick midpoint, or 2 pixels after using the cursor. A correlation of the illustrated transients peaks at a shift of −2 pixels at the central contrast cutoff. The pre-event traces give +1 pixel.",
+    "impact": "The transient correlation is weak. The two methods track different features of noisy, overprinted curves. Across 180 marker settings, 118 agree with the reported groups, 50 complete readings do not and 12 lack a marker. Neither result is a calibrated delay.",
+    "check": "Compare raw samples, baseline coherence and multiple onset definitions after measuring channel offsets. Keep both signs visible.",
+    "refs": [
+      "dsb46",
+      "app50",
+      "markers",
+      "corr"
+    ]
+  },
+  {
+    "id": "CVR-05",
+    "status": "Open",
+    "type": "Ambiguous timing",
+    "title": "How close together were CAM and P1?",
+    "record": "The report puts CAM and P1 in the first group without a numerical tolerance. The two default image alignments give a half-pixel difference or a tie. Exact synchrony would add a separate geometric constraint.",
+    "impact": "The order test leaves this pair unordered. In the example layout, the first-group gap is 0.11 ms for the six-axis point and 2.10 ms for its lower reflection at 340 m/s. Both pass the weaker order test.",
+    "check": "Obtain the actual CAM–P1 delay and uncertainty. Test a measured bound before using this group to infer elevation.",
+    "refs": [
+      "dsb112",
+      "markers",
+      "geometry"
+    ]
+  },
+  {
+    "id": "CVR-06",
+    "status": "Open",
+    "type": "Model disagreement",
+    "title": "Image spacing and direct-path times differ",
+    "record": "If the outer ticks span 40 ms, the pilot markers differ by roughly 0.3–0.4 ms. The trial geometry gives about 2.20 ms for the six-axis source and 2.07 ms for NLR under straight propagation at 340 m/s.",
+    "impact": "The trial layouts reproduce an order while failing to reproduce that tentative spacing. The plot markers may not represent the same physical onset. The real layout, transmission through the structure and channel delays are uncalibrated.",
+    "check": "Revisit after CVR-01, CVR-03 and CVR-04. Do not fit a speed or range to this difference.",
+    "refs": [
+      "dsb46",
+      "dsb112",
+      "markers",
+      "geometry"
+    ]
+  },
+  {
+    "id": "CVR-07",
+    "status": "Explained",
+    "type": "Inference limit",
+    "title": "A directional finding and a weaker order-only result",
+    "record": "The Board inferred an exterior source above the left cockpit using its recording analysis. With just the published order, the trial lower reflection and an illustrative point inside the cockpit also pass. The right reflection fails.",
+    "impact": "The order preserves less information than the original analysis. These counterexamples address what the order can establish in isolation. They do not account for the penetration or material evidence.",
+    "check": "Keep this result conditional on the propagation and microphone model. Reassess using numerical differences and microphone coordinates if released.",
+    "refs": [
+      "dsb112",
+      "dsb117",
+      "geometry",
+      "recorder"
+    ]
+  },
+  {
+    "id": "CVR-08",
+    "status": "Explained",
+    "type": "Instrument response",
+    "title": "The sound peak has no matching acceleration pulse",
+    "record": "The Board found stable acceleration records through the end of recording. The stated rates of 4 and 8 Hz give intervals of 250 and 125 ms, far longer than a 2.3 ms transient.",
+    "impact": "A local pressure signal and whole-aircraft acceleration are different observables. The sampling intervals also permit a brief response to fall between samples.",
+    "check": "Keep recorder cut-off, accelerometer sampling and local acoustic timing separate. A high-rate synchronised record would be needed for a pulse comparison.",
+    "refs": [
+      "dsb112",
+      "dsb113"
+    ]
+  },
+  {
+    "id": "CVR-09",
+    "status": "Open",
+    "type": "Record boundary",
+    "title": "A short recorded peak and longer comparison signatures",
+    "record": "The Board compares the 2.3 ms waveform with much longer signatures from other accidents. The MH17 recording ended abruptly. The available plots do not establish how long an acoustic tail could have been recorded without interruption.",
+    "impact": "A short measured feature can be real while total event duration remains uncertain. Duration alone is insufficient here to classify the event.",
+    "check": "Check the last valid sample in each channel, the cut-off process and how the Board defined the comparable portions of the signals.",
+    "refs": [
+      "dsb45",
+      "dsb117",
+      "app50"
+    ]
+  },
+  {
+    "id": "GEO-01",
+    "status": "Open",
+    "type": "Model disagreement",
+    "title": "The six-axis fit and NLR differ by 2.35 m",
+    "record": "The first pairing gives about 0.96 m ahead, 4.55 m left and 5.32 m up. NLR reports 0.25, 3.0 and 3.7 m respectively. About 2.33 m of the separation lies along the mean back direction, with 0.35 m perpendicular to it.",
+    "impact": "The largest disagreement concerns range. The local fit uses a processed scan illustration. NLR also modelled the dynamic damage pattern. The audio ordering does not choose between these points.",
+    "check": "Verify the coordinate registration and recover the original scan and camera information. Test predictions against damage directions excluded from each fit.",
+    "refs": [
+      "nlr27",
+      "nlr60",
+      "dsb142",
+      "tracks",
+      "geometry"
+    ]
+  },
+  {
+    "id": "GEO-02",
+    "status": "Open",
+    "type": "Ambiguous matching",
+    "title": "Near-tied assignments and systematically signed endpoint errors",
+    "record": "The leading endpoint errors are 8.275 and 8.282 pixels RMS. The two assignments swap S3 and S4. Moving the obscured S3 endpoint by ten pixels changes their order. All six side-row differences in the first example are negative.",
+    "impact": "A common calibration or visibility offset is possible. Different parts of an axis may disappear in each view. The leading pairing does not uniquely identify six objects.",
+    "check": "Identify the same physical endpoints in both original views and test for position-dependent projection error.",
+    "refs": [
+      "nlr27",
+      "axes",
+      "assignments"
+    ]
+  },
+  {
+    "id": "GEO-03",
+    "status": "Open",
+    "type": "Calibration",
+    "title": "Camera choices move the fitted point",
+    "record": "The two-view calculation shifts from 0.94 m ahead to 1.92 m ahead if calibrated from cockpit windows alone. Withheld cabin controls then miss by about 76 pixels RMS per coordinate. The scale checks give 72.8 and 72.4 pixels/m.",
+    "impact": "Changing camera geometry matters more than swapping trace labels in the tested grid. A small residual within one calibration does not bound the shared error.",
+    "check": "Use a measured exterior and camera matrices. Validate on controls withheld from the calibration.",
+    "refs": [
+      "nlr27",
+      "history",
+      "tracks"
+    ]
+  },
+  {
+    "id": "GEO-04",
+    "status": "Explained",
+    "type": "Different estimators",
+    "title": "The 13 cm and 18 cm residuals measure different distances",
+    "record": "The earlier estimate minimises distances to 12 projection planes. The six-axis calculation minimises distances to six spatial lines. The fitted coordinates differ slightly, including 4.54 versus 4.55 m left at two decimal places.",
+    "impact": "The two estimators reuse the same illustration. Neither residual gives location accuracy. Rounding can make the leftward offsets appear as 4.5 and 4.6 m.",
+    "check": "Retain each residual with its definition and input set. Do not count the two fits as independent measurements.",
+    "refs": [
+      "history",
+      "tracks",
+      "axes"
+    ]
+  },
+  {
+    "id": "GEO-05",
+    "status": "Explained",
+    "type": "Illustration",
+    "title": "Strings meet at a point while the reconstructed rays miss",
+    "record": "The Board brought the strings together for illustration. The six example rays have pairwise gaps of 2.7–42.4 cm. The T4 and T5 infinite lines approach most closely in the opposite direction.",
+    "impact": "The tied endpoint has no independent positional weight. Nearly parallel paths constrain distance poorly. The 36 damage-map paths also meet by construction.",
+    "check": "Keep the measured projections, back-ray constraints and illustrative paths separate. Revisit gaps using surveyed axes.",
+    "refs": [
+      "dsb124",
+      "nlr27",
+      "pairs"
+    ]
+  },
+  {
+    "id": "GEO-06",
+    "status": "Open",
+    "type": "Model discrimination",
+    "title": "Several published locations clear all selected landmarks",
+    "record": "The published models in Table 20 differ in location, yet each passes the 36-point line-of-sight check on the reference shell. Selections are concentrated on the left. The original fits also share information.",
+    "impact": "Visibility alone cannot identify a particular origin. Positive results from shared or selected data should not be multiplied as independent support.",
+    "check": "Test documented boundaries on intact recovered surfaces and grazing directions separately. Exclude missing material from negative evidence.",
+    "refs": [
+      "dsb142",
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "id": "MAT-01",
+    "status": "Explained",
+    "type": "Counting basis",
+    "title": "304, over 350, over 800 and about 250 per square metre",
+    "record": "NLR counted 304 hits on the initial material, assessed over 350 when further parts arrived and extrapolated over 800 for the full affected structure. About 250 per square metre concerns local density on a window layer.",
+    "impact": "The totals cover different sets of material. Density has different units. Our 36 inspection landmarks are a selected subset.",
+    "check": "Retain coverage, measurement units and the distinction between counted and extrapolated hits for each figure.",
+    "refs": [
+      "nlr18",
+      "landmarks"
+    ]
+  },
+  {
+    "id": "MAT-02",
+    "status": "Open",
+    "type": "Unpaired damage",
+    "title": "Inward and outward lips cannot be joined reliably",
+    "record": "The photographs show inward deformation on one face and outward damage elsewhere. NLR also documents return paths after a second layer is struck. The recovered right side panes and lower-right skin cover different areas.",
+    "impact": "Opposite lip directions can coexist. No photographed cockpit entry has been established here as the partner of that specific exit.",
+    "check": "Require registered consecutive strikes and inspect for deflection before extending any such line.",
+    "refs": [
+      "nlr16",
+      "nlr17",
+      "nlr21",
+      "tracks"
+    ]
+  },
+  {
+    "id": "MAT-03",
+    "status": "Open",
+    "type": "Fragment population",
+    "title": "An engine opening pair may have a different origin history",
+    "record": "NLR identifies a paired engine-inlet penetration. None of the five front holes in the cockpit-like 6–14 mm size range also penetrated the back plate. NLR discusses the inlet damage as consistent with secondary fragmentation.",
+    "impact": "An earlier suggestion to triangulate directly from this pair needs qualification. A longer baseline helps only if the direction can be registered and the common-origin assumption is justified.",
+    "check": "Recover both plate positions and determine whether the object could be treated as sharing the same emission point before combining datasets.",
+    "refs": [
+      "nlr29",
+      "nlr30",
+      "nlr62"
+    ]
+  },
+  {
+    "id": "MAT-04",
+    "status": "Explained",
+    "type": "Image artefact",
+    "title": "A third dark feature changes shape with contrast",
+    "record": "At seed pixel (534,625) the connected area grows from 204 to 160,467 pixels under the threshold sweep, while two other features remain isolated.",
+    "impact": "The large area incorporates the background. Its changing apparent axis cannot supply a stable direction. The other two angles remain image-plane observations only.",
+    "check": "Leave this feature out unless a clearer image isolates its physical edge.",
+    "refs": [
+      "nlr19",
+      "tracks"
+    ]
+  }
+]

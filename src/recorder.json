@@ -1,0 +1,83 @@
+{
+  "images": [
+    {
+      "channel": "CAM",
+      "width": 295,
+      "height": 163,
+      "ticks": [
+        64,
+        259
+      ],
+      "cursor": 100,
+      "ref": 161.5,
+      "sha256": "6592a752a6015496f2cb5289831caac062e9adb029331eefd5b465efd7d1f5c0",
+      "mark": 143
+    },
+    {
+      "channel": "P1",
+      "width": 293,
+      "height": 163,
+      "ticks": [
+        63,
+        259
+      ],
+      "cursor": 100,
+      "ref": 161.0,
+      "sha256": "14e6c278da529fdb2f7190908efac6382f299ee563d704f9bbbfffbe9bd96db4",
+      "mark": 143
+    },
+    {
+      "channel": "P2",
+      "width": 296,
+      "height": 162,
+      "ticks": [
+        66,
+        261
+      ],
+      "cursor": 102,
+      "ref": 163.5,
+      "sha256": "87aac95b1d7fb9bd80d792f85517dada74b36cd78136f032456e57b193077014",
+      "mark": 147
+    },
+    {
+      "channel": "OBS",
+      "width": 296,
+      "height": 162,
+      "ticks": [
+        64,
+        259
+      ],
+      "cursor": 100,
+      "ref": 161.5,
+      "sha256": "3d40b9bd7305e3ee80e49de1bb4be54acdc6f66ce837004b2e50172de359834c",
+      "mark": 147
+    }
+  ],
+  "sources": {
+    "six": [
+      -0.960681,
+      -4.55475,
+      5.316953
+    ],
+    "nlr": [
+      -0.25,
+      -3,
+      3.7
+    ],
+    "below": [
+      -0.960681,
+      -4.55475,
+      -2.916953
+    ],
+    "right": [
+      -0.960681,
+      4.55475,
+      5.316953
+    ],
+    "inside": [
+      3.15,
+      -0.1,
+      1.3
+    ]
+  }
+}

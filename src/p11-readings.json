@@ -1,0 +1,23 @@
+{
+  "notes": "P11 crop coordinates index native pixel centres, right then down. The two points per photograph are manually selected local brightness peaks. Order is upper then lower within each crop. Their physical identity is unknown.",
+  "peaks": {
+    "J007": [[643,488],[647,495]],
+    "J012": [[522,312],[525,317]],
+    "J015": [[473,379],[474,389]]
+  },
+  "additionalCrops": {
+    "J008": [3551,198,3743,358],
+    "J010": [1555,537,1747,697],
+    "J014": [1507,993,1699,1153],
+    "J013": [1878,1142,2070,1302],
+    "J060": [1872,1536,2064,1696]
+  },
+  "displayCrops": {
+    "J007": [566,428,726,532],
+    "J012": [459,270,579,348],
+    "J015": [406,324,536,409]
+  },
+  "greenThreshold": 8,
+  "erosion": 2,
+  "widths": [0,1,2.5,3,4,6,10]
+}

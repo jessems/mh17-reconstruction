@@ -1,0 +1,2245 @@
+reader,seed,scale,family,model,held,site,score
+earlier,1,front,9N314M,point,J007,U03,0.7045
+earlier,1,front,9N314M,point,J007,U07,0.85927
+earlier,1,front,9N314M,point,J007,P07,0.85937
+earlier,1,front,9N314M,point,J007,P10,0.70639
+earlier,1,front,9N314M,point,J007,Below P10,0.77265
+earlier,1,front,9N314M,point,J007,P11,0.75909
+earlier,1,front,9N314M,point,J007,H1,0.769
+earlier,1,front,9N314M,point,J007,H2,0.778
+earlier,1,front,9N314M,point,J007,T01,0.69635
+earlier,1,front,9N314M,point,J007,T02,0.68512
+earlier,1,front,9N314M,point,J007,V1,0.61532
+earlier,1,front,9N314M,point,J007,V2,0.68124
+earlier,1,front,9N314M,point,J007,R1,0.75578
+earlier,1,front,9N314M,point,J007,R2,0.86864
+earlier,1,front,9N314M,point,J007,E01,0.72668
+earlier,1,front,9N314M,point,J007,E05,0.71065
+earlier,1,front,9N314M,point,J007,E06,0.77766
+earlier,1,front,9N314M,parallel,J007,U03,0.68255
+earlier,1,front,9N314M,parallel,J007,U07,0.86857
+earlier,1,front,9N314M,parallel,J007,P07,0.82422
+earlier,1,front,9N314M,parallel,J007,P10,0.69281
+earlier,1,front,9N314M,parallel,J007,Below P10,0.70299
+earlier,1,front,9N314M,parallel,J007,P11,0.7197
+earlier,1,front,9N314M,parallel,J007,H1,0.78901
+earlier,1,front,9N314M,parallel,J007,H2,0.68679
+earlier,1,front,9N314M,parallel,J007,T01,0.70373
+earlier,1,front,9N314M,parallel,J007,T02,0.64934
+earlier,1,front,9N314M,parallel,J007,V1,0.7102
+earlier,1,front,9N314M,parallel,J007,V2,0.78165
+earlier,1,front,9N314M,parallel,J007,R1,0.76735
+earlier,1,front,9N314M,parallel,J007,R2,0.84085
+earlier,1,front,9N314M,parallel,J007,E01,0.71474
+earlier,1,front,9N314M,parallel,J007,E05,0.72162
+earlier,1,front,9N314M,parallel,J007,E06,0.78355
+earlier,1,front,9N314M,point,J012,U03,0.71894
+earlier,1,front,9N314M,point,J012,U07,0.8582
+earlier,1,front,9N314M,point,J012,P07,0.71287
+earlier,1,front,9N314M,point,J012,P10,0.63898
+earlier,1,front,9N314M,point,J012,Below P10,0.71495
+earlier,1,front,9N314M,point,J012,P11,0.78579
+earlier,1,front,9N314M,point,J012,H1,0.6187
+earlier,1,front,9N314M,point,J012,H2,0.70326
+earlier,1,front,9N314M,point,J012,T01,0.72616
+earlier,1,front,9N314M,point,J012,T02,0.63183
+earlier,1,front,9N314M,point,J012,V1,0.70177
+earlier,1,front,9N314M,point,J012,V2,0.78698
+earlier,1,front,9N314M,point,J012,R1,0.73362
+earlier,1,front,9N314M,point,J012,R2,0.83394
+earlier,1,front,9N314M,point,J012,E01,0.68508
+earlier,1,front,9N314M,point,J012,E05,0.54697
+earlier,1,front,9N314M,point,J012,E06,0.69484
+earlier,1,front,9N314M,parallel,J012,U03,0.71619
+earlier,1,front,9N314M,parallel,J012,U07,0.85592
+earlier,1,front,9N314M,parallel,J012,P07,0.71476
+earlier,1,front,9N314M,parallel,J012,P10,0.63626
+earlier,1,front,9N314M,parallel,J012,Below P10,0.71087
+earlier,1,front,9N314M,parallel,J012,P11,0.78611
+earlier,1,front,9N314M,parallel,J012,H1,0.61772
+earlier,1,front,9N314M,parallel,J012,H2,0.7013
+earlier,1,front,9N314M,parallel,J012,T01,0.72696
+earlier,1,front,9N314M,parallel,J012,T02,0.63482
+earlier,1,front,9N314M,parallel,J012,V1,0.70222
+earlier,1,front,9N314M,parallel,J012,V2,0.78749
+earlier,1,front,9N314M,parallel,J012,R1,0.73214
+earlier,1,front,9N314M,parallel,J012,R2,0.83479
+earlier,1,front,9N314M,parallel,J012,E01,0.68565
+earlier,1,front,9N314M,parallel,J012,E05,0.54704
+earlier,1,front,9N314M,parallel,J012,E06,0.69597
+earlier,1,front,9N314M,point,J015,U03,0.73355
+earlier,1,front,9N314M,point,J015,U07,0.76946
+earlier,1,front,9N314M,point,J015,P07,0.75731
+earlier,1,front,9N314M,point,J015,P10,0.61412
+earlier,1,front,9N314M,point,J015,Below P10,0.75353
+earlier,1,front,9N314M,point,J015,P11,0.72651
+earlier,1,front,9N314M,point,J015,H1,0.54659
+earlier,1,front,9N314M,point,J015,H2,0.72491
+earlier,1,front,9N314M,point,J015,T01,0.6417
+earlier,1,front,9N314M,point,J015,T02,0.66137
+earlier,1,front,9N314M,point,J015,V1,0.54725
+earlier,1,front,9N314M,point,J015,V2,0.64737
+earlier,1,front,9N314M,point,J015,R1,0.58717
+earlier,1,front,9N314M,point,J015,R2,0.82555
+earlier,1,front,9N314M,point,J015,E01,0.55856
+earlier,1,front,9N314M,point,J015,E05,0.57304
+earlier,1,front,9N314M,point,J015,E06,0.46516
+earlier,1,front,9N314M,parallel,J015,U03,0.75212
+earlier,1,front,9N314M,parallel,J015,U07,0.75858
+earlier,1,front,9N314M,parallel,J015,P07,0.77544
+earlier,1,front,9N314M,parallel,J015,P10,0.6115
+earlier,1,front,9N314M,parallel,J015,Below P10,0.75057
+earlier,1,front,9N314M,parallel,J015,P11,0.72685
+earlier,1,front,9N314M,parallel,J015,H1,0.55419
+earlier,1,front,9N314M,parallel,J015,H2,0.71495
+earlier,1,front,9N314M,parallel,J015,T01,0.63461
+earlier,1,front,9N314M,parallel,J015,T02,0.65593
+earlier,1,front,9N314M,parallel,J015,V1,0.55613
+earlier,1,front,9N314M,parallel,J015,V2,0.63055
+earlier,1,front,9N314M,parallel,J015,R1,0.59734
+earlier,1,front,9N314M,parallel,J015,R2,0.80907
+earlier,1,front,9N314M,parallel,J015,E01,0.57607
+earlier,1,front,9N314M,parallel,J015,E05,0.5656
+earlier,1,front,9N314M,parallel,J015,E06,0.47072
+earlier,1,front,9N314,point,J007,U03,0.70187
+earlier,1,front,9N314,point,J007,U07,0.87473
+earlier,1,front,9N314,point,J007,P07,0.81967
+earlier,1,front,9N314,point,J007,P10,0.81678
+earlier,1,front,9N314,point,J007,Below P10,0.82348
+earlier,1,front,9N314,point,J007,P11,0.79577
+earlier,1,front,9N314,point,J007,H1,0.78327
+earlier,1,front,9N314,point,J007,H2,0.82972
+earlier,1,front,9N314,point,J007,T01,0.75282
+earlier,1,front,9N314,point,J007,T02,0.68337
+earlier,1,front,9N314,point,J007,V1,0.62991
+earlier,1,front,9N314,point,J007,V2,0.69536
+earlier,1,front,9N314,point,J007,R1,0.75489
+earlier,1,front,9N314,point,J007,R2,0.85093
+earlier,1,front,9N314,point,J007,E01,0.71852
+earlier,1,front,9N314,point,J007,E05,0.67147
+earlier,1,front,9N314,point,J007,E06,0.78439
+earlier,1,front,9N314,parallel,J007,U03,0.65616
+earlier,1,front,9N314,parallel,J007,U07,0.85743
+earlier,1,front,9N314,parallel,J007,P07,0.83174
+earlier,1,front,9N314,parallel,J007,P10,0.75644
+earlier,1,front,9N314,parallel,J007,Below P10,0.7017
+earlier,1,front,9N314,parallel,J007,P11,0.74502
+earlier,1,front,9N314,parallel,J007,H1,0.80858
+earlier,1,front,9N314,parallel,J007,H2,0.75795
+earlier,1,front,9N314,parallel,J007,T01,0.69483
+earlier,1,front,9N314,parallel,J007,T02,0.62872
+earlier,1,front,9N314,parallel,J007,V1,0.72202
+earlier,1,front,9N314,parallel,J007,V2,0.7777
+earlier,1,front,9N314,parallel,J007,R1,0.67973
+earlier,1,front,9N314,parallel,J007,R2,0.82602
+earlier,1,front,9N314,parallel,J007,E01,0.70924
+earlier,1,front,9N314,parallel,J007,E05,0.78404
+earlier,1,front,9N314,parallel,J007,E06,0.69845
+earlier,1,front,9N314,point,J012,U03,0.6672
+earlier,1,front,9N314,point,J012,U07,0.84919
+earlier,1,front,9N314,point,J012,P07,0.73902
+earlier,1,front,9N314,point,J012,P10,0.72905
+earlier,1,front,9N314,point,J012,Below P10,0.7393
+earlier,1,front,9N314,point,J012,P11,0.80039
+earlier,1,front,9N314,point,J012,H1,0.5583
+earlier,1,front,9N314,point,J012,H2,0.76734
+earlier,1,front,9N314,point,J012,T01,0.70036
+earlier,1,front,9N314,point,J012,T02,0.62876
+earlier,1,front,9N314,point,J012,V1,0.70374
+earlier,1,front,9N314,point,J012,V2,0.74204
+earlier,1,front,9N314,point,J012,R1,0.72727
+earlier,1,front,9N314,point,J012,R2,0.82722
+earlier,1,front,9N314,point,J012,E01,0.68461
+earlier,1,front,9N314,point,J012,E05,0.72998
+earlier,1,front,9N314,point,J012,E06,0.61453
+earlier,1,front,9N314,parallel,J012,U03,0.61828
+earlier,1,front,9N314,parallel,J012,U07,0.8557
+earlier,1,front,9N314,parallel,J012,P07,0.71815
+earlier,1,front,9N314,parallel,J012,P10,0.73994
+earlier,1,front,9N314,parallel,J012,Below P10,0.75094
+earlier,1,front,9N314,parallel,J012,P11,0.78356
+earlier,1,front,9N314,parallel,J012,H1,0.56147
+earlier,1,front,9N314,parallel,J012,H2,0.77014
+earlier,1,front,9N314,parallel,J012,T01,0.69796
+earlier,1,front,9N314,parallel,J012,T02,0.6287
+earlier,1,front,9N314,parallel,J012,V1,0.70262
+earlier,1,front,9N314,parallel,J012,V2,0.74114
+earlier,1,front,9N314,parallel,J012,R1,0.73092
+earlier,1,front,9N314,parallel,J012,R2,0.83091
+earlier,1,front,9N314,parallel,J012,E01,0.6844
+earlier,1,front,9N314,parallel,J012,E05,0.73175
+earlier,1,front,9N314,parallel,J012,E06,0.61323
+earlier,1,front,9N314,point,J015,U03,0.63076
+earlier,1,front,9N314,point,J015,U07,0.80645
+earlier,1,front,9N314,point,J015,P07,0.73646
+earlier,1,front,9N314,point,J015,P10,0.75395
+earlier,1,front,9N314,point,J015,Below P10,0.786
+earlier,1,front,9N314,point,J015,P11,0.84575
+earlier,1,front,9N314,point,J015,H1,0.42463
+earlier,1,front,9N314,point,J015,H2,0.7883
+earlier,1,front,9N314,point,J015,T01,0.62878
+earlier,1,front,9N314,point,J015,T02,0.65241
+earlier,1,front,9N314,point,J015,V1,0.56302
+earlier,1,front,9N314,point,J015,V2,0.66174
+earlier,1,front,9N314,point,J015,R1,0.5568
+earlier,1,front,9N314,point,J015,R2,0.87631
+earlier,1,front,9N314,point,J015,E01,0.54305
+earlier,1,front,9N314,point,J015,E05,0.66029
+earlier,1,front,9N314,point,J015,E06,0.47338
+earlier,1,front,9N314,parallel,J015,U03,0.70413
+earlier,1,front,9N314,parallel,J015,U07,0.77272
+earlier,1,front,9N314,parallel,J015,P07,0.69787
+earlier,1,front,9N314,parallel,J015,P10,0.71061
+earlier,1,front,9N314,parallel,J015,Below P10,0.76878
+earlier,1,front,9N314,parallel,J015,P11,0.80724
+earlier,1,front,9N314,parallel,J015,H1,0.42907
+earlier,1,front,9N314,parallel,J015,H2,0.77504
+earlier,1,front,9N314,parallel,J015,T01,0.61919
+earlier,1,front,9N314,parallel,J015,T02,0.64155
+earlier,1,front,9N314,parallel,J015,V1,0.57161
+earlier,1,front,9N314,parallel,J015,V2,0.6627
+earlier,1,front,9N314,parallel,J015,R1,0.59999
+earlier,1,front,9N314,parallel,J015,R2,0.80762
+earlier,1,front,9N314,parallel,J015,E01,0.57936
+earlier,1,front,9N314,parallel,J015,E05,0.58416
+earlier,1,front,9N314,parallel,J015,E06,0.49435
+earlier,1,front,3 boxes,point,J007,U03,0.7524
+earlier,1,front,3 boxes,point,J007,U07,0.87397
+earlier,1,front,3 boxes,point,J007,P07,0.88349
+earlier,1,front,3 boxes,point,J007,P10,0.83988
+earlier,1,front,3 boxes,point,J007,Below P10,0.78614
+earlier,1,front,3 boxes,point,J007,P11,0.77458
+earlier,1,front,3 boxes,point,J007,H1,0.77954
+earlier,1,front,3 boxes,point,J007,H2,0.83271
+earlier,1,front,3 boxes,point,J007,T01,0.76025
+earlier,1,front,3 boxes,point,J007,T02,0.68937
+earlier,1,front,3 boxes,point,J007,V1,0.64401
+earlier,1,front,3 boxes,point,J007,V2,0.70038
+earlier,1,front,3 boxes,point,J007,R1,0.71933
+earlier,1,front,3 boxes,point,J007,R2,0.87376
+earlier,1,front,3 boxes,point,J007,E01,0.69391
+earlier,1,front,3 boxes,point,J007,E05,0.66307
+earlier,1,front,3 boxes,point,J007,E06,0.76435
+earlier,1,front,3 boxes,parallel,J007,U03,0.69762
+earlier,1,front,3 boxes,parallel,J007,U07,0.87564
+earlier,1,front,3 boxes,parallel,J007,P07,0.83315
+earlier,1,front,3 boxes,parallel,J007,P10,0.76897
+earlier,1,front,3 boxes,parallel,J007,Below P10,0.69173
+earlier,1,front,3 boxes,parallel,J007,P11,0.73099
+earlier,1,front,3 boxes,parallel,J007,H1,0.79873
+earlier,1,front,3 boxes,parallel,J007,H2,0.76308
+earlier,1,front,3 boxes,parallel,J007,T01,0.69888
+earlier,1,front,3 boxes,parallel,J007,T02,0.6396
+earlier,1,front,3 boxes,parallel,J007,V1,0.71594
+earlier,1,front,3 boxes,parallel,J007,V2,0.76757
+earlier,1,front,3 boxes,parallel,J007,R1,0.76705
+earlier,1,front,3 boxes,parallel,J007,R2,0.83406
+earlier,1,front,3 boxes,parallel,J007,E01,0.71395
+earlier,1,front,3 boxes,parallel,J007,E05,0.66048
+earlier,1,front,3 boxes,parallel,J007,E06,0.78753
+earlier,1,front,3 boxes,point,J012,U03,0.71954
+earlier,1,front,3 boxes,point,J012,U07,0.85845
+earlier,1,front,3 boxes,point,J012,P07,0.71585
+earlier,1,front,3 boxes,point,J012,P10,0.73434
+earlier,1,front,3 boxes,point,J012,Below P10,0.71229
+earlier,1,front,3 boxes,point,J012,P11,0.78411
+earlier,1,front,3 boxes,point,J012,H1,0.61433
+earlier,1,front,3 boxes,point,J012,H2,0.76857
+earlier,1,front,3 boxes,point,J012,T01,0.69703
+earlier,1,front,3 boxes,point,J012,T02,0.62434
+earlier,1,front,3 boxes,point,J012,V1,0.70336
+earlier,1,front,3 boxes,point,J012,V2,0.74252
+earlier,1,front,3 boxes,point,J012,R1,0.72722
+earlier,1,front,3 boxes,point,J012,R2,0.83632
+earlier,1,front,3 boxes,point,J012,E01,0.68222
+earlier,1,front,3 boxes,point,J012,E05,0.55172
+earlier,1,front,3 boxes,point,J012,E06,0.68915
+earlier,1,front,3 boxes,parallel,J012,U03,0.73935
+earlier,1,front,3 boxes,parallel,J012,U07,0.85252
+earlier,1,front,3 boxes,parallel,J012,P07,0.72181
+earlier,1,front,3 boxes,parallel,J012,P10,0.72587
+earlier,1,front,3 boxes,parallel,J012,Below P10,0.70239
+earlier,1,front,3 boxes,parallel,J012,P11,0.78409
+earlier,1,front,3 boxes,parallel,J012,H1,0.61178
+earlier,1,front,3 boxes,parallel,J012,H2,0.76634
+earlier,1,front,3 boxes,parallel,J012,T01,0.70182
+earlier,1,front,3 boxes,parallel,J012,T02,0.63018
+earlier,1,front,3 boxes,parallel,J012,V1,0.70435
+earlier,1,front,3 boxes,parallel,J012,V2,0.74366
+earlier,1,front,3 boxes,parallel,J012,R1,0.72403
+earlier,1,front,3 boxes,parallel,J012,R2,0.83706
+earlier,1,front,3 boxes,parallel,J012,E01,0.68369
+earlier,1,front,3 boxes,parallel,J012,E05,0.55112
+earlier,1,front,3 boxes,parallel,J012,E06,0.69159
+earlier,1,front,3 boxes,point,J015,U03,0.7185
+earlier,1,front,3 boxes,point,J015,U07,0.78194
+earlier,1,front,3 boxes,point,J015,P07,0.78232
+earlier,1,front,3 boxes,point,J015,P10,0.69483
+earlier,1,front,3 boxes,point,J015,Below P10,0.75779
+earlier,1,front,3 boxes,point,J015,P11,0.73214
+earlier,1,front,3 boxes,point,J015,H1,0.55205
+earlier,1,front,3 boxes,point,J015,H2,0.79337
+earlier,1,front,3 boxes,point,J015,T01,0.64034
+earlier,1,front,3 boxes,point,J015,T02,0.65667
+earlier,1,front,3 boxes,point,J015,V1,0.551
+earlier,1,front,3 boxes,point,J015,V2,0.64091
+earlier,1,front,3 boxes,point,J015,R1,0.58506
+earlier,1,front,3 boxes,point,J015,R2,0.82911
+earlier,1,front,3 boxes,point,J015,E01,0.55807
+earlier,1,front,3 boxes,point,J015,E05,0.56701
+earlier,1,front,3 boxes,point,J015,E06,0.45702
+earlier,1,front,3 boxes,parallel,J015,U03,0.73548
+earlier,1,front,3 boxes,parallel,J015,U07,0.75678
+earlier,1,front,3 boxes,parallel,J015,P07,0.81913
+earlier,1,front,3 boxes,parallel,J015,P10,0.68955
+earlier,1,front,3 boxes,parallel,J015,Below P10,0.74151
+earlier,1,front,3 boxes,parallel,J015,P11,0.74192
+earlier,1,front,3 boxes,parallel,J015,H1,0.55467
+earlier,1,front,3 boxes,parallel,J015,H2,0.79411
+earlier,1,front,3 boxes,parallel,J015,T01,0.63959
+earlier,1,front,3 boxes,parallel,J015,T02,0.64566
+earlier,1,front,3 boxes,parallel,J015,V1,0.55335
+earlier,1,front,3 boxes,parallel,J015,V2,0.64637
+earlier,1,front,3 boxes,parallel,J015,R1,0.58663
+earlier,1,front,3 boxes,parallel,J015,R2,0.82374
+earlier,1,front,3 boxes,parallel,J015,E01,0.56428
+earlier,1,front,3 boxes,parallel,J015,E05,0.55889
+earlier,1,front,3 boxes,parallel,J015,E06,0.45399
+earlier,1,front,3 disks,point,J007,U03,0.59064
+earlier,1,front,3 disks,point,J007,U07,0.74274
+earlier,1,front,3 disks,point,J007,P07,0.83365
+earlier,1,front,3 disks,point,J007,P10,0.73458
+earlier,1,front,3 disks,point,J007,Below P10,0.67366
+earlier,1,front,3 disks,point,J007,P11,0.64677
+earlier,1,front,3 disks,point,J007,H1,0.62799
+earlier,1,front,3 disks,point,J007,H2,0.71037
+earlier,1,front,3 disks,point,J007,T01,0.52404
+earlier,1,front,3 disks,point,J007,T02,0.41087
+earlier,1,front,3 disks,point,J007,V1,0.58495
+earlier,1,front,3 disks,point,J007,V2,0.76397
+earlier,1,front,3 disks,point,J007,R1,0.65926
+earlier,1,front,3 disks,point,J007,R2,0.75899
+earlier,1,front,3 disks,point,J007,E01,0.5489
+earlier,1,front,3 disks,point,J007,E05,0.68282
+earlier,1,front,3 disks,point,J007,E06,0.74554
+earlier,1,front,3 disks,parallel,J007,U03,0.58477
+earlier,1,front,3 disks,parallel,J007,U07,0.74489
+earlier,1,front,3 disks,parallel,J007,P07,0.83605
+earlier,1,front,3 disks,parallel,J007,P10,0.72869
+earlier,1,front,3 disks,parallel,J007,Below P10,0.6704
+earlier,1,front,3 disks,parallel,J007,P11,0.65101
+earlier,1,front,3 disks,parallel,J007,H1,0.63585
+earlier,1,front,3 disks,parallel,J007,H2,0.70357
+earlier,1,front,3 disks,parallel,J007,T01,0.51953
+earlier,1,front,3 disks,parallel,J007,T02,0.40186
+earlier,1,front,3 disks,parallel,J007,V1,0.59089
+earlier,1,front,3 disks,parallel,J007,V2,0.77585
+earlier,1,front,3 disks,parallel,J007,R1,0.66416
+earlier,1,front,3 disks,parallel,J007,R2,0.7474
+earlier,1,front,3 disks,parallel,J007,E01,0.5564
+earlier,1,front,3 disks,parallel,J007,E05,0.66708
+earlier,1,front,3 disks,parallel,J007,E06,0.72384
+earlier,1,front,3 disks,point,J012,U03,0.61713
+earlier,1,front,3 disks,point,J012,U07,0.73485
+earlier,1,front,3 disks,point,J012,P07,0.73213
+earlier,1,front,3 disks,point,J012,P10,0.66986
+earlier,1,front,3 disks,point,J012,Below P10,0.67483
+earlier,1,front,3 disks,point,J012,P11,0.69206
+earlier,1,front,3 disks,point,J012,H1,0.6091
+earlier,1,front,3 disks,point,J012,H2,0.71418
+earlier,1,front,3 disks,point,J012,T01,0.5281
+earlier,1,front,3 disks,point,J012,T02,0.3591
+earlier,1,front,3 disks,point,J012,V1,0.59235
+earlier,1,front,3 disks,point,J012,V2,0.74551
+earlier,1,front,3 disks,point,J012,R1,0.63293
+earlier,1,front,3 disks,point,J012,R2,0.80386
+earlier,1,front,3 disks,point,J012,E01,0.59325
+earlier,1,front,3 disks,point,J012,E05,0.64062
+earlier,1,front,3 disks,point,J012,E06,0.59663
+earlier,1,front,3 disks,parallel,J012,U03,0.6173
+earlier,1,front,3 disks,parallel,J012,U07,0.73461
+earlier,1,front,3 disks,parallel,J012,P07,0.73274
+earlier,1,front,3 disks,parallel,J012,P10,0.66379
+earlier,1,front,3 disks,parallel,J012,Below P10,0.66862
+earlier,1,front,3 disks,parallel,J012,P11,0.68868
+earlier,1,front,3 disks,parallel,J012,H1,0.61248
+earlier,1,front,3 disks,parallel,J012,H2,0.70712
+earlier,1,front,3 disks,parallel,J012,T01,0.52705
+earlier,1,front,3 disks,parallel,J012,T02,0.35483
+earlier,1,front,3 disks,parallel,J012,V1,0.59534
+earlier,1,front,3 disks,parallel,J012,V2,0.74946
+earlier,1,front,3 disks,parallel,J012,R1,0.62542
+earlier,1,front,3 disks,parallel,J012,R2,0.79011
+earlier,1,front,3 disks,parallel,J012,E01,0.60648
+earlier,1,front,3 disks,parallel,J012,E05,0.63961
+earlier,1,front,3 disks,parallel,J012,E06,0.58617
+earlier,1,front,3 disks,point,J015,U03,0.58552
+earlier,1,front,3 disks,point,J015,U07,0.63214
+earlier,1,front,3 disks,point,J015,P07,0.68021
+earlier,1,front,3 disks,point,J015,P10,0.71342
+earlier,1,front,3 disks,point,J015,Below P10,0.84569
+earlier,1,front,3 disks,point,J015,P11,0.76093
+earlier,1,front,3 disks,point,J015,H1,0.47352
+earlier,1,front,3 disks,point,J015,H2,0.69433
+earlier,1,front,3 disks,point,J015,T01,0.59223
+earlier,1,front,3 disks,point,J015,T02,0.41695
+earlier,1,front,3 disks,point,J015,V1,0.48852
+earlier,1,front,3 disks,point,J015,V2,0.63808
+earlier,1,front,3 disks,point,J015,R1,0.54776
+earlier,1,front,3 disks,point,J015,R2,0.73487
+earlier,1,front,3 disks,point,J015,E01,0.42814
+earlier,1,front,3 disks,point,J015,E05,0.54353
+earlier,1,front,3 disks,point,J015,E06,0.40835
+earlier,1,front,3 disks,parallel,J015,U03,0.58786
+earlier,1,front,3 disks,parallel,J015,U07,0.62601
+earlier,1,front,3 disks,parallel,J015,P07,0.66952
+earlier,1,front,3 disks,parallel,J015,P10,0.71187
+earlier,1,front,3 disks,parallel,J015,Below P10,0.84184
+earlier,1,front,3 disks,parallel,J015,P11,0.76474
+earlier,1,front,3 disks,parallel,J015,H1,0.47302
+earlier,1,front,3 disks,parallel,J015,H2,0.69418
+earlier,1,front,3 disks,parallel,J015,T01,0.58679
+earlier,1,front,3 disks,parallel,J015,T02,0.4113
+earlier,1,front,3 disks,parallel,J015,V1,0.48844
+earlier,1,front,3 disks,parallel,J015,V2,0.63757
+earlier,1,front,3 disks,parallel,J015,R1,0.54721
+earlier,1,front,3 disks,parallel,J015,R2,0.73414
+earlier,1,front,3 disks,parallel,J015,E01,0.43124
+earlier,1,front,3 disks,parallel,J015,E05,0.541
+earlier,1,front,3 disks,parallel,J015,E06,0.40499
+earlier,1,front,Square8,point,J007,U03,0.69253
+earlier,1,front,Square8,point,J007,U07,0.88586
+earlier,1,front,Square8,point,J007,P07,0.81968
+earlier,1,front,Square8,point,J007,P10,0.36792
+earlier,1,front,Square8,point,J007,Below P10,0.87073
+earlier,1,front,Square8,point,J007,P11,0.77515
+earlier,1,front,Square8,point,J007,H1,0.80307
+earlier,1,front,Square8,point,J007,H2,0.4284
+earlier,1,front,Square8,point,J007,T01,0.50586
+earlier,1,front,Square8,point,J007,T02,0.55032
+earlier,1,front,Square8,point,J007,V1,0.66404
+earlier,1,front,Square8,point,J007,V2,0.64044
+earlier,1,front,Square8,point,J007,R1,0.74477
+earlier,1,front,Square8,point,J007,R2,0.81477
+earlier,1,front,Square8,point,J007,E01,0.63275
+earlier,1,front,Square8,point,J007,E05,0.6222
+earlier,1,front,Square8,point,J007,E06,0.77939
+earlier,1,front,Square8,parallel,J007,U03,0.70614
+earlier,1,front,Square8,parallel,J007,U07,0.77114
+earlier,1,front,Square8,parallel,J007,P07,0.8258
+earlier,1,front,Square8,parallel,J007,P10,0.46304
+earlier,1,front,Square8,parallel,J007,Below P10,0.7926
+earlier,1,front,Square8,parallel,J007,P11,0.7425
+earlier,1,front,Square8,parallel,J007,H1,0.83466
+earlier,1,front,Square8,parallel,J007,H2,0.45946
+earlier,1,front,Square8,parallel,J007,T01,0.46861
+earlier,1,front,Square8,parallel,J007,T02,0.43912
+earlier,1,front,Square8,parallel,J007,V1,0.6819
+earlier,1,front,Square8,parallel,J007,V2,0.68512
+earlier,1,front,Square8,parallel,J007,R1,0.75535
+earlier,1,front,Square8,parallel,J007,R2,0.83853
+earlier,1,front,Square8,parallel,J007,E01,0.65237
+earlier,1,front,Square8,parallel,J007,E05,0.59993
+earlier,1,front,Square8,parallel,J007,E06,0.75781
+earlier,1,front,Square8,point,J012,U03,0.65754
+earlier,1,front,Square8,point,J012,U07,0.86345
+earlier,1,front,Square8,point,J012,P07,0.76225
+earlier,1,front,Square8,point,J012,P10,0.33832
+earlier,1,front,Square8,point,J012,Below P10,0.86112
+earlier,1,front,Square8,point,J012,P11,0.80377
+earlier,1,front,Square8,point,J012,H1,0.75684
+earlier,1,front,Square8,point,J012,H2,0.42329
+earlier,1,front,Square8,point,J012,T01,0.52767
+earlier,1,front,Square8,point,J012,T02,0.54295
+earlier,1,front,Square8,point,J012,V1,0.63876
+earlier,1,front,Square8,point,J012,V2,0.62035
+earlier,1,front,Square8,point,J012,R1,0.61547
+earlier,1,front,Square8,point,J012,R2,0.75822
+earlier,1,front,Square8,point,J012,E01,0.62827
+earlier,1,front,Square8,point,J012,E05,0.5342
+earlier,1,front,Square8,point,J012,E06,0.79759
+earlier,1,front,Square8,parallel,J012,U03,0.70431
+earlier,1,front,Square8,parallel,J012,U07,0.79687
+earlier,1,front,Square8,parallel,J012,P07,0.71554
+earlier,1,front,Square8,parallel,J012,P10,0.40915
+earlier,1,front,Square8,parallel,J012,Below P10,0.8922
+earlier,1,front,Square8,parallel,J012,P11,0.80169
+earlier,1,front,Square8,parallel,J012,H1,0.76746
+earlier,1,front,Square8,parallel,J012,H2,0.43174
+earlier,1,front,Square8,parallel,J012,T01,0.50345
+earlier,1,front,Square8,parallel,J012,T02,0.45106
+earlier,1,front,Square8,parallel,J012,V1,0.64441
+earlier,1,front,Square8,parallel,J012,V2,0.60984
+earlier,1,front,Square8,parallel,J012,R1,0.61839
+earlier,1,front,Square8,parallel,J012,R2,0.78929
+earlier,1,front,Square8,parallel,J012,E01,0.67814
+earlier,1,front,Square8,parallel,J012,E05,0.58047
+earlier,1,front,Square8,parallel,J012,E06,0.73703
+earlier,1,front,Square8,point,J015,U03,0.6534
+earlier,1,front,Square8,point,J015,U07,0.78741
+earlier,1,front,Square8,point,J015,P07,0.67339
+earlier,1,front,Square8,point,J015,P10,0.44037
+earlier,1,front,Square8,point,J015,Below P10,0.69199
+earlier,1,front,Square8,point,J015,P11,0.71997
+earlier,1,front,Square8,point,J015,H1,0.47208
+earlier,1,front,Square8,point,J015,H2,0.43739
+earlier,1,front,Square8,point,J015,T01,0.59611
+earlier,1,front,Square8,point,J015,T02,0.69849
+earlier,1,front,Square8,point,J015,V1,0.62037
+earlier,1,front,Square8,point,J015,V2,0.58545
+earlier,1,front,Square8,point,J015,R1,0.59525
+earlier,1,front,Square8,point,J015,R2,0.7396
+earlier,1,front,Square8,point,J015,E01,0.42127
+earlier,1,front,Square8,point,J015,E05,0.70786
+earlier,1,front,Square8,point,J015,E06,0.43326
+earlier,1,front,Square8,parallel,J015,U03,0.78412
+earlier,1,front,Square8,parallel,J015,U07,0.74584
+earlier,1,front,Square8,parallel,J015,P07,0.72783
+earlier,1,front,Square8,parallel,J015,P10,0.4609
+earlier,1,front,Square8,parallel,J015,Below P10,0.65021
+earlier,1,front,Square8,parallel,J015,P11,0.71298
+earlier,1,front,Square8,parallel,J015,H1,0.51382
+earlier,1,front,Square8,parallel,J015,H2,0.39289
+earlier,1,front,Square8,parallel,J015,T01,0.53445
+earlier,1,front,Square8,parallel,J015,T02,0.58005
+earlier,1,front,Square8,parallel,J015,V1,0.66541
+earlier,1,front,Square8,parallel,J015,V2,0.57646
+earlier,1,front,Square8,parallel,J015,R1,0.51967
+earlier,1,front,Square8,parallel,J015,R2,0.82763
+earlier,1,front,Square8,parallel,J015,E01,0.49814
+earlier,1,front,Square8,parallel,J015,E05,0.71593
+earlier,1,front,Square8,parallel,J015,E06,0.47379
+earlier,1,front,Box13,point,J007,U03,0.49618
+earlier,1,front,Box13,point,J007,U07,0.82745
+earlier,1,front,Box13,point,J007,P07,0.77509
+earlier,1,front,Box13,point,J007,P10,0.60666
+earlier,1,front,Box13,point,J007,Below P10,0.7237
+earlier,1,front,Box13,point,J007,P11,0.67004
+earlier,1,front,Box13,point,J007,H1,0.75576
+earlier,1,front,Box13,point,J007,H2,0.61719
+earlier,1,front,Box13,point,J007,T01,0.72364
+earlier,1,front,Box13,point,J007,T02,0.63995
+earlier,1,front,Box13,point,J007,V1,0.75512
+earlier,1,front,Box13,point,J007,V2,0.69613
+earlier,1,front,Box13,point,J007,R1,0.77542
+earlier,1,front,Box13,point,J007,R2,0.84374
+earlier,1,front,Box13,point,J007,E01,0.66326
+earlier,1,front,Box13,point,J007,E05,0.48588
+earlier,1,front,Box13,point,J007,E06,0.68258
+earlier,1,front,Box13,parallel,J007,U03,0.50676
+earlier,1,front,Box13,parallel,J007,U07,0.82266
+earlier,1,front,Box13,parallel,J007,P07,0.77656
+earlier,1,front,Box13,parallel,J007,P10,0.6004
+earlier,1,front,Box13,parallel,J007,Below P10,0.71803
+earlier,1,front,Box13,parallel,J007,P11,0.67156
+earlier,1,front,Box13,parallel,J007,H1,0.77046
+earlier,1,front,Box13,parallel,J007,H2,0.61911
+earlier,1,front,Box13,parallel,J007,T01,0.73059
+earlier,1,front,Box13,parallel,J007,T02,0.64959
+earlier,1,front,Box13,parallel,J007,V1,0.75534
+earlier,1,front,Box13,parallel,J007,V2,0.69491
+earlier,1,front,Box13,parallel,J007,R1,0.77572
+earlier,1,front,Box13,parallel,J007,R2,0.83944
+earlier,1,front,Box13,parallel,J007,E01,0.6635
+earlier,1,front,Box13,parallel,J007,E05,0.47665
+earlier,1,front,Box13,parallel,J007,E06,0.66828
+earlier,1,front,Box13,point,J012,U03,0.68107
+earlier,1,front,Box13,point,J012,U07,0.75882
+earlier,1,front,Box13,point,J012,P07,0.71835
+earlier,1,front,Box13,point,J012,P10,0.56325
+earlier,1,front,Box13,point,J012,Below P10,0.71302
+earlier,1,front,Box13,point,J012,P11,0.73191
+earlier,1,front,Box13,point,J012,H1,0.74519
+earlier,1,front,Box13,point,J012,H2,0.61786
+earlier,1,front,Box13,point,J012,T01,0.70954
+earlier,1,front,Box13,point,J012,T02,0.58047
+earlier,1,front,Box13,point,J012,V1,0.73662
+earlier,1,front,Box13,point,J012,V2,0.68885
+earlier,1,front,Box13,point,J012,R1,0.74822
+earlier,1,front,Box13,point,J012,R2,0.83139
+earlier,1,front,Box13,point,J012,E01,0.65093
+earlier,1,front,Box13,point,J012,E05,0.40201
+earlier,1,front,Box13,point,J012,E06,0.819
+earlier,1,front,Box13,parallel,J012,U03,0.69286
+earlier,1,front,Box13,parallel,J012,U07,0.75332
+earlier,1,front,Box13,parallel,J012,P07,0.73077
+earlier,1,front,Box13,parallel,J012,P10,0.55453
+earlier,1,front,Box13,parallel,J012,Below P10,0.70233
+earlier,1,front,Box13,parallel,J012,P11,0.73368
+earlier,1,front,Box13,parallel,J012,H1,0.74314
+earlier,1,front,Box13,parallel,J012,H2,0.61667
+earlier,1,front,Box13,parallel,J012,T01,0.71283
+earlier,1,front,Box13,parallel,J012,T02,0.58268
+earlier,1,front,Box13,parallel,J012,V1,0.73674
+earlier,1,front,Box13,parallel,J012,V2,0.68759
+earlier,1,front,Box13,parallel,J012,R1,0.74831
+earlier,1,front,Box13,parallel,J012,R2,0.82891
+earlier,1,front,Box13,parallel,J012,E01,0.64916
+earlier,1,front,Box13,parallel,J012,E05,0.39722
+earlier,1,front,Box13,parallel,J012,E06,0.81417
+earlier,1,front,Box13,point,J015,U03,0.64957
+earlier,1,front,Box13,point,J015,U07,0.74219
+earlier,1,front,Box13,point,J015,P07,0.78247
+earlier,1,front,Box13,point,J015,P10,0.57908
+earlier,1,front,Box13,point,J015,Below P10,0.65521
+earlier,1,front,Box13,point,J015,P11,0.82229
+earlier,1,front,Box13,point,J015,H1,0.50672
+earlier,1,front,Box13,point,J015,H2,0.55407
+earlier,1,front,Box13,point,J015,T01,0.68164
+earlier,1,front,Box13,point,J015,T02,0.67244
+earlier,1,front,Box13,point,J015,V1,0.74183
+earlier,1,front,Box13,point,J015,V2,0.68555
+earlier,1,front,Box13,point,J015,R1,0.6056
+earlier,1,front,Box13,point,J015,R2,0.87791
+earlier,1,front,Box13,point,J015,E01,0.50248
+earlier,1,front,Box13,point,J015,E05,0.75133
+earlier,1,front,Box13,point,J015,E06,0.40206
+earlier,1,front,Box13,parallel,J015,U03,0.64435
+earlier,1,front,Box13,parallel,J015,U07,0.75183
+earlier,1,front,Box13,parallel,J015,P07,0.7822
+earlier,1,front,Box13,parallel,J015,P10,0.5914
+earlier,1,front,Box13,parallel,J015,Below P10,0.65316
+earlier,1,front,Box13,parallel,J015,P11,0.81267
+earlier,1,front,Box13,parallel,J015,H1,0.49422
+earlier,1,front,Box13,parallel,J015,H2,0.55103
+earlier,1,front,Box13,parallel,J015,T01,0.67907
+earlier,1,front,Box13,parallel,J015,T02,0.67017
+earlier,1,front,Box13,parallel,J015,V1,0.74382
+earlier,1,front,Box13,parallel,J015,V2,0.67886
+earlier,1,front,Box13,parallel,J015,R1,0.61246
+earlier,1,front,Box13,parallel,J015,R2,0.87901
+earlier,1,front,Box13,parallel,J015,E01,0.509
+earlier,1,front,Box13,parallel,J015,E05,0.74681
+earlier,1,front,Box13,parallel,J015,E06,0.40822
+earlier,1,front,20mm,point,J007,U03,0.24371
+earlier,1,front,20mm,point,J007,U07,0.57465
+earlier,1,front,20mm,point,J007,P07,0.48252
+earlier,1,front,20mm,point,J007,P10,0.51447
+earlier,1,front,20mm,point,J007,Below P10,0.56514
+earlier,1,front,20mm,point,J007,P11,0.37034
+earlier,1,front,20mm,point,J007,H1,0.5042
+earlier,1,front,20mm,point,J007,H2,0.56798
+earlier,1,front,20mm,point,J007,T01,0.62831
+earlier,1,front,20mm,point,J007,T02,0.43416
+earlier,1,front,20mm,point,J007,V1,0.59507
+earlier,1,front,20mm,point,J007,V2,0.53813
+earlier,1,front,20mm,point,J007,R1,0.45004
+earlier,1,front,20mm,point,J007,R2,0.5264
+earlier,1,front,20mm,point,J007,E01,0.3543
+earlier,1,front,20mm,point,J007,E05,0.21729
+earlier,1,front,20mm,point,J007,E06,0.32192
+earlier,1,front,20mm,parallel,J007,U03,0.24302
+earlier,1,front,20mm,parallel,J007,U07,0.57135
+earlier,1,front,20mm,parallel,J007,P07,0.48183
+earlier,1,front,20mm,parallel,J007,P10,0.51538
+earlier,1,front,20mm,parallel,J007,Below P10,0.56537
+earlier,1,front,20mm,parallel,J007,P11,0.3704
+earlier,1,front,20mm,parallel,J007,H1,0.50614
+earlier,1,front,20mm,parallel,J007,H2,0.56546
+earlier,1,front,20mm,parallel,J007,T01,0.62488
+earlier,1,front,20mm,parallel,J007,T02,0.43202
+earlier,1,front,20mm,parallel,J007,V1,0.59691
+earlier,1,front,20mm,parallel,J007,V2,0.53653
+earlier,1,front,20mm,parallel,J007,R1,0.44902
+earlier,1,front,20mm,parallel,J007,R2,0.52536
+earlier,1,front,20mm,parallel,J007,E01,0.35694
+earlier,1,front,20mm,parallel,J007,E05,0.21912
+earlier,1,front,20mm,parallel,J007,E06,0.32612
+earlier,1,front,20mm,point,J012,U03,0.34064
+earlier,1,front,20mm,point,J012,U07,0.56586
+earlier,1,front,20mm,point,J012,P07,0.47141
+earlier,1,front,20mm,point,J012,P10,0.4822
+earlier,1,front,20mm,point,J012,Below P10,0.53725
+earlier,1,front,20mm,point,J012,P11,0.39731
+earlier,1,front,20mm,point,J012,H1,0.60777
+earlier,1,front,20mm,point,J012,H2,0.57293
+earlier,1,front,20mm,point,J012,T01,0.63006
+earlier,1,front,20mm,point,J012,T02,0.37377
+earlier,1,front,20mm,point,J012,V1,0.62238
+earlier,1,front,20mm,point,J012,V2,0.5333
+earlier,1,front,20mm,point,J012,R1,0.49254
+earlier,1,front,20mm,point,J012,R2,0.50163
+earlier,1,front,20mm,point,J012,E01,0.33208
+earlier,1,front,20mm,point,J012,E05,0.17934
+earlier,1,front,20mm,point,J012,E06,0.39621
+earlier,1,front,20mm,parallel,J012,U03,0.33918
+earlier,1,front,20mm,parallel,J012,U07,0.56067
+earlier,1,front,20mm,parallel,J012,P07,0.46988
+earlier,1,front,20mm,parallel,J012,P10,0.48508
+earlier,1,front,20mm,parallel,J012,Below P10,0.53833
+earlier,1,front,20mm,parallel,J012,P11,0.3977
+earlier,1,front,20mm,parallel,J012,H1,0.60695
+earlier,1,front,20mm,parallel,J012,H2,0.57329
+earlier,1,front,20mm,parallel,J012,T01,0.63061
+earlier,1,front,20mm,parallel,J012,T02,0.37284
+earlier,1,front,20mm,parallel,J012,V1,0.62229
+earlier,1,front,20mm,parallel,J012,V2,0.53323
+earlier,1,front,20mm,parallel,J012,R1,0.49232
+earlier,1,front,20mm,parallel,J012,R2,0.50123
+earlier,1,front,20mm,parallel,J012,E01,0.33297
+earlier,1,front,20mm,parallel,J012,E05,0.1801
+earlier,1,front,20mm,parallel,J012,E06,0.39849
+earlier,1,front,20mm,point,J015,U03,0.31371
+earlier,1,front,20mm,point,J015,U07,0.57383
+earlier,1,front,20mm,point,J015,P07,0.47973
+earlier,1,front,20mm,point,J015,P10,0.59523
+earlier,1,front,20mm,point,J015,Below P10,0.45536
+earlier,1,front,20mm,point,J015,P11,0.47222
+earlier,1,front,20mm,point,J015,H1,0.25006
+earlier,1,front,20mm,point,J015,H2,0.5143
+earlier,1,front,20mm,point,J015,T01,0.53183
+earlier,1,front,20mm,point,J015,T02,0.43537
+earlier,1,front,20mm,point,J015,V1,0.49702
+earlier,1,front,20mm,point,J015,V2,0.57292
+earlier,1,front,20mm,point,J015,R1,0.513
+earlier,1,front,20mm,point,J015,R2,0.53572
+earlier,1,front,20mm,point,J015,E01,0.2342
+earlier,1,front,20mm,point,J015,E05,0.34092
+earlier,1,front,20mm,point,J015,E06,0.20188
+earlier,1,front,20mm,parallel,J015,U03,0.31187
+earlier,1,front,20mm,parallel,J015,U07,0.56881
+earlier,1,front,20mm,parallel,J015,P07,0.47537
+earlier,1,front,20mm,parallel,J015,P10,0.59656
+earlier,1,front,20mm,parallel,J015,Below P10,0.45503
+earlier,1,front,20mm,parallel,J015,P11,0.47179
+earlier,1,front,20mm,parallel,J015,H1,0.2527
+earlier,1,front,20mm,parallel,J015,H2,0.50798
+earlier,1,front,20mm,parallel,J015,T01,0.52584
+earlier,1,front,20mm,parallel,J015,T02,0.42687
+earlier,1,front,20mm,parallel,J015,V1,0.50282
+earlier,1,front,20mm,parallel,J015,V2,0.57132
+earlier,1,front,20mm,parallel,J015,R1,0.51964
+earlier,1,front,20mm,parallel,J015,R2,0.52845
+earlier,1,front,20mm,parallel,J015,E01,0.24001
+earlier,1,front,20mm,parallel,J015,E05,0.35071
+earlier,1,front,20mm,parallel,J015,E06,0.2084
+earlier,1,front,23mm,point,J007,U03,0.18396
+earlier,1,front,23mm,point,J007,U07,0.44059
+earlier,1,front,23mm,point,J007,P07,0.40541
+earlier,1,front,23mm,point,J007,P10,0.56192
+earlier,1,front,23mm,point,J007,Below P10,0.51339
+earlier,1,front,23mm,point,J007,P11,0.33671
+earlier,1,front,23mm,point,J007,H1,0.38796
+earlier,1,front,23mm,point,J007,H2,0.64092
+earlier,1,front,23mm,point,J007,T01,0.63023
+earlier,1,front,23mm,point,J007,T02,0.41839
+earlier,1,front,23mm,point,J007,V1,0.45734
+earlier,1,front,23mm,point,J007,V2,0.52575
+earlier,1,front,23mm,point,J007,R1,0.40913
+earlier,1,front,23mm,point,J007,R2,0.46066
+earlier,1,front,23mm,point,J007,E01,0.27289
+earlier,1,front,23mm,point,J007,E05,0.16723
+earlier,1,front,23mm,point,J007,E06,0.24954
+earlier,1,front,23mm,parallel,J007,U03,0.18397
+earlier,1,front,23mm,parallel,J007,U07,0.44025
+earlier,1,front,23mm,parallel,J007,P07,0.40521
+earlier,1,front,23mm,parallel,J007,P10,0.5617
+earlier,1,front,23mm,parallel,J007,Below P10,0.51315
+earlier,1,front,23mm,parallel,J007,P11,0.33658
+earlier,1,front,23mm,parallel,J007,H1,0.38848
+earlier,1,front,23mm,parallel,J007,H2,0.64021
+earlier,1,front,23mm,parallel,J007,T01,0.62953
+earlier,1,front,23mm,parallel,J007,T02,0.41779
+earlier,1,front,23mm,parallel,J007,V1,0.45763
+earlier,1,front,23mm,parallel,J007,V2,0.52556
+earlier,1,front,23mm,parallel,J007,R1,0.40904
+earlier,1,front,23mm,parallel,J007,R2,0.46106
+earlier,1,front,23mm,parallel,J007,E01,0.27305
+earlier,1,front,23mm,parallel,J007,E05,0.16736
+earlier,1,front,23mm,parallel,J007,E06,0.25037
+earlier,1,front,23mm,point,J012,U03,0.25779
+earlier,1,front,23mm,point,J012,U07,0.43425
+earlier,1,front,23mm,point,J012,P07,0.38167
+earlier,1,front,23mm,point,J012,P10,0.53493
+earlier,1,front,23mm,point,J012,Below P10,0.48881
+earlier,1,front,23mm,point,J012,P11,0.35958
+earlier,1,front,23mm,point,J012,H1,0.46634
+earlier,1,front,23mm,point,J012,H2,0.64546
+earlier,1,front,23mm,point,J012,T01,0.61411
+earlier,1,front,23mm,point,J012,T02,0.38041
+earlier,1,front,23mm,point,J012,V1,0.48176
+earlier,1,front,23mm,point,J012,V2,0.50996
+earlier,1,front,23mm,point,J012,R1,0.45283
+earlier,1,front,23mm,point,J012,R2,0.43908
+earlier,1,front,23mm,point,J012,E01,0.25485
+earlier,1,front,23mm,point,J012,E05,0.13751
+earlier,1,front,23mm,point,J012,E06,0.30756
+earlier,1,front,23mm,parallel,J012,U03,0.25801
+earlier,1,front,23mm,parallel,J012,U07,0.43309
+earlier,1,front,23mm,parallel,J012,P07,0.38029
+earlier,1,front,23mm,parallel,J012,P10,0.53548
+earlier,1,front,23mm,parallel,J012,Below P10,0.48865
+earlier,1,front,23mm,parallel,J012,P11,0.35943
+earlier,1,front,23mm,parallel,J012,H1,0.46631
+earlier,1,front,23mm,parallel,J012,H2,0.64547
+earlier,1,front,23mm,parallel,J012,T01,0.61427
+earlier,1,front,23mm,parallel,J012,T02,0.38016
+earlier,1,front,23mm,parallel,J012,V1,0.48185
+earlier,1,front,23mm,parallel,J012,V2,0.50995
+earlier,1,front,23mm,parallel,J012,R1,0.45287
+earlier,1,front,23mm,parallel,J012,R2,0.43935
+earlier,1,front,23mm,parallel,J012,E01,0.25484
+earlier,1,front,23mm,parallel,J012,E05,0.13758
+earlier,1,front,23mm,parallel,J012,E06,0.30812
+earlier,1,front,23mm,point,J015,U03,0.24173
+earlier,1,front,23mm,point,J015,U07,0.44751
+earlier,1,front,23mm,point,J015,P07,0.37739
+earlier,1,front,23mm,point,J015,P10,0.64453
+earlier,1,front,23mm,point,J015,Below P10,0.36384
+earlier,1,front,23mm,point,J015,P11,0.41954
+earlier,1,front,23mm,point,J015,H1,0.19576
+earlier,1,front,23mm,point,J015,H2,0.57319
+earlier,1,front,23mm,point,J015,T01,0.5445
+earlier,1,front,23mm,point,J015,T02,0.43347
+earlier,1,front,23mm,point,J015,V1,0.39357
+earlier,1,front,23mm,point,J015,V2,0.52838
+earlier,1,front,23mm,point,J015,R1,0.41809
+earlier,1,front,23mm,point,J015,R2,0.48963
+earlier,1,front,23mm,point,J015,E01,0.18515
+earlier,1,front,23mm,point,J015,E05,0.26988
+earlier,1,front,23mm,point,J015,E06,0.16687
+earlier,1,front,23mm,parallel,J015,U03,0.24185
+earlier,1,front,23mm,parallel,J015,U07,0.44659
+earlier,1,front,23mm,parallel,J015,P07,0.37633
+earlier,1,front,23mm,parallel,J015,P10,0.64469
+earlier,1,front,23mm,parallel,J015,Below P10,0.36344
+earlier,1,front,23mm,parallel,J015,P11,0.41936
+earlier,1,front,23mm,parallel,J015,H1,0.1958
+earlier,1,front,23mm,parallel,J015,H2,0.57303
+earlier,1,front,23mm,parallel,J015,T01,0.54444
+earlier,1,front,23mm,parallel,J015,T02,0.43313
+earlier,1,front,23mm,parallel,J015,V1,0.39369
+earlier,1,front,23mm,parallel,J015,V2,0.52835
+earlier,1,front,23mm,parallel,J015,R1,0.41846
+earlier,1,front,23mm,parallel,J015,R2,0.4896
+earlier,1,front,23mm,parallel,J015,E01,0.18517
+earlier,1,front,23mm,parallel,J015,E05,0.27002
+earlier,1,front,23mm,parallel,J015,E06,0.16719
+earlier,1,front,25mm,point,J007,U03,0.1553
+earlier,1,front,25mm,point,J007,U07,0.37326
+earlier,1,front,25mm,point,J007,P07,0.34525
+earlier,1,front,25mm,point,J007,P10,0.57414
+earlier,1,front,25mm,point,J007,Below P10,0.45988
+earlier,1,front,25mm,point,J007,P11,0.31074
+earlier,1,front,25mm,point,J007,H1,0.3287
+earlier,1,front,25mm,point,J007,H2,0.65533
+earlier,1,front,25mm,point,J007,T01,0.60381
+earlier,1,front,25mm,point,J007,T02,0.40764
+earlier,1,front,25mm,point,J007,V1,0.38733
+earlier,1,front,25mm,point,J007,V2,0.50407
+earlier,1,front,25mm,point,J007,R1,0.37729
+earlier,1,front,25mm,point,J007,R2,0.41562
+earlier,1,front,25mm,point,J007,E01,0.23135
+earlier,1,front,25mm,point,J007,E05,0.14181
+earlier,1,front,25mm,point,J007,E06,0.21172
+earlier,1,front,25mm,parallel,J007,U03,0.15573
+earlier,1,front,25mm,parallel,J007,U07,0.37296
+earlier,1,front,25mm,parallel,J007,P07,0.34459
+earlier,1,front,25mm,parallel,J007,P10,0.57429
+earlier,1,front,25mm,parallel,J007,Below P10,0.45985
+earlier,1,front,25mm,parallel,J007,P11,0.31081
+earlier,1,front,25mm,parallel,J007,H1,0.32898
+earlier,1,front,25mm,parallel,J007,H2,0.65534
+earlier,1,front,25mm,parallel,J007,T01,0.60396
+earlier,1,front,25mm,parallel,J007,T02,0.40722
+earlier,1,front,25mm,parallel,J007,V1,0.38729
+earlier,1,front,25mm,parallel,J007,V2,0.50396
+earlier,1,front,25mm,parallel,J007,R1,0.37726
+earlier,1,front,25mm,parallel,J007,R2,0.41581
+earlier,1,front,25mm,parallel,J007,E01,0.23101
+earlier,1,front,25mm,parallel,J007,E05,0.14153
+earlier,1,front,25mm,parallel,J007,E06,0.21189
+earlier,1,front,25mm,point,J012,U03,0.21782
+earlier,1,front,25mm,point,J012,U07,0.36788
+earlier,1,front,25mm,point,J012,P07,0.32419
+earlier,1,front,25mm,point,J012,P10,0.55717
+earlier,1,front,25mm,point,J012,Below P10,0.44523
+earlier,1,front,25mm,point,J012,P11,0.32972
+earlier,1,front,25mm,point,J012,H1,0.39523
+earlier,1,front,25mm,point,J012,H2,0.65991
+earlier,1,front,25mm,point,J012,T01,0.58844
+earlier,1,front,25mm,point,J012,T02,0.38342
+earlier,1,front,25mm,point,J012,V1,0.40802
+earlier,1,front,25mm,point,J012,V2,0.48542
+earlier,1,front,25mm,point,J012,R1,0.42322
+earlier,1,front,25mm,point,J012,R2,0.39121
+earlier,1,front,25mm,point,J012,E01,0.21599
+earlier,1,front,25mm,point,J012,E05,0.11655
+earlier,1,front,25mm,point,J012,E06,0.26102
+earlier,1,front,25mm,parallel,J012,U03,0.21812
+earlier,1,front,25mm,parallel,J012,U07,0.36759
+earlier,1,front,25mm,parallel,J012,P07,0.32372
+earlier,1,front,25mm,parallel,J012,P10,0.55728
+earlier,1,front,25mm,parallel,J012,Below P10,0.44517
+earlier,1,front,25mm,parallel,J012,P11,0.3297
+earlier,1,front,25mm,parallel,J012,H1,0.39539
+earlier,1,front,25mm,parallel,J012,H2,0.65988
+earlier,1,front,25mm,parallel,J012,T01,0.58852
+earlier,1,front,25mm,parallel,J012,T02,0.38303
+earlier,1,front,25mm,parallel,J012,V1,0.40802
+earlier,1,front,25mm,parallel,J012,V2,0.48538
+earlier,1,front,25mm,parallel,J012,R1,0.4232
+earlier,1,front,25mm,parallel,J012,R2,0.39144
+earlier,1,front,25mm,parallel,J012,E01,0.21582
+earlier,1,front,25mm,parallel,J012,E05,0.11644
+earlier,1,front,25mm,parallel,J012,E06,0.26117
+earlier,1,front,25mm,point,J015,U03,0.20411
+earlier,1,front,25mm,point,J015,U07,0.37962
+earlier,1,front,25mm,point,J015,P07,0.32097
+earlier,1,front,25mm,point,J015,P10,0.64706
+earlier,1,front,25mm,point,J015,Below P10,0.30851
+earlier,1,front,25mm,point,J015,P11,0.37908
+earlier,1,front,25mm,point,J015,H1,0.16602
+earlier,1,front,25mm,point,J015,H2,0.59692
+earlier,1,front,25mm,point,J015,T01,0.55405
+earlier,1,front,25mm,point,J015,T02,0.42844
+earlier,1,front,25mm,point,J015,V1,0.33334
+earlier,1,front,25mm,point,J015,V2,0.49538
+earlier,1,front,25mm,point,J015,R1,0.36013
+earlier,1,front,25mm,point,J015,R2,0.44845
+earlier,1,front,25mm,point,J015,E01,0.15696
+earlier,1,front,25mm,point,J015,E05,0.2287
+earlier,1,front,25mm,point,J015,E06,0.1429
+earlier,1,front,25mm,parallel,J015,U03,0.20462
+earlier,1,front,25mm,parallel,J015,U07,0.37905
+earlier,1,front,25mm,parallel,J015,P07,0.32002
+earlier,1,front,25mm,parallel,J015,P10,0.64703
+earlier,1,front,25mm,parallel,J015,Below P10,0.30827
+earlier,1,front,25mm,parallel,J015,P11,0.37894
+earlier,1,front,25mm,parallel,J015,H1,0.16602
+earlier,1,front,25mm,parallel,J015,H2,0.59703
+earlier,1,front,25mm,parallel,J015,T01,0.55441
+earlier,1,front,25mm,parallel,J015,T02,0.4284
+earlier,1,front,25mm,parallel,J015,V1,0.33334
+earlier,1,front,25mm,parallel,J015,V2,0.49536
+earlier,1,front,25mm,parallel,J015,R1,0.3602
+earlier,1,front,25mm,parallel,J015,R2,0.44858
+earlier,1,front,25mm,parallel,J015,E01,0.15678
+earlier,1,front,25mm,parallel,J015,E05,0.22845
+earlier,1,front,25mm,parallel,J015,E06,0.14295
+earlier,1,front,27mm,point,J007,U03,0.13315
+earlier,1,front,27mm,point,J007,U07,0.32014
+earlier,1,front,27mm,point,J007,P07,0.29618
+earlier,1,front,27mm,point,J007,P10,0.57324
+earlier,1,front,27mm,point,J007,Below P10,0.39544
+earlier,1,front,27mm,point,J007,P11,0.2788
+earlier,1,front,27mm,point,J007,H1,0.28194
+earlier,1,front,27mm,point,J007,H2,0.65317
+earlier,1,front,27mm,point,J007,T01,0.57125
+earlier,1,front,27mm,point,J007,T02,0.39902
+earlier,1,front,27mm,point,J007,V1,0.33206
+earlier,1,front,27mm,point,J007,V2,0.47524
+earlier,1,front,27mm,point,J007,R1,0.34243
+earlier,1,front,27mm,point,J007,R2,0.36817
+earlier,1,front,27mm,point,J007,E01,0.19832
+earlier,1,front,27mm,point,J007,E05,0.12153
+earlier,1,front,27mm,point,J007,E06,0.18158
+earlier,1,front,27mm,parallel,J007,U03,0.13339
+earlier,1,front,27mm,parallel,J007,U07,0.31999
+earlier,1,front,27mm,parallel,J007,P07,0.29591
+earlier,1,front,27mm,parallel,J007,P10,0.57324
+earlier,1,front,27mm,parallel,J007,Below P10,0.39542
+earlier,1,front,27mm,parallel,J007,P11,0.27883
+earlier,1,front,27mm,parallel,J007,H1,0.28215
+earlier,1,front,27mm,parallel,J007,H2,0.65317
+earlier,1,front,27mm,parallel,J007,T01,0.57133
+earlier,1,front,27mm,parallel,J007,T02,0.3985
+earlier,1,front,27mm,parallel,J007,V1,0.33199
+earlier,1,front,27mm,parallel,J007,V2,0.47515
+earlier,1,front,27mm,parallel,J007,R1,0.34255
+earlier,1,front,27mm,parallel,J007,R2,0.36861
+earlier,1,front,27mm,parallel,J007,E01,0.19805
+earlier,1,front,27mm,parallel,J007,E05,0.1213
+earlier,1,front,27mm,parallel,J007,E06,0.18172
+earlier,1,front,27mm,point,J012,U03,0.18627
+earlier,1,front,27mm,point,J012,U07,0.31574
+earlier,1,front,27mm,point,J012,P07,0.2787
+earlier,1,front,27mm,point,J012,P10,0.56786
+earlier,1,front,27mm,point,J012,Below P10,0.39238
+earlier,1,front,27mm,point,J012,P11,0.29723
+earlier,1,front,27mm,point,J012,H1,0.33905
+earlier,1,front,27mm,point,J012,H2,0.65798
+earlier,1,front,27mm,point,J012,T01,0.55911
+earlier,1,front,27mm,point,J012,T02,0.38216
+earlier,1,front,27mm,point,J012,V1,0.34978
+earlier,1,front,27mm,point,J012,V2,0.45595
+earlier,1,front,27mm,point,J012,R1,0.39226
+earlier,1,front,27mm,point,J012,R2,0.34245
+earlier,1,front,27mm,point,J012,E01,0.18528
+earlier,1,front,27mm,point,J012,E05,0.09996
+earlier,1,front,27mm,point,J012,E06,0.224
+earlier,1,front,27mm,parallel,J012,U03,0.18673
+earlier,1,front,27mm,parallel,J012,U07,0.31548
+earlier,1,front,27mm,parallel,J012,P07,0.27818
+earlier,1,front,27mm,parallel,J012,P10,0.56795
+earlier,1,front,27mm,parallel,J012,Below P10,0.39224
+earlier,1,front,27mm,parallel,J012,P11,0.29718
+earlier,1,front,27mm,parallel,J012,H1,0.33915
+earlier,1,front,27mm,parallel,J012,H2,0.65808
+earlier,1,front,27mm,parallel,J012,T01,0.55938
+earlier,1,front,27mm,parallel,J012,T02,0.38194
+earlier,1,front,27mm,parallel,J012,V1,0.34975
+earlier,1,front,27mm,parallel,J012,V2,0.45592
+earlier,1,front,27mm,parallel,J012,R1,0.39229
+earlier,1,front,27mm,parallel,J012,R2,0.34268
+earlier,1,front,27mm,parallel,J012,E01,0.18504
+earlier,1,front,27mm,parallel,J012,E05,0.09981
+earlier,1,front,27mm,parallel,J012,E06,0.22403
+earlier,1,front,27mm,point,J015,U03,0.17446
+earlier,1,front,27mm,point,J015,U07,0.32584
+earlier,1,front,27mm,point,J015,P07,0.27575
+earlier,1,front,27mm,point,J015,P10,0.62968
+earlier,1,front,27mm,point,J015,Below P10,0.26472
+earlier,1,front,27mm,point,J015,P11,0.33135
+earlier,1,front,27mm,point,J015,H1,0.14236
+earlier,1,front,27mm,point,J015,H2,0.60405
+earlier,1,front,27mm,point,J015,T01,0.55457
+earlier,1,front,27mm,point,J015,T02,0.42055
+earlier,1,front,27mm,point,J015,V1,0.28572
+earlier,1,front,27mm,point,J015,V2,0.45862
+earlier,1,front,27mm,point,J015,R1,0.31069
+earlier,1,front,27mm,point,J015,R2,0.40284
+earlier,1,front,27mm,point,J015,E01,0.13458
+earlier,1,front,27mm,point,J015,E05,0.19596
+earlier,1,front,27mm,point,J015,E06,0.12248
+earlier,1,front,27mm,parallel,J015,U03,0.17538
+earlier,1,front,27mm,parallel,J015,U07,0.32545
+earlier,1,front,27mm,parallel,J015,P07,0.27501
+earlier,1,front,27mm,parallel,J015,P10,0.62951
+earlier,1,front,27mm,parallel,J015,Below P10,0.26457
+earlier,1,front,27mm,parallel,J015,P11,0.33125
+earlier,1,front,27mm,parallel,J015,H1,0.14244
+earlier,1,front,27mm,parallel,J015,H2,0.60408
+earlier,1,front,27mm,parallel,J015,T01,0.55457
+earlier,1,front,27mm,parallel,J015,T02,0.42009
+earlier,1,front,27mm,parallel,J015,V1,0.28566
+earlier,1,front,27mm,parallel,J015,V2,0.45849
+earlier,1,front,27mm,parallel,J015,R1,0.31108
+earlier,1,front,27mm,parallel,J015,R2,0.40338
+earlier,1,front,27mm,parallel,J015,E01,0.13429
+earlier,1,front,27mm,parallel,J015,E05,0.19551
+earlier,1,front,27mm,parallel,J015,E06,0.12265
+earlier,1,front,30mm,point,J007,U03,0.1078
+earlier,1,front,30mm,point,J007,U07,0.25951
+earlier,1,front,30mm,point,J007,P07,0.24021
+earlier,1,front,30mm,point,J007,P10,0.55268
+earlier,1,front,30mm,point,J007,Below P10,0.32052
+earlier,1,front,30mm,point,J007,P11,0.22769
+earlier,1,front,30mm,point,J007,H1,0.22852
+earlier,1,front,30mm,point,J007,H2,0.63001
+earlier,1,front,30mm,point,J007,T01,0.51933
+earlier,1,front,30mm,point,J007,T02,0.38672
+earlier,1,front,30mm,point,J007,V1,0.26889
+earlier,1,front,30mm,point,J007,V2,0.42617
+earlier,1,front,30mm,point,J007,R1,0.287
+earlier,1,front,30mm,point,J007,R2,0.29986
+earlier,1,front,30mm,point,J007,E01,0.16057
+earlier,1,front,30mm,point,J007,E05,0.09832
+earlier,1,front,30mm,point,J007,E06,0.14709
+earlier,1,front,30mm,parallel,J007,U03,0.10806
+earlier,1,front,30mm,parallel,J007,U07,0.25949
+earlier,1,front,30mm,parallel,J007,P07,0.24008
+earlier,1,front,30mm,parallel,J007,P10,0.55276
+earlier,1,front,30mm,parallel,J007,Below P10,0.32056
+earlier,1,front,30mm,parallel,J007,P11,0.22776
+earlier,1,front,30mm,parallel,J007,H1,0.22864
+earlier,1,front,30mm,parallel,J007,H2,0.63018
+earlier,1,front,30mm,parallel,J007,T01,0.51961
+earlier,1,front,30mm,parallel,J007,T02,0.38628
+earlier,1,front,30mm,parallel,J007,V1,0.26871
+earlier,1,front,30mm,parallel,J007,V2,0.42597
+earlier,1,front,30mm,parallel,J007,R1,0.28714
+earlier,1,front,30mm,parallel,J007,R2,0.30013
+earlier,1,front,30mm,parallel,J007,E01,0.16018
+earlier,1,front,30mm,parallel,J007,E05,0.09801
+earlier,1,front,30mm,parallel,J007,E06,0.14705
+earlier,1,front,30mm,point,J012,U03,0.15112
+earlier,1,front,30mm,point,J012,U07,0.25581
+earlier,1,front,30mm,point,J012,P07,0.22564
+earlier,1,front,30mm,point,J012,P10,0.55771
+earlier,1,front,30mm,point,J012,Below P10,0.31795
+earlier,1,front,30mm,point,J012,P11,0.24562
+earlier,1,front,30mm,point,J012,H1,0.2747
+earlier,1,front,30mm,point,J012,H2,0.637
+earlier,1,front,30mm,point,J012,T01,0.5097
+earlier,1,front,30mm,point,J012,T02,0.3741
+earlier,1,front,30mm,point,J012,V1,0.28327
+earlier,1,front,30mm,point,J012,V2,0.4063
+earlier,1,front,30mm,point,J012,R1,0.3426
+earlier,1,front,30mm,point,J012,R2,0.27762
+earlier,1,front,30mm,point,J012,E01,0.14995
+earlier,1,front,30mm,point,J012,E05,0.08085
+earlier,1,front,30mm,point,J012,E06,0.18128
+earlier,1,front,30mm,parallel,J012,U03,0.15134
+earlier,1,front,30mm,parallel,J012,U07,0.25574
+earlier,1,front,30mm,parallel,J012,P07,0.22553
+earlier,1,front,30mm,parallel,J012,P10,0.5577
+earlier,1,front,30mm,parallel,J012,Below P10,0.31794
+earlier,1,front,30mm,parallel,J012,P11,0.24564
+earlier,1,front,30mm,parallel,J012,H1,0.27481
+earlier,1,front,30mm,parallel,J012,H2,0.63707
+earlier,1,front,30mm,parallel,J012,T01,0.50989
+earlier,1,front,30mm,parallel,J012,T02,0.37367
+earlier,1,front,30mm,parallel,J012,V1,0.28316
+earlier,1,front,30mm,parallel,J012,V2,0.40619
+earlier,1,front,30mm,parallel,J012,R1,0.34273
+earlier,1,front,30mm,parallel,J012,R2,0.27792
+earlier,1,front,30mm,parallel,J012,E01,0.14971
+earlier,1,front,30mm,parallel,J012,E05,0.08069
+earlier,1,front,30mm,parallel,J012,E06,0.18132
+earlier,1,front,30mm,point,J015,U03,0.1417
+earlier,1,front,30mm,point,J015,U07,0.26383
+earlier,1,front,30mm,point,J015,P07,0.22319
+earlier,1,front,30mm,point,J015,P10,0.58041
+earlier,1,front,30mm,point,J015,Below P10,0.21438
+earlier,1,front,30mm,point,J015,P11,0.26881
+earlier,1,front,30mm,point,J015,H1,0.11537
+earlier,1,front,30mm,point,J015,H2,0.59247
+earlier,1,front,30mm,point,J015,T01,0.5433
+earlier,1,front,30mm,point,J015,T02,0.40306
+earlier,1,front,30mm,point,J015,V1,0.23138
+earlier,1,front,30mm,point,J015,V2,0.39513
+earlier,1,front,30mm,point,J015,R1,0.25216
+earlier,1,front,30mm,point,J015,R2,0.33489
+earlier,1,front,30mm,point,J015,E01,0.10891
+earlier,1,front,30mm,point,J015,E05,0.15857
+earlier,1,front,30mm,point,J015,E06,0.09936
+earlier,1,front,30mm,parallel,J015,U03,0.14206
+earlier,1,front,30mm,parallel,J015,U07,0.26361
+earlier,1,front,30mm,parallel,J015,P07,0.22276
+earlier,1,front,30mm,parallel,J015,P10,0.58028
+earlier,1,front,30mm,parallel,J015,Below P10,0.2143
+earlier,1,front,30mm,parallel,J015,P11,0.26874
+earlier,1,front,30mm,parallel,J015,H1,0.11538
+earlier,1,front,30mm,parallel,J015,H2,0.59255
+earlier,1,front,30mm,parallel,J015,T01,0.54354
+earlier,1,front,30mm,parallel,J015,T02,0.40307
+earlier,1,front,30mm,parallel,J015,V1,0.23139
+earlier,1,front,30mm,parallel,J015,V2,0.39511
+earlier,1,front,30mm,parallel,J015,R1,0.25219
+earlier,1,front,30mm,parallel,J015,R2,0.33501
+earlier,1,front,30mm,parallel,J015,E01,0.10878
+earlier,1,front,30mm,parallel,J015,E05,0.15836
+earlier,1,front,30mm,parallel,J015,E06,0.09934
+earlier,1,fixedScale,9N314M,point,J007,U03,0.71947
+earlier,1,fixedScale,9N314M,point,J007,U07,0.79493
+earlier,1,fixedScale,9N314M,point,J007,P07,0.87476
+earlier,1,fixedScale,9N314M,point,J007,P10,0.63762
+earlier,1,fixedScale,9N314M,point,J007,Below P10,0.67574
+earlier,1,fixedScale,9N314M,point,J007,P11,0.80652
+earlier,1,fixedScale,9N314M,point,J007,H1,0.67277
+earlier,1,fixedScale,9N314M,point,J007,H2,0.68423
+earlier,1,fixedScale,9N314M,point,J007,T01,0.68948
+earlier,1,fixedScale,9N314M,point,J007,T02,0.65953
+earlier,1,fixedScale,9N314M,point,J007,V1,0.65442
+earlier,1,fixedScale,9N314M,point,J007,V2,0.77888
+earlier,1,fixedScale,9N314M,point,J007,R1,0.78531
+earlier,1,fixedScale,9N314M,point,J007,R2,0.84281
+earlier,1,fixedScale,9N314M,point,J007,E01,0.71448
+earlier,1,fixedScale,9N314M,point,J007,E05,0.78424
+earlier,1,fixedScale,9N314M,point,J007,E06,0.68379
+earlier,1,fixedScale,9N314M,parallel,J007,U03,0.69086
+earlier,1,fixedScale,9N314M,parallel,J007,U07,0.70051
+earlier,1,fixedScale,9N314M,parallel,J007,P07,0.80991
+earlier,1,fixedScale,9N314M,parallel,J007,P10,0.72607
+earlier,1,fixedScale,9N314M,parallel,J007,Below P10,0.75007
+earlier,1,fixedScale,9N314M,parallel,J007,P11,0.80238
+earlier,1,fixedScale,9N314M,parallel,J007,H1,0.71019
+earlier,1,fixedScale,9N314M,parallel,J007,H2,0.69916
+earlier,1,fixedScale,9N314M,parallel,J007,T01,0.6562
+earlier,1,fixedScale,9N314M,parallel,J007,T02,0.5374
+earlier,1,fixedScale,9N314M,parallel,J007,V1,0.62768
+earlier,1,fixedScale,9N314M,parallel,J007,V2,0.78236
+earlier,1,fixedScale,9N314M,parallel,J007,R1,0.77637
+earlier,1,fixedScale,9N314M,parallel,J007,R2,0.84424
+earlier,1,fixedScale,9N314M,parallel,J007,E01,0.74943
+earlier,1,fixedScale,9N314M,parallel,J007,E05,0.63114
+earlier,1,fixedScale,9N314M,parallel,J007,E06,0.73006
+earlier,1,fixedScale,9N314M,point,J012,U03,0.74009
+earlier,1,fixedScale,9N314M,point,J012,U07,0.80988
+earlier,1,fixedScale,9N314M,point,J012,P07,0.80503
+earlier,1,fixedScale,9N314M,point,J012,P10,0.55128
+earlier,1,fixedScale,9N314M,point,J012,Below P10,0.65158
+earlier,1,fixedScale,9N314M,point,J012,P11,0.87769
+earlier,1,fixedScale,9N314M,point,J012,H1,0.56045
+earlier,1,fixedScale,9N314M,point,J012,H2,0.6869
+earlier,1,fixedScale,9N314M,point,J012,T01,0.66983
+earlier,1,fixedScale,9N314M,point,J012,T02,0.62192
+earlier,1,fixedScale,9N314M,point,J012,V1,0.66967
+earlier,1,fixedScale,9N314M,point,J012,V2,0.74755
+earlier,1,fixedScale,9N314M,point,J012,R1,0.80386
+earlier,1,fixedScale,9N314M,point,J012,R2,0.84372
+earlier,1,fixedScale,9N314M,point,J012,E01,0.68701
+earlier,1,fixedScale,9N314M,point,J012,E05,0.70102
+earlier,1,fixedScale,9N314M,point,J012,E06,0.6912
+earlier,1,fixedScale,9N314M,parallel,J012,U03,0.67612
+earlier,1,fixedScale,9N314M,parallel,J012,U07,0.81304
+earlier,1,fixedScale,9N314M,parallel,J012,P07,0.76849
+earlier,1,fixedScale,9N314M,parallel,J012,P10,0.55646
+earlier,1,fixedScale,9N314M,parallel,J012,Below P10,0.63414
+earlier,1,fixedScale,9N314M,parallel,J012,P11,0.90165
+earlier,1,fixedScale,9N314M,parallel,J012,H1,0.48018
+earlier,1,fixedScale,9N314M,parallel,J012,H2,0.59646
+earlier,1,fixedScale,9N314M,parallel,J012,T01,0.61854
+earlier,1,fixedScale,9N314M,parallel,J012,T02,0.53881
+earlier,1,fixedScale,9N314M,parallel,J012,V1,0.71472
+earlier,1,fixedScale,9N314M,parallel,J012,V2,0.78595
+earlier,1,fixedScale,9N314M,parallel,J012,R1,0.70098
+earlier,1,fixedScale,9N314M,parallel,J012,R2,0.70776
+earlier,1,fixedScale,9N314M,parallel,J012,E01,0.69363
+earlier,1,fixedScale,9N314M,parallel,J012,E05,0.60691
+earlier,1,fixedScale,9N314M,parallel,J012,E06,0.67861
+earlier,1,fixedScale,9N314M,point,J015,U03,0.74029
+earlier,1,fixedScale,9N314M,point,J015,U07,0.74309
+earlier,1,fixedScale,9N314M,point,J015,P07,0.7351
+earlier,1,fixedScale,9N314M,point,J015,P10,0.59099
+earlier,1,fixedScale,9N314M,point,J015,Below P10,0.55502
+earlier,1,fixedScale,9N314M,point,J015,P11,0.77283
+earlier,1,fixedScale,9N314M,point,J015,H1,0.41104
+earlier,1,fixedScale,9N314M,point,J015,H2,0.62523
+earlier,1,fixedScale,9N314M,point,J015,T01,0.63376
+earlier,1,fixedScale,9N314M,point,J015,T02,0.6743
+earlier,1,fixedScale,9N314M,point,J015,V1,0.55377
+earlier,1,fixedScale,9N314M,point,J015,V2,0.69221
+earlier,1,fixedScale,9N314M,point,J015,R1,0.59292
+earlier,1,fixedScale,9N314M,point,J015,R2,0.75889
+earlier,1,fixedScale,9N314M,point,J015,E01,0.52038
+earlier,1,fixedScale,9N314M,point,J015,E05,0.63245
+earlier,1,fixedScale,9N314M,point,J015,E06,0.44808
+earlier,1,fixedScale,9N314M,parallel,J015,U03,0.66962
+earlier,1,fixedScale,9N314M,parallel,J015,U07,0.65037
+earlier,1,fixedScale,9N314M,parallel,J015,P07,0.75878
+earlier,1,fixedScale,9N314M,parallel,J015,P10,0.68089
+earlier,1,fixedScale,9N314M,parallel,J015,Below P10,0.69095
+earlier,1,fixedScale,9N314M,parallel,J015,P11,0.78433
+earlier,1,fixedScale,9N314M,parallel,J015,H1,0.39042
+earlier,1,fixedScale,9N314M,parallel,J015,H2,0.63809
+earlier,1,fixedScale,9N314M,parallel,J015,T01,0.64495
+earlier,1,fixedScale,9N314M,parallel,J015,T02,0.60391
+earlier,1,fixedScale,9N314M,parallel,J015,V1,0.54613
+earlier,1,fixedScale,9N314M,parallel,J015,V2,0.69262
+earlier,1,fixedScale,9N314M,parallel,J015,R1,0.59114
+earlier,1,fixedScale,9N314M,parallel,J015,R2,0.72814
+earlier,1,fixedScale,9N314M,parallel,J015,E01,0.57663
+earlier,1,fixedScale,9N314M,parallel,J015,E05,0.52423
+earlier,1,fixedScale,9N314M,parallel,J015,E06,0.43169
+earlier,1,fixedScale,9N314,point,J007,U03,0.65958
+earlier,1,fixedScale,9N314,point,J007,U07,0.75709
+earlier,1,fixedScale,9N314,point,J007,P07,0.74961
+earlier,1,fixedScale,9N314,point,J007,P10,0.74566
+earlier,1,fixedScale,9N314,point,J007,Below P10,0.70918
+earlier,1,fixedScale,9N314,point,J007,P11,0.78848
+earlier,1,fixedScale,9N314,point,J007,H1,0.69529
+earlier,1,fixedScale,9N314,point,J007,H2,0.74017
+earlier,1,fixedScale,9N314,point,J007,T01,0.68924
+earlier,1,fixedScale,9N314,point,J007,T02,0.61237
+earlier,1,fixedScale,9N314,point,J007,V1,0.63547
+earlier,1,fixedScale,9N314,point,J007,V2,0.71861
+earlier,1,fixedScale,9N314,point,J007,R1,0.7734
+earlier,1,fixedScale,9N314,point,J007,R2,0.84966
+earlier,1,fixedScale,9N314,point,J007,E01,0.71232
+earlier,1,fixedScale,9N314,point,J007,E05,0.62102
+earlier,1,fixedScale,9N314,point,J007,E06,0.69848
+earlier,1,fixedScale,9N314,parallel,J007,U03,0.69944
+earlier,1,fixedScale,9N314,parallel,J007,U07,0.78501
+earlier,1,fixedScale,9N314,parallel,J007,P07,0.80343
+earlier,1,fixedScale,9N314,parallel,J007,P10,0.62979
+earlier,1,fixedScale,9N314,parallel,J007,Below P10,0.68425
+earlier,1,fixedScale,9N314,parallel,J007,P11,0.77482
+earlier,1,fixedScale,9N314,parallel,J007,H1,0.74391
+earlier,1,fixedScale,9N314,parallel,J007,H2,0.63443
+earlier,1,fixedScale,9N314,parallel,J007,T01,0.6297
+earlier,1,fixedScale,9N314,parallel,J007,T02,0.59032
+earlier,1,fixedScale,9N314,parallel,J007,V1,0.71899
+earlier,1,fixedScale,9N314,parallel,J007,V2,0.76101
+earlier,1,fixedScale,9N314,parallel,J007,R1,0.75505
+earlier,1,fixedScale,9N314,parallel,J007,R2,0.7691
+earlier,1,fixedScale,9N314,parallel,J007,E01,0.65984
+earlier,1,fixedScale,9N314,parallel,J007,E05,0.61048
+earlier,1,fixedScale,9N314,parallel,J007,E06,0.82584
+earlier,1,fixedScale,9N314,point,J012,U03,0.77584
+earlier,1,fixedScale,9N314,point,J012,U07,0.81296
+earlier,1,fixedScale,9N314,point,J012,P07,0.80818
+earlier,1,fixedScale,9N314,point,J012,P10,0.62395
+earlier,1,fixedScale,9N314,point,J012,Below P10,0.62199
+earlier,1,fixedScale,9N314,point,J012,P11,0.86701
+earlier,1,fixedScale,9N314,point,J012,H1,0.49196
+earlier,1,fixedScale,9N314,point,J012,H2,0.68129
+earlier,1,fixedScale,9N314,point,J012,T01,0.60792
+earlier,1,fixedScale,9N314,point,J012,T02,0.57799
+earlier,1,fixedScale,9N314,point,J012,V1,0.7071
+earlier,1,fixedScale,9N314,point,J012,V2,0.77955
+earlier,1,fixedScale,9N314,point,J012,R1,0.72898
+earlier,1,fixedScale,9N314,point,J012,R2,0.72644
+earlier,1,fixedScale,9N314,point,J012,E01,0.71678
+earlier,1,fixedScale,9N314,point,J012,E05,0.56298
+earlier,1,fixedScale,9N314,point,J012,E06,0.73968
+earlier,1,fixedScale,9N314,parallel,J012,U03,0.61816
+earlier,1,fixedScale,9N314,parallel,J012,U07,0.80126
+earlier,1,fixedScale,9N314,parallel,J012,P07,0.78655
+earlier,1,fixedScale,9N314,parallel,J012,P10,0.60821
+earlier,1,fixedScale,9N314,parallel,J012,Below P10,0.60217
+earlier,1,fixedScale,9N314,parallel,J012,P11,0.86014
+earlier,1,fixedScale,9N314,parallel,J012,H1,0.63397
+earlier,1,fixedScale,9N314,parallel,J012,H2,0.63573
+earlier,1,fixedScale,9N314,parallel,J012,T01,0.57806
+earlier,1,fixedScale,9N314,parallel,J012,T02,0.50262
+earlier,1,fixedScale,9N314,parallel,J012,V1,0.6938
+earlier,1,fixedScale,9N314,parallel,J012,V2,0.79318
+earlier,1,fixedScale,9N314,parallel,J012,R1,0.66417
+earlier,1,fixedScale,9N314,parallel,J012,R2,0.67635
+earlier,1,fixedScale,9N314,parallel,J012,E01,0.7119
+earlier,1,fixedScale,9N314,parallel,J012,E05,0.61518
+earlier,1,fixedScale,9N314,parallel,J012,E06,0.68012
+earlier,1,fixedScale,9N314,point,J015,U03,0.72753
+earlier,1,fixedScale,9N314,point,J015,U07,0.7431
+earlier,1,fixedScale,9N314,point,J015,P07,0.75386
+earlier,1,fixedScale,9N314,point,J015,P10,0.68885
+earlier,1,fixedScale,9N314,point,J015,Below P10,0.67833
+earlier,1,fixedScale,9N314,point,J015,P11,0.75792
+earlier,1,fixedScale,9N314,point,J015,H1,0.4187
+earlier,1,fixedScale,9N314,point,J015,H2,0.67142
+earlier,1,fixedScale,9N314,point,J015,T01,0.61204
+earlier,1,fixedScale,9N314,point,J015,T02,0.64822
+earlier,1,fixedScale,9N314,point,J015,V1,0.57018
+earlier,1,fixedScale,9N314,point,J015,V2,0.66618
+earlier,1,fixedScale,9N314,point,J015,R1,0.60837
+earlier,1,fixedScale,9N314,point,J015,R2,0.72259
+earlier,1,fixedScale,9N314,point,J015,E01,0.56438
+earlier,1,fixedScale,9N314,point,J015,E05,0.52803
+earlier,1,fixedScale,9N314,point,J015,E06,0.4644
+earlier,1,fixedScale,9N314,parallel,J015,U03,0.63393
+earlier,1,fixedScale,9N314,parallel,J015,U07,0.64909
+earlier,1,fixedScale,9N314,parallel,J015,P07,0.74866
+earlier,1,fixedScale,9N314,parallel,J015,P10,0.65055
+earlier,1,fixedScale,9N314,parallel,J015,Below P10,0.69463
+earlier,1,fixedScale,9N314,parallel,J015,P11,0.78875
+earlier,1,fixedScale,9N314,parallel,J015,H1,0.39231
+earlier,1,fixedScale,9N314,parallel,J015,H2,0.69748
+earlier,1,fixedScale,9N314,parallel,J015,T01,0.64169
+earlier,1,fixedScale,9N314,parallel,J015,T02,0.59994
+earlier,1,fixedScale,9N314,parallel,J015,V1,0.54863
+earlier,1,fixedScale,9N314,parallel,J015,V2,0.66589
+earlier,1,fixedScale,9N314,parallel,J015,R1,0.59425
+earlier,1,fixedScale,9N314,parallel,J015,R2,0.72716
+earlier,1,fixedScale,9N314,parallel,J015,E01,0.57978
+earlier,1,fixedScale,9N314,parallel,J015,E05,0.52325
+earlier,1,fixedScale,9N314,parallel,J015,E06,0.47134
+earlier,1,fixedScale,3 boxes,point,J007,U03,0.72346
+earlier,1,fixedScale,3 boxes,point,J007,U07,0.79749
+earlier,1,fixedScale,3 boxes,point,J007,P07,0.8645
+earlier,1,fixedScale,3 boxes,point,J007,P10,0.72326
+earlier,1,fixedScale,3 boxes,point,J007,Below P10,0.67341
+earlier,1,fixedScale,3 boxes,point,J007,P11,0.80486
+earlier,1,fixedScale,3 boxes,point,J007,H1,0.67307
+earlier,1,fixedScale,3 boxes,point,J007,H2,0.73429
+earlier,1,fixedScale,3 boxes,point,J007,T01,0.68816
+earlier,1,fixedScale,3 boxes,point,J007,T02,0.65778
+earlier,1,fixedScale,3 boxes,point,J007,V1,0.6543
+earlier,1,fixedScale,3 boxes,point,J007,V2,0.71238
+earlier,1,fixedScale,3 boxes,point,J007,R1,0.78839
+earlier,1,fixedScale,3 boxes,point,J007,R2,0.84491
+earlier,1,fixedScale,3 boxes,point,J007,E01,0.71558
+earlier,1,fixedScale,3 boxes,point,J007,E05,0.78341
+earlier,1,fixedScale,3 boxes,point,J007,E06,0.68871
+earlier,1,fixedScale,3 boxes,parallel,J007,U03,0.69478
+earlier,1,fixedScale,3 boxes,parallel,J007,U07,0.78646
+earlier,1,fixedScale,3 boxes,parallel,J007,P07,0.80279
+earlier,1,fixedScale,3 boxes,parallel,J007,P10,0.63656
+earlier,1,fixedScale,3 boxes,parallel,J007,Below P10,0.68624
+earlier,1,fixedScale,3 boxes,parallel,J007,P11,0.77534
+earlier,1,fixedScale,3 boxes,parallel,J007,H1,0.73923
+earlier,1,fixedScale,3 boxes,parallel,J007,H2,0.63938
+earlier,1,fixedScale,3 boxes,parallel,J007,T01,0.62794
+earlier,1,fixedScale,3 boxes,parallel,J007,T02,0.59287
+earlier,1,fixedScale,3 boxes,parallel,J007,V1,0.72634
+earlier,1,fixedScale,3 boxes,parallel,J007,V2,0.76193
+earlier,1,fixedScale,3 boxes,parallel,J007,R1,0.75493
+earlier,1,fixedScale,3 boxes,parallel,J007,R2,0.77363
+earlier,1,fixedScale,3 boxes,parallel,J007,E01,0.6633
+earlier,1,fixedScale,3 boxes,parallel,J007,E05,0.7061
+earlier,1,fixedScale,3 boxes,parallel,J007,E06,0.81894
+earlier,1,fixedScale,3 boxes,point,J012,U03,0.76952
+earlier,1,fixedScale,3 boxes,point,J012,U07,0.81342
+earlier,1,fixedScale,3 boxes,point,J012,P07,0.79114
+earlier,1,fixedScale,3 boxes,point,J012,P10,0.66571
+earlier,1,fixedScale,3 boxes,point,J012,Below P10,0.66866
+earlier,1,fixedScale,3 boxes,point,J012,P11,0.85535
+earlier,1,fixedScale,3 boxes,point,J012,H1,0.56855
+earlier,1,fixedScale,3 boxes,point,J012,H2,0.74207
+earlier,1,fixedScale,3 boxes,point,J012,T01,0.71496
+earlier,1,fixedScale,3 boxes,point,J012,T02,0.5929
+earlier,1,fixedScale,3 boxes,point,J012,V1,0.67445
+earlier,1,fixedScale,3 boxes,point,J012,V2,0.72238
+earlier,1,fixedScale,3 boxes,point,J012,R1,0.8049
+earlier,1,fixedScale,3 boxes,point,J012,R2,0.86772
+earlier,1,fixedScale,3 boxes,point,J012,E01,0.70664
+earlier,1,fixedScale,3 boxes,point,J012,E05,0.70608
+earlier,1,fixedScale,3 boxes,point,J012,E06,0.68925
+earlier,1,fixedScale,3 boxes,parallel,J012,U03,0.66992
+earlier,1,fixedScale,3 boxes,parallel,J012,U07,0.82365
+earlier,1,fixedScale,3 boxes,parallel,J012,P07,0.76942
+earlier,1,fixedScale,3 boxes,parallel,J012,P10,0.62307
+earlier,1,fixedScale,3 boxes,parallel,J012,Below P10,0.61716
+earlier,1,fixedScale,3 boxes,parallel,J012,P11,0.89155
+earlier,1,fixedScale,3 boxes,parallel,J012,H1,0.50836
+earlier,1,fixedScale,3 boxes,parallel,J012,H2,0.64448
+earlier,1,fixedScale,3 boxes,parallel,J012,T01,0.59815
+earlier,1,fixedScale,3 boxes,parallel,J012,T02,0.51818
+earlier,1,fixedScale,3 boxes,parallel,J012,V1,0.71275
+earlier,1,fixedScale,3 boxes,parallel,J012,V2,0.79336
+earlier,1,fixedScale,3 boxes,parallel,J012,R1,0.67878
+earlier,1,fixedScale,3 boxes,parallel,J012,R2,0.67092
+earlier,1,fixedScale,3 boxes,parallel,J012,E01,0.68903
+earlier,1,fixedScale,3 boxes,parallel,J012,E05,0.61441
+earlier,1,fixedScale,3 boxes,parallel,J012,E06,0.67497
+earlier,1,fixedScale,3 boxes,point,J015,U03,0.74029
+earlier,1,fixedScale,3 boxes,point,J015,U07,0.74309
+earlier,1,fixedScale,3 boxes,point,J015,P07,0.7351
+earlier,1,fixedScale,3 boxes,point,J015,P10,0.66996
+earlier,1,fixedScale,3 boxes,point,J015,Below P10,0.66
+earlier,1,fixedScale,3 boxes,point,J015,P11,0.77283
+earlier,1,fixedScale,3 boxes,point,J015,H1,0.41104
+earlier,1,fixedScale,3 boxes,point,J015,H2,0.68364
+earlier,1,fixedScale,3 boxes,point,J015,T01,0.63376
+earlier,1,fixedScale,3 boxes,point,J015,T02,0.6743
+earlier,1,fixedScale,3 boxes,point,J015,V1,0.55377
+earlier,1,fixedScale,3 boxes,point,J015,V2,0.64607
+earlier,1,fixedScale,3 boxes,point,J015,R1,0.59292
+earlier,1,fixedScale,3 boxes,point,J015,R2,0.75889
+earlier,1,fixedScale,3 boxes,point,J015,E01,0.52038
+earlier,1,fixedScale,3 boxes,point,J015,E05,0.63245
+earlier,1,fixedScale,3 boxes,point,J015,E06,0.44808
+earlier,1,fixedScale,3 boxes,parallel,J015,U03,0.65492
+earlier,1,fixedScale,3 boxes,parallel,J015,U07,0.64294
+earlier,1,fixedScale,3 boxes,parallel,J015,P07,0.73815
+earlier,1,fixedScale,3 boxes,parallel,J015,P10,0.65523
+earlier,1,fixedScale,3 boxes,parallel,J015,Below P10,0.69534
+earlier,1,fixedScale,3 boxes,parallel,J015,P11,0.79337
+earlier,1,fixedScale,3 boxes,parallel,J015,H1,0.39056
+earlier,1,fixedScale,3 boxes,parallel,J015,H2,0.69719
+earlier,1,fixedScale,3 boxes,parallel,J015,T01,0.64267
+earlier,1,fixedScale,3 boxes,parallel,J015,T02,0.59141
+earlier,1,fixedScale,3 boxes,parallel,J015,V1,0.54667
+earlier,1,fixedScale,3 boxes,parallel,J015,V2,0.66376
+earlier,1,fixedScale,3 boxes,parallel,J015,R1,0.59417
+earlier,1,fixedScale,3 boxes,parallel,J015,R2,0.73429
+earlier,1,fixedScale,3 boxes,parallel,J015,E01,0.57834
+earlier,1,fixedScale,3 boxes,parallel,J015,E05,0.55632
+earlier,1,fixedScale,3 boxes,parallel,J015,E06,0.42452
+earlier,1,fixedScale,3 disks,point,J007,U03,0.55814
+earlier,1,fixedScale,3 disks,point,J007,U07,0.88822
+earlier,1,fixedScale,3 disks,point,J007,P07,0.78011
+earlier,1,fixedScale,3 disks,point,J007,P10,0.36364
+earlier,1,fixedScale,3 disks,point,J007,Below P10,0.81944
+earlier,1,fixedScale,3 disks,point,J007,P11,0.56815
+earlier,1,fixedScale,3 disks,point,J007,H1,0.56137
+earlier,1,fixedScale,3 disks,point,J007,H2,0.44994
+earlier,1,fixedScale,3 disks,point,J007,T01,0.55141
+earlier,1,fixedScale,3 disks,point,J007,T02,0.5831
+earlier,1,fixedScale,3 disks,point,J007,V1,0.57684
+earlier,1,fixedScale,3 disks,point,J007,V2,0.62937
+earlier,1,fixedScale,3 disks,point,J007,R1,0.64272
+earlier,1,fixedScale,3 disks,point,J007,R2,0.72828
+earlier,1,fixedScale,3 disks,point,J007,E01,0.51025
+earlier,1,fixedScale,3 disks,point,J007,E05,0.75185
+earlier,1,fixedScale,3 disks,point,J007,E06,0.89541
+earlier,1,fixedScale,3 disks,parallel,J007,U03,0.7086
+earlier,1,fixedScale,3 disks,parallel,J007,U07,0.68517
+earlier,1,fixedScale,3 disks,parallel,J007,P07,0.66792
+earlier,1,fixedScale,3 disks,parallel,J007,P10,0.44983
+earlier,1,fixedScale,3 disks,parallel,J007,Below P10,0.89546
+earlier,1,fixedScale,3 disks,parallel,J007,P11,0.62985
+earlier,1,fixedScale,3 disks,parallel,J007,H1,0.5364
+earlier,1,fixedScale,3 disks,parallel,J007,H2,0.44675
+earlier,1,fixedScale,3 disks,parallel,J007,T01,0.47628
+earlier,1,fixedScale,3 disks,parallel,J007,T02,0.40791
+earlier,1,fixedScale,3 disks,parallel,J007,V1,0.60102
+earlier,1,fixedScale,3 disks,parallel,J007,V2,0.65866
+earlier,1,fixedScale,3 disks,parallel,J007,R1,0.68529
+earlier,1,fixedScale,3 disks,parallel,J007,R2,0.80208
+earlier,1,fixedScale,3 disks,parallel,J007,E01,0.57652
+earlier,1,fixedScale,3 disks,parallel,J007,E05,0.67417
+earlier,1,fixedScale,3 disks,parallel,J007,E06,0.74807
+earlier,1,fixedScale,3 disks,point,J012,U03,0.6399
+earlier,1,fixedScale,3 disks,point,J012,U07,0.88637
+earlier,1,fixedScale,3 disks,point,J012,P07,0.76759
+earlier,1,fixedScale,3 disks,point,J012,P10,0.33377
+earlier,1,fixedScale,3 disks,point,J012,Below P10,0.79186
+earlier,1,fixedScale,3 disks,point,J012,P11,0.62239
+earlier,1,fixedScale,3 disks,point,J012,H1,0.43385
+earlier,1,fixedScale,3 disks,point,J012,H2,0.4256
+earlier,1,fixedScale,3 disks,point,J012,T01,0.53283
+earlier,1,fixedScale,3 disks,point,J012,T02,0.47632
+earlier,1,fixedScale,3 disks,point,J012,V1,0.62517
+earlier,1,fixedScale,3 disks,point,J012,V2,0.62513
+earlier,1,fixedScale,3 disks,point,J012,R1,0.75503
+earlier,1,fixedScale,3 disks,point,J012,R2,0.72631
+earlier,1,fixedScale,3 disks,point,J012,E01,0.57633
+earlier,1,fixedScale,3 disks,point,J012,E05,0.61553
+earlier,1,fixedScale,3 disks,point,J012,E06,0.7082
+earlier,1,fixedScale,3 disks,parallel,J012,U03,0.66015
+earlier,1,fixedScale,3 disks,parallel,J012,U07,0.67174
+earlier,1,fixedScale,3 disks,parallel,J012,P07,0.6839
+earlier,1,fixedScale,3 disks,parallel,J012,P10,0.41947
+earlier,1,fixedScale,3 disks,parallel,J012,Below P10,0.86102
+earlier,1,fixedScale,3 disks,parallel,J012,P11,0.6749
+earlier,1,fixedScale,3 disks,parallel,J012,H1,0.46863
+earlier,1,fixedScale,3 disks,parallel,J012,H2,0.44723
+earlier,1,fixedScale,3 disks,parallel,J012,T01,0.47658
+earlier,1,fixedScale,3 disks,parallel,J012,T02,0.35726
+earlier,1,fixedScale,3 disks,parallel,J012,V1,0.61785
+earlier,1,fixedScale,3 disks,parallel,J012,V2,0.65634
+earlier,1,fixedScale,3 disks,parallel,J012,R1,0.76419
+earlier,1,fixedScale,3 disks,parallel,J012,R2,0.75059
+earlier,1,fixedScale,3 disks,parallel,J012,E01,0.62892
+earlier,1,fixedScale,3 disks,parallel,J012,E05,0.62635
+earlier,1,fixedScale,3 disks,parallel,J012,E06,0.62438
+earlier,1,fixedScale,3 disks,point,J015,U03,0.54784
+earlier,1,fixedScale,3 disks,point,J015,U07,0.82172
+earlier,1,fixedScale,3 disks,point,J015,P07,0.73487
+earlier,1,fixedScale,3 disks,point,J015,P10,0.41519
+earlier,1,fixedScale,3 disks,point,J015,Below P10,0.72377
+earlier,1,fixedScale,3 disks,point,J015,P11,0.70442
+earlier,1,fixedScale,3 disks,point,J015,H1,0.33237
+earlier,1,fixedScale,3 disks,point,J015,H2,0.41816
+earlier,1,fixedScale,3 disks,point,J015,T01,0.5808
+earlier,1,fixedScale,3 disks,point,J015,T02,0.65579
+earlier,1,fixedScale,3 disks,point,J015,V1,0.46389
+earlier,1,fixedScale,3 disks,point,J015,V2,0.59978
+earlier,1,fixedScale,3 disks,point,J015,R1,0.54306
+earlier,1,fixedScale,3 disks,point,J015,R2,0.7612
+earlier,1,fixedScale,3 disks,point,J015,E01,0.37465
+earlier,1,fixedScale,3 disks,point,J015,E05,0.47404
+earlier,1,fixedScale,3 disks,point,J015,E06,0.45822
+earlier,1,fixedScale,3 disks,parallel,J015,U03,0.5003
+earlier,1,fixedScale,3 disks,parallel,J015,U07,0.7011
+earlier,1,fixedScale,3 disks,parallel,J015,P07,0.78956
+earlier,1,fixedScale,3 disks,parallel,J015,P10,0.48041
+earlier,1,fixedScale,3 disks,parallel,J015,Below P10,0.64402
+earlier,1,fixedScale,3 disks,parallel,J015,P11,0.77414
+earlier,1,fixedScale,3 disks,parallel,J015,H1,0.34469
+earlier,1,fixedScale,3 disks,parallel,J015,H2,0.39578
+earlier,1,fixedScale,3 disks,parallel,J015,T01,0.49057
+earlier,1,fixedScale,3 disks,parallel,J015,T02,0.44719
+earlier,1,fixedScale,3 disks,parallel,J015,V1,0.44807
+earlier,1,fixedScale,3 disks,parallel,J015,V2,0.64248
+earlier,1,fixedScale,3 disks,parallel,J015,R1,0.60366
+earlier,1,fixedScale,3 disks,parallel,J015,R2,0.76175
+earlier,1,fixedScale,3 disks,parallel,J015,E01,0.41931
+earlier,1,fixedScale,3 disks,parallel,J015,E05,0.46221
+earlier,1,fixedScale,3 disks,parallel,J015,E06,0.44408
+earlier,1,fixedScale,Square8,point,J007,U03,0.67319
+earlier,1,fixedScale,Square8,point,J007,U07,0.73142
+earlier,1,fixedScale,Square8,point,J007,P07,0.82305
+earlier,1,fixedScale,Square8,point,J007,P10,0.35925
+earlier,1,fixedScale,Square8,point,J007,Below P10,0.78127
+earlier,1,fixedScale,Square8,point,J007,P11,0.80569
+earlier,1,fixedScale,Square8,point,J007,H1,0.74949
+earlier,1,fixedScale,Square8,point,J007,H2,0.35295
+earlier,1,fixedScale,Square8,point,J007,T01,0.38384
+earlier,1,fixedScale,Square8,point,J007,T02,0.37737
+earlier,1,fixedScale,Square8,point,J007,V1,0.57189
+earlier,1,fixedScale,Square8,point,J007,V2,0.52221
+earlier,1,fixedScale,Square8,point,J007,R1,0.73687
+earlier,1,fixedScale,Square8,point,J007,R2,0.85138
+earlier,1,fixedScale,Square8,point,J007,E01,0.71084
+earlier,1,fixedScale,Square8,point,J007,E05,0.72054
+earlier,1,fixedScale,Square8,point,J007,E06,0.73123
+earlier,1,fixedScale,Square8,parallel,J007,U03,0.67659
+earlier,1,fixedScale,Square8,parallel,J007,U07,0.73127
+earlier,1,fixedScale,Square8,parallel,J007,P07,0.82348
+earlier,1,fixedScale,Square8,parallel,J007,P10,0.35836
+earlier,1,fixedScale,Square8,parallel,J007,Below P10,0.78024
+earlier,1,fixedScale,Square8,parallel,J007,P11,0.80857
+earlier,1,fixedScale,Square8,parallel,J007,H1,0.74949
+earlier,1,fixedScale,Square8,parallel,J007,H2,0.3533
+earlier,1,fixedScale,Square8,parallel,J007,T01,0.3838
+earlier,1,fixedScale,Square8,parallel,J007,T02,0.37759
+earlier,1,fixedScale,Square8,parallel,J007,V1,0.57231
+earlier,1,fixedScale,Square8,parallel,J007,V2,0.52354
+earlier,1,fixedScale,Square8,parallel,J007,R1,0.74248
+earlier,1,fixedScale,Square8,parallel,J007,R2,0.84894
+earlier,1,fixedScale,Square8,parallel,J007,E01,0.70981
+earlier,1,fixedScale,Square8,parallel,J007,E05,0.71797
+earlier,1,fixedScale,Square8,parallel,J007,E06,0.73101
+earlier,1,fixedScale,Square8,point,J012,U03,0.68766
+earlier,1,fixedScale,Square8,point,J012,U07,0.73198
+earlier,1,fixedScale,Square8,point,J012,P07,0.82609
+earlier,1,fixedScale,Square8,point,J012,P10,0.33099
+earlier,1,fixedScale,Square8,point,J012,Below P10,0.78486
+earlier,1,fixedScale,Square8,point,J012,P11,0.8628
+earlier,1,fixedScale,Square8,point,J012,H1,0.67402
+earlier,1,fixedScale,Square8,point,J012,H2,0.36985
+earlier,1,fixedScale,Square8,point,J012,T01,0.39951
+earlier,1,fixedScale,Square8,point,J012,T02,0.37051
+earlier,1,fixedScale,Square8,point,J012,V1,0.56374
+earlier,1,fixedScale,Square8,point,J012,V2,0.55753
+earlier,1,fixedScale,Square8,point,J012,R1,0.61055
+earlier,1,fixedScale,Square8,point,J012,R2,0.81395
+earlier,1,fixedScale,Square8,point,J012,E01,0.68062
+earlier,1,fixedScale,Square8,point,J012,E05,0.62159
+earlier,1,fixedScale,Square8,point,J012,E06,0.68094
+earlier,1,fixedScale,Square8,parallel,J012,U03,0.70918
+earlier,1,fixedScale,Square8,parallel,J012,U07,0.76088
+earlier,1,fixedScale,Square8,parallel,J012,P07,0.77933
+earlier,1,fixedScale,Square8,parallel,J012,P10,0.33501
+earlier,1,fixedScale,Square8,parallel,J012,Below P10,0.78995
+earlier,1,fixedScale,Square8,parallel,J012,P11,0.86258
+earlier,1,fixedScale,Square8,parallel,J012,H1,0.6485
+earlier,1,fixedScale,Square8,parallel,J012,H2,0.35477
+earlier,1,fixedScale,Square8,parallel,J012,T01,0.38471
+earlier,1,fixedScale,Square8,parallel,J012,T02,0.34857
+earlier,1,fixedScale,Square8,parallel,J012,V1,0.54812
+earlier,1,fixedScale,Square8,parallel,J012,V2,0.53431
+earlier,1,fixedScale,Square8,parallel,J012,R1,0.57494
+earlier,1,fixedScale,Square8,parallel,J012,R2,0.85366
+earlier,1,fixedScale,Square8,parallel,J012,E01,0.73499
+earlier,1,fixedScale,Square8,parallel,J012,E05,0.48452
+earlier,1,fixedScale,Square8,parallel,J012,E06,0.63304
+earlier,1,fixedScale,Square8,point,J015,U03,0.78035
+earlier,1,fixedScale,Square8,point,J015,U07,0.68516
+earlier,1,fixedScale,Square8,point,J015,P07,0.69591
+earlier,1,fixedScale,Square8,point,J015,P10,0.40935
+earlier,1,fixedScale,Square8,point,J015,Below P10,0.76472
+earlier,1,fixedScale,Square8,point,J015,P11,0.7582
+earlier,1,fixedScale,Square8,point,J015,H1,0.59746
+earlier,1,fixedScale,Square8,point,J015,H2,0.33053
+earlier,1,fixedScale,Square8,point,J015,T01,0.42692
+earlier,1,fixedScale,Square8,point,J015,T02,0.43347
+earlier,1,fixedScale,Square8,point,J015,V1,0.50115
+earlier,1,fixedScale,Square8,point,J015,V2,0.53565
+earlier,1,fixedScale,Square8,point,J015,R1,0.54601
+earlier,1,fixedScale,Square8,point,J015,R2,0.82335
+earlier,1,fixedScale,Square8,point,J015,E01,0.51402
+earlier,1,fixedScale,Square8,point,J015,E05,0.48317
+earlier,1,fixedScale,Square8,point,J015,E06,0.40464
+earlier,1,fixedScale,Square8,parallel,J015,U03,0.78062
+earlier,1,fixedScale,Square8,parallel,J015,U07,0.68335
+earlier,1,fixedScale,Square8,parallel,J015,P07,0.70958
+earlier,1,fixedScale,Square8,parallel,J015,P10,0.40543
+earlier,1,fixedScale,Square8,parallel,J015,Below P10,0.771
+earlier,1,fixedScale,Square8,parallel,J015,P11,0.75577
+earlier,1,fixedScale,Square8,parallel,J015,H1,0.59921
+earlier,1,fixedScale,Square8,parallel,J015,H2,0.32799
+earlier,1,fixedScale,Square8,parallel,J015,T01,0.4258
+earlier,1,fixedScale,Square8,parallel,J015,T02,0.43207
+earlier,1,fixedScale,Square8,parallel,J015,V1,0.50233
+earlier,1,fixedScale,Square8,parallel,J015,V2,0.53298
+earlier,1,fixedScale,Square8,parallel,J015,R1,0.54787
+earlier,1,fixedScale,Square8,parallel,J015,R2,0.82299
+earlier,1,fixedScale,Square8,parallel,J015,E01,0.51619
+earlier,1,fixedScale,Square8,parallel,J015,E05,0.48419
+earlier,1,fixedScale,Square8,parallel,J015,E06,0.4078
+earlier,1,fixedScale,Box13,point,J007,U03,0.58874
+earlier,1,fixedScale,Box13,point,J007,U07,0.74677
+earlier,1,fixedScale,Box13,point,J007,P07,0.80986
+earlier,1,fixedScale,Box13,point,J007,P10,0.54278
+earlier,1,fixedScale,Box13,point,J007,Below P10,0.63519
+earlier,1,fixedScale,Box13,point,J007,P11,0.76144
+earlier,1,fixedScale,Box13,point,J007,H1,0.73239
+earlier,1,fixedScale,Box13,point,J007,H2,0.57086
+earlier,1,fixedScale,Box13,point,J007,T01,0.66511
+earlier,1,fixedScale,Box13,point,J007,T02,0.66392
+earlier,1,fixedScale,Box13,point,J007,V1,0.74285
+earlier,1,fixedScale,Box13,point,J007,V2,0.69759
+earlier,1,fixedScale,Box13,point,J007,R1,0.79075
+earlier,1,fixedScale,Box13,point,J007,R2,0.79169
+earlier,1,fixedScale,Box13,point,J007,E01,0.64295
+earlier,1,fixedScale,Box13,point,J007,E05,0.5155
+earlier,1,fixedScale,Box13,point,J007,E06,0.6212
+earlier,1,fixedScale,Box13,parallel,J007,U03,0.56225
+earlier,1,fixedScale,Box13,parallel,J007,U07,0.76356
+earlier,1,fixedScale,Box13,parallel,J007,P07,0.78533
+earlier,1,fixedScale,Box13,parallel,J007,P10,0.54754
+earlier,1,fixedScale,Box13,parallel,J007,Below P10,0.63821
+earlier,1,fixedScale,Box13,parallel,J007,P11,0.76275
+earlier,1,fixedScale,Box13,parallel,J007,H1,0.73796
+earlier,1,fixedScale,Box13,parallel,J007,H2,0.5509
+earlier,1,fixedScale,Box13,parallel,J007,T01,0.65002
+earlier,1,fixedScale,Box13,parallel,J007,T02,0.63262
+earlier,1,fixedScale,Box13,parallel,J007,V1,0.74188
+earlier,1,fixedScale,Box13,parallel,J007,V2,0.69808
+earlier,1,fixedScale,Box13,parallel,J007,R1,0.77639
+earlier,1,fixedScale,Box13,parallel,J007,R2,0.79506
+earlier,1,fixedScale,Box13,parallel,J007,E01,0.68195
+earlier,1,fixedScale,Box13,parallel,J007,E05,0.53348
+earlier,1,fixedScale,Box13,parallel,J007,E06,0.65169
+earlier,1,fixedScale,Box13,point,J012,U03,0.66146
+earlier,1,fixedScale,Box13,point,J012,U07,0.79141
+earlier,1,fixedScale,Box13,point,J012,P07,0.70978
+earlier,1,fixedScale,Box13,point,J012,P10,0.52857
+earlier,1,fixedScale,Box13,point,J012,Below P10,0.64451
+earlier,1,fixedScale,Box13,point,J012,P11,0.80299
+earlier,1,fixedScale,Box13,point,J012,H1,0.69875
+earlier,1,fixedScale,Box13,point,J012,H2,0.52888
+earlier,1,fixedScale,Box13,point,J012,T01,0.61885
+earlier,1,fixedScale,Box13,point,J012,T02,0.48831
+earlier,1,fixedScale,Box13,point,J012,V1,0.71113
+earlier,1,fixedScale,Box13,point,J012,V2,0.70659
+earlier,1,fixedScale,Box13,point,J012,R1,0.66928
+earlier,1,fixedScale,Box13,point,J012,R2,0.71274
+earlier,1,fixedScale,Box13,point,J012,E01,0.71587
+earlier,1,fixedScale,Box13,point,J012,E05,0.49303
+earlier,1,fixedScale,Box13,point,J012,E06,0.77738
+earlier,1,fixedScale,Box13,parallel,J012,U03,0.72209
+earlier,1,fixedScale,Box13,parallel,J012,U07,0.74675
+earlier,1,fixedScale,Box13,parallel,J012,P07,0.78174
+earlier,1,fixedScale,Box13,parallel,J012,P10,0.46959
+earlier,1,fixedScale,Box13,parallel,J012,Below P10,0.80728
+earlier,1,fixedScale,Box13,parallel,J012,P11,0.88532
+earlier,1,fixedScale,Box13,parallel,J012,H1,0.6512
+earlier,1,fixedScale,Box13,parallel,J012,H2,0.49902
+earlier,1,fixedScale,Box13,parallel,J012,T01,0.5779
+earlier,1,fixedScale,Box13,parallel,J012,T02,0.51361
+earlier,1,fixedScale,Box13,parallel,J012,V1,0.69367
+earlier,1,fixedScale,Box13,parallel,J012,V2,0.69754
+earlier,1,fixedScale,Box13,parallel,J012,R1,0.63734
+earlier,1,fixedScale,Box13,parallel,J012,R2,0.73546
+earlier,1,fixedScale,Box13,parallel,J012,E01,0.70485
+earlier,1,fixedScale,Box13,parallel,J012,E05,0.48835
+earlier,1,fixedScale,Box13,parallel,J012,E06,0.77466
+earlier,1,fixedScale,Box13,point,J015,U03,0.7662
+earlier,1,fixedScale,Box13,point,J015,U07,0.8119
+earlier,1,fixedScale,Box13,point,J015,P07,0.73951
+earlier,1,fixedScale,Box13,point,J015,P10,0.4658
+earlier,1,fixedScale,Box13,point,J015,Below P10,0.66069
+earlier,1,fixedScale,Box13,point,J015,P11,0.77545
+earlier,1,fixedScale,Box13,point,J015,H1,0.40518
+earlier,1,fixedScale,Box13,point,J015,H2,0.52034
+earlier,1,fixedScale,Box13,point,J015,T01,0.66431
+earlier,1,fixedScale,Box13,point,J015,T02,0.75487
+earlier,1,fixedScale,Box13,point,J015,V1,0.6998
+earlier,1,fixedScale,Box13,point,J015,V2,0.66271
+earlier,1,fixedScale,Box13,point,J015,R1,0.56889
+earlier,1,fixedScale,Box13,point,J015,R2,0.70861
+earlier,1,fixedScale,Box13,point,J015,E01,0.41909
+earlier,1,fixedScale,Box13,point,J015,E05,0.63824
+earlier,1,fixedScale,Box13,point,J015,E06,0.34738
+earlier,1,fixedScale,Box13,parallel,J015,U03,0.7339
+earlier,1,fixedScale,Box13,parallel,J015,U07,0.73445
+earlier,1,fixedScale,Box13,parallel,J015,P07,0.76465
+earlier,1,fixedScale,Box13,parallel,J015,P10,0.62198
+earlier,1,fixedScale,Box13,parallel,J015,Below P10,0.59224
+earlier,1,fixedScale,Box13,parallel,J015,P11,0.76895
+earlier,1,fixedScale,Box13,parallel,J015,H1,0.5239
+earlier,1,fixedScale,Box13,parallel,J015,H2,0.54759
+earlier,1,fixedScale,Box13,parallel,J015,T01,0.68413
+earlier,1,fixedScale,Box13,parallel,J015,T02,0.59198
+earlier,1,fixedScale,Box13,parallel,J015,V1,0.68933
+earlier,1,fixedScale,Box13,parallel,J015,V2,0.70637
+earlier,1,fixedScale,Box13,parallel,J015,R1,0.55084
+earlier,1,fixedScale,Box13,parallel,J015,R2,0.6741
+earlier,1,fixedScale,Box13,parallel,J015,E01,0.48227
+earlier,1,fixedScale,Box13,parallel,J015,E05,0.76424
+earlier,1,fixedScale,Box13,parallel,J015,E06,0.40187
+earlier,1,fixedScale,20mm,point,J007,U03,0.34716
+earlier,1,fixedScale,20mm,point,J007,U07,0.73867
+earlier,1,fixedScale,20mm,point,J007,P07,0.59579
+earlier,1,fixedScale,20mm,point,J007,P10,0.4592
+earlier,1,fixedScale,20mm,point,J007,Below P10,0.66651
+earlier,1,fixedScale,20mm,point,J007,P11,0.4473
+earlier,1,fixedScale,20mm,point,J007,H1,0.62325
+earlier,1,fixedScale,20mm,point,J007,H2,0.48262
+earlier,1,fixedScale,20mm,point,J007,T01,0.58394
+earlier,1,fixedScale,20mm,point,J007,T02,0.46398
+earlier,1,fixedScale,20mm,point,J007,V1,0.67273
+earlier,1,fixedScale,20mm,point,J007,V2,0.59976
+earlier,1,fixedScale,20mm,point,J007,R1,0.54877
+earlier,1,fixedScale,20mm,point,J007,R2,0.64505
+earlier,1,fixedScale,20mm,point,J007,E01,0.42319
+earlier,1,fixedScale,20mm,point,J007,E05,0.25705
+earlier,1,fixedScale,20mm,point,J007,E06,0.37139
+earlier,1,fixedScale,20mm,parallel,J007,U03,0.33636
+earlier,1,fixedScale,20mm,parallel,J007,U07,0.73487
+earlier,1,fixedScale,20mm,parallel,J007,P07,0.59616
+earlier,1,fixedScale,20mm,parallel,J007,P10,0.44957
+earlier,1,fixedScale,20mm,parallel,J007,Below P10,0.6557
+earlier,1,fixedScale,20mm,parallel,J007,P11,0.44002
+earlier,1,fixedScale,20mm,parallel,J007,H1,0.66081
+earlier,1,fixedScale,20mm,parallel,J007,H2,0.45048
+earlier,1,fixedScale,20mm,parallel,J007,T01,0.55077
+earlier,1,fixedScale,20mm,parallel,J007,T02,0.44348
+earlier,1,fixedScale,20mm,parallel,J007,V1,0.69899
+earlier,1,fixedScale,20mm,parallel,J007,V2,0.56141
+earlier,1,fixedScale,20mm,parallel,J007,R1,0.5289
+earlier,1,fixedScale,20mm,parallel,J007,R2,0.61685
+earlier,1,fixedScale,20mm,parallel,J007,E01,0.46928
+earlier,1,fixedScale,20mm,parallel,J007,E05,0.28857
+earlier,1,fixedScale,20mm,parallel,J007,E06,0.42208
+earlier,1,fixedScale,20mm,point,J012,U03,0.47533
+earlier,1,fixedScale,20mm,point,J012,U07,0.7307
+earlier,1,fixedScale,20mm,point,J012,P07,0.58504
+earlier,1,fixedScale,20mm,point,J012,P10,0.42609
+earlier,1,fixedScale,20mm,point,J012,Below P10,0.63343
+earlier,1,fixedScale,20mm,point,J012,P11,0.47921
+earlier,1,fixedScale,20mm,point,J012,H1,0.74306
+earlier,1,fixedScale,20mm,point,J012,H2,0.48757
+earlier,1,fixedScale,20mm,point,J012,T01,0.59437
+earlier,1,fixedScale,20mm,point,J012,T02,0.39445
+earlier,1,fixedScale,20mm,point,J012,V1,0.69052
+earlier,1,fixedScale,20mm,point,J012,V2,0.6124
+earlier,1,fixedScale,20mm,point,J012,R1,0.59783
+earlier,1,fixedScale,20mm,point,J012,R2,0.62241
+earlier,1,fixedScale,20mm,point,J012,E01,0.38759
+earlier,1,fixedScale,20mm,point,J012,E05,0.20694
+earlier,1,fixedScale,20mm,point,J012,E06,0.44495
+earlier,1,fixedScale,20mm,parallel,J012,U03,0.45763
+earlier,1,fixedScale,20mm,parallel,J012,U07,0.71178
+earlier,1,fixedScale,20mm,parallel,J012,P07,0.5761
+earlier,1,fixedScale,20mm,parallel,J012,P10,0.42436
+earlier,1,fixedScale,20mm,parallel,J012,Below P10,0.63054
+earlier,1,fixedScale,20mm,parallel,J012,P11,0.47467
+earlier,1,fixedScale,20mm,parallel,J012,H1,0.78348
+earlier,1,fixedScale,20mm,parallel,J012,H2,0.45672
+earlier,1,fixedScale,20mm,parallel,J012,T01,0.55958
+earlier,1,fixedScale,20mm,parallel,J012,T02,0.36212
+earlier,1,fixedScale,20mm,parallel,J012,V1,0.71671
+earlier,1,fixedScale,20mm,parallel,J012,V2,0.58256
+earlier,1,fixedScale,20mm,parallel,J012,R1,0.57591
+earlier,1,fixedScale,20mm,parallel,J012,R2,0.59997
+earlier,1,fixedScale,20mm,parallel,J012,E01,0.43252
+earlier,1,fixedScale,20mm,parallel,J012,E05,0.23432
+earlier,1,fixedScale,20mm,parallel,J012,E06,0.49308
+earlier,1,fixedScale,20mm,point,J015,U03,0.41915
+earlier,1,fixedScale,20mm,point,J015,U07,0.72899
+earlier,1,fixedScale,20mm,point,J015,P07,0.59944
+earlier,1,fixedScale,20mm,point,J015,P10,0.51248
+earlier,1,fixedScale,20mm,point,J015,Below P10,0.56388
+earlier,1,fixedScale,20mm,point,J015,P11,0.56624
+earlier,1,fixedScale,20mm,point,J015,H1,0.31171
+earlier,1,fixedScale,20mm,point,J015,H2,0.44229
+earlier,1,fixedScale,20mm,point,J015,T01,0.55095
+earlier,1,fixedScale,20mm,point,J015,T02,0.48702
+earlier,1,fixedScale,20mm,point,J015,V1,0.5647
+earlier,1,fixedScale,20mm,point,J015,V2,0.63295
+earlier,1,fixedScale,20mm,point,J015,R1,0.60995
+earlier,1,fixedScale,20mm,point,J015,R2,0.65497
+earlier,1,fixedScale,20mm,point,J015,E01,0.28202
+earlier,1,fixedScale,20mm,point,J015,E05,0.40725
+earlier,1,fixedScale,20mm,point,J015,E06,0.22589
+earlier,1,fixedScale,20mm,parallel,J015,U03,0.40934
+earlier,1,fixedScale,20mm,parallel,J015,U07,0.71472
+earlier,1,fixedScale,20mm,parallel,J015,P07,0.58872
+earlier,1,fixedScale,20mm,parallel,J015,P10,0.51049
+earlier,1,fixedScale,20mm,parallel,J015,Below P10,0.5641
+earlier,1,fixedScale,20mm,parallel,J015,P11,0.56295
+earlier,1,fixedScale,20mm,parallel,J015,H1,0.32881
+earlier,1,fixedScale,20mm,parallel,J015,H2,0.41489
+earlier,1,fixedScale,20mm,parallel,J015,T01,0.51711
+earlier,1,fixedScale,20mm,parallel,J015,T02,0.4419
+earlier,1,fixedScale,20mm,parallel,J015,V1,0.59255
+earlier,1,fixedScale,20mm,parallel,J015,V2,0.61568
+earlier,1,fixedScale,20mm,parallel,J015,R1,0.64262
+earlier,1,fixedScale,20mm,parallel,J015,R2,0.60919
+earlier,1,fixedScale,20mm,parallel,J015,E01,0.31358
+earlier,1,fixedScale,20mm,parallel,J015,E05,0.45886
+earlier,1,fixedScale,20mm,parallel,J015,E06,0.25313
+earlier,1,fixedScale,23mm,point,J007,U03,0.28791
+earlier,1,fixedScale,23mm,point,J007,U07,0.65025
+earlier,1,fixedScale,23mm,point,J007,P07,0.52367
+earlier,1,fixedScale,23mm,point,J007,P10,0.48497
+earlier,1,fixedScale,23mm,point,J007,Below P10,0.59334
+earlier,1,fixedScale,23mm,point,J007,P11,0.39292
+earlier,1,fixedScale,23mm,point,J007,H1,0.56161
+earlier,1,fixedScale,23mm,point,J007,H2,0.52514
+earlier,1,fixedScale,23mm,point,J007,T01,0.625
+earlier,1,fixedScale,23mm,point,J007,T02,0.45064
+earlier,1,fixedScale,23mm,point,J007,V1,0.64086
+earlier,1,fixedScale,23mm,point,J007,V2,0.55358
+earlier,1,fixedScale,23mm,point,J007,R1,0.48149
+earlier,1,fixedScale,23mm,point,J007,R2,0.5673
+earlier,1,fixedScale,23mm,point,J007,E01,0.38465
+earlier,1,fixedScale,23mm,point,J007,E05,0.23463
+earlier,1,fixedScale,23mm,point,J007,E06,0.34284
+earlier,1,fixedScale,23mm,parallel,J007,U03,0.27727
+earlier,1,fixedScale,23mm,parallel,J007,U07,0.63285
+earlier,1,fixedScale,23mm,parallel,J007,P07,0.52195
+earlier,1,fixedScale,23mm,parallel,J007,P10,0.49548
+earlier,1,fixedScale,23mm,parallel,J007,Below P10,0.5985
+earlier,1,fixedScale,23mm,parallel,J007,P11,0.39418
+earlier,1,fixedScale,23mm,parallel,J007,H1,0.56476
+earlier,1,fixedScale,23mm,parallel,J007,H2,0.51949
+earlier,1,fixedScale,23mm,parallel,J007,T01,0.61583
+earlier,1,fixedScale,23mm,parallel,J007,T02,0.44305
+earlier,1,fixedScale,23mm,parallel,J007,V1,0.64559
+earlier,1,fixedScale,23mm,parallel,J007,V2,0.54675
+earlier,1,fixedScale,23mm,parallel,J007,R1,0.47676
+earlier,1,fixedScale,23mm,parallel,J007,R2,0.55923
+earlier,1,fixedScale,23mm,parallel,J007,E01,0.40085
+earlier,1,fixedScale,23mm,parallel,J007,E05,0.24685
+earlier,1,fixedScale,23mm,parallel,J007,E06,0.36403
+earlier,1,fixedScale,23mm,point,J012,U03,0.3911
+earlier,1,fixedScale,23mm,point,J012,U07,0.62572
+earlier,1,fixedScale,23mm,point,J012,P07,0.51125
+earlier,1,fixedScale,23mm,point,J012,P10,0.46998
+earlier,1,fixedScale,23mm,point,J012,Below P10,0.57421
+earlier,1,fixedScale,23mm,point,J012,P11,0.42605
+earlier,1,fixedScale,23mm,point,J012,H1,0.65607
+earlier,1,fixedScale,23mm,point,J012,H2,0.54864
+earlier,1,fixedScale,23mm,point,J012,T01,0.64622
+earlier,1,fixedScale,23mm,point,J012,T02,0.39118
+earlier,1,fixedScale,23mm,point,J012,V1,0.65541
+earlier,1,fixedScale,23mm,point,J012,V2,0.56255
+earlier,1,fixedScale,23mm,point,J012,R1,0.52987
+earlier,1,fixedScale,23mm,point,J012,R2,0.546
+earlier,1,fixedScale,23mm,point,J012,E01,0.35177
+earlier,1,fixedScale,23mm,point,J012,E05,0.18943
+earlier,1,fixedScale,23mm,point,J012,E06,0.41281
+earlier,1,fixedScale,23mm,parallel,J012,U03,0.38613
+earlier,1,fixedScale,23mm,parallel,J012,U07,0.62199
+earlier,1,fixedScale,23mm,parallel,J012,P07,0.50862
+earlier,1,fixedScale,23mm,parallel,J012,P10,0.46585
+earlier,1,fixedScale,23mm,parallel,J012,Below P10,0.57078
+earlier,1,fixedScale,23mm,parallel,J012,P11,0.42366
+earlier,1,fixedScale,23mm,parallel,J012,H1,0.67909
+earlier,1,fixedScale,23mm,parallel,J012,H2,0.52748
+earlier,1,fixedScale,23mm,parallel,J012,T01,0.62396
+earlier,1,fixedScale,23mm,parallel,J012,T02,0.37353
+earlier,1,fixedScale,23mm,parallel,J012,V1,0.67078
+earlier,1,fixedScale,23mm,parallel,J012,V2,0.55035
+earlier,1,fixedScale,23mm,parallel,J012,R1,0.5208
+earlier,1,fixedScale,23mm,parallel,J012,R2,0.53504
+earlier,1,fixedScale,23mm,parallel,J012,E01,0.37386
+earlier,1,fixedScale,23mm,parallel,J012,E05,0.20252
+earlier,1,fixedScale,23mm,parallel,J012,E06,0.43988
+earlier,1,fixedScale,23mm,point,J015,U03,0.35404
+earlier,1,fixedScale,23mm,point,J015,U07,0.62883
+earlier,1,fixedScale,23mm,point,J015,P07,0.51872
+earlier,1,fixedScale,23mm,point,J015,P10,0.58001
+earlier,1,fixedScale,23mm,point,J015,Below P10,0.49462
+earlier,1,fixedScale,23mm,point,J015,P11,0.50573
+earlier,1,fixedScale,23mm,point,J015,H1,0.26419
+earlier,1,fixedScale,23mm,point,J015,H2,0.5061
+earlier,1,fixedScale,23mm,point,J015,T01,0.56623
+earlier,1,fixedScale,23mm,point,J015,T02,0.47905
+earlier,1,fixedScale,23mm,point,J015,V1,0.51365
+earlier,1,fixedScale,23mm,point,J015,V2,0.60297
+earlier,1,fixedScale,23mm,point,J015,R1,0.53426
+earlier,1,fixedScale,23mm,point,J015,R2,0.58858
+earlier,1,fixedScale,23mm,point,J015,E01,0.24106
+earlier,1,fixedScale,23mm,point,J015,E05,0.35033
+earlier,1,fixedScale,23mm,point,J015,E06,0.20214
+earlier,1,fixedScale,23mm,parallel,J015,U03,0.35024
+earlier,1,fixedScale,23mm,parallel,J015,U07,0.62864
+earlier,1,fixedScale,23mm,parallel,J015,P07,0.52166
+earlier,1,fixedScale,23mm,parallel,J015,P10,0.56627
+earlier,1,fixedScale,23mm,parallel,J015,Below P10,0.49535
+earlier,1,fixedScale,23mm,parallel,J015,P11,0.50163
+earlier,1,fixedScale,23mm,parallel,J015,H1,0.2832
+earlier,1,fixedScale,23mm,parallel,J015,H2,0.46963
+earlier,1,fixedScale,23mm,parallel,J015,T01,0.52659
+earlier,1,fixedScale,23mm,parallel,J015,T02,0.43434
+earlier,1,fixedScale,23mm,parallel,J015,V1,0.54874
+earlier,1,fixedScale,23mm,parallel,J015,V2,0.59104
+earlier,1,fixedScale,23mm,parallel,J015,R1,0.56881
+earlier,1,fixedScale,23mm,parallel,J015,R2,0.55377
+earlier,1,fixedScale,23mm,parallel,J015,E01,0.27084
+earlier,1,fixedScale,23mm,parallel,J015,E05,0.3971
+earlier,1,fixedScale,23mm,parallel,J015,E06,0.22857
+earlier,1,fixedScale,25mm,point,J007,U03,0.24522
+earlier,1,fixedScale,25mm,point,J007,U07,0.57574
+earlier,1,fixedScale,25mm,point,J007,P07,0.4836
+earlier,1,fixedScale,25mm,point,J007,P10,0.51656
+earlier,1,fixedScale,25mm,point,J007,Below P10,0.56804
+earlier,1,fixedScale,25mm,point,J007,P11,0.37203
+earlier,1,fixedScale,25mm,point,J007,H1,0.49896
+earlier,1,fixedScale,25mm,point,J007,H2,0.57522
+earlier,1,fixedScale,25mm,point,J007,T01,0.63739
+earlier,1,fixedScale,25mm,point,J007,T02,0.43907
+earlier,1,fixedScale,25mm,point,J007,V1,0.59042
+earlier,1,fixedScale,25mm,point,J007,V2,0.54393
+earlier,1,fixedScale,25mm,point,J007,R1,0.45387
+earlier,1,fixedScale,25mm,point,J007,R2,0.52914
+earlier,1,fixedScale,25mm,point,J007,E01,0.34721
+earlier,1,fixedScale,25mm,point,J007,E05,0.21253
+earlier,1,fixedScale,25mm,point,J007,E06,0.31297
+earlier,1,fixedScale,25mm,parallel,J007,U03,0.24431
+earlier,1,fixedScale,25mm,parallel,J007,U07,0.57474
+earlier,1,fixedScale,25mm,parallel,J007,P07,0.4832
+earlier,1,fixedScale,25mm,parallel,J007,P10,0.51369
+earlier,1,fixedScale,25mm,parallel,J007,Below P10,0.5657
+earlier,1,fixedScale,25mm,parallel,J007,P11,0.37079
+earlier,1,fixedScale,25mm,parallel,J007,H1,0.50912
+earlier,1,fixedScale,25mm,parallel,J007,H2,0.56274
+earlier,1,fixedScale,25mm,parallel,J007,T01,0.6238
+earlier,1,fixedScale,25mm,parallel,J007,T02,0.43206
+earlier,1,fixedScale,25mm,parallel,J007,V1,0.59973
+earlier,1,fixedScale,25mm,parallel,J007,V2,0.53609
+earlier,1,fixedScale,25mm,parallel,J007,R1,0.44946
+earlier,1,fixedScale,25mm,parallel,J007,R2,0.52613
+earlier,1,fixedScale,25mm,parallel,J007,E01,0.35913
+earlier,1,fixedScale,25mm,parallel,J007,E05,0.2205
+earlier,1,fixedScale,25mm,parallel,J007,E06,0.32815
+earlier,1,fixedScale,25mm,point,J012,U03,0.34214
+earlier,1,fixedScale,25mm,point,J012,U07,0.56898
+earlier,1,fixedScale,25mm,point,J012,P07,0.47292
+earlier,1,fixedScale,25mm,point,J012,P10,0.48172
+earlier,1,fixedScale,25mm,point,J012,Below P10,0.53822
+earlier,1,fixedScale,25mm,point,J012,P11,0.39795
+earlier,1,fixedScale,25mm,point,J012,H1,0.6065
+earlier,1,fixedScale,25mm,point,J012,H2,0.57509
+earlier,1,fixedScale,25mm,point,J012,T01,0.63313
+earlier,1,fixedScale,25mm,point,J012,T02,0.37768
+earlier,1,fixedScale,25mm,point,J012,V1,0.62217
+earlier,1,fixedScale,25mm,point,J012,V2,0.53509
+earlier,1,fixedScale,25mm,point,J012,R1,0.49465
+earlier,1,fixedScale,25mm,point,J012,R2,0.50409
+earlier,1,fixedScale,25mm,point,J012,E01,0.32991
+earlier,1,fixedScale,25mm,point,J012,E05,0.17815
+earlier,1,fixedScale,25mm,point,J012,E06,0.39241
+earlier,1,fixedScale,25mm,parallel,J012,U03,0.34057
+earlier,1,fixedScale,25mm,parallel,J012,U07,0.56292
+earlier,1,fixedScale,25mm,parallel,J012,P07,0.4709
+earlier,1,fixedScale,25mm,parallel,J012,P10,0.48419
+earlier,1,fixedScale,25mm,parallel,J012,Below P10,0.53898
+earlier,1,fixedScale,25mm,parallel,J012,P11,0.39817
+earlier,1,fixedScale,25mm,parallel,J012,H1,0.6096
+earlier,1,fixedScale,25mm,parallel,J012,H2,0.57143
+earlier,1,fixedScale,25mm,parallel,J012,T01,0.63037
+earlier,1,fixedScale,25mm,parallel,J012,T02,0.37306
+earlier,1,fixedScale,25mm,parallel,J012,V1,0.62457
+earlier,1,fixedScale,25mm,parallel,J012,V2,0.53346
+earlier,1,fixedScale,25mm,parallel,J012,R1,0.49292
+earlier,1,fixedScale,25mm,parallel,J012,R2,0.5021
+earlier,1,fixedScale,25mm,parallel,J012,E01,0.33471
+earlier,1,fixedScale,25mm,parallel,J012,E05,0.18112
+earlier,1,fixedScale,25mm,parallel,J012,E06,0.40036
+earlier,1,fixedScale,25mm,point,J015,U03,0.31513
+earlier,1,fixedScale,25mm,point,J015,U07,0.5765
+earlier,1,fixedScale,25mm,point,J015,P07,0.48203
+earlier,1,fixedScale,25mm,point,J015,P10,0.59364
+earlier,1,fixedScale,25mm,point,J015,Below P10,0.45671
+earlier,1,fixedScale,25mm,point,J015,P11,0.47308
+earlier,1,fixedScale,25mm,point,J015,H1,0.25141
+earlier,1,fixedScale,25mm,point,J015,H2,0.51222
+earlier,1,fixedScale,25mm,point,J015,T01,0.53102
+earlier,1,fixedScale,25mm,point,J015,T02,0.43479
+earlier,1,fixedScale,25mm,point,J015,V1,0.49926
+earlier,1,fixedScale,25mm,point,J015,V2,0.57356
+earlier,1,fixedScale,25mm,point,J015,R1,0.51527
+earlier,1,fixedScale,25mm,point,J015,R2,0.53611
+earlier,1,fixedScale,25mm,point,J015,E01,0.23546
+earlier,1,fixedScale,25mm,point,J015,E05,0.34276
+earlier,1,fixedScale,25mm,point,J015,E06,0.2028
+earlier,1,fixedScale,25mm,parallel,J015,U03,0.31338
+earlier,1,fixedScale,25mm,parallel,J015,U07,0.57162
+earlier,1,fixedScale,25mm,parallel,J015,P07,0.4778
+earlier,1,fixedScale,25mm,parallel,J015,P10,0.59488
+earlier,1,fixedScale,25mm,parallel,J015,Below P10,0.45642
+earlier,1,fixedScale,25mm,parallel,J015,P11,0.4727
+earlier,1,fixedScale,25mm,parallel,J015,H1,0.25411
+earlier,1,fixedScale,25mm,parallel,J015,H2,0.50584
+earlier,1,fixedScale,25mm,parallel,J015,T01,0.52492
+earlier,1,fixedScale,25mm,parallel,J015,T02,0.42616
+earlier,1,fixedScale,25mm,parallel,J015,V1,0.50513
+earlier,1,fixedScale,25mm,parallel,J015,V2,0.57197
+earlier,1,fixedScale,25mm,parallel,J015,R1,0.5219
+earlier,1,fixedScale,25mm,parallel,J015,R2,0.52873
+earlier,1,fixedScale,25mm,parallel,J015,E01,0.24131
+earlier,1,fixedScale,25mm,parallel,J015,E05,0.35256
+earlier,1,fixedScale,25mm,parallel,J015,E06,0.20933
+earlier,1,fixedScale,27mm,point,J007,U03,0.20944
+earlier,1,fixedScale,27mm,point,J007,U07,0.5024
+earlier,1,fixedScale,27mm,point,J007,P07,0.44526
+earlier,1,fixedScale,27mm,point,J007,P10,0.54141
+earlier,1,fixedScale,27mm,point,J007,Below P10,0.54283
+earlier,1,fixedScale,27mm,point,J007,P11,0.35332
+earlier,1,fixedScale,27mm,point,J007,H1,0.44093
+earlier,1,fixedScale,27mm,point,J007,H2,0.61626
+earlier,1,fixedScale,27mm,point,J007,T01,0.63377
+earlier,1,fixedScale,27mm,point,J007,T02,0.4265
+earlier,1,fixedScale,27mm,point,J007,V1,0.52037
+earlier,1,fixedScale,27mm,point,J007,V2,0.53504
+earlier,1,fixedScale,27mm,point,J007,R1,0.42977
+earlier,1,fixedScale,27mm,point,J007,R2,0.4931
+earlier,1,fixedScale,27mm,point,J007,E01,0.3099
+earlier,1,fixedScale,27mm,point,J007,E05,0.18989
+earlier,1,fixedScale,27mm,point,J007,E06,0.28225
+earlier,1,fixedScale,27mm,parallel,J007,U03,0.20979
+earlier,1,fixedScale,27mm,parallel,J007,U07,0.49964
+earlier,1,fixedScale,27mm,parallel,J007,P07,0.44416
+earlier,1,fixedScale,27mm,parallel,J007,P10,0.5424
+earlier,1,fixedScale,27mm,parallel,J007,Below P10,0.54247
+earlier,1,fixedScale,27mm,parallel,J007,P11,0.35302
+earlier,1,fixedScale,27mm,parallel,J007,H1,0.44151
+earlier,1,fixedScale,27mm,parallel,J007,H2,0.61539
+earlier,1,fixedScale,27mm,parallel,J007,T01,0.63315
+earlier,1,fixedScale,27mm,parallel,J007,T02,0.42561
+earlier,1,fixedScale,27mm,parallel,J007,V1,0.52116
+earlier,1,fixedScale,27mm,parallel,J007,V2,0.5345
+earlier,1,fixedScale,27mm,parallel,J007,R1,0.42935
+earlier,1,fixedScale,27mm,parallel,J007,R2,0.49355
+earlier,1,fixedScale,27mm,parallel,J007,E01,0.31103
+earlier,1,fixedScale,27mm,parallel,J007,E05,0.19086
+earlier,1,fixedScale,27mm,parallel,J007,E06,0.28485
+earlier,1,fixedScale,27mm,point,J012,U03,0.29408
+earlier,1,fixedScale,27mm,point,J012,U07,0.49356
+earlier,1,fixedScale,27mm,point,J012,P07,0.42831
+earlier,1,fixedScale,27mm,point,J012,P10,0.51187
+earlier,1,fixedScale,27mm,point,J012,Below P10,0.51545
+earlier,1,fixedScale,27mm,point,J012,P11,0.37895
+earlier,1,fixedScale,27mm,point,J012,H1,0.52914
+earlier,1,fixedScale,27mm,point,J012,H2,0.61896
+earlier,1,fixedScale,27mm,point,J012,T01,0.62825
+earlier,1,fixedScale,27mm,point,J012,T02,0.37757
+earlier,1,fixedScale,27mm,point,J012,V1,0.54767
+earlier,1,fixedScale,27mm,point,J012,V2,0.5234
+earlier,1,fixedScale,27mm,point,J012,R1,0.47294
+earlier,1,fixedScale,27mm,point,J012,R2,0.47148
+earlier,1,fixedScale,27mm,point,J012,E01,0.28932
+earlier,1,fixedScale,27mm,point,J012,E05,0.15621
+earlier,1,fixedScale,27mm,point,J012,E06,0.3481
+earlier,1,fixedScale,27mm,parallel,J012,U03,0.29407
+earlier,1,fixedScale,27mm,parallel,J012,U07,0.49279
+earlier,1,fixedScale,27mm,parallel,J012,P07,0.42768
+earlier,1,fixedScale,27mm,parallel,J012,P10,0.51165
+earlier,1,fixedScale,27mm,parallel,J012,Below P10,0.51514
+earlier,1,fixedScale,27mm,parallel,J012,P11,0.37877
+earlier,1,fixedScale,27mm,parallel,J012,H1,0.53087
+earlier,1,fixedScale,27mm,parallel,J012,H2,0.61696
+earlier,1,fixedScale,27mm,parallel,J012,T01,0.62691
+earlier,1,fixedScale,27mm,parallel,J012,T02,0.3753
+earlier,1,fixedScale,27mm,parallel,J012,V1,0.54899
+earlier,1,fixedScale,27mm,parallel,J012,V2,0.52279
+earlier,1,fixedScale,27mm,parallel,J012,R1,0.47222
+earlier,1,fixedScale,27mm,parallel,J012,R2,0.47159
+earlier,1,fixedScale,27mm,parallel,J012,E01,0.29039
+earlier,1,fixedScale,27mm,parallel,J012,E05,0.15684
+earlier,1,fixedScale,27mm,parallel,J012,E06,0.35083
+earlier,1,fixedScale,27mm,point,J015,U03,0.27431
+earlier,1,fixedScale,27mm,point,J015,U07,0.50825
+earlier,1,fixedScale,27mm,point,J015,P07,0.42753
+earlier,1,fixedScale,27mm,point,J015,P10,0.6237
+earlier,1,fixedScale,27mm,point,J015,Below P10,0.41137
+earlier,1,fixedScale,27mm,point,J015,P11,0.44541
+earlier,1,fixedScale,27mm,point,J015,H1,0.2221
+earlier,1,fixedScale,27mm,point,J015,H2,0.54452
+earlier,1,fixedScale,27mm,point,J015,T01,0.5341
+earlier,1,fixedScale,27mm,point,J015,T02,0.43154
+earlier,1,fixedScale,27mm,point,J015,V1,0.44693
+earlier,1,fixedScale,27mm,point,J015,V2,0.54978
+earlier,1,fixedScale,27mm,point,J015,R1,0.46624
+earlier,1,fixedScale,27mm,point,J015,R2,0.51073
+earlier,1,fixedScale,27mm,point,J015,E01,0.21012
+earlier,1,fixedScale,27mm,point,J015,E05,0.30641
+earlier,1,fixedScale,27mm,point,J015,E06,0.18632
+earlier,1,fixedScale,27mm,parallel,J015,U03,0.27437
+earlier,1,fixedScale,27mm,parallel,J015,U07,0.5074
+earlier,1,fixedScale,27mm,parallel,J015,P07,0.42676
+earlier,1,fixedScale,27mm,parallel,J015,P10,0.62357
+earlier,1,fixedScale,27mm,parallel,J015,Below P10,0.41136
+earlier,1,fixedScale,27mm,parallel,J015,P11,0.44532
+earlier,1,fixedScale,27mm,parallel,J015,H1,0.2228
+earlier,1,fixedScale,27mm,parallel,J015,H2,0.54276
+earlier,1,fixedScale,27mm,parallel,J015,T01,0.53236
+earlier,1,fixedScale,27mm,parallel,J015,T02,0.42886
+earlier,1,fixedScale,27mm,parallel,J015,V1,0.44797
+earlier,1,fixedScale,27mm,parallel,J015,V2,0.54945
+earlier,1,fixedScale,27mm,parallel,J015,R1,0.46798
+earlier,1,fixedScale,27mm,parallel,J015,R2,0.50941
+earlier,1,fixedScale,27mm,parallel,J015,E01,0.21086
+earlier,1,fixedScale,27mm,parallel,J015,E05,0.30759
+earlier,1,fixedScale,27mm,parallel,J015,E06,0.18775
+earlier,1,fixedScale,30mm,point,J007,U03,0.16942
+earlier,1,fixedScale,30mm,point,J007,U07,0.4072
+earlier,1,fixedScale,30mm,point,J007,P07,0.37664
+earlier,1,fixedScale,30mm,point,J007,P10,0.56923
+earlier,1,fixedScale,30mm,point,J007,Below P10,0.49067
+earlier,1,fixedScale,30mm,point,J007,P11,0.32495
+earlier,1,fixedScale,30mm,point,J007,H1,0.35859
+earlier,1,fixedScale,30mm,point,J007,H2,0.65044
+earlier,1,fixedScale,30mm,point,J007,T01,0.61913
+earlier,1,fixedScale,30mm,point,J007,T02,0.4128
+earlier,1,fixedScale,30mm,point,J007,V1,0.42255
+earlier,1,fixedScale,30mm,point,J007,V2,0.5167
+earlier,1,fixedScale,30mm,point,J007,R1,0.39462
+earlier,1,fixedScale,30mm,point,J007,R2,0.4398
+earlier,1,fixedScale,30mm,point,J007,E01,0.25238
+earlier,1,fixedScale,30mm,point,J007,E05,0.1547
+earlier,1,fixedScale,30mm,point,J007,E06,0.23098
+earlier,1,fixedScale,30mm,parallel,J007,U03,0.16989
+earlier,1,fixedScale,30mm,parallel,J007,U07,0.40645
+earlier,1,fixedScale,30mm,parallel,J007,P07,0.37533
+earlier,1,fixedScale,30mm,parallel,J007,P10,0.56952
+earlier,1,fixedScale,30mm,parallel,J007,Below P10,0.49049
+earlier,1,fixedScale,30mm,parallel,J007,P11,0.3249
+earlier,1,fixedScale,30mm,parallel,J007,H1,0.35868
+earlier,1,fixedScale,30mm,parallel,J007,H2,0.65056
+earlier,1,fixedScale,30mm,parallel,J007,T01,0.61943
+earlier,1,fixedScale,30mm,parallel,J007,T02,0.41268
+earlier,1,fixedScale,30mm,parallel,J007,V1,0.42255
+earlier,1,fixedScale,30mm,parallel,J007,V2,0.51667
+earlier,1,fixedScale,30mm,parallel,J007,R1,0.39464
+earlier,1,fixedScale,30mm,parallel,J007,R2,0.43995
+earlier,1,fixedScale,30mm,parallel,J007,E01,0.25211
+earlier,1,fixedScale,30mm,parallel,J007,E05,0.15453
+earlier,1,fixedScale,30mm,parallel,J007,E06,0.23116
+earlier,1,fixedScale,30mm,point,J012,U03,0.23753
+earlier,1,fixedScale,30mm,point,J012,U07,0.40141
+earlier,1,fixedScale,30mm,point,J012,P07,0.3538
+earlier,1,fixedScale,30mm,point,J012,P10,0.54664
+earlier,1,fixedScale,30mm,point,J012,Below P10,0.46949
+earlier,1,fixedScale,30mm,point,J012,P11,0.34611
+earlier,1,fixedScale,30mm,point,J012,H1,0.43111
+earlier,1,fixedScale,30mm,point,J012,H2,0.65494
+earlier,1,fixedScale,30mm,point,J012,T01,0.60238
+earlier,1,fixedScale,30mm,point,J012,T02,0.38203
+earlier,1,fixedScale,30mm,point,J012,V1,0.44512
+earlier,1,fixedScale,30mm,point,J012,V2,0.49926
+earlier,1,fixedScale,30mm,point,J012,R1,0.43922
+earlier,1,fixedScale,30mm,point,J012,R2,0.41724
+earlier,1,fixedScale,30mm,point,J012,E01,0.23566
+earlier,1,fixedScale,30mm,point,J012,E05,0.12717
+earlier,1,fixedScale,30mm,point,J012,E06,0.28467
+earlier,1,fixedScale,30mm,parallel,J012,U03,0.23796
+earlier,1,fixedScale,30mm,parallel,J012,U07,0.4009
+earlier,1,fixedScale,30mm,parallel,J012,P07,0.35299
+earlier,1,fixedScale,30mm,parallel,J012,P10,0.54686
+earlier,1,fixedScale,30mm,parallel,J012,Below P10,0.46941
+earlier,1,fixedScale,30mm,parallel,J012,P11,0.34607
+earlier,1,fixedScale,30mm,parallel,J012,H1,0.43128
+earlier,1,fixedScale,30mm,parallel,J012,H2,0.65491
+earlier,1,fixedScale,30mm,parallel,J012,T01,0.60253
+earlier,1,fixedScale,30mm,parallel,J012,T02,0.38162
+earlier,1,fixedScale,30mm,parallel,J012,V1,0.44513
+earlier,1,fixedScale,30mm,parallel,J012,V2,0.49922
+earlier,1,fixedScale,30mm,parallel,J012,R1,0.4392
+earlier,1,fixedScale,30mm,parallel,J012,R2,0.41746
+earlier,1,fixedScale,30mm,parallel,J012,E01,0.23546
+earlier,1,fixedScale,30mm,parallel,J012,E05,0.12705
+earlier,1,fixedScale,30mm,parallel,J012,E06,0.28491
+earlier,1,fixedScale,30mm,point,J015,U03,0.22295
+earlier,1,fixedScale,30mm,point,J015,U07,0.41385
+earlier,1,fixedScale,30mm,point,J015,P07,0.34958
+earlier,1,fixedScale,30mm,point,J015,P10,0.64872
+earlier,1,fixedScale,30mm,point,J015,Below P10,0.33639
+earlier,1,fixedScale,30mm,point,J015,P11,0.40139
+earlier,1,fixedScale,30mm,point,J015,H1,0.18102
+earlier,1,fixedScale,30mm,point,J015,H2,0.58646
+earlier,1,fixedScale,30mm,point,J015,T01,0.55011
+earlier,1,fixedScale,30mm,point,J015,T02,0.4313
+earlier,1,fixedScale,30mm,point,J015,V1,0.36363
+earlier,1,fixedScale,30mm,point,J015,V2,0.51354
+earlier,1,fixedScale,30mm,point,J015,R1,0.3899
+earlier,1,fixedScale,30mm,point,J015,R2,0.47204
+earlier,1,fixedScale,30mm,point,J015,E01,0.17116
+earlier,1,fixedScale,30mm,point,J015,E05,0.24944
+earlier,1,fixedScale,30mm,point,J015,E06,0.15523
+earlier,1,fixedScale,30mm,parallel,J015,U03,0.22328
+earlier,1,fixedScale,30mm,parallel,J015,U07,0.41331
+earlier,1,fixedScale,30mm,parallel,J015,P07,0.34882
+earlier,1,fixedScale,30mm,parallel,J015,P10,0.64875
+earlier,1,fixedScale,30mm,parallel,J015,Below P10,0.33618
+earlier,1,fixedScale,30mm,parallel,J015,P11,0.4013
+earlier,1,fixedScale,30mm,parallel,J015,H1,0.18107
+earlier,1,fixedScale,30mm,parallel,J015,H2,0.58639
+earlier,1,fixedScale,30mm,parallel,J015,T01,0.55012
+earlier,1,fixedScale,30mm,parallel,J015,T02,0.43102
+earlier,1,fixedScale,30mm,parallel,J015,V1,0.36366
+earlier,1,fixedScale,30mm,parallel,J015,V2,0.51351
+earlier,1,fixedScale,30mm,parallel,J015,R1,0.39012
+earlier,1,fixedScale,30mm,parallel,J015,R2,0.47218
+earlier,1,fixedScale,30mm,parallel,J015,E01,0.17105
+earlier,1,fixedScale,30mm,parallel,J015,E05,0.24928
+earlier,1,fixedScale,30mm,parallel,J015,E06,0.15538

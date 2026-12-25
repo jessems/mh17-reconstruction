@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · P10 attachment</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;color:var(--foreground,#dfebf3);background:var(--background,#09131c);font:14px/1.45 var(--font-sans,system-ui,sans-serif)}
+main{width:98%;max-width:1100px;margin:auto;padding:12px 0}
+h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:-.025em}h2{font-size:14px}
+p{margin:6px 0 10px}.line,header,.keys{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
+label,.keys,.note,small{font-size:12px}
+label{white-space:nowrap}select,button{border:1px solid #405970;background:#172c3d;color:#e3edf1;border-radius:6px;padding:5px 7px;font:inherit;cursor:pointer}
+input{vertical-align:middle;accent-color:#ffc464}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+section{background:#0f2131;color:#e3edf2;border:1px solid #283d50;border-radius:10px;overflow:hidden}
+.line,.keys,.note{padding:8px 11px}.keys{justify-content:flex-start;gap:6px 16px}.note{color:#c0d0dd}
+canvas{display:block;width:100%;height:clamp(192px,28vw,330px);background:#07121d}
+#scene{touch-action:none;cursor:grab}#chart{height:155px;cursor:crosshair}
+.gold{color:#ffcb70}#station{width:106px}
+#result{padding:0 11px 9px;color:#d5e6f1;font-size:13px}
+footer{font-size:12px;opacity:.85;margin-top:9px}
+@media(max-width:590px){.panels{grid-template-columns:1fr}canvas{height:204px}h1{font-size:19px}}
+</style></head>
+<body><main>
+<header><h1>Does the upper edge join the sheet?</h1><small>MH17 · P10</small></header>
+<p>The photos show a descending edge. The narrow strip beside it appears almost edge-on in J008 under some fits, leaving the connection uncertain.</p>
+<header>
+<label>Surface <select id="fit"><option value="rim">Slope reaching rim</option><option value="free">Unconstrained slope</option><option value="flat">Constant height</option><option value="below">Slope ending lower</option></select></label>
+<label>Station <input type="range" id="station" min="24" max="38" value="30"> <b id="number"></b></label>
+<button id="reset">Reset</button>
+</header>
+<div class="panels">
+<section><div class="line"><h2>J007 · Reference</h2><label><input type="checkbox" id="overlay" checked>Show marks</label></div>
+<canvas id="ref" aria-label="J007 with upper arc, three selected details and sampled strip"></canvas></section>
+<section><div class="line"><h2>Projection</h2><select id="camera" aria-label="Comparison photo"><option>J008</option><option>J014</option><option>J015</option><option>J012</option></select></div>
+<canvas id="photo" aria-label="Comparison photo with projections of the same sample"></canvas></section>
+</div>
+<div class="keys"><span class="gold">● Upper edge</span><span style="color:#69f2d3">━ Fitted strip</span><span>○ Selected station</span><span style="color:#f0a9ff">○ Streak, dash and spot</span></div>
+<div class="panels">
+<section><div class="line"><h2>Local 3D view</h2><label><input type="checkbox" id="stretch" checked>3× height</label></div>
+<canvas id="scene" tabindex="0" aria-label="Rotate measured surface and fitted strips using drag or arrow keys"></canvas>
+<div class="note">Drag to rotate. Dashes extend the fit across the unmeasured inner band.</div></section>
+<section><div class="line"><h2>Signed width in J008</h2><small>Native pixels</small></div>
+<canvas id="chart" aria-label="Signed widths of model strips in J008, stations 24 to 38"></canvas>
+<div id="result" aria-live="polite"></div>
+<div class="note">Zero is edge-on. A negative value means the model turns its other face toward the camera.</div></section>
+</div>
+<footer>Each strip spans 12 to 30 pixels from the J007 trace. Widths use a local projection at the midpoint and assume that height varies along the edge like the rim. Changing the model changes the predicted visibility. Projections can land on hidden features. No model establishes a physical join. Photos © Jeroen Akkermans.</footer>
+</main>
+<script>
+const {model,t,photos,cloud,marks}=/*DATA*/
+const el=id=>document.getElementById(id),gold='#ffcb70',white='#ffffff',green='#69f2d3',lilac='#f0a9ff'
+const imgs={}
+let yaw=-.38,tilt=.8,drag=null
+function pick(){const i=+el('station').value,k=el('fit').value;return {i,k,p:model.stations[i]}}
+function dot(c,[x,y],r,fill,border='#07121d'){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();c.strokeStyle=border;c.lineWidth=1.2;c.stroke()
+}
+function line(c,a,b,color){
+ c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineWidth=1;c.strokeStyle=color;c.stroke()
+}
+function prepare(id){
+ const o=el(id),w=o.clientWidth,h=o.clientHeight,d=Math.min(window.devicePixelRatio||1,2)
+ o.width=Math.round(w*d);o.height=Math.round(h*d)
+ const c=o.getContext('2d');c.scale(d,d)
+ return [c,w,h]
+}
+function mult(A,x){return A.map(r=>r.reduce((a,b,i)=>a+b*x[i],0))}
+function project(n,P){
+ const world=mult(t.basis,P).map((v,i)=>v*t.unit+t.center[i])
+ const [x,y,z]=mult(t.camera[n],[...world,1]),f=t.f*(1+t.k*(x*x+y*y)/(z*z))
+ return [x,y].map((u,j)=>u*f/z+[2303.5,1295.5][j]-model.bounds[n][j]+(n==='J008'?model.offset[j]:0))
+}
+function stripe(c,a,b,color,w){
+ c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()
+}
+function overlay(c,fn,showFit){
+ const {i,k,p}=pick()
+ if(showFit)for(const s of Object.values(model.stations)){
+  const q=s.profiles[k].map(fn)
+  stripe(c,q[1],q[2],'#69f2d37d',1.3)
+ }
+ for(const s of Object.values(model.stations))dot(c,fn(s.edge),2.1,gold)
+ const q=p.profiles[k].map(fn)
+ c.setLineDash([2.5,3]);stripe(c,q[0],q[1],white,1.2);c.setLineDash([])
+ stripe(c,q[1],q[2],'#04111c',4.4);stripe(c,q[1],q[2],green,2.6)
+ dot(c,q[1],2.6,green);dot(c,q[2],2.6,green)
+ for(const [,xyz] of marks){dot(c,fn(xyz),5,'transparent','#0d1922');dot(c,fn(xyz),4,'transparent',lilac)}
+ dot(c,fn(p.edge),6,'transparent',white)
+}
+function photo(n,id){
+ const [c,w,h]=prepare(id),p=photos[n],im=imgs[n]
+ if(!im.complete||!im.naturalWidth)return
+ const centre=project(n,model.stations[31].edge),width={J007:165,J008:165,J012:115,J015:128,J014:91}[n]
+ const s=Math.min(w/width,h/(width*.82)),x=w*.41-s*(centre[0]+.5),y=h*.49-s*(centre[1]+.5)
+ c.drawImage(im,x,y,p.w*s,p.h*s)
+ if(el('overlay').checked)overlay(c,P=>project(n,P).map((u,i)=>[x,y][i]+s*(u+.5)),false)
+}
+function scene(){
+ const [c,w,h]=prepare('scene'),f=el('stretch').checked?3:1,s=Math.min(w/2.35,h/2.1)
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt)
+ function proj([x,y,z]){
+  x-=.01;y-=.22;z=(z-.14)*f
+  const v=x*sy+y*cy
+  return [w/2+s*(x*cy-y*sy),h/2+s*(v*ct-z*st),v*st+z*ct]
+ }
+ const pts=cloud.map(([u,v,z,g])=>[...proj([u*.02-2.5,v*.02-1.8,z*.005]),g]).sort((a,b)=>a[2]-b[2])
+ for(const [x,y,depth,g] of pts){
+  c.fillStyle='rgb('+[.42*g,.64*g,.75*g].map(Math.round).join(',')+')'
+  c.fillRect(x-s*.019,y-s*.019,s*.038,s*.038)
+ }
+ overlay(c,proj,true)
+}
+function chart(){
+ const {i,k,p}=pick(),[c,w,h]=prepare('chart'),step=(w-41)/15,x=n=>35+(n-23.5)*step,y=v=>h/2-v*(h-38)/32
+ c.font='11px system-ui';c.textAlign='right'
+ for(const a of [-15,-10,-5,0,5,10,15]){
+  line(c,[32,y(a)],[w-4,y(a)],a===0?'#bad5dc':'#263c4c')
+  c.fillStyle='#a8bfcc';c.fillText(String(a),27,y(a)+3)
+ }
+ c.textAlign='center'
+ for(let n=24;n<=38;n++){
+  const z=model.stations[n].widths[k].rim
+  c.fillStyle=n===i?gold:(z<0?'#cc99eb':green)
+  c.fillRect(x(n)-step*.31,y(0),step*.62,y(z)-y(0))
+  if(n===i)c.fillRect(x(n)-step*.3,h-3,step*.6,2)
+  c.fillText(String(n),x(n),h-7)
+ }
+ const z=p.widths[k].rim
+ el('number').textContent=i
+ el('result').textContent='At station '+i+', a strip 18 px wide in J007 projects to '+z.toFixed(1)+' px in J008. The fit reaches height '+p.models[k][0].toFixed(2)+' at the trace. The edge measures '+p.edge[2].toFixed(3)+' mark spacings.'
+}
+function paint(){scene();photo('J007','ref');photo(el('camera').value,'photo');chart()}
+for(const n of ['station','fit','camera','stretch','overlay'])el(n).oninput=paint
+el('chart').onclick=e=>{el('station').value=String(Math.min(38,Math.max(24,Math.floor((e.offsetX-35)*15/(el('chart').clientWidth-41))+24)));paint()}
+const o=el('scene')
+function rotate(dx,dy){yaw+=dx;tilt=Math.max(-1.55,Math.min(1.55,tilt+dy));scene()}
+o.onpointerdown=e=>{o.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+o.onpointermove=e=>{if(drag){rotate((e.clientX-drag[0])*.01,(drag[1]-e.clientY)*.01);drag=[e.clientX,e.clientY]}}
+o.onlostpointercapture=()=>{drag=null}
+o.onkeydown=e=>{const d={ArrowUp:[0,.1],ArrowDown:[0,-.1],ArrowLeft:[-.1,0],ArrowRight:[.1,0]}[e.key];if(d){e.preventDefault();rotate(...d)}}
+el('reset').onclick=()=>{el('fit').value='rim';el('camera').value='J008';el('station').value='30';el('overlay').checked=el('stretch').checked=true;yaw=-.38;tilt=.8;paint()}
+for(const [key,p] of Object.entries(photos)){const img=imgs[key]=new Image();img.onload=paint;img.src=p.src}
+window.addEventListener('resize',paint);paint()
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MH17 · Joint profile and origin test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.43 var(--font-sans,system-ui,sans-serif);color:var(--foreground,#ecf2fa);--muted:color-mix(in srgb,currentColor 74%,transparent);--line:color-mix(in srgb,currentColor 18%,transparent);--point:var(--chart-1,#f8be61);--alt:var(--chart-2,#57d4cc)}.full{max-width:1120px;padding:18px;margin:auto;background:#101b26;color-scheme:dark}.compact .local,[hidden]{display:none!important}h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:-.4px}h3{font-size:15px}small,.muted{font-size:12px;color:var(--muted)}p{margin:6px 0 9px}button,select{font:inherit;font-size:13px;cursor:pointer;background:transparent;color:inherit;border:1px solid var(--line);padding:6px 8px;border-radius:6px;max-width:100%}option{background:white;color:#172637}.bar,.key{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:9px 0}canvas{width:100%;height:370px;touch-action:none;display:block;background:radial-gradient(ellipse at 40% 40%,#23374b,#09141f);border-radius:8px;cursor:grab}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:12px}.row{display:grid;grid-template-columns:116px auto 46px 46px;gap:6px;align-items:center;text-align:left;width:100%;border-color:transparent;padding:4px;font-size:12px;font-variant-numeric:tabular-nums}.row span{text-align:right}.row i{display:block;height:5px;margin:2px 0;border-radius:2px}.row b{font-weight:500}.row[aria-pressed=true],.row:hover{border-color:var(--line);background:color-mix(in srgb,var(--point) 10%,transparent)}.key{font-size:12px;gap:12px}.key i{display:inline-block;width:10px;height:9px;margin-right:4px;border-radius:2px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair svg{display:block;width:100%;max-height:190px;border-radius:6px}#photo{cursor:pointer}.hide polygon{display:none}.full section{border-top:1px solid var(--line);padding-top:12px}a{color:#62cbd9}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.full{padding:10px}.row{padding:3px;font-size:12px}.pair svg{max-height:150px}canvas{height:285px}}
+</style><body class="CLASS">
+<header class="local"><h2>Can a single point explain the shape and size of 17 openings?</h2>
+<p class="muted">July cockpit panel · 51 traced outlines · independent orientation at each site · ideal cuts only</p></header>
+<div class="bar"><select id="mode" aria-label="Scale"><option value="front">Frontal scale</option><option value="fixedScale">Earlier scale (+25%)</option><option value="shape">Shape only</option></select><select id="family" aria-label="Profile family"></select><select id="method" aria-label="Geometry"><option value="point">Shared point</option><option value="parallel">Parallel paths</option></select>
+<button class="local" id="reset">Overview</button><button class="local" id="zoom">Cockpit</button></div>
+<div class="local"><canvas id="scene" aria-label="Rotate the reconstructed cockpit and the fitted point"></canvas>
+<p class="muted">Drag to rotate · scroll to zoom · select a marker. Gold links meet by construction. The other cockpit pieces give context. Only the detached panel contributes to the fit.</p></div>
+<p id="where"></p>
+<div class="grid"><section>
+<h3>Predict the omitted photograph</h3>
+<p class="muted">Each fit uses two views of every site and scores the third. Mean overlap across all 17 sites, from 0 to 100%.</p>
+<div class="key"><span><i style="background:var(--point)"></i>Shared point</span><span><i style="background:var(--alt)"></i>Parallel paths</span></div>
+<div id="chart"></div>
+<p class="muted">The three-box control replaces the bow-tie with a block. The three disks match the face areas of those boxes. Mixed sets can choose a different element at each site.</p>
+</section><section><h3>Inspect the fit using all three photos</h3>
+<div class="bar"><select id="site" aria-label="Site"></select><select id="view" aria-label="Photograph"><option>J007</option><option>J012</option><option>J015</option></select></div>
+<div class="pair"><svg viewBox="0 0 288 288" id="photo" role="img" aria-label="Photo crop with manually traced boundary"></svg><svg id="cut" viewBox="-1.14 -1.14 2.28 2.28" role="img" aria-label="Observed and predicted outlines centred together"></svg></div>
+<div class="key"><span><i style="background:var(--alt)"></i>Observed</span><span><i style="background:var(--point)"></i>Predicted</span></div>
+<strong id="match"></strong><p class="muted" id="setting"></p><p class="muted" id="info"></p>
+<small>Tap the photo to hide the trace. Photos by Jeroen Akkermans, 23 July 2014. These scores measure geometric overlap. They cannot identify a weapon.</small>
+</section></div>
+<p class="local"><a href="PROFILE-ORIGIN.md">Methods and sources</a> · <a href="evidence/profile-origin/summary.csv">Scores</a> · <a href="evidence/profile-origin/fits.csv">Omission tests</a> · <a href="evidence/profile-origin/sites.csv">Site details</a></p>
+<script>/*JS*/</script></body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 | Photographic opening inventory</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1320px;padding:18px;background:#071522;color:#ecf4ff;font:14px/1.45 system-ui,sans-serif;color-scheme:dark}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(20px,3vw,33px);letter-spacing:-.04em}h2{font-size:21px}p{margin:.45em 0}a{color:#76e8d1}header,nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header{justify-content:space-between}
+nav{margin:14px 0}button,select,input{font:inherit;background:#11283c;color:inherit;padding:8px;border:1px solid #345068;border-radius:7px;min-width:0;max-width:100%}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{color:#92f7df;border-color:#68cdb8;background:#143a47}select{flex:1}input{width:135px}
+main{display:grid;gap:16px;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr)}aside,section{min-width:0}
+aside{padding:16px;background:#0d2133;border-radius:12px}small,.sub{color:#aac3d8;font-size:13px}.sub{margin:10px 0}b{color:#ffc779}
+svg{display:block;width:100%;border-radius:9px;background:#041019}g{cursor:pointer}g:hover circle{stroke:#fff}#film{margin:10px 0;display:flex;flex-wrap:wrap;gap:8px}#film button{padding:4px;width:calc(33.33% - 6px);font-size:12px}#film svg{width:100%;margin-bottom:3px;border-radius:3px}#photo{margin-bottom:8px}
+.legend{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px}strong{font-weight:600}.row button{padding:6px 12px}
+details{border-top:1px solid #30465b;padding:12px 0;margin-top:12px}summary{cursor:pointer}#metric{font-variant-numeric:tabular-nums}
+@media(max-width:800px){body{padding:10px}main{display:block}aside{margin-top:12px}nav select{flex:auto}#film button{max-width:160px}input{width:100px}}
+</style></head>
+<body><header><h1>MH17 · Photographic inventory</h1><div class="row"><a id="showfit" href="expanded.html">3D trace test</a><a href="CENSUS.md">Methods</a><a href="evidence/census/sites.csv">CSV</a></div></header>
+<p>325 review records from 84 photographs. Several records can describe one break. A mark can also be a fitting, a shadow or an exposed layer.</p>
+<nav><select aria-label="Collection" id="area"><option value="Panel">Roadside panel · 117</option><option value="November">November album · 196</option><option value="Roof">Roof · 9</option><option value="Front">Front plate · 3</option><option value="">All collections</option></select>
+<select aria-label="Appearance or analysis" id="kind"><option value="">All appearances</option><option value="O">Opening candidate</option><option value="T">Tear / fold</option><option value="F">Possible fitting</option><option value="D">Unresolved mark</option><option value="axis">17 outline tests</option><option value="placed">40 panel positions</option><option value="old">Earlier 13 areas</option><option value="miss">Failed geometry</option></select>
+<input id="query" type="search" placeholder="Find ID" aria-label="Find ID in all collections">
+<button id="reset">Reset</button></nav>
+<main><section>
+<div class="row" style="margin-bottom:10px"><button id="prev" aria-label="Previous mark">←</button><select id="pick" aria-label="Review mark"></select><button id="next" aria-label="Next mark">→</button><span id="total"></span></div>
+<svg id="photo" aria-label="Source image. Select a marked site or use the selector."></svg>
+<div class="row"><button id="toggle">Hide marks</button><button id="zoom">Zoom to mark</button><a id="link" target="_blank" rel="noopener">Source</a><small id="credit"></small></div>
+<div class="legend" id="legend"></div>
+<p class="sub">Tap a circle or choose a record above. The white ring selects the current record. Markers locate features, with no scale implied. The colour describes appearance only.</p>
+<details><summary>How to read the tests</summary>
+<p>The panel check fits one location from all selected views. The withheld error shows the worst prediction when each observation is omitted in turn. The screening limits are 6 and 12 pixels on 2,048-pixel views. Passing the check supports location only.</p>
+<p>The contrast test follows a nearby dark or bright patch at three cutoffs. It can pick up a neighbouring shadow or bright fitting. Its image angle is measured clockwise from right and has no arrow. Only manual outlines enter the separate 3D test.</p>
+<p>The November grouping follows the supplied album. Parts may be unrelated. Repeated sightings outside the fitted panel are tentative. The detail tiles show compressed crops from the archived images. November portrait views are rotated into landscape after EXIF orientation.</p></details>
+</section><aside aria-live="polite"><h2 id="id"></h2><p id="note"></p><p id="match" class="sub"></p><p id="axis"></p>
+<h3>Photograph details</h3><div id="film"></div><p id="metric" class="sub"></p><p id="origin"></p></aside></main>
+<script>
+const {rows,sources,tiles}=/*CATALOGUE*/
+const $=id=>document.getElementById(id)
+const ns='http://www.w3.org/2000/svg',keys={O:['Opening candidate','#ffcd6e'],T:['Tear or fold','#83e7f5'],F:['Possible fitting','#abce88'],D:['Unresolved mark','#edb4ff']}
+const hasAxis=r=>r.area==='model'||!!r.test
+const svg=(tag,attr,parent)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attr))el.setAttribute(k,v);parent.append(el);return el}
+let list=[],current,view,zoom=false,marks=true
+for(const [title,color] of Object.values(keys)){
+ const el=document.createElement('span');el.textContent='● '+title;el.style.color=color;$('legend').append(el)
+}
+function filter(target){
+ const q=$('query').value.trim().toLowerCase(),k=$('kind').value
+ list=rows.filter(r=>q?r.id.toLowerCase().includes(q):(!$('area').value||r.group===$('area').value)&&(!k||r.kind===k||k==='axis'&&hasAxis(r)||k==='old'&&/^\d/.test(r.area)||k==='placed'&&r.placed||k==='miss'&&r.hold!=null&&!r.placed))
+ $('pick').replaceChildren(...list.map(r=>new Option(r.id+' · '+keys[r.kind][0],r.id)))
+ for(const id of ['prev','next','toggle','zoom','pick'])$(id).disabled=!list.length
+ if(!list.length){$('total').textContent='No matches';$('photo').replaceChildren();$('film').replaceChildren();for(const id of ['note','axis','metric','origin','credit','match'])$(id).textContent='';$('id').textContent='Try another filter';$('link').hidden=true;return}
+ $('link').hidden=false
+ choose(list.find(r=>r.id===target)||list[0])
+}
+function choose(r,v){
+ current=r;view=v||Object.keys(r.pts)[0];$('pick').value=r.id;$('total').textContent=(list.indexOf(r)+1)+' / '+list.length
+ $('id').textContent=r.id+' · '+keys[r.kind][0];$('id').style.color=keys[r.kind][1]
+ $('note').textContent=r.note
+ const n=Object.keys(r.pts).length
+ $('match').textContent=r.group+' · '+n+(n===1?' photograph':' photographs')+(/^\d/.test(r.area)?' · Earlier area '+r.area:'')+(r.max==null?'':' · Worst fit '+r.max+' px')+(r.hold==null?'':' · Worst withheld prediction '+r.hold+' px')
+ $('axis').textContent=r.test?'Three outlines · '+r.test.spread+'° spread. '+(r.test.stable?'Passes the repeatability screen.':'Included for sensitivity only.')+' Changing the plane radius shifts the mean by up to '+r.test.change+'°.':r.area==='model'?'Original nine · Included in the 3D test.':r.placed?'Location only. Shown as a white square in the 3D test.':r.hold!=null?'Outside the panel error limits. No 3D axis.':r.group==='Panel'?'Too few observations for a withheld-view check.':'No calibrated path between layers.'
+ $('origin').textContent='No verified travel direction or second strike.'
+ $('film').replaceChildren()
+ for(const [k,m] of Object.entries(r.measure)){
+  const b=document.createElement('button');b.onclick=()=>choose(r,k);b.setAttribute('aria-pressed',String(k===view))
+  const [left,top,size]=m.box,idx=m.tile%100,row=Math.floor(idx/10),col=idx%10
+  const frame=svg('svg',{viewBox:'0 0 '+size+' '+size},b)
+  svg('image',{href:tiles[Math.floor(m.tile/100)],x:-col*size,y:-row*size,width:10*size,height:10*size,preserveAspectRatio:'xMinYMin meet'},frame)
+  if(m.rim&&marks)svg('polygon',{points:m.rim.map(q=>q.join(',')).join(' '),stroke:'#ffdd75','stroke-width':size/110,fill:'none'},frame)
+  if(marks&&!m.rim){
+   const s=sources[k],p=r.pts[k].map((x,j)=>x*s.width/s.grid-m.box[j])
+   svg('circle',{cx:p[0],cy:p[1],r:size*.18,stroke:'#ffdd75','stroke-width':size/100,fill:'none'},frame)
+  }
+  b.append(k);$('film').append(b)
+ }
+ const s=sources[view],m=r.measure[view],p=r.pts[view].map(x=>x*s.width/s.grid),base=$('photo')
+ const span=Math.min(s.width,m.box[2]*2.4),height=Math.min(s.height,span*.72)
+ base.setAttribute('viewBox',(zoom?[Math.max(0,Math.min(s.width-span,p[0]-span/2)),Math.max(0,Math.min(s.height-height,p[1]-height/2)),span,height]:[0,0,s.width,s.height]).join(' '))
+ base.replaceChildren();svg('image',{href:s.photo,width:s.width,height:s.height,preserveAspectRatio:'none'},base)
+ if(marks)for(const item of [...list.filter(j=>j!==r&&j.pts[view]),r]){
+  const [x,y]=item.pts[view].map(t=>t*s.width/s.grid),g=svg('g',{transform:'translate('+x+' '+y+')'},base)
+  const z=(zoom?span:s.width)*(item===r?.018:.009)
+  svg('title',{},g).textContent=item.id
+  for(const [w,col] of [[.36,'#051427'],[.19,item===r?'white':keys[item.kind][1]]])svg('circle',{r:z,'stroke-width':w*z,stroke:col,fill:'transparent'},g)
+  if(item===r)svg('circle',{r:z*1.24,stroke:'#07131f','stroke-width':z*.08,fill:'none'},g)
+  g.onclick=()=>choose(item,view)
+ }
+ $('metric').textContent=view+' · '+m.box[2]+' px crop · Centre near ('+p.map(Math.round).join(', ')+') in the oriented image. Contrast test · '+m.status+(m.angle!=null?' · '+m.angle+'° in the photo · '+m.spread+'° variation across cutoffs.':'.')
+ $('credit').textContent=s.credit+' · '+view;$('link').href=s.url
+ $('toggle').textContent=marks?'Hide marks':'Show marks';$('zoom').textContent=zoom?'Full photo':'Zoom to mark'
+}
+for(const id of ['area','kind'])$(id).onchange=()=>{$('query').value='';if(id==='area')$('kind').value='';else if(['axis','old','miss','placed'].includes($('kind').value))$('area').value='Panel';filter()}
+$('query').oninput=()=>filter()
+$('pick').onchange=()=>choose(list[$('pick').selectedIndex])
+$('prev').onclick=()=>choose(list[(list.indexOf(current)+list.length-1)%list.length])
+$('next').onclick=()=>choose(list[(list.indexOf(current)+1)%list.length])
+$('toggle').onclick=()=>{marks=!marks;choose(current,view)}
+$('zoom').onclick=()=>{zoom=!zoom;choose(current,view)}
+function start(){
+ const target=rows.find(r=>r.id===decodeURIComponent(location.hash.slice(1)))||rows.find(r=>r.id==='E05')
+ $('area').value=target.group;$('kind').value='';$('query').value='';zoom=false;marks=true;filter(target.id)
+}
+$('reset').onclick=start;window.onhashchange=start;start()
+if(location.href.startsWith("about:srcdoc"))$("showfit").onclick=e=>{e.preventDefault();parent.postMessage("expanded","*")}
+</script></body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photograph exercise · Mark the centre</title>
+<meta name="description" content="A local reading exercise for 48 photographic details.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke="currentColor"><path d="M1 8V1h7m10 0h7v7m0 10v7h-7M8 25H1v-7"/><circle cx="13" cy="13" r="6.2"/><circle cx="13" cy="13" r="1.2" fill="#ffcd57" stroke="none"/></svg><span>Photo readings</span></div>
+  <div class="file-actions"><button data-load>Resume</button><input hidden type="file" accept="text/csv,.csv" id="load" aria-label="Saved reading CSV"><button data-save>Save CSV</button></div>
+</header>
+<main>
+  <div class="intro">
+    <h1>Mark the centre</h1>
+    <p>Find the round or oval mark nearest the middle. Place a point at the centre of its whole rim. If you cannot make it out, skip it.</p>
+  </div>
+  <section class="work" aria-label="Image measurement">
+    <div class="photo-head">
+      <strong id="ordinal">Image 01</strong>
+      <span id="dimensions"></span>
+      <button id="hide" aria-pressed="false">Hide point</button>
+    </div>
+    <div id="target" role="group" aria-label="Image detail. Click or use the arrows to position your mark." aria-describedby="keyboard" tabindex="0">
+      <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photographic detail">
+        <image id="photo"/>
+        <g id="cross" visibility="hidden">
+          <g id="hair" fill="none" stroke-linecap="round">
+            <circle r="2.2"/>
+            <path d="M-6 0h2.5M3.5 0H6M0-6v2.5M0 3.5V6"/>
+          </g>
+          <use href="#hair" stroke="#ffe06b" stroke-width=".31"/>
+          <circle r=".22" fill="#101a25" stroke="#ffe06b" stroke-width=".18"/>
+        </g>
+      </svg>
+    </div>
+    <div class="movement">
+      <span id="where" role="status">No point yet</span>
+      <div role="group" aria-label="Move a quarter pixel">
+        <button data-dir="Left" aria-label="Move left">←</button><button data-dir="Up" aria-label="Move up">↑</button><button data-dir="Down" aria-label="Move down">↓</button><button data-dir="Right" aria-label="Move right">→</button>
+      </div>
+    </div>
+    <div class="decisions">
+      <button id="previous">Back</button>
+      <label><input type="checkbox" id="uncertain"> Unsure</label>
+      <button id="skip">Skip</button>
+      <button id="next">Next →</button>
+    </div>
+  </section>
+  <aside>
+    <section class="checklist">
+      <div class="status"><h2>Your progress</h2><span id="count"></span></div>
+      <div id="progress" aria-label="Jump to image"></div>
+      <div class="legend"><span data-state="read">Read</span><span data-state="uncertain">Unsure</span><span data-state="skip">Skipped</span></div>
+      <p id="notice" role="status"></p>
+    </section>
+    <section class="instructions">
+      <h2>How to take a reading</h2>
+      <p>Click or tap to place the point. Drag it to adjust. A dark spot or reflection may be off centre. Use the full outline where you can see it.</p>
+      <p id="keyboard">The arrows move a quarter pixel. On a keyboard, hold Shift for a whole pixel and press Enter to continue.</p>
+      <p>Work in order. Some details appear more than once. Decide from each image on its own. Mark uncertain readings with <b>Unsure</b>.</p>
+      <p><b>Save CSV</b> downloads your readings. You can resume from that file. Nothing is uploaded. Closing the page loses any unsaved changes.</p>
+    </section>
+    <details>
+      <summary>About these images</summary>
+      <p>Earlier readings determined where to crop. Each crop has a small offset. No earlier points, predictions or comparisons are shown. Coordinates start at the centre of the top left pixel.</p>
+      <p>Details cropped from three photographs by Jeroen Akkermans under <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/" target="_blank" rel="noopener">CC BY-NC-SA 2.0</a>. The crosshair is an overlay. The original photographs are available on Flickr, <a href="https://www.flickr.com/photos/jeroenakkermans/14726319534/" target="_blank" rel="noopener">111</a>, <a href="https://www.flickr.com/photos/jeroenakkermans/14542021030/" target="_blank" rel="noopener">110</a> and <a href="https://www.flickr.com/photos/jeroenakkermans/14542234227/" target="_blank" rel="noopener">112</a>.</p>
+    </details>
+  </aside>
+</main>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

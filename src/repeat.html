@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Depth across nine openings</title>
+<style>
+:root{color-scheme:dark;--ink:var(--foreground,#e8f0f5);--sub:var(--muted-foreground,#a6b9ca);--rule:var(--border,#324859);--panel:var(--card,#102231);--tap:var(--secondary,#192e40);--back:var(--chart-2,#62dec6);--front:var(--chart-4,#f3b563);--mid:var(--muted-foreground,#9db0c0);--focus:var(--chart-1,#80bff4);--paper:var(--background,#0a141e);--r:var(--radius,10px)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1300px;font:13px/1.43 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+h1,h2,p{margin:0}h1{font-size:clamp(18px,2.6vw,24px);line-height:1.24;letter-spacing:-.03em}h2{font-size:16px;font-weight:620;letter-spacing:-.015em}
+p,footer,small,label{color:var(--sub)}small,footer{font-size:11.5px}strong{color:var(--ink)}a{color:var(--focus)}
+header,section,aside,.flex{display:flex;gap:9px}header,.flex{align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding-block:10px 12px}header p{max-width:740px;margin-top:4px}
+select,button{color:var(--ink);background:var(--tap);border:1px solid var(--rule);padding:6px 8px;font:inherit;font-size:12px;cursor:pointer;border-radius:6px}
+button:hover,button[aria-pressed=true]{border-color:var(--focus)}button[aria-pressed=true]{color:var(--focus)}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--focus)}
+label{font-size:12px}input{accent-color:var(--focus);vertical-align:middle}
+main{display:grid;grid-template-columns:minmax(300px,31%) minmax(0,1fr);gap:12px;align-items:start}
+section,aside{flex-direction:column;min-width:0;border:1px solid var(--rule);padding:16px;border-radius:var(--r);background:var(--panel)}
+.flex.start{justify-content:flex-start;gap:5px}#list{display:flex;flex-direction:column;gap:3px}
+.row,.scale{display:grid;grid-template-columns:106px 1fr;gap:6px;align-items:center;text-align:left;width:100%;padding:4px 5px}
+.row{background:none;border-color:transparent;border-bottom-color:var(--rule);line-height:1.34}
+.row span:first-child{font-size:11.5px}.row b{display:block;font:600 10.5px var(--font-mono,monospace);color:var(--sub)}
+.row[aria-pressed=true]{background:var(--tap);border-color:var(--focus)}.bars{display:grid;gap:3px;background:linear-gradient(90deg,transparent 49.6%,var(--sub) 49.6%,var(--sub) 50.4%,transparent 50.4%)}
+.band{display:block;position:relative;height:13px;text-align:center;font-size:10px;line-height:13px;color:var(--sub)}
+.band i{position:absolute;top:5px;height:4px;border-radius:5px;background:currentColor}
+.band em{position:absolute;width:8px;height:8px;border-radius:50%;top:3px;transform:translateX(-4px);background:currentColor;box-shadow:0 0 0 1px var(--panel)}
+.band u{padding-inline:4px;background:var(--panel);text-decoration:none}
+.scale{font-size:10.5px;color:var(--sub);padding-block:0}.scale span:last-child{display:flex;justify-content:space-between}
+.scale i{font-style:normal}.behind{color:var(--back)}.ahead{color:var(--front)}.overlap{color:var(--mid)}
+#picks{display:flex;flex-wrap:wrap;gap:5px}#picks button{flex:1 1 auto;text-align:left;line-height:1.35}#picks b{display:block;font-size:11px}
+#tools{border-top:1px solid var(--rule);padding-top:10px}
+.panes{display:grid;gap:9px;grid-template-columns:1fr 1fr}figure{margin:0;min-width:0}
+canvas{display:block;width:100%;border-radius:6px;background:#0c1824;aspect-ratio:6/5}
+#space{cursor:grab;touch-action:none}#space:active{cursor:grabbing}
+figcaption{font-size:11.5px;color:var(--sub);margin-top:5px}
+#stat{border-top:1px solid var(--rule);padding-top:8px}#stat strong{font-size:16px;font-variant-numeric:tabular-nums}
+#extra{padding:10px;border-left:3px solid var(--focus);background:var(--tap);border-radius:3px}
+footer{padding-block:9px 16px}#toggles{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:970px){main{grid-template-columns:1fr}section{grid-row:1}#list{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.row{grid-template-columns:1fr;border-color:var(--rule);gap:3px}.row b{display:inline;margin-right:5px}.scale{display:none}aside{gap:6px}header{padding-top:2px;gap:6px}#picks b{display:inline;margin-right:5px}}
+@media(max-width:570px){.panes{grid-template-columns:1fr}.row b{display:block}.row span:first-child{min-height:42px}#list{grid-template-columns:repeat(3,minmax(0,1fr))}#picks button{flex-basis:44%}#picks b{display:block}h2{font-size:15px}.row{padding:3px}header p{font-size:12px}select,button{font-size:11.5px}}
+</style></head><body>
+<header>
+<div><h1 id="title">Depth across nine openings</h1><p id="summary"></p></div>
+<div id="toggles"><select id="mode" aria-label="Cameras used for the ranges"><option value="bounds">3 views</option><option value="check">Add J014</option></select><select id="width" aria-label="Reading allowance per axis"></select></div>
+</header>
+<main>
+<aside>
+<h2>Two points per opening</h2>
+<p>The first two picks appear as upper and lower bars. Select a row to inspect the photograph and rotate the fit.</p>
+<div class="scale"><span>Row spacings</span><span><i>−0.8</i><i>0</i><i>+0.8</i></span></div>
+<div id="list"></div>
+<small><b class="behind">Behind</b> is left of zero. <b class="ahead">Closer</b> is right. Gray spans zero or differs by triangle. Each dot is the mean fitted height. All bands use ±0.8 row spacings.</small>
+<p id="controls"></p>
+</aside>
+<section>
+<div class="flex"><h2 id="heading"></h2><select id="site" aria-label="Opening"></select></div>
+<div id="picks"></div>
+<div class="flex" id="tools">
+<div class="flex start"><select id="camera" aria-label="Photograph"></select><label><input id="marks" checked type="checkbox">Marks</label><label><input id="detail" type="checkbox">Zoom</label></div>
+<div class="flex start"><button id="profile">Profile</button><button id="reset">Reset 3D</button><label><input type="checkbox" id="mag">Depth ×3</label></div>
+</div>
+<div class="panes">
+<figure><canvas width="840" height="700" id="pic" role="img" aria-label="Original photograph with selected points"></canvas><figcaption id="caption"></figcaption></figure>
+<figure><canvas width="840" height="700" tabindex="0" id="space" role="img" aria-label="Rotatable three-dimensional local measurements. Use the arrow keys to rotate."></canvas><figcaption>Drag or use arrow keys to rotate. Blue joins reference marks. Green locates the selected point. The white ring marks zero.</figcaption></figure>
+</div>
+<div class="flex" id="stat" aria-live="polite"><strong id="result"></strong><select id="tri" aria-label="Reference triangle"></select></div>
+<p id="explain"></p><p id="extra" hidden></p>
+<div id="examples" class="flex start"><button id="locate">Whole panel</button><button id="gap">Original gap</button><button id="notch">Lower notch</button><button id="lip">Silver lip</button><button id="flap">Fold corner</button></div>
+</section>
+</main>
+<footer>Jeroen Akkermans · July 2014 · Native measurements from the archived Flickr photographs. Zoom on H2b in J009 or V2c in J008 uses lossless crops. Other views are display copies. The points share a panel and camera model. Signs describe the photographed shape. They cannot establish movement, timing or direction of impact.</footer>
+<script>
+const data=/*PAYLOAD*/
+const {s,areas,widths}=data,$=id=>document.getElementById(id)
+const names=['gap','H1','H2','S1','S2','V1','V2','R1','R2'],by={},images={}
+const label={behind:'Behind',ahead:'Closer',overlap:'Both sides possible',unresolved:'No common range',coverage:'Insufficient coverage'}
+const fmt=v=>v==null?'—':(v>0?'+':'')+v.toFixed(3).replace('-','−')
+const range=values=>values?fmt(values[0])+' to '+fmt(values[1]):'—'
+const opt=(el,arr,active)=>{el.replaceChildren();for(const [id,name] of arr)el.add(new Option(name,id));el.value=String(active)}
+const w=()=>+$('width').value,mode=()=>$('mode').value
+for(const [g,a] of Object.entries(areas))for(const k in a.tests)by[k]=g
+const picks=id=>id==='gap'?['U','F']:['a','b','c','d'].map(l=>id+l)
+const item=k=>areas[by[k]].tests[k]
+const site=k=>k.length===1?'gap':k.slice(0,2)
+const name=k=>s.description[site(k)][picks(site(k)).indexOf(k)+1]
+const title=id=>id==='gap'?'Original gap':id+' · '+s.description[id][0]
+function summary(k){
+ const t=item(k),b=t[mode()][w()],heights=mode()==='bounds'?t.h:t.h4
+ if(b.length<2)return {status:'coverage'}
+ if(!b.every(Boolean))return {status:'unresolved'}
+ const lo=Math.min(...b.map(v=>v[0])),hi=Math.max(...b.map(v=>v[1]))
+ return {status:hi<0?'behind':lo>0?'ahead':'overlap',span:[lo,hi],avg:heights.reduce((a,b)=>a+b)/heights.length}
+}
+let key='H2b',yaw=-.28,pitch=.91,drag=null
+function choose(k,camera=$('camera').value){
+ key=k
+ const g=by[k],t=item(k),id=site(k)
+ $('site').value=id
+ const ns=Object.keys(data.images[g])
+ opt($('camera'),[...ns.map(n=>[n,n+(n==='J014'?' · check':s.extra[n]?' · extra':'')]),['map','Whole panel']],ns.includes(camera)||camera==='map'?camera:'J007')
+ opt($('tri'),t.tri.length?t.tri.map((r,i)=>[i,'△ '+r.join(' · ')]):[[0,'No triangle']],0)
+ $('tri').disabled=!t.tri.length
+ render()
+}
+function button(p,txt,active,handler){
+ const b=document.createElement('button')
+ b.innerHTML=txt;b.setAttribute('aria-pressed',String(active));b.onclick=handler;$(p).append(b)
+ return b
+}
+function chart(){
+ const bars=k=>{
+  const {status,span,avg}=summary(k),pct=x=>Math.max(0,Math.min(100,50+62.5*x))
+  if(!span)return '<span class="band"><u>no fit</u></span>'
+  return '<span class="band '+status+'"><i style="left:'+pct(span[0])+'%;width:'+(pct(span[1])-pct(span[0]))+'%"></i><em style="left:'+pct(avg)+'%"></em></span>'
+ }
+ $('list').replaceChildren()
+ let hits=0,valid=0,base=false
+ for(const id of names){
+  const pair=picks(id).slice(0,2),vals=pair.map(summary),ok=vals.every(v=>v.status==='behind')
+  if(id==='gap')base=ok
+  else{hits+=+ok;valid+=+vals.every(v=>v.span)}
+  const text='<span><b>'+(id==='gap'?'U · F':id)+'</b>'+s.description[id][0]+'</span><span class="bars">'+pair.map(bars).join('')+'</span>'
+  const b=button('list',text,id===site(key),()=>choose(pair[0]))
+  b.setAttribute('aria-label',title(id)+' · '+pair.map((k,i)=>name(k)+' '+label[vals[i].status]+' '+range(vals[i].span)).join(', '))
+ }
+ $('title').textContent=base?'Only the original gap shows two recessed corners':'No pair shows two clear recesses at this setting'
+ $('summary').textContent=valid+' of 8 other openings give two usable ranges at ±'+widths[w()]+' px per axis. '+(hits?hits+' repeat the result.':'None shows both picks entirely behind nearby marks.')+' Missing fits remain undecided.'
+ $('controls').textContent=data.controls[mode()][w()]
+}
+function render(){
+ const g=by[key],a=areas[g],p=a.points[key],t=item(key),id=site(key),i=+$('tri').value
+ const fourth=mode()==='check',current=summary(key),v=t[mode()][w()][i],h=fourth?t.h4[i]:t.h[i]
+ chart()
+ $('heading').textContent=key+' · '+name(key)
+ $('picks').replaceChildren()
+ for(const k of picks(id)){
+  const t=summary(k),role=a.points[k].role
+  button('picks','<b>'+k+' · '+(role==='other'?'Context':label[t.status])+'</b>'+name(k),k===key,()=>choose(k))
+ }
+ $('result').textContent=label[current.status]+(current.span?'  '+range(current.span):'')
+ const txt=t.n?'Selected triangle gives '+range(v)+' row spacings. '+(h!=null?'Fitted height '+fmt(h)+'. ':'')+'The overall range combines '+t.tri.length+' nearby triangles.':'No surrounding triangle meets both shape and coverage requirements.'
+ $('explain').textContent=txt+' Largest three-view miss '+p.err.toFixed(1)+' px. '+(t.alt.length?'Six other camera fits give '+range(t.alt[i])+' for this triangle using three views.':'')+(p.role==='other'?' This contextual mark is excluded from the edge counts.':'')
+ const wide=data.wide[key]?.[widths[w()]]
+ if(!fourth&&wide)$('explain').textContent+=' Of '+wide.total+' enclosing triangles, '+wide.behind+' put the entire range behind, '+wide.ahead+' closer and '+(wide.ok-wide.behind-wide.ahead)+' across zero.'+(wide.total>wide.ok?' '+(wide.total-wide.ok)+' lack a fit.':'')
+ const note=data.extra[key]?.[widths[w()]]
+ $('extra').hidden=!note
+ if(note){
+  const n=key==='H2b'?'J009':'J008'
+  $('extra').textContent='Fifth photo '+n+' · '+note.fit+' of '+note.total+' combinations fit with four-view references.'+(note.fit?' Combined range '+range([note.low,note.high])+'.':'')+' The first pick misses the three-view prediction by '+p.miss5.toFixed(1)+' px. Select '+n+' and Zoom to see the original pixels.'
+ }
+ photo();scene()
+}
+const C={teal:'#69f4d4',gold:'#ffc76a',white:'#f0f7ff',gray:'#92acbe',ink:'#081725',sky:'#8fc9ff',rose:'#f8aace'}
+function line(c,pts,color,width=3,dash=[]){
+ c.beginPath();c.setLineDash(dash);c.strokeStyle=color;c.lineWidth=width
+ pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([])
+}
+function tag(c,x,y,text,color=C.white,align='left'){
+ c.font='600 25px system-ui,sans-serif';c.textAlign=align;c.lineJoin='round';c.strokeStyle=C.ink;c.lineWidth=7
+ const len=c.measureText(text).width
+ x=Math.max(9+(align==='right'?len:0),Math.min(831-(align==='left'?len:0),x));y=Math.max(30,Math.min(688,y))
+ c.strokeText(text,x,y);c.fillStyle=color;c.fillText(text,x,y)
+}
+function dot(c,q,r,color,solid=false){
+ c.beginPath();c.arc(q[0],q[1],r,0,Math.PI*2)
+ c.strokeStyle=C.ink;c.lineWidth=7;c.stroke()
+ c.strokeStyle=color;c.lineWidth=3;c.stroke()
+ if(solid){c.fillStyle=color;c.fill()}
+}
+let locations=[]
+$('locate').onclick=()=>{$('camera').value='map';$('marks').checked=true;photo()}
+$('pic').onclick=e=>{
+ if($('camera').value!=='map'||!locations.length)return
+ const dx=e.offsetX*840/$('pic').clientWidth,dy=e.offsetY*700/$('pic').clientHeight
+ const d=q=>Math.hypot(q[1]-dx,q[2]-dy)
+ const [id]=locations.slice().sort((a,b)=>d(a)-d(b))[0]
+ $('detail').checked=false;choose(picks(id)[0],'J007')
+}
+function photo(){
+ const g=by[key],area=s.areas[g],p=areas[g].points[key],id=site(key),n=$('camera').value,map=n==='map'
+ const tile=$('detail').checked&&data.details[key]?.view===n?data.details[key]:null
+ const more=s.extra[n],cam=map?'J007':n,cache=map?'overview':tile?'native'+key:g+cam
+ const box=tile?tile.box:map?[0,0,4608,2592]:more?.box||area.boxes[cam]
+ const pos=k=>map?s.areas[by[k]].targets[k][cam]:more?more.points[k]:(area.targets[k]||area.controls[k])?.[cam]
+ const obs=pos(key),pred=more?p.pred5:cam==='J014'?p.pred:null,err=more?p.miss5:cam==='J014'?p.miss:null
+ const cx=$('pic').getContext('2d'),z=$('detail').checked&&!map&&!tile
+ const W=box[2]-box[0],H=box[3]-box[1],scale=Math.min(840/W,700/H)*(z?2.65:1)
+ const pt=obs||pred||[(box[0]+box[2])/2,(box[1]+box[3])/2]
+ const project=q=>[420+scale*(q[0]-(z?pt[0]:box[0]+W/2)),350+scale*(q[1]-(z?pt[1]:box[1]+H/2))]
+ cx.clearRect(0,0,840,700)
+ $('detail').disabled=map;locations=[];$('pic').style.cursor=map?'pointer':'default'
+ $('caption').textContent=map?'J007 · Select a location on the panel to inspect it.':cam+' · '+(obs?'Native pixel '+obs.join(', ')+'. ':'No pick recorded here. ')+(pred?'Pink cross predicts the three-view position. '+(err!=null?'Miss '+err.toFixed(1)+' px. ':''):'')+(more&&data.extra[key]?'Gold rings mark other candidates.':'')
+ if(tile)$('caption').textContent+=' Lossless crop.'
+ if(!images[cache]){
+  const im=new Image();images[cache]=im
+  im.onload=()=>photo();im.src='data:image/webp;base64,'+(tile?tile.image:map?data.overview:data.images[g][cam])
+ }
+ const im=images[cache]
+ if(!im.complete||!im.naturalWidth)return
+ cx.imageSmoothingEnabled=!tile
+ cx.drawImage(im,...project(box),W*scale,H*scale)
+ if(!$('marks').checked)return
+ if(map){
+  for(const j of names){
+   const [a,b]=picks(j).map(k=>project(pos(k)))
+   const xy=a.map((u,i)=>(u+b[i])/2),hot=id===j,color=hot?C.gold:C.white
+   locations.push([j,...xy])
+   const dx=j==='V1'?32:['gap','H1','S1','R1'].includes(j)?-41:35,dy=j==='V1'?8:['H1','H2','S2','gap','V2'].includes(j)?-44:45
+   dot(cx,xy,hot?16:9,color);line(cx,[xy,[xy[0]+dx,xy[1]+dy]],color,2)
+   tag(cx,xy[0]+dx,xy[1]+dy+(dy<0?-3:21),j==='gap'?'Gap':j,color,dx<0?'right':'left')
+  }
+  return
+ }
+ const tri=item(key).tri[+$('tri').value]||[]
+ if(!tile&&tri.length&&tri.every(k=>pos(k))){
+  const t=tri.map(k=>project(pos(k)))
+  line(cx,[...t,t[0]],C.ink,6,[11,10]);line(cx,[...t,t[0]],C.sky,3,[11,10])
+  for(let i=0;i<3;i++){dot(cx,t[i],6,C.sky,true);tag(cx,t[i][0]+11,t[i][1]-11,tri[i],C.sky)}
+ }
+ for(const k of picks(id))if(k!==key&&pos(k))dot(cx,project(pos(k)),5,C.white)
+ if(more&&data.extra[key])for(const alt of Object.values(s.candidates[key][n]).slice(1))dot(cx,project(alt),9,C.gold)
+ if(obs){
+  const [x,y]=project(obs);dot(cx,[x,y],15,C.teal)
+  const dx=x>655?-48:48,dy=y>590?-50:50
+  line(cx,[[x+dx*.27,y+dy*.27],[x+dx,y+dy]],C.ink,7);line(cx,[[x+dx*.27,y+dy*.27],[x+dx,y+dy]],C.teal)
+  tag(cx,x+dx,y+dy+8,key,C.teal,dx<0?'right':'left')
+ }
+ if(pred){
+  const [x,y]=project(pred)
+  for(const s of [-1,1])for(const [color,d] of [[C.ink,7],[C.rose,3]])line(cx,[[x-12,y-s*12],[x+12,y+s*12]],color,d)
+ }
+}
+function scene(){
+ const c=$('space').getContext('2d'),g=by[key],a=areas[g],t=item(key),i=+$('tri').value
+ const tri=t.tri[i]||[],id=site(key),points=mode()==='check'?a.four:a.points
+ const model=k=>points[k]?.xyz||points[k]
+ const h=mode()==='check'?t.h4[i]:t.h[i]
+ c.clearRect(0,0,840,700)
+ if(!model(key)||tri.some(j=>!model(j))){tag(c,24,55,'Missing fourth-view pick');return}
+ const target=model(key),origin=target.slice()
+ if(h!=null)origin[2]-=h
+ const m=$('mag').checked?3:1
+ const tr=q=>{
+  const [x,y,z]=q.map((x,i)=>x-origin[i])
+  return [Math.cos(yaw)*x+Math.sin(yaw)*y,Math.cos(pitch)*(Math.cos(yaw)*y-Math.sin(yaw)*x)-Math.sin(pitch)*z*m]
+ }
+ const ids=[...tri,...picks(id)].filter(k=>model(k))
+ const pts=ids.map(j=>tr(model(j)))
+ const radius=Math.max(.5,...ids.map(k=>Math.hypot(...model(k).map((v,j)=>v-origin[j]))))
+ const scale=Math.min(323/Math.max(...pts.map(q=>Math.abs(q[0]))),240/Math.max(...pts.map(q=>Math.abs(q[1]))),430/radius)
+ const project=q=>tr(q).map((v,i)=>v*scale+(i?358:420))
+ const ring=k=>project(model(k)),p=project(target)
+ for(const [k,v] of Object.entries(a.points)){
+  if(v.role==='reference'&&model(k)&&!tri.includes(k)){
+   const q=ring(k)
+   if(q[1]>70&&q[1]<632)dot(c,q,4,'#536c7e',true)
+  }
+ }
+ if(tri.length){
+  const corners=tri.map(ring)
+  line(c,[...corners,corners[0]],C.sky,3)
+  c.fillStyle='rgba(125,192,249,.13)';c.fill()
+  for(const j of tri){
+   const q=ring(j);dot(c,q,8,C.sky,true)
+   tag(c,q[0]+(q[0]<420?-14:14),q[1]+(q[1]<351?-15:28),j,C.sky,q[0]<420?'right':'left')
+  }
+  dot(c,[420,358],10,C.white)
+  line(c,[[420,358],p],C.white,3,[6,4])
+  const span=t[mode()][w()][i]
+  if(span){
+   const y=span.map(z=>project([origin[0],origin[1],origin[2]+z]))
+   line(c,y,C.gold,5)
+   for(const [x,v] of y)line(c,[[x-12,v],[x+12,v]],C.gold)
+  }
+ }
+ for(const j of picks(id))if(j!==key&&model(j))dot(c,ring(j),6,C.gray,true)
+ dot(c,p,10,C.teal,true)
+ const offset=key==='F'||h<0?42:-36
+ tag(c,p[0]+26,p[1]+offset,key,C.teal)
+ tag(c,20,37,Math.abs(pitch-Math.PI/2)<.01?'Profile':'Local 3D',C.white)
+ tag(c,820,37,m===1?'True proportions':'Depth ×3',C.sky,'right')
+ tag(c,20,677,tri.length?'↑ Camera side':'No enclosing triangle',C.white)
+ if(tri.length&&t[mode()][w()][i])tag(c,820,677,'Gold · range',C.gold,'right')
+}
+const canvas=$('space')
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e}
+function rotate(x,y){yaw+=x;pitch=Math.max(.02,Math.min(Math.PI/2,pitch+y));scene()}
+canvas.onpointermove=e=>{if(drag){rotate(.012*(e.clientX-drag.clientX),.009*(e.clientY-drag.clientY));drag=e}}
+canvas.onpointerup=canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null}
+canvas.onkeydown=e=>{
+ const q={ArrowUp:[0,.1],ArrowDown:[0,-.1],ArrowRight:[.15,0],ArrowLeft:[-.15,0]}[e.key]
+ if(q){e.preventDefault();rotate(...q)}
+}
+$('profile').onclick=()=>{pitch=Math.PI/2;yaw=0;scene()}
+$('reset').onclick=()=>{pitch=.91;yaw=-.28;$('mag').checked=false;scene()}
+$('site').onchange=()=>choose(picks($('site').value)[0])
+for(const k of ['mode','width','tri'])$(k).onchange=render
+for(const k of ['camera','marks','detail'])$(k).onchange=photo
+$('mag').onchange=scene
+for(const [k,j] of Object.entries({gap:'U',lip:'V2c',notch:'H2b',flap:'S1c'}))$(k).onclick=()=>choose(j,'J007')
+$('mode').value='bounds'
+opt($('width'),widths.map((x,i)=>[i,'±'+x+' px']),1)
+opt($('site'),names.map(id=>[id,title(id)]),'H2')
+choose('H2b','J007')
+</script></body></html>

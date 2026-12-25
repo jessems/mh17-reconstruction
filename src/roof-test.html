@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Checking the roof against the panel fit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--foreground,#e4edf6)}.full{background:#101921;color-scheme:dark;max-width:980px;margin:auto;padding:18px}body:not(.full) .local{display:none}h2{font-size:19px;margin:0 0 10px}select,button{font:inherit;font-size:13px;padding:6px 8px;color:inherit;border-radius:7px;background:var(--card,#1a2837);border:1px solid var(--border,#42576a);cursor:pointer}select{max-width:100%}.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}#film{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}#film button{overflow:hidden;padding:0;border:2px solid var(--border,#324656)}#film button[aria-pressed=true]{border-color:var(--ring,#56ddd2)}#film img{width:100%;aspect-ratio:1.5;display:block;object-fit:cover}#film span{display:block;padding:4px}.stage{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:16px;margin:12px 0}.shot{background:#112234;overflow:hidden;border-radius:var(--radius,10px);position:relative;line-height:0}.shot svg{display:block;width:100%;height:auto}.shot b{position:absolute;left:8px;top:9px;background:#07192acf;color:white;line-height:1.25;padding:4px 7px;border-radius:4px;font-size:12px}.legend{margin:7px 0;font-size:12px}.legend i{display:inline-block;width:15px;vertical-align:middle;margin:0 4px;border-top:3px solid #14b8a6}.legend i.pred{border-top:3px dashed #efaa32;margin-left:12px}#bars{display:grid;gap:8px;margin-top:9px}#bars button{display:grid;text-align:left;gap:5px;padding:6px 9px}#bars button[aria-pressed=true]{border-color:var(--ring,#f0b24c)}.rail{background:var(--secondary,#36465a);height:6px;border-radius:6px}.rail div{height:6px;background:var(--chart-2,#53bdc1);border-radius:6px}#bars button[aria-pressed=true] .rail div{background:var(--chart-1,#efaf47)}.val{float:right;font-variant-numeric:tabular-nums;font-weight:600}label,small,.quiet{font-size:12px;color:var(--muted-foreground,#a7bbce)}p{margin:7px 0}#note{border-top:1px solid var(--border,#3b4e60);padding-top:9px}a{color:var(--primary,#80dcea)}summary{cursor:pointer}details{margin:10px 0}
+@media(max-width:560px){.stage{grid-template-columns:1fr;gap:6px}#film{display:flex;overflow:auto}#film button{flex:1 0 62px;font-size:11px}#film span{padding:3px 1px}#bars{gap:4px}#bars button{padding:4px 7px}select{font-size:12px}}
+</style><body>
+<h2 class="local">MH17 &nbsp; / &nbsp; Can the left panel predict the roof?</h2>
+<div class="row">
+<select id="site" aria-label="Feature"><option value="open">Roof · main opening</option><option value="streak">Roof · brown streak</option><option value="round">Roof · round mark</option><option value="pit">Roof · small pit</option><option value="upper">Plate · upper mark</option><option value="middle">Plate · middle mark</option><option value="lower">Plate · lower speck</option><option value="rightGap">Right window gap</option><option value="leftGap">Left window gap</option></select>
+<select id="pose" aria-label="Panel alignment"><option value="front">Front · free scale</option><option value="fixedScale">Front · fixed scale</option><option value="side">Side placement</option></select>
+</div>
+<div id="film"></div>
+<div class="stage"><div>
+<div class="shot" id="photo"></div>
+<div class="legend"><i></i>Measured <i class="pred"></i><span id="key"></span></div>
+<div class="row"><label><input id="show" type="checkbox" checked> Show lines</label><label id="colourLabel"><input type="checkbox" id="colour"> Background only</label></div>
+<a class="local" id="source" target="_blank">Open source pixels</a>
+</div><div>
+<strong>Angular error on the surface</strong>
+<div class="quiet">0° is exact. Select a prediction to overlay it.</div><div id="bars"></div>
+</div></div>
+<p id="note"></p><p id="span"></p><p id="elevation" class="quiet"></p>
+<details><summary>What the lines mean</summary>
+<p>The point and parallel fits used 17 sites on a separate left panel. All measurements here were excluded. The row comparisons carry the panel’s typical 42.6° orientation across to a new surface using either projection or rotation. Neither convention establishes a physical relationship.</p>
+<p>Each line is centred on the selected mark to compare angles only. The photograph shows the projected lines. The numbers measure the difference on the estimated sheet plane, where perspective has been removed. The background option isolates pixels similar in colour to those visible through the opening.</p>
+<p>Photos from RTL / ANP, Dutch Safety Board, Peter Dejong / AP and other sources in the photograph register. H16 and its native crops come from the same photograph.</p></details>
+<p class="local"><a href="ROOF-TEST.md">Method and limitations</a> · <a href="prediction.html">3D panel fit</a> · <a href="evidence/roof-test/angles.csv">Measurements</a></p>
+<script>
+const D=/*DATA*/,get=k=>document.getElementById(k)
+const names={point:'Shared point',parallel:'Parallel lines',typical:'Projected row',transport:'Rotated row'}
+const notes={open:'The folded metal changes the shape of the visible opening. Compare the lifting view (L08) with the detached piece (D295) and the mounted views.',streak:'The two ends of a brown surface mark define this line. Its cause is unknown. The two detached views have uncertain endpoint positions.',round:'A contrast patch, with no verified open rim. The X16 error changes from 9° to 54° as the brightness cutoff changes in the front fit.',pit:'A small contrast patch. In D590 the error varies from 1° to 24° across brightness cutoffs. X16 gives too few pixels for a comparison.',upper:'The dark patch is nearly round in two photos. A small boundary change can rotate the measured axis substantially.',middle:'This plate mark is only slightly elongated. The point and parallel fits both give large mismatches.',lower:'Only the original AP crop is used for this tiny mark. It has no second reliable outline.',rightGap:'A gap in damaged glazing. Its orientation may follow the frame. A close comparison cannot establish a path.',leftGap:'The damaged left screen has weak depth control. The fitted frame plane changes substantially between control sets.'}
+let site='open',mode='front',view='L08',model='point'
+const label=v=>v==='plate'?'AP crop':v
+const dist=(a,b)=>Math.acos(Math.min(1,Math.abs(a.reduce((s,v,i)=>s+v*b[i],0))/(Math.hypot(...a)*Math.hypot(...b))))*180/Math.PI
+const fmt=x=>x.toFixed(1)+'°'
+function render(){
+ const f=D[site],q=f.views[view],fit=f.poses[mode],col=get('colour').checked&&q.colour,o=col||q
+ get('colourLabel').hidden=!q.colour
+ get('film').replaceChildren()
+ for(const [v,t] of Object.entries(f.views)){
+  const b=document.createElement('button');b.innerHTML='<img alt="" src="data:image/webp;base64,'+t.photo+'"><span>'+label(v)+'</span>'
+  b.setAttribute('aria-pressed',String(v===view));b.onclick=()=>{view=v;render()};get('film').append(b)
+ }
+ const [x,y,w,h]=q.box,poly=o.poly.map(([i,j])=>[i-x,j-y])
+ const mid=[0,1].map(i=>{const p=poly.map(z=>z[i]);return (Math.min(...p)+Math.max(...p))/2})
+ const stroke=(pts,c,th,d='')=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w*th+'" fill="none" stroke-dasharray="'+d+'" stroke-linejoin="round"/>'
+ const line=(a,c,d='')=>{const p=[-.39,.39].map(t=>mid.map((l,i)=>l+t*w*a[i]));return stroke(p,'#061321ae',.014,d)+stroke(p,c,.007,d)}
+ let ink=stroke(site==='streak'?poly:[...poly,poly[0]],'#10f5dc',.005)+line(o.measured,'#21ffde')+line(q[mode][model],'#ffb626',w*.036+' '+w*.019)
+ get('photo').innerHTML='<svg viewBox="0 0 '+w+' '+h+'"><image href="data:image/webp;base64,'+q.photo+'" width="'+w+'" height="'+h+'"/>'+(get('show').checked?ink:'')+'</svg><b>'+label(view)+'</b>'
+ get('source').href=q.source;get('key').textContent=names[model]
+ get('bars').replaceChildren()
+ for(const [k,title] of Object.entries(names)){
+  const error=dist(o.axis,fit.pred[k]),b=document.createElement('button')
+  b.innerHTML='<span>'+title+'<span class="val">'+fmt(error)+'</span></span><div class="rail"><div style="width:'+error*100/90+'%"></div></div>'
+  b.setAttribute('aria-pressed',String(k===model));b.onclick=()=>{model=k;render()};get('bars').append(b)
+ }
+ const errors=Object.values(f.views).filter(t=>!col||t.colour).map(t=>dist((col?t.colour:t).axis,fit.pred[model]))
+ get('note').textContent=notes[site]
+ get('span').textContent=names[model]+' · '+(errors.length===1?fmt(errors[0])+' in one view':fmt(Math.min(...errors))+' to '+fmt(Math.max(...errors))+' across '+errors.length+' views')+(col?' using background colour.':'.')
+ get('elevation').textContent='The shared point lies '+fmt(Math.abs(fit.elevation))+(fit.elevation<0?' behind':' on the exterior side of')+' the local tangent plane in this placement. Surface and panel positions are estimates.'
+}
+get('pose').onchange=e=>{mode=e.target.value;render()}
+get('site').onchange=e=>{site=e.target.value;view=Object.keys(D[site].views)[0];get('colour').checked=false;render()}
+get('show').onchange=get('colour').onchange=render
+render()
+</script></body></html>

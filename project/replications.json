@@ -1,0 +1,152 @@
+[
+  {
+    "task": "triangles",
+    "title": "Check the P10 edge in two photos",
+    "text": "Use the three included crops and 13 round marks. No camera positions, aircraft scale or earlier outlines enter the test.",
+    "expect": "From J012 to J015 the median edge miss is 16.37 pixels. The largest miss of seven ordinary marks is 7.48 pixels.",
+    "command": "triangles --check",
+    "sources": ["J007", "J012", "J015"],
+    "note": "rim-check",
+    "table": "evidence/rim-check/two-images.csv"
+  },
+  {
+    "task": "perspective",
+    "title": "Can a flat sheet fit the P10 edge?",
+    "text": "Search all flat perspective maps. The verification program also checks the numerical bounds without using the fitting program. This works offline from the same three crops.",
+    "expect": "For J012 to J015 the first passing allowance is 5.0 pixels for the 13 centres and 8.2 for the centres and edge. The check covers 246 trials.",
+    "command": "perspective --check",
+    "sources": ["J007", "J012", "J015"],
+    "note": "perspective",
+    "table": "evidence/perspective-check/pairs.csv"
+  },
+  {
+    "task": "centres",
+    "title": "Change the 39 centre readings at P10",
+    "text": "Fit an ellipse to each anonymous crop. Compare this with using the crop middle. Run the two-photo and 3D tests on both sets. The offline run includes all three close photos and three additional views.",
+    "expect": "The ellipse moved by 24.74 pixels between two crops of the same mark. The flat fit needs more room for the edge in five of six pairs using ellipses and four of six using the crop middles.",
+    "command": "centres --check",
+    "sources": ["J007", "J012", "J015", "J008", "J014", "C"],
+    "note": "centres",
+    "table": "evidence/centre-check/comparisons.csv"
+  },
+  {
+    "task": "spacing",
+    "title": "Do two rows of ordinary marks lead to P10?",
+    "text": "Use three July camera crops and the press photograph. Extend two rows with no opening in the fit. Then compare their possible meeting area with three earlier tracings of the opening.",
+    "expect": "In J012 the original readings need 1.8 pixels per coordinate to meet one step farther on. At 5.9 pixels the meeting area can touch one outline. Choosing centres by ellipse gives a different best spacing.",
+    "command": "spacing --fetch --check",
+    "sources": ["J007", "J012", "J015", "C", "C-web"],
+    "note": "spacing",
+    "table": "evidence/spacing-check/common.csv"
+  },
+  {
+    "task": "colour",
+    "title": "Does the colour follow the background?",
+    "text": "Select areas dark in two July photos before checking colour in B. The code uses the same source images and landmark choices as the July pattern test. The second calculation aligns the photos again.",
+    "expect": "Fourteen areas qualify. The three marks rank closest to B’s background in 63 of 80 two-photo settings. Using J alone puts them first in 10. No setting dates the damage.",
+    "command": "colour --fetch --check",
+    "sources": ["C", "J", "B", "C-web"],
+    "note": "colour",
+    "table": "evidence/colour-check/groups.csv"
+  },
+  {
+    "task": "rear",
+    "title": "Could we have seen T02 from behind?",
+    "text": "Use seven July photos, the measured image positions and two unscaled crops of a concrete post. Fit the cameras again, check the 17 outlined sites and compare the post with the predicted positions.",
+    "expect": "In J075 the T02 centre falls inside the marked post area for all 204 combinations. In the main fit, the plane through the post texture crosses the sightline about 72% of the way to T02. The closer view J058 is less decisive.",
+    "command": "rear --check",
+    "sources": ["J075", "J058", "J012", "J007", "J015", "J014", "J010"],
+    "note": "rear",
+    "table": "evidence/rear-check/summary.csv"
+  },
+  {
+    "task": "later",
+    "title": "Find the marks in a later July photograph",
+    "text": "Start with the ten supplied crops and the earlier 2D readings. Five front views set up the cameras. Keep the three J016 mark readings out of the fit. One blurred photograph is for inspection only. To check the JPEGs, append --originals and the path to the July 23 album.",
+    "expect": "Two green patches of 96 and 51 pixels. The locally adjusted predictions land 1.97 and 1.45 pixels from their centres. The larger hook stays dark. The shared-point calculation also checks 416 settings. Compare the two pairings under the next chapter.",
+    "command": "later --check",
+    "sources": ["J016", "J012", "J007", "J015", "J008", "J010", "J013", "J060", "J014", "J011"],
+    "note": "later",
+    "table": "evidence/later-check/distances.csv"
+  },
+  {
+    "task": "field",
+    "title": "Look for the three features in July",
+    "text": "Use three public files and the supplied landmark positions. B is a photo extracted from the report. J and J012 are versions of the same exposure.",
+    "expect": "The three green regions contain 237, 100 and 111 pixels. Eight of 3,068 placements match or improve the weakest dark overlap.",
+    "command": "field --fetch --check",
+    "sources": ["B", "DSB", "C", "C-web", "J", "J012"],
+    "note": "field-check",
+    "table": "evidence/field-check/alignment.csv"
+  },
+  {
+    "task": "rim",
+    "title": "Predict P10 in a third view",
+    "text": "Fit new cameras from 13 marks. Check the height against a third edge and then three further views. The original scale is left out.",
+    "expect": "A raised edge improves six of six close-view comparisons. The AFP view favours the same change for one of three starts against the highest-centre plane.",
+    "command": "rim --fetch --check",
+    "sources": ["J007", "J012", "J015", "J008", "J014", "C", "C-web"],
+    "note": "rim-check",
+    "table": "evidence/rim-check/pairs.csv"
+  },
+  {
+    "task": "layers",
+    "title": "Compare the edges at T02",
+    "text": "Fit five new cameras from 12 centres, rotate which target view is held out, then check another photographer’s view. Add --traces to compare earlier outlines.",
+    "expect": "The two selected corners differ in depth by about 18% of the L–R span. Free depths improve all 15 close-view predictions over the plane.",
+    "command": "layers --fetch --check",
+    "sources": ["J007", "J009", "J012", "J014", "J015", "C", "C-web"],
+    "note": "layer-check",
+    "table": "evidence/layer-check/omitted.csv"
+  },
+  {
+    "task": "axis",
+    "title": "Check directions on laboratory panels",
+    "text": "Start with the NASA report alone. The program identifies pairs of photos and reads the test table. Add --traces to compare previous readings afterwards.",
+    "expect": "The check covers 408 selections. At cutoff 75 the axes in DB223 are 59.0° and 62.6° from image vertical.",
+    "command": "axis --fetch --check",
+    "sources": ["NASA"],
+    "note": "axis-check",
+    "table": "evidence/axis-check/paired.csv"
+  },
+  {
+    "task": "panel",
+    "title": "Measure all 153 panel outlines again",
+    "text": "Use stored outlines, camera positions and reconstructed surfaces. This checks the geometry and arithmetic given those choices.",
+    "expect": "At the fitted scale, 13 of 17 sites have all nine readings below 18.4 mm. The count changes when readings or scales change.",
+    "command": "panel --check",
+    "sources": ["J007", "J012", "J015"],
+    "note": "width-check",
+    "table": "evidence/width-check/thresholds.csv"
+  },
+  {
+    "task": "controls",
+    "title": "Check the laboratory width references alone",
+    "text": "Read the two laboratory publications, scales and outline readings without using any MH17 data. This is the laboratory part of the combined widths calculation.",
+    "expect": "Only the 18 block photographs have an object width in the denominator. The six printed cases compare two images. Mixing the ratios would give an unsupported size limit.",
+    "command": "controls --fetch --check",
+    "sources": ["NASA", "AGARD"],
+    "note": "width-check",
+    "table": "evidence/width-check/printed-holes.csv"
+  },
+  {
+    "task": "widths",
+    "title": "Audit the withdrawn size limit",
+    "text": "Repeat the panel calculation and the width controls using two public PDFs, scale bars and saved traces of the laboratory photographs.",
+    "expect": "The earlier factor of 0.92 was a ratio between printed holes. The procedure cannot exclude an object by that ratio.",
+    "command": "widths --fetch --check",
+    "sources": ["NASA", "AGARD", "J007", "J012", "J015"],
+    "note": "width-check",
+    "table": "evidence/width-check/printed-holes.csv"
+  },
+  {
+    "task": "ring",
+    "title": "Rebuild the five nose-ring studies",
+    "text": "Use the full project folder or the research kit. Refit from saved crops, earlier cameras, feature matches and readings. The optional originals procedure also regenerates the field crops.",
+    "expect": "The fold plane predicts nine omitted centres with a median miss of 4.52 pixels. At the lip in X16 the rim alignment reduces the main discrepancy to 3.06 pixels.",
+    "command": "ring --check",
+    "sources": ["N087", "N088", "X16", "D302", "D609", "D616", "H03", "H12"],
+    "note": "ring-shift",
+    "table": "evidence/ring-shift/depth.csv"
+  }
+]

@@ -1,0 +1,302 @@
+[
+ {
+  "name": "empty countersunk screw hole in window strip near corner",
+  "one": [
+   2085,
+   506
+  ],
+  "two": [
+   1871,
+   502
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "hole just right of window corner",
+  "one": [
+   2245,
+   562
+  ],
+  "two": [
+   1917,
+   720
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "large dark hole upper right, main part",
+  "one": [
+   2505,
+   605
+  ],
+  "two": [
+   2035,
+   865
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "round hole below window corner",
+  "one": [
+   2202,
+   790
+  ],
+  "two": [
+   1929,
+   907
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "larger hole right of it",
+  "one": [
+   2310,
+   770
+  ],
+  "two": [
+   1987,
+   910
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "small hole far right, white area",
+  "one": [
+   2888,
+   798
+  ],
+  "two": [
+   2280,
+   1245
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "slot hole under window strip, left of seam",
+  "one": [
+   1310,
+   1076
+  ],
+  "two": [
+   1577,
+   873
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "hole right of seam, upper",
+  "one": [
+   1555,
+   1130
+  ],
+  "two": [
+   1682,
+   968
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "small hole right of seam, below previous",
+  "one": [
+   1600,
+   1217
+  ],
+  "two": [
+   1730,
+   1078
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "narrow slot further right (sticker partly over it in two)",
+  "one": [
+   1728,
+   1135
+  ],
+  "two": [
+   1780,
+   1065
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "upper opening of tear left of seam",
+  "one": [
+   1350,
+   1258
+  ],
+  "two": [
+   1615,
+   1030
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "lower end of seam at big tear",
+  "one": [
+   1525,
+   1425
+  ],
+  "two": [
+   1740,
+   1234
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "hole in white, left of pair above paint boundary",
+  "one": [
+   2300,
+   1250
+  ],
+  "two": [
+   2066,
+   1402
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "hole in white, right of pair",
+  "one": [
+   2389,
+   1200
+  ],
+  "two": [
+   2112,
+   1370
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "hole just below white/red boundary",
+  "one": [
+   2365,
+   1417
+  ],
+  "two": [
+   2133,
+   1597
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "lower hole of pair at right, red",
+  "one": [
+   2950,
+   1224
+  ],
+  "two": [
+   2419,
+   1778
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "hole in middle of red",
+  "one": [
+   2546,
+   1557
+  ],
+  "two": [
+   2275,
+   1828
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "small hole with paint chip, low red",
+  "one": [
+   2536,
+   1923
+  ],
+  "two": [
+   2325,
+   2261
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "large hole at tear edge, bottom of red",
+  "one": [
+   2529,
+   2018
+  ],
+  "two": [
+   2296,
+   2367
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "inner tip of tear at right edge, red",
+  "one": [
+   3068,
+   1307
+  ],
+  "two": [
+   2521,
+   1978
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "rivet hole, blue flap, upper row first",
+  "one": [
+   2849,
+   1920
+  ],
+  "two": [
+   2498,
+   2514
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "rivet hole, blue flap, lower row fourth",
+  "one": [
+   2912,
+   2093
+  ],
+  "two": [
+   2669,
+   2660
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "larger hole in left red area",
+  "one": [
+   1247,
+   2062
+  ],
+  "two": [
+   1702,
+   1735
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "small hole in left red area",
+  "one": [
+   1171,
+   1982
+  ],
+  "two": [
+   1655,
+   1632
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "oval hole in left white area",
+  "one": [
+   1005,
+   1618
+  ],
+  "two": [
+   1310,
+   1075
+  ],
+  "confidence": 2
+ }
+]

@@ -1,0 +1,272 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Reverse sightlines at the lower corner</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#102031,#e5eef6));--sub:var(--muted-foreground,light-dark(#44586a,#aec2d2));--surface:var(--card,light-dark(#f2f6f8,#101f2c));--tap:var(--secondary,light-dark(#e7eff4,#1a3041));--line:var(--border,light-dark(#cedbe2,#2e4759));--sel:var(--primary,light-dark(#04675b,#80e8d6));--r:var(--radius,12px)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1280px;font:13px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(19px,3vw,25px);letter-spacing:-.025em;line-height:1.2}h2{font-size:14px}
+p,small,figcaption,label,footer{color:var(--sub)}small,figcaption,footer{font-size:11.8px}strong{color:var(--ink)}
+header{margin:8px 0 12px}header p{margin-top:5px;max-width:890px}
+button,select{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:var(--tap);color:var(--ink);cursor:pointer}
+button:hover,button[aria-pressed=true]{color:var(--sel);border-color:var(--sel)}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.row,nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}nav{margin-bottom:8px}nav button{flex:1;white-space:nowrap}nav select{flex:1.25}
+label{font-size:12px}input{accent-color:var(--sel);vertical-align:middle}
+.tiles,main{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}main{margin-top:10px;grid-template-columns:minmax(0,1.7fr) minmax(252px,1fr)}
+article,section{min-width:0;display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+article{margin-top:10px}canvas{width:100%;display:block;border-radius:7px}#scene{cursor:grab;touch-action:none;height:250px}#scene:active{cursor:grabbing}
+.tiles canvas{aspect-ratio:1.23;cursor:zoom-in;margin:5px 0}.tiles canvas.close{cursor:zoom-out}figcaption{font-variant-numeric:tabular-nums}
+.legend{font-size:12px;gap:6px 14px}.legend span{display:flex;align-items:center;gap:6px}.legend i{border:1px solid #203241;width:10px;height:10px;border-radius:50%}
+#chart{height:136px}.mode{font-weight:600;color:var(--sel)}#choices{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+#choices button{padding:0;font-size:11px;height:24px;border-radius:5px;line-height:1;min-width:0}#choices button[aria-pressed=true]{font-weight:700;outline:1px solid var(--sel)}
+#choices .one{background:var(--warning-surface,light-dark(#f6e7ca,#463827))}#choices .two{background:var(--destructive-surface,light-dark(#ffded3,#583232))}#choices .flip{background:var(--accent,light-dark(#e5e2ff,#403963))}
+footer{padding:10px 0}details{color:var(--sub)}summary{cursor:pointer;color:var(--ink);font-weight:600}details p{margin-top:5px}
+@media(max-width:815px){main{grid-template-columns:minmax(0,1.42fr) minmax(250px,1fr)}#choices{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:630px){main{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tiles figure:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}.tiles figure:first-child canvas{grid-column:1;grid-row:1/3}.tiles figure:first-child h2{align-self:end}.tiles figure:first-child figcaption{align-self:start}nav select{flex-basis:100%}.tiles h2{font-size:12px}}
+@media(prefers-color-scheme:light){:root{color-scheme:light}}
+</style></head><body>
+<header><h1>Can we see the back of the short diagonal?</h1>
+<p>At the lower corner of the opening, a dark line crosses a grey band. Trace it into two views of the reverse face. A yellow-brown piece may be in the way.</p></header>
+<nav aria-label="Rear camera placements">
+<select id="fit" aria-label="Choose a camera fit"></select>
+<button id="mainFit">Main fit</button><button id="nine">Nine points</button><button id="both">Both intercepted</button><button id="flip">Order flips</button>
+</nav>
+<article>
+<div class="row spread"><h2>Keep the rear photos aligned</h2>
+<div class="row"><label for="shift">Shift the main fit in J075</label><input type="range" id="shift" value="0" min="0" max="25" step="1"><strong id="value"></strong><button id="test">Try +13 px</button></div></div>
+<p id="testText"></p>
+<small>Move the camera pair together and allow its scale to vary. Each step preserves every rear-to-rear line check. The 15 front landmarks constrain the movement.</small>
+</article>
+<article>
+<div class="row spread"><h2>Three original photographs</h2><div class="row">
+<label><input type="checkbox" id="marks" checked> Traces</label><label><input type="checkbox" id="range"> All fits</label><label><input type="checkbox" id="boost"> Brighten rear</label><label><input type="checkbox" id="zoom"> Detail</label>
+</div></div>
+<div class="tiles">
+<figure><h2>J007 · Front</h2><canvas id="front" tabindex="0" role="button" aria-label="Front line, toggle detail"></canvas><figcaption>Picked endpoints · 12.8 px<br>Click any photo to magnify all three.</figcaption></figure>
+<figure><h2>J058 · Reverse</h2><canvas id="rear0" tabindex="0" role="button" aria-label="First reverse photograph, toggle detail"></canvas><figcaption id="desc0"></figcaption></figure>
+<figure><h2>J075 · Reverse</h2><canvas id="rear1" tabindex="0" role="button" aria-label="Second reverse photograph, toggle detail"></canvas><figcaption id="desc1"></figcaption></figure>
+</div>
+<div class="row legend"><span><i style="background:#68ffe2"></i>Front line or projection</span><span><i style="background:#ffbf60"></i>Traced edges and section</span><span><i style="background:#94caff"></i>Longer dark streak</span><span><i style="background:#eedbff"></i>Other fits</span></div>
+<small>Green positions come from the front line and camera fits. The two blue streaks were picked separately. Hiding the traces reveals the source pixels.</small>
+</article>
+<main>
+<section>
+<div class="row spread"><h2>3D sightlines</h2><div class="row"><button id="flat">Section</button><button id="orbit">Oblique</button><label><input id="strip" type="checkbox" checked> Fill</label></div></div>
+<canvas id="scene" tabindex="0" aria-label="Rotate the two camera rays and proposed surface by dragging or with the arrow keys"></canvas>
+<p id="outcome" aria-live="polite"></p>
+<small>Drag or use arrow keys to turn. Rays stop short of the cameras. Gold joins the two traced edges, assuming an opaque surface between them. A broken ray marks the part it would hide.</small>
+</section>
+<section>
+<h2>Which cameras would it block?</h2>
+<div id="choices" role="group" aria-label="Select one of 32 camera fits"></div>
+<small>Of 32 fits, 16 block J075 alone (1), 13 miss both (0), 2 block both (2) and 1 reverses the depth order (↔). These fits share evidence. Counts give no odds.</small>
+<p id="quality"></p>
+<small id="anchors"></small>
+<small>Compare Main fit with Nine points. Both give nearly identical agreement between the rear photographs.</small>
+</section>
+</main>
+<article>
+<div class="row spread"><h2>Could the longer streak follow the same line?</h2><span class="mode" id="angles"></span></div>
+<canvas id="chart" role="img" aria-label="Lower bounds on angle differences from the longer rear streaks at five front picking tolerances"></canvas>
+<small>Each bar is a lower bound on the angle difference after moving the front picks within the indicated boxes and allowing the tested changes to the rear streak. Zero means the test loses its power to exclude a match.</small>
+<details><summary>What the measurements allow</summary>
+<p>The green segment uses the tilted plane that fits the larger front pattern. Each rear camera sees only about six pixels along its length. The opposite surface could be displaced, differently lit or hidden. Even a matching direction would require a position and a shared physical feature.</p>
+<p>Percentages multiply the starting focal length of the rear photos. All, Nine and Ten use different sets of landmarks. The strip check measures whether a feature in one rear photograph falls on the predicted line in the other, allowing any depth. The landmark and fold errors measure disagreement with the front model. The loss combines all 60 landmark coordinate errors, reducing the influence of large misses. Its percentage change is a fit comparison, separate from the chance of either outcome.</p>
+<p>The two boundaries could be different silhouettes. A ray that misses this particular piece may still meet something else. These views leave the choice between a fold and overlapping fragments open.</p>
+</details>
+</article>
+<footer>Jeroen Akkermans · 23 July 2014 · Original-resolution crops from the supplied Flickr archive. All lengths in photos use source pixels. The 3D scale uses one reference spacing between round centres.</footer>
+<script>
+const D=/*PAYLOAD*/
+const el=id=>document.getElementById(id), checked=id=>el(id).checked
+const ids=['front','rear0','rear1'],names=['J058','J075'],pics=[],choices=[],shortcuts={mainFit:0,nine:5,both:4,flip:9}
+const green='#68ffe2',gold='#ffbf60',blue='#94caff',ink='#0b1723',rays=['#a1daff','#dcbdff']
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k)
+const dot=(a,b)=>a.reduce((r,v,i)=>r+v*b[i],0),normal=a=>mul(a,1/Math.hypot(...a)),mean=(a,b)=>mul(add(a,b),.5)
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],fmt=x=>x.toFixed(1)
+let current=0,trial=0,yaw=0,pitch=0,press=null
+function active(){return trial?D.locked[trial]:D.poses[current]}
+function surface(id){
+ const node=el(id),w=Math.max(120,node.clientWidth),h=Math.max(75,node.clientHeight),d=Math.min(3,window.devicePixelRatio||1)
+ node.width=Math.round(w*d);node.height=Math.round(h*d)
+ const c=node.getContext('2d')
+ c.setTransform(node.width/w,0,0,node.height/h,0,0)
+ c.fillStyle=ink;c.fillRect(0,0,w,h);c.lineCap='round';c.lineJoin='round'
+ return {c,w,h}
+}
+function path(c,pts,color,width=1,dash=[],fill){
+ c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
+ if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+ c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function dotAt(c,[x,y],r,color,solid=true){
+ c.beginPath();c.arc(x,y,r,0,2*Math.PI)
+ if(solid){c.fillStyle=color;c.fill()}
+ c.strokeStyle=solid?ink:color;c.lineWidth=1.4;c.stroke()
+}
+function text(c,t,x,y,col,align='left',size=12){
+ c.font='500 '+size+'px system-ui,sans-serif';c.textAlign=align;c.lineWidth=3;c.strokeStyle=ink;c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)
+}
+function photo(i,p){
+ const node=el(ids[i]),detail=checked('zoom'),j=i-1
+ node.className=detail?'close':'';node.setAttribute('aria-pressed',String(detail))
+ const {c,w,h}=surface(ids[i]),im=pics[i]
+ if(!im)return
+ const [x,y,r,b]=D.tiles[i],segment=i?p.projection[j]:D.front
+ const ctr=detail?mean(...segment):[(x+r-1)/2,(y+b-1)/2]
+ const k=detail?Math.min(w/53,h/42):Math.min(w/(r-x),h/(b-y))
+ const xy=([u,v])=>[w/2+(u-ctr[0])*k,h/2+(v-ctr[1])*k]
+ c.imageSmoothingEnabled=!detail
+ if(i&&checked('boost'))c.filter='brightness(220%)'
+ const [left,top]=xy([x-.5,y-.5])
+ c.drawImage(im,left,top,k*(r-x),k*(b-y));c.filter='none'
+ c.beginPath();c.rect(left,top,k*(r-x),k*(b-y));c.clip()
+ if(checked('marks')){
+  if(i){
+   for(const edge of D.edges[j])path(c,edge.map(xy),gold,1.25,[4,3])
+   path(c,p.edges[j].map(xy),gold,2)
+   for(const q of p.edges[j])dotAt(c,xy(q),3,gold)
+   path(c,D.stroke[j].map(xy),blue,1.8,[4,2])
+   if(checked('range'))for(const other of D.poses)dotAt(c,xy(other.centres[j]),2.5,'#eedbffb0')
+  }
+  const pts=segment.map(xy),centre=mean(...pts)
+  path(c,pts,ink,4.2);path(c,pts,green,2)
+  if(!detail)dotAt(c,centre,Math.max(10,Math.hypot(...sub(...pts))/2+5),green,false)
+  else for(const q of pts)dotAt(c,q,3,green)
+ }
+ const length=detail?5:50,bar=[Math.max(0,left)+10,Math.min(h,top+(b-y)*k)-12]
+ path(c,[bar,add(bar,[length*k,0])],ink,4);path(c,[bar,add(bar,[length*k,0])],'#fff',1.8)
+ text(c,length+' px',bar[0],bar[1]-6,'#fff','left',10)
+}
+function scene(p){
+ const {c,w,h}=surface('scene'),origin=D.mid
+ // Build the plane through the target and both camera centres.
+ const look=p.eyes.map(e=>normal(sub(origin,e)))
+ const right=normal(add(...look)),down=normal(sub(...look)),depth=cross(right,down)
+ const X=add(mul(right,Math.cos(yaw)),mul(depth,Math.sin(yaw)))
+ const Y=add(mul(down,Math.cos(pitch)),mul(cross(X,down),Math.sin(pitch)))
+ function ortho(q){const v=sub(q,origin);return [dot(v,X),dot(v,Y)]}
+ const extent=Math.max(...p.cut.map(pt=>Math.hypot(...sub(pt,origin))),1.5)
+ const starts=look.map(v=>sub(origin,mul(v,extent*1.55)))
+ const sides=p.contour.map(row=>[row.slice(0,3),row.slice(3)])
+ const frame=[...starts,...p.cut,...D.line,...sides.flat()].map(ortho)
+ const limits=[0,1].map(i=>[Math.min(...frame.map(q=>q[i])),Math.max(...frame.map(q=>q[i]))])
+ const k=Math.min(...[w-104,h-67].map((t,i)=>Math.max(t,20)/Math.max(.15,limits[i][1]-limits[i][0])))
+ const xy=q=>ortho(q).map((v,i)=>[w/2,h/2-3][i]+k*(v-(limits[i][1]+limits[i][0])/2))
+ for(let x=12;x<w;x+=20)for(let y=12;y<h;y+=20){c.fillStyle='#243645';c.fillRect(x,y,1,1)}
+ if(checked('strip')){
+  for(let i=1;i<sides.length;i++){
+   const [a,b]=sides[i-1],[l,r]=sides[i]
+   path(c,[a,b,r,l].map(xy),'#ecae5130',.8,[],'#eca84229')
+  }
+  for(let j=0;j<2;j++)path(c,sides.map(v=>xy(v[j])),'#ffbf60b0',1.1)
+ }
+ const at=xy(origin)
+ for(let j=0;j<2;j++){
+  const start=xy(starts[j]),v=p.sight[j],hit=v.point?xy(v.point):null
+  if(v.state==='before'){
+   path(c,[start,hit],rays[j],2);path(c,[hit,at],rays[j],1.8,[4,5])
+  }else{
+   path(c,[start,at],rays[j],2)
+   if(hit)path(c,[at,hit],rays[j],1,[2,4])
+  }
+  dotAt(c,start,3,rays[j])
+  const above=(j===0)===(Math.cos(pitch)>=0)
+  text(c,names[j],start[0],start[1]+(above?-9:18),rays[j],'center')
+ }
+ path(c,p.cut.map(xy),gold,3)
+ for(const q of p.cut)dotAt(c,xy(q),3.5,gold)
+ for(const s of p.sight)if(s.point)dotAt(c,xy(s.point),4.5,gold)
+ path(c,D.line.map(xy),green,3);dotAt(c,at,4,green)
+ text(c,'Target',at[0],at[1]-12,green,'center')
+ const u=[.05,.1,.25,.5,1,2,5,10].filter(v=>v*k<w*.27).pop()||.05
+ path(c,[[12,h-14],[12+u*k,h-14]],'#b4c9d8',2)
+ text(c,u+(u===1?' spacing':' spacings'),12,h-21,'#b4c9d8','left',10)
+ text(c,yaw||pitch?'Rotated view':'In the camera plane',w-11,h-12,'#b4c9d8','right',11)
+ el('flat').setAttribute('aria-pressed',String(!yaw&&!pitch))
+ el('orbit').setAttribute('aria-pressed',String(!!yaw||!!pitch))
+}
+function chart(p){
+ const {c,w,h}=surface('chart'),span=(w-34)/D.widths.length,x=i=>28+span*(i+.5),y=a=>h-27-a*(h-60)/60
+ for(const t of [0,30,60]){
+  path(c,[[30,y(t)],[w-10,y(t)]],'#395067')
+  text(c,t+'°',25,y(t)+4,'#bbcfdd','right',10)
+ }
+ const spacing=Math.min(36,span*.44),size=span<62?9:11
+ D.widths.forEach((v,i)=>{
+  text(c,'±'+v+' px',x(i),h-9,'#c4d6df','center',11)
+  for(let j=0;j<2;j++){
+   const a=p.bounds[j][i],xx=x(i)+(j-.5)*spacing
+   c.fillStyle=rays[j];c.fillRect(xx-spacing*.36,y(a),spacing*.72,Math.max(1,y(0)-y(a)))
+   text(c,a>0?fmt(a):'0',xx,y(a)-5,rays[j],'center',size)
+  }
+ })
+ text(c,'J058',34,14,rays[0],'left',11);text(c,'J075',75,14,rays[1],'left',11)
+}
+function render(){
+ const p=active()
+ ids.forEach((_,i)=>photo(i,p));scene(p);chart(p)
+}
+const describe={before:'Midpoint blocked in model',outside:'Midpoint misses piece',beyond:'Piece behind target'}
+function select(i,dx=0){
+ current=i;trial=dx;el("shift").value=String(dx);el('fit').value=dx?'trial':String(i)
+ const p=active(),q=D.locked[dx]
+ el('value').textContent='+'+dx+' px'
+ const count=q.states.filter(v=>v[1]==='before').length
+ el('testText').textContent=i!==0?'Using the slider switches back to the main fit. Compare its J075 prediction with the current placement.':
+  'The piece would block '+count+' of 3 sampled points in J075. '+(dx?'The front landmark loss rises '+q.change.toFixed(2)+'% from the main fit.':'Try a 13 px shift. Both ends and the midpoint then miss the piece.')
+ for(const [id,v] of Object.entries(shortcuts))el(id).setAttribute('aria-pressed',String(!dx&&i===v))
+ choices.forEach((b,k)=>b.setAttribute('aria-pressed',String(!dx&&k===i)))
+ const lines=p.sight.map((v,j)=>{
+  el('desc'+j).textContent=fmt(p.profile[j].length)+' px projected · '+describe[v.state]
+  if(v.state==='outside')return names[j]+' misses the right edge by '+fmt(v.margin)+' px.'
+  if(v.state==='beyond')return names[j]+' reaches the target before the piece.'
+  return 'The piece would intercept '+names[j]+' about '+v.gap.toFixed(2)+' spacings before the target.'
+ })
+ el('outcome').textContent=lines.join(' ')+(p.sight.some(v=>v.state==='beyond')?' This ordering casts doubt on the fit.':'')
+ el('quality').textContent=p.name+' · The 85 strip matches (82 distinct pairs) miss by a median '+p.rail.toFixed(3)+' px. The 15 front landmarks miss by '+p.control.map(fmt).join(' and ')+' px in J058 and J075.'
+ el('anchors').textContent=(i===31?'Fold used in the fit':'Fold held out')+' · '+p.fold.map(fmt).join(' and ')+' px error.'
+ el('angles').textContent='Selected directions differ by '+p.profile.map(v=>fmt(v.angle)+'°').join(' and ')
+ render()
+}
+function rotate(y,t){yaw=y;pitch=t;scene(active())}
+D.poses.forEach((p,i)=>{
+ el('fit').add(new Option((i+1)+' · '+p.name,i))
+ const b=document.createElement('button')
+ const n=p.sight.some(s=>s.state==='beyond')?3:p.sight.filter(s=>s.state==='before').length
+ b.className=['zero','one','two','flip'][n];b.textContent=n===3?'↔':String(n)
+ b.title=p.name+' · '+p.sight.map((s,j)=>names[j]+' '+describe[s.state]).join(', ')
+ b.setAttribute('aria-label',b.title);b.onclick=()=>select(i)
+ el('choices').appendChild(b);choices.push(b)
+})
+for(const [id,i] of Object.entries(shortcuts))el(id).onclick=()=>select(i)
+el('shift').oninput=()=>select(0,+el('shift').value)
+el('test').onclick=()=>select(0,13)
+const trialOption=new Option('Shifted main fit','trial');trialOption.disabled=true;el('fit').add(trialOption)
+el('fit').onchange=()=>select(+el('fit').value)
+el('flat').onclick=()=>rotate(0,0);el('orbit').onclick=()=>rotate(.45,.96)
+for(const id of ['zoom','marks','range','boost','strip'])el(id).onchange=()=>{
+ if(id==='range'&&checked('range'))el('marks').checked=true
+ if(id==='marks'&&!checked('marks'))el('range').checked=false
+ render()
+}
+for(const id of ids){
+ const box=el(id);box.onclick=()=>{el('zoom').checked=!checked('zoom');render()}
+ box.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();box.onclick()}}
+}
+const canvas=el('scene')
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);press=[e.clientX,e.clientY,yaw,pitch]}
+canvas.onpointermove=e=>{if(press)rotate(press[2]+(e.clientX-press[0])*.012,press[3]+(e.clientY-press[1])*.012)}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>press=null
+canvas.onkeydown=e=>{
+ const v={ArrowRight:[.16,0],ArrowLeft:[-.16,0],ArrowUp:[0,-.16],ArrowDown:[0,.16]}[e.key]
+ if(v){e.preventDefault();rotate(yaw+v[0],pitch+v[1])}
+}
+window.addEventListener('resize',render)
+select(0)
+D.photos.forEach((data,i)=>{
+ const img=new Image()
+ img.onload=()=>{pics[i]=img;photo(i,active())}
+ img.src='data:image/webp;base64,'+data
+})
+</script></body></html>

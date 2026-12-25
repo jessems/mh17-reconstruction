@@ -1,0 +1,109 @@
+# ID | appearance | earlier coverage area | 2048-wide image locations, J012 J007 J015 J014 J008 J010 J009 | visual observation
+P01 O - 490,602 - - 529,328 41,107 538,234 - | Bright background and an irregular raised rim on the long strip.
+L01 T - 463,630 - - - 18,220 - - | Semicircular loss running into the strip seam.
+L02 O - 410,704 - - 517,370 - 522,256 - | Small bright opening in the green lower layer.
+P02 O - 591,680 - - 532,379 471,388 552,257 - | Green background through an irregular notch beside round fittings.
+L03 T - 716,654 - - 551,384 799,249 575,255 - | Cutout on the horizontal joint. The seam opens here.
+L04 T - 741,694 - - - 887,373 - - | Dark triangle beside a lifted tongue under the seam.
+L05 T - 620,743 - - - 568,583 558,277 - | Irregular gap at the left edge of a larger tear.
+P03 T - 676,765 - - 528,420 761,602 561,281 - | Recess connected to the surrounding broken edge.
+P04 T - 754,841 - - 536,454 981,753 576,305 - | Rounded upper lobe with a split into the lower break.
+L06 T - 718,908 - - - 970,925 563,316 - | Material missing at the lower sheet edge.
+L07 D - 783,915 - - - - - - | Small dark spot above the more distinct P05 rim.
+P05 O - 804,977 - - 533,539 1115,1028 579,342 - | Compact sloping dark opening, close to the sheet edge.
+L08a F - 761,991 - - - - - - | Round seat in a short line at the edge.
+L08b F - 766,1018 - - - - - - | Neighbouring round seat. A regular pitch could explain the pair.
+L09 T - 858,936 110,1111 78,732 538,549 1186,897 591,340 - | Round opening contiguous with exposed backing and torn edges.
+P14a T - 856,1019 - - - 1200,1067 - - | Break at the red and grey boundary linked to the lower split.
+L11 T - 841,1132 - - - - - - | Dark lobe on the edge of the vertical rupture.
+C10 D - 1098,993 - 228,860 - 1438,843 649,381 - | Small mark directly above the larger opening in the red panel.
+P12 O - 1129,1029 - 238,900 - 1471,888 655,386 - | Forked opening in red paint close to the fold.
+C11 D - 1067,1119 - 180,940 564,683 - 631,400 - | Small triangular depression in red paint.
+P13 T - 1156,1142 - 244,1009 585,735 1503,1042 656,423 - | Ragged lower rim near a split. J012 clips its lower edge.
+L14 T - - - 258,1096 582,799 1549,1100 663,449 - | Dark break with multiple flaps below P13.
+C12 O - - - 89,982 516,705 - 597,421 - | Broad opening with a pale inner rim low in the left red patch.
+L15 D - - - 71,824 520,598 - - - | Dark fleck beside a torn edge in red.
+L16 T - - - 54,852 517,625 - 586,377 - | Long slit following the red edge under the overlapping layer.
+U01 D - 764,392 76,304 143,282 - - - - | Vertical recess near the broken top of the upright.
+U02 O - 809,411 143,328 154,307 620,258 - - - | Upper of two irregular dark pockets across the upright.
+U03 O - 800,453 121,391 139,340 - - - - | Lower horizontal pocket in the upright.
+C03 O 1 838,617 139,634 122,468 592,365 1026,138 606,248 - | Dark rounded opening with peeled silver material.
+U04 F - 935,575 273,582 - - - - - | Round opening in the trim near its end.
+U05 F - 989,577 363,598 177,470 600,374 - 631,243 - | Round opening on the trim line.
+U07 O 2 1052,546 493,558 242,458 629,371 - 653,240 - | Wide damaged rim beside a round trim hole. May involve an existing fitting.
+U08 F - 1504,337 1293,300 - - - - - | Round end position in the window strip.
+P06 T 3 880,730 174,806 112,567 565,447 1162,392 603,280 - | Large vertical break exposing a green layer and a circular seat.
+U10 T - 871,785 147,858 112,624 - 1173,542 - - | Lower dark recess continuous with the vertical break.
+P07 O - 1024,831 406,972 185,692 587,522 1358,580 634,318 - | Sloping narrow rim. Pale material fills part of the opening.
+U23 D - 1040,743 443,846 205,623 - - - - | Round patch near regular fastener marks. No clear through-view.
+U11 T 4 1165,601 665,653 314,533 653,424 1465,75 681,259 - | Lifted triangular fold exposing a pale green layer.
+U12 T 5 1179,670 688,750 316,599 - 1484,226 682,283 - | Upper dark lobe of the rupture next to insulation.
+P09 T - 1119,722 588,837 278,639 629,492 1458,316 669,295 - | Lower branch of the same jagged rupture. No independent strike count.
+U13 T - 1268,776 811,924 364,740 - 1586,390 697,320 - | Open edge beneath a seam. Exposed folded material.
+U14 D - 1262,634 819,704 378,591 - - - - | Small dark circle directly under the P10 lip. Could be the lip shadow.
+U15 T - 1275,507 887,523 426,475 710,387 - 719,235 - | Green exposed area against the lower edge of the sill.
+U16 T 6 1405,463 1110,490 544,470 755,389 - 757,233 - | Split cluster with several exposed layers below the trim.
+U17 T - 1358,482 1030,500 512,473 - - - - | Left lobe of the split cluster.
+U18 T - 1383,475 1077,491 530,464 - - - - | Central lobe adjoining the same broken patch.
+U19 T - 1511,683 1254,808 642,743 785,583 1717,235 790,307 - | Vegetation visible through the broad break under hanging strips.
+U20 D - 1545,641 1329,753 - - - - - | Tiny dark speck beside the broad break.
+U21 D - 1552,597 1347,691 - - - - - | Small isolated point with uncertain rim.
+U22 D - 1681,572 1566,670 908,701 912,564 - - - | Small dark point in a line of circular seats.
+T01 O 7 1576,360 1423,347 823,386 904,337 - 842,196 506,646 | Left opening of upper pair with bent lower lip.
+T02 O 8 1619,341 1505,321 909,374 949,332 - 867,192 696,638 | Right opening of upper pair exposes green material and a round fitting.
+T03 T 9 1702,275 1660,236 1086,298 1052,283 - 913,168 1229,481 | Long opening with several lobes. Leaves are visible behind it.
+T04 F - 1750,259 1745,216 1194,283 1101,275 - - 1528,466 | Small round endpoint contiguous with the long opening.
+T05 T 10 1696,383 1624,392 1045,453 1008,395 - 903,211 1015,902 | Broad opening with a folded upper edge and a narrow trailing crack.
+T06 T - 1748,384 1722,406 1140,474 1058,416 - - 1306,1027 | Far end of the crack. Neighbouring circular head remains visible.
+T07 D - 1658,219 1608,159 1051,213 1027,207 - - 1093,222 | Recess at the top. Dark marks and scratches around the rim.
+T08 D - 1683,226 1642,174 1090,230 1052,231 - - 1200,277 | Round pit above the long opening, close to other circular seats.
+T09 F - 1526,143 - 872,89 967,131 - - - | Round opening near the upper broken edge.
+T10 F - 1554,141 - 906,85 983,132 - - - | Small round end of a line on the upper edge.
+T11 D - 1601,256 1412,179 850,236 - - - - | Short dark score high on the sheet.
+T12 D - 1677,319 1607,294 1035,355 1016,321 - - - | Scuff near a row of rivets.
+E01 O 11 1861,467 1901,535 1427,665 1216,577 - 1001,257 - | Narrow upright opening with green material visible in J015.
+E02 D - 1880,476 1935,548 1468,691 1230,601 - 1008,265 - | Diagonal dark score with a bright edge beside E01.
+E03 T - 1897,539 1950,645 1473,808 1232,704 - 1013,295 - | Vegetation at the ragged sheet boundary.
+E04 D - 1890,429 1953,482 1507,617 1258,543 - - - | Upper edge split in the narrow projection.
+E05 O 12 1894,638 1929,783 1436,969 1193,817 - 1007,339 - | Upper red slot. A thin metallic bridge separates the two visible lobes.
+E06 O 12 1889,654 1920,805 1421,993 1187,835 - 1005,348 - | Lower red lobe with a bright folded face. One connected defect remains possible.
+E07 O 13 1810,843 1751,1065 - 990,936 - 929,412 - | Large red opening. Vegetation visible from one side and an edge nearly hides it from another.
+E08 T - 1833,857 1810,1074 - 1052,1105 - 959,475 - | Long sheet separation adjacent to regular exposed fastener rows.
+E09 O - 1710,970 - - 850,939 - 862,440 - | Slender lower opening near the left edge of the right red panel.
+E10 T - 1623,844 1436,1051 750,1017 811,764 1753,444 833,386 - | Scalloped open edge beside foliage.
+E11 T - 1696,1008 - - 845,977 1783,631 861,456 - | Lower edge notch adjacent to the stripe.
+E12 T - 1982,709 - - 1364,1027 - 1074,386 - | Long split starting at the outer red edge.
+E13 T - 1918,949 - - - - 1015,480 - | Stripe corner with distorted material near regular attachment points.
+E14 F - 1812,874 - - - - - - | Top of exposed staggered lines of round holes. Repeated spacing suggests hardware.
+P14b D - 906,912 198,1078 - - 1240,887 - - | Alternate round recess near the paint break. P14a and P14b are competing identifications.
+P08 F - 1037,556 462,570 230,463 - - - - | Round opening beside the broken sill rim, possibly part of a fitting.
+L17 T - 364,602 - - - - - - | Short vertical slit on the projecting arm, continuous with the top edge.
+L18 T - 706,798 - - - 867,699 - - | A bent point below P03 with green backing visible.
+L19 F - 858,741 142,818 - - - - - | Left round seat on the exposed layer under the vertical break.
+C08 F - 906,735 222,816 - - 1197,420 - - | Right round seat on the same exposed layer.
+L20 F - 1188,996 - - - - - - | Small dark circle with a pale rim beside insulation.
+L21 F - 925,1048 - - - - - - | Round recess at the split beside exposed backing.
+L22 T - 1265,1061 - - - - - - | Fold or cut at the torn edge of the red area.
+L23 F - 959,1071 - - - - - - | Faint circle in red, one of several along a row.
+L24 T - 569,764 - - - 404,699 - - | Lower edge loss near the end of the green layer.
+U24 T - 1376,508 1045,541 517,508 - - - - | Lower edge of folded metal beneath U17.
+U25 T - 1417,500 1130,511 560,483 - - - - | Narrow extension of U16 under a bent strip.
+E15 F - 1820,897 - - - - - - | Round seat in the neighbouring staggered row.
+E16 F - 1812,908 - - - - - - | Round point along the raised seam.
+E17 F - 1826,920 - - - - - - | Bright rim in red above the paint transition.
+E18 F - 1813,925 - - - - - - | Faint seat along the raised seam.
+E19 F - 1834,942 - - - - - - | Round point next to the change of paint.
+E20 F - 1819,953 - - - - - - | Round position on the boundary with blue.
+E21 F - 1844,964 - - - - - - | Round point near the blue edge of the seam.
+E22 F - 1825,976 - - - - - - | Dark circular seat in blue.
+E23 F - 1860,985 - - - - - - | Round point beneath a bright fleck in blue.
+E24 F - 1836,998 - - - - - - | Dark seat near the curved lower edge.
+E25 F - 1872,1006 - - - - - - | Round point continuing the second row.
+E26 F - 1853,1021 - - - - - - | Dark round point where the row curves.
+E27 F - 1896,1041 - - - - - - | Round point on the blue fold.
+E28 F - 1909,904 - - - - - - | Circular position on the outer blue strip.
+E29 F - 1926,896 - - - - - - | Bright round seat on the outer blue strip.
+E30 F - 1910,924 - - - - - - | Round position immediately above the distorted metal.
+E31 F - 1929,916 - - - - - - | Small opening at the far edge of the blue strip.
+E32 F - 1928,938 - - - - - - | Bright circular point near the edge.
+E33 T - 1860,1053 - - - - - - | Tear at the lower edge of the blue strip.

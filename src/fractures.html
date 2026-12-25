@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Cockpit fracture sequence</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;color:var(--foreground,#dfebf3);font:14px/1.45 var(--font-sans,system-ui,sans-serif);color-scheme:inherit}
+main{max-width:960px;margin:auto;padding-block:5px}
+nav,.row,header,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+nav{border-bottom:1px solid var(--border,#36505f);padding-bottom:9px}
+button,select{color:inherit;background:var(--card,#142432);border:1px solid var(--border,#355060);font:inherit;font-size:12px;padding:6px 9px;cursor:pointer;border-radius:var(--radius,7px)}
+button:hover,select:hover{border-color:var(--ring,#70b2d9)}
+button[aria-pressed=true]{background:var(--accent,#174450);color:var(--accent-foreground,#98ffea);border-color:var(--chart-2,#50c6bc)}
+label,small,.hint,footer,.key{font-size:12px;color:var(--muted-foreground,#aec5d5)}
+input{vertical-align:middle}input[type=range]{max-width:110px}
+h2{font-size:clamp(17px,3.5vw,21px);line-height:1.22;margin:12px 0 6px;font-weight:610}
+p{margin:6px 0 9px}nav label,header small{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+article{min-width:0}header{margin:0 0 5px;min-height:27px}canvas{display:block;width:100%;border-radius:var(--radius,8px);aspect-ratio:1.46;object-fit:contain}
+#left.orbit{touch-action:none;cursor:grab}
+.tools{gap:7px 14px}.key{margin:7px 0 12px}
+.box{background:var(--card,#132530);padding:16px;border-radius:var(--radius,9px);margin:10px 0}
+strong,b{font-weight:620}.result{font-size:16px;font-weight:600;line-height:1.35}
+.chart{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:5px 9px}
+.bar{display:flex;align-items:center;gap:5px;background:transparent;padding:3px 6px;font:12px var(--font-mono,monospace);border-radius:5px;height:27px}
+.bar span{flex:1;text-align:left}.bar i{display:block;height:8px;background:var(--chart-2,#73c8c0);border-radius:2px;min-width:1px}
+.bar[aria-pressed=true] i{background:var(--chart-1,#ffc775)}
+.chart small{text-align:center;line-height:1.25;margin:3px 0}
+footer{padding:6px 0 12px}output,header small{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:550px){nav{gap:4px}nav label{margin:0}.grid{gap:8px}header small{width:100%;margin:0}button,select{padding:5px 6px}.box{padding:12px}.chart small{font-size:10px}.bar{font-size:10px;padding:2px 3px}.chart{gap:4px}.tools{gap:4px 9px}.grid.one{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<nav aria-label="Cockpit evidence"><button id="link">Narrow link</button><button id="cap">Round rim</button><button id="roof">Roof junction</button><button id="orbit">3D location</button><label><input id="guides" type="checkbox" checked> Guides</label></nav>
+<h2 id="question"></h2>
+<p id="intro"></p>
+<div class="row" id="controls">
+<button id="main">Main test</button><button id="exception">Closest fit</button>
+<label>Band <select id="radius"><option value="0">±2 px</option><option value="1" selected>±4 px</option><option value="2">±8 px</option><option value="3">±12 px</option></select></label>
+<label>Route <select id="shape"><option value="bent">Traced</option><option value="straight">Straight</option></select></label>
+<label><input type="checkbox" id="diagonal" checked> Diagonal steps</label>
+</div>
+<div class="tools" id="turn" hidden><label>Mark <select id="mark"></select></label><label>Zoom <input type="range" id="zoom" min="1" max="7" step=".05" value="1.45"></label><button id="reset">Reset view</button></div>
+<div class="grid" id="pair">
+<article><header><b id="nameA"></b><small id="infoA"></small></header><canvas id="left" width="876" height="600" aria-label="First photograph or rotatable panel point cloud"></canvas></article>
+<article><header><select id="other" aria-label="Second photograph"></select><small id="infoB"></small></header><canvas id="right" width="876" height="600" aria-label="Comparison photograph"></canvas></article>
+</div>
+<div class="tools" id="shade"><label><input type="checkbox" id="mask"> Highlight dark pixels</label>
+<label>Cutoff <input type="range" id="percent" min="0" max="130" value="50" step="1"> <output id="ratio"></output></label><span class="hint" id="joined"></span></div>
+<div class="key" id="key"></div>
+<section class="box" aria-live="polite"><div class="result" id="result"></div><p id="why"></p>
+<div id="plot"><div class="chart" id="bars" aria-label="Larger of two camera misses in native pixels"></div><div class="hint" style="margin-top:9px">Choose a bar to inspect the larger camera miss in pixels. Rows allow 4 or 8 directions per step. Columns give the search radius.</div></div>
+</section>
+<footer id="source"></footer>
+</main>
+<script>
+const M=/*MODEL*/, S=M.study, $=id=>document.getElementById(id)
+const tabs=['link','cap','roof','orbit'], views={link:Object.keys(M.paths).filter(n=>n!=='J007'),cap:['J015-cap','J007-cap'],roof:['D611','L08'],orbit:[...S.fit,'J008']}
+const labels={A:'Lower corner',H:'Dark widening',K:'Bend',B:'Upper corner',pit:'Possible recess',speck:'Small dot',notch:'Rim notch',glint:'Light fleck',edge:'Left edge',scratch:'Surface mark',rim:'Uncertain upper edge',cap:'Uncertain round spot'}
+const amber='#ffbe63',mint='#68ffe9',white='#fff'
+let mode='link',view='J012',yaw=0,pitch=0,ready=false,drag=null
+const images={},gray={},data=atob(M.cloud),points=[],K=M.points.K.x
+for(let i=0;i<data.length;i+=9){
+ const p=[0,2,4].map((k,j)=>K[j]+((data.charCodeAt(i+k)+(data.charCodeAt(i+k+1)<<8))<<16>>16)/60000)
+ points.push([p,'rgb('+[6,7,8].map(j=>data.charCodeAt(i+j)).join(',')+')'])
+}
+for(const [n,t] of Object.entries(M.paths))gray[n]=atob(t.gray.data)
+for(const [n,txt] of Object.entries(labels))$('mark').add(new Option(txt,n))
+const set=(id,s)=>$(id).textContent=s, fixed=n=>n.toFixed(2), fmt=n=>n.replace('-cap','')
+function tab(t){
+ mode=t;view=views[t][0];$('other').replaceChildren()
+ for(const n of views[t])$('other').add(new Option(fmt(n),n))
+ $('other').value=view
+ for(const key of tabs)$(key).setAttribute('aria-pressed',String(key===mode))
+ $('left').className=mode==='orbit'?'orbit':''
+ $('pair').className='grid'+(mode==='orbit'?' one':'')
+ $('controls').hidden=$('shade').hidden=mode!=='link'
+ $('turn').hidden=mode!=='orbit'
+ render()
+}
+function choose(key,i){
+ $('radius').value=String(i);$('shape').value=key.slice(0,-1);$('diagonal').checked=key.endsWith('8')
+ $('other').value=view='J012';render()
+}
+function photo(id,n,center,w){
+ const c=$(id).getContext('2d'), s=876/w, box=S.boxes[n], x0=center[0]-438/s,y0=center[1]-300/s
+ const at=([x,y])=>[(x-x0)*s,(y-y0)*s]
+ c.fillStyle='#142332';c.fillRect(0,0,876,600)
+ if(ready)c.drawImage(images[n],(box[0]-.5-x0)*s,(box[1]-.5-y0)*s,(box[2]-box[0])*s,(box[3]-box[1])*s)
+ function stroke(col){
+  c.lineJoin='round';c.lineCap='round';c.strokeStyle='#0b1627d9';c.lineWidth=8;c.stroke()
+  c.strokeStyle=col;c.lineWidth=4;c.stroke()
+ }
+ function ring(pt,r,col){
+  const [x,y]=at(pt);c.beginPath();c.arc(x,y,r,0,2*Math.PI);stroke(col)
+ }
+ function cross(pt,col){
+  const [x,y]=at(pt);c.beginPath();c.moveTo(x-13,y);c.lineTo(x+13,y);c.moveTo(x,y-13);c.lineTo(x,y+13);stroke(col)
+ }
+ function path(ps,col){
+  c.beginPath();ps.forEach((p,i)=>c[i?'lineTo':'moveTo'](...at(p)));stroke(col)
+ }
+ return {s,c,at,ring,cross,path}
+}
+function linkPhoto(id,n,key,i,fit){
+ const t=M.paths[n],g=t.gray,p=S.bridges[n],a=p[0],b=p.at(-1),d=t.length
+ const {c,s,at,ring,cross}=photo(id,n,[(a[0]+b[0])/2,(a[1]+b[1])/2],Math.max(1.32*d,Math.abs(b[1]-a[1])*1.92,68))
+ const cut=t.scores[key][i],lo=Math.max(...t.ends),limit=lo+(t.reference-lo)*Number($('percent').value)/100
+ if($('mask').checked){
+  const line=key.startsWith('bent')?p:[a,b], r=[2,4,8,12][i]
+  c.fillStyle='#39ffe36b'
+  for(let j=0;j<gray[n].length;j++){
+   if(gray[n].charCodeAt(j)>limit)continue
+   const x=g.origin[0]+j%g.size[0],y=g.origin[1]+Math.floor(j/g.size[0])
+   for(let k=1;k<line.length;k++){
+    const [u,v]=line[k-1],dx=line[k][0]-u,dy=line[k][1]-v
+    const h=Math.max(0,Math.min(1,((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy)))
+    if((x-u-h*dx)**2+(y-v-h*dy)**2<=r*r+1e-8){
+     c.fillRect(...at([x-.5,y-.5]),s+.2,s+.2);break
+    }
+   }
+  }
+ }
+ if($('guides').checked){
+  for(const v of [a,b])ring(v,8,white)
+  const candidates=t.crossings[key][i]
+  if(candidates.length)ring(fit?fit.points[n==='J007'?0:1]:candidates[0],21,amber)
+  if(fit&&n==='J012')ring(fit.transfer.pred,32,'#ff8ec6')
+  if(fit)cross(fit.projected[n==='J007'?0:1],mint)
+ }
+ set(id==='left'?'infoA':'infoB','Joins at '+cut+' · cutoff '+Math.floor(limit))
+ return cut<=limit
+}
+function comparison(){
+ const i=Number($('radius').value),key=$('shape').value+($('diagonal').checked?'8':'4')
+ const f=view==='J012'?M.common[key][i]:null
+ set('question','Does the same spot interrupt the dark line?')
+ set('intro','Two openings seem to meet along a fine diagonal. Follow the line from one opening to the other, then change the photograph or the search width.')
+ set('nameA','J007')
+ const a=linkPhoto('left','J007',key,i,f),b=linkPhoto('right',view,key,i,f)
+ set('ratio',$('percent').value+'%');set('joined','J007 '+(a?'joined':'split')+'  ·  '+view+' '+(b?'joined':'split'))
+ set('key','White rings mark the ends. An amber ring marks a pixel that completes the dark path.'+(f?' The turquoise cross is the fitted 3D point projected back into each view. The pink ring transfers the J007 spot using four nearby marks.':' Some paths require several pixels at once and have no single ring.')+' At 0% the cutoff matches the brighter endpoint. At 100% it matches the nearby surface.')
+ $('plot').hidden=!f
+ if(f){
+  set('result','Fitting one 3D point gives a maximum error of '+fixed(f.error)+' px.')
+  set('why','The four nearby marks place the spot '+fixed(f.transfer.error)+' px from the J012 pick. Across the 16 tests below, 14 have a 3D miss above 10 px. The narrowest straight search moves the selected spot. The photos do not establish which break came first.')
+  const chart=$('bars');chart.replaceChildren()
+  for(const k of ['bent8','bent4','straight8','straight4']){
+   for(const r of [2,4,8,12]){
+    const j=[2,4,8,12].indexOf(r),val=M.common[k][j].error,btn=document.createElement('button')
+    const caption=(k.startsWith('bent')?'Traced':'Straight')+' · '+k.at(-1)+' ways'
+    if(j===0){
+     if(!chart.children.length)for(const width of [0,2,4,8,12]){const h=document.createElement('small');h.textContent=width?'±'+width+' px':'';chart.append(h)}
+     const label=document.createElement('small');label.style.cssText='text-align:left';label.textContent=caption.replace(' ways','');chart.append(label)
+    }
+    btn.className='bar';btn.setAttribute('aria-pressed',String(key===k&&i===j))
+    btn.setAttribute('aria-label',caption+', radius '+r+', '+fixed(val)+' pixels')
+    const bg=document.createElement('span'),bar=document.createElement('i')
+    bar.style.width=val/12*100+'%';bg.append(bar);btn.append(bg,fixed(val));btn.onclick=()=>choose(k,j);chart.append(btn)
+   }
+  }
+ }else{
+  set('result','Dark pixels can join in one photograph and separate in another.')
+  set('why','With the main settings at 50%, only J014 and J015 connect across the eight views. A dark path can include shadow. A bright interruption can come from a reflecting edge. Select J012 to compare the 3D fits.')
+ }
+ set('source','July 2014 · Jeroen Akkermans · Enlarged photo previews. The pixel test uses full-resolution crops. The four- and eight-way searches differ in whether pixels can touch diagonally.')
+}
+function cap(){
+ set('question','Do two traces meet across the round rim?')
+ set('intro','A narrow opening rises from the upper slot. A shorter light trace appears above the circular feature. Inspect the two places where the traces approach its rim.')
+ set('nameA','J009');set('infoA','Original detail');set('infoB','Wider view')
+ const p=photo('left','J009',[3015,662],461),q=photo('right',view,view==='J015-cap'?[2540,568]:[3810,411],360)
+ if($('guides').checked){
+  const [x,y,r]=M.circle
+  p.ring([x+2775,y+500],r*p.s,mint)
+  for(const t of [S.cap.top.at(-1),S.cap.bottom[0]])p.ring([2775+t[0],500+t[1]],17,amber)
+  q.ring(view==='J015-cap'?[2551,503]:[3824,367],49,mint)
+ }
+ set('key','Amber rings mark the selected ends. Turquoise outlines locate the circular feature. Only the J009 circle was fitted.')
+ set('result','The traces approach the same side of the rim.')
+ set('why','Their directions from the centre differ by '+M.circle[4].toFixed(1)+'° in J009. The upper pick is '+M.circle[5].toFixed(1)+' pixels outside the fitted circle. A continuous line across the face cannot be followed. Neither contact nor timing is established.')
+ set('source','Jeroen Akkermans · July 2014 · The circle describes a projected outline. It does not identify the part or define the shape of a hidden break.')
+}
+function roof(){
+ set('question','Is the roof junction a simple T?')
+ set('intro','One thin arm appears to end at a wider split. For a simple T, two arms would run straight through the junction in the photograph.')
+ set('nameA','D295');set('infoA','Detached section');set('infoB',view==='L08'?'During lifting':'Second close view')
+ for(const n of ['D295',view]){
+  const p=photo(n==='D295'?'left':'right',n,n==='D295'?[637,454]:n==='D611'?[459,488]:[323,247],n==='D295'?182:n==='D611'?214:151)
+  if($('guides').checked){
+   if(n==='L08')p.ring([325,252],57,amber)
+   else S.roof[n].forEach((line,k)=>p.path(line,k===1?amber:mint))
+  }
+ }
+ set('key','Turquoise traces follow the wider split. Amber marks the short arm or the general area in the lifting photograph. Turn off Guides to inspect the edges.')
+ set('result','The wider split bends where the thin arm meets it.')
+ set('why','The closest pair of arms falls 38–54° short of straight across both close views and three trace lengths. A bent earlier tear and a branch growing with the split remain possible. Neither photo shows the order.')
+ set('source','D295 and D611 · Photograph crops from DSB files. L08 · ANP via RTL. Measurements use only visible features. Angles refer to the image plane.')
+}
+function orbit(){
+ const k=$('mark').value,v=M.points[k],z=Number($('zoom').value)
+ set('question','Where is the diagonal on the detached panel?')
+ set('intro','Drag the cloud to turn the photographed surface. Change the mark to compare its fitted location with a source view. The points are in local, unscaled coordinates.')
+ set('nameA','July panel');set('infoA',points.length.toLocaleString()+' samples')
+ const c=$('left').getContext('2d')
+ c.fillStyle='#10202c';c.fillRect(0,0,876,600)
+ const ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch)
+ const focus=v.x.map((h,j)=>K[j]+Math.min(1,(z-1)/2)*(h-K[j]))
+ function pos(p){
+  const [u,w,h]=M.basis.map(a=>a.reduce((s,x,j)=>s+x*(p[j]-focus[j]),0))
+  const x=u*ca+h*sa,d=h*ca-u*sa
+  return [438+x*850*z,300+(w*cb-d*sb)*850*z,w*sb+d*cb]
+ }
+ const cloud=points.map(([p,color])=>[...pos(p),color]).filter(([x,y])=>x>=0&&x<876&&y>=0&&y<600)
+ cloud.sort((a,b)=>b[2]-a[2])
+ for(const [x,y,d,col] of cloud){c.fillStyle=col;c.fillRect(x-2,y-2,4+z,4+z)}
+ const idx=S.fit.indexOf(view),size=idx<0?255:[405,298,294,219][idx]
+ const targets=idx<0?[v.pred,S.external[k]||v.pred]:['A','B',k].map(n=>S.observations[n][idx])
+ const center=[0,1].map(j=>{
+  const q=targets.map(pt=>pt[j])
+  return (Math.min(...q)+Math.max(...q))/2
+ })
+ const origin=S.boxes[view]
+ const p=photo('right',view,[Math.min(origin[2]-size/2,Math.max(origin[0]+size/2,center[0])),Math.min(origin[3]-size/2.92,Math.max(origin[1]+size/2.92,center[1]))],size)
+ if($('guides').checked){
+  for(const name of new Set(['A','B',k])){
+   const [x,y]=pos(M.points[name].x)
+   const color=k===name?amber:mint
+   c.beginPath();c.arc(x,y,k===name?16:10,0,2*Math.PI);c.lineWidth=10;c.strokeStyle='#0a1827';c.stroke();c.strokeStyle=color;c.lineWidth=5;c.stroke()
+   if(idx>=0)p.ring(S.observations[name][idx],k===name?19:11,color)
+   else if(k===name)p.cross(M.points[name].pred,amber)
+  }
+  if(idx<0&&S.external[k])p.ring(S.external[k],18,mint)
+ }
+ set('infoB',idx<0?'Fifth view · outside fit':'Read by hand')
+ set('key',idx<0?'Amber cross shows the prediction. A turquoise ring, where available, marks a possible match in J008.':'Amber marks the selection. Turquoise locates the two corners. Markers remain visible through the cloud.')
+ set('result',labels[k]+' · '+fixed(v.err)+' px maximum miss in four views')
+ set('why','Leaving out one camera at a time gives a maximum miss of '+fixed(v.omitted)+' px.'+(v.miss!=null?' The proposed J008 match misses by '+fixed(v.miss)+' px.':' No separate J008 match was assigned.')+' The nearby recess and widening are too close in the oblique view to identify its dark sliver securely.')
+ set('source','Jeroen Akkermans · July 2014 · The cloud is a subset of the original roadside panel reconstruction. Gaps in sample coverage do not show holes. Weak candidate matches remain available for inspection.')
+}
+function render(){
+ $('plot').hidden=true
+ ;({link:comparison,cap,roof,orbit})[mode]()
+}
+for(const t of tabs)$(t).onclick=()=>tab(t)
+$('other').onchange=()=>{view=$('other').value;render()}
+$('main').onclick=()=>{$('percent').value='50';choose('bent8',1)}
+$('exception').onclick=()=>choose('straight4',0)
+for(const k of ['guides','shape','diagonal','radius','mask','mark'])$(k).onchange=render
+$('percent').oninput=()=>{$('mask').checked=true;render()}
+$('zoom').oninput=render
+$('reset').onclick=()=>{yaw=pitch=0;$('zoom').value='1.45';render()}
+$('left').onpointerdown=e=>{if(mode==='orbit'){drag=[e.clientX,e.clientY,yaw,pitch];$('left').setPointerCapture(e.pointerId)}}
+$('left').onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=drag[3]-(e.clientY-drag[1])*.01;render()}
+$('left').onpointerup=$('left').onpointercancel=$('left').onlostpointercapture=()=>drag=null
+tab('link')
+Promise.all(Object.entries(M.photos).map(([n,src])=>{const image=images[n]=new Image();image.src='data:image/webp;base64,'+src;return image.decode()})).then(()=>{ready=true;render()}).catch(()=>set('source','Image decoding failed. Open the native PNG crops in evidence/fractures.'))
+</script></body></html>

@@ -1,0 +1,11 @@
+model,predicted_deg,observed_deg,miss_deg,angle_from_square_deg
+"Point, all panel marks",91.2,92.2,1.0,71.7
+"Point, J007 angles (marks shared by J007 J012)",90.5,92.2,1.6,81.9
+"Point, J012 angles (marks shared by J007 J012)",83.2,92.2,8.9,82.4
+"Point, J007 angles (marks shared by J007 J015)",78.4,92.2,13.8,75.8
+"Point, J015 angles (marks shared by J007 J015)",174.1,92.2,81.9,82.5
+"Point, J012 angles (marks shared by J012 J015)",83.8,92.2,8.4,81.8
+"Point, J015 angles (marks shared by J012 J015)",144.1,92.2,51.9,76.3
+"Parallel paths, all panel marks",156.5,92.2,64.3,
+One fixed slope,155.3,92.2,63.1,
+Smooth change continued off the panel,109.3,92.2,17.1,

@@ -1,0 +1,13 @@
+base,order,rms,positive,converged,same_side
+J007,0,2.776618909,True,True,True
+J007,1,2.776618909,True,True,True
+J007,2,2.776618909,True,True,True
+J007,3,4.471745497,True,True,True
+J012,0,2.776618909,True,True,True
+J012,1,3.550184435,True,True,True
+J012,2,2.776618909,True,True,True
+J012,3,4.471745497,True,True,True
+J015,0,2.776618909,True,True,True
+J015,1,5.275294655,False,False,True
+J015,2,3.550184435,True,True,True
+J015,3,3.686071707,False,True,False

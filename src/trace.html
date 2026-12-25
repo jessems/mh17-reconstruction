@@ -1,0 +1,224 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Can we trace a path through the cockpit openings?</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#132c41,#edf5fa));--sub:var(--muted-foreground,light-dark(#44586a,#b3c7d5));--surface:var(--card,light-dark(#f2f6f8,#101f2c));--tap:var(--secondary,light-dark(#e7eff4,#1a3041));--line:var(--border,light-dark(#cedbe2,#2e4759));--sel:var(--primary,light-dark(#04675b,#80e8d6));--r:var(--radius,12px)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1220px;font:13px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+h1,h2,p{margin:0}h1{font-size:clamp(19px,3vw,24px);letter-spacing:-.025em;line-height:1.2}h2{font-size:14px}p,small,label,footer{color:var(--sub)}small,footer,label{font-size:12px}strong{color:var(--ink)}
+header{margin:8px 0 12px}header p{margin-top:6px}
+button,select{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:var(--tap);color:var(--ink);cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{color:var(--sel);border-color:var(--sel)}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.row,nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}nav button{flex:1}
+input{accent-color:var(--sel);vertical-align:middle}main,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+article,section{min-width:0;display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+article{margin-top:10px}canvas{width:100%;display:block;border-radius:7px;height:256px}#scene{cursor:grab;touch-action:none}#scene:active{cursor:grabbing}#contrast{height:102px}#crossings{height:216px}
+.legend{font-size:12px;gap:6px 12px}.legend span{display:flex;align-items:center;gap:5px}.legend i{border:1px solid #405260;width:10px;height:10px;border-radius:50%}
+footer{padding:9px 0}[hidden]{display:none!important}.duo div{min-width:0}.duo p{margin:7px 0}.mode{font-weight:600;color:var(--sel)}
+@media(max-width:650px){main,.duo{grid-template-columns:1fr}canvas{height:230px}#contrast{height:98px}}
+</style></head><body>
+<header><h1>Can we trace a path through the cockpit openings?</h1>
+<p>Three openings below a window sill have similar orientations. One has a pale stripe beside it. We can measure that stripe in space. Its connection to the opening remains uncertain.</p></header>
+<main>
+<section>
+<h2>1 · Find the stripe beside P11</h2>
+<nav aria-label="Source photograph" id="views"></nav>
+<canvas id="photo" aria-label="Field photograph and projected measurements"></canvas>
+<div class="row spread"><label><input id="marks" type="checkbox" checked> Show measurements</label><label><input id="close" type="checkbox"> Magnify</label></div>
+<div class="row legend"><span><i style="background:#ffca72"></i>Stripe</span><span><i style="background:#78ffe0"></i>Opening</span><span><i style="background:#c3adff"></i>One possible point</span></div>
+<small id="note"></small>
+</section>
+<section>
+<h2>2 · Turn the geometry in 3D</h2>
+<nav><button id="stripe">P11</button><button id="trio">Three paths</button><button id="plan">Face on</button><button id="side">Edge on</button></nav>
+<canvas id="scene" tabindex="0" aria-label="Rotate the local 3D model by dragging or pressing the arrow keys"></canvas>
+<div id="fitbox" class="row"><label for="fit">Stripe fit</label><select id="fit"></select></div>
+<div id="anglebox" hidden><label for="tilt">Example tilt from panel</label> <input type="range" min="-80" max="80" value="30" id="tilt"><strong id="value"></strong></div>
+<p id="result"></p>
+<small id="hint"></small>
+</section>
+</main>
+<article>
+<div class="row spread"><h2>Does the brightness reach the rim?</h2><span id="which" class="mode"></span></div>
+<canvas id="contrast" aria-label="Difference in grey levels between the extrapolated stripe and its brighter flank"></canvas>
+<p id="levels"></p>
+<small>Positive values mean the centre is brighter than both sides. The shaded right segment was used to fit the stripe. A break in brightness can also reflect lighting, a bend or a change of surface.</small>
+</article>
+<article>
+<h2>Do the three long axes lead back to the same place?</h2>
+<div class="duo"><div><canvas id="crossings" aria-label="Signed position along the panel of each least squares crossing for ten choices of axis"></canvas></div>
+<div><label for="reading">How to read the holes</label> <select id="reading"></select>
+<p id="angles"></p><p id="cross"></p>
+<small>Positions are projected onto the panel. Zero is the group centre. Positive points down and right along the mean axis in the local frame. One spacing is the median separation of adjacent round centres in the top row.</small>
+</div></div>
+<p>Changing how we measure the same holes moves the apparent crossing across the group. Turning each three-view axis by at most 1.31° also allows a parallel set. There is no stable origin here.</p>
+</article>
+<footer>Jeroen Akkermans · 23 July 2014 · Original pixels in the four detail views. Overview compressed for display. All paths are undirected. The panel is shown in its photographed condition.</footer>
+<script>
+const D=/*DATA*/
+const $=id=>document.getElementById(id),imgs={},buttons=[],mint='#78ffe0',gold='#ffca72',violet='#c3adff',ice='#a2d6ff',dim='#a9c3d7',dark='#0b1723'
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,s)=>a.map(v=>v*s),unit=a=>mul(a,1/Math.hypot(...a)),mid=(a,b)=>mul(add(a,b),.5)
+const deg=Math.PI/180,fmt=x=>x.toFixed(1),label=['P10','Below','P11']
+let view='J007',sample=0,reading=0,three=false,yaw=-.56,pitch=.95,press=null
+function surface(id){
+ const node=$(id),w=Math.max(160,node.clientWidth),h=Math.max(90,node.clientHeight),r=Math.min(window.devicePixelRatio||1,3)
+ node.width=Math.round(w*r);node.height=Math.round(h*r)
+ const c=node.getContext('2d');c.setTransform(node.width/w,0,0,node.height/h,0,0)
+ c.fillStyle=dark;c.fillRect(0,0,w,h);c.lineJoin='round';c.lineCap='round'
+ return {c,w,h}
+}
+function line(c,pts,colour,width=1,dash=[],fill=null){
+ c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
+ if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+ c.lineWidth=width;c.strokeStyle=colour;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function dot(c,[x,y],colour,r=4){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=colour;c.fill();c.lineWidth=1.4;c.strokeStyle=dark;c.stroke()
+}
+function text(c,t,x,y,col=dim,align='left',size=11){
+ c.font='500 '+size+'px system-ui,sans-serif';c.textAlign=align;c.lineWidth=3;c.strokeStyle=dark;c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)
+}
+function photo(){
+ const {c,w,h}=surface('photo'),im=imgs[view],context=view==='context',p=D.tests[sample]
+ for(const [n,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(view===n))
+ $('note').textContent=context?'J007 overview. The three spans connect the selected ends. Choose a photo number for its native P11 crop.':
+  view+' · The dashed extension crosses the traced opening. The violet dot is one 3D point inside all four outlines in projection.'
+ if(!im)return
+ const [W,H]=context?[900,890]:[im.width,im.height],z=$('close').checked
+ const [lo,hi]=context?[[170,320],[738,651]]:[D.tips[view][0],p.screens[view][1]]
+ const k=z?Math.min((w-32)/(hi[0]-lo[0]),(h-62)/(hi[1]-lo[1])):Math.min(w/W,h/H)
+ const ctr=z?mid(lo,hi):[(W-1)/2,(H-1)/2],xy=q=>add([w/2,h/2],mul(sub(q,ctr),k))
+ const top=xy([-.5,-.5])
+ c.imageSmoothingEnabled=k<2;c.drawImage(im,...top,W*k,H*k)
+ if(!$('marks').checked)return
+ if(context){
+  D.marks.forEach((ends,i)=>{
+   line(c,ends.map(xy),mint,2)
+   const [x,y]=xy(mid(...ends));text(c,label[i],x,y-10,mint,'center')
+  })
+ }else{
+  const poly=D.outlines[view].map(xy),[a,b]=p.screens[view],pt=p.witness[view]
+  line(c,[...poly,poly[0]],mint,1.6)
+  line(c,D.tips[view].map(xy),mint,1,[2,3])
+  const [l,r]=D.photos[view].core
+  const at=x=>xy(add(a,mul(sub(b,a),(x-a[0])/(b[0]-a[0]))))
+  line(c,[at(l),at(r)],dark,3.6);line(c,[at(l),at(r)],gold,2)
+  line(c,[xy(pt),at(l)],gold,1.8,[4,4]);dot(c,xy(pt),violet)
+  const bar=[Math.max(top[0],0)+9,Math.min(h,top[1]+H*k)-10]
+  line(c,[bar,add(bar,[k*20,0])],dark,4);line(c,[bar,add(bar,[k*20,0])],'#fff',1.6)
+  text(c,'20 px',bar[0],bar[1]-6,'#fff','left',10)
+ }
+}
+function graph(){
+ const {c,w,h}=surface('contrast'),n=view==='context'?'J007':view,arr=D.tests[0].lines[n],start=D.photos[n].core[0],b=D.bridge[n]
+ const x=v=>33+(v-arr[0][0])*(w-44)/(arr.length-1),M=Math.max(55,...arr.map(a=>Math.abs(a[2]))),y=v=>h*.5-v/M*(h-39)*.5
+ c.fillStyle='#ffca7215';c.fillRect(x(start),0,w-x(start),h)
+ line(c,[[33,y(0)],[w-9,y(0)]],dim,1)
+ text(c,'0',24,y(0)+4,dim,'right')
+ text(c,'Rim',33,14);text(c,'Fitted stripe',w-10,14,gold,'right')
+ line(c,arr.map(([i,,v])=>[x(i),y(v)]),gold,1.65)
+ text(c,'+'+Math.ceil(M),27,21,dim,'right',10);text(c,'−'+Math.ceil(M),27,h-15,dim,'right',10)
+ $('which').textContent=n+' · Main fit'
+ $('levels').textContent='Between the rim and the measured stripe, '+b[4]+' of '+b[0]+' columns are brighter than both sides. The longest interruption lasts '+b[5]+' columns.'
+}
+function scene(){
+ const {c,w,h}=surface('scene'),p=D.tests[sample],a=D.axes[reading]
+ const ctr=three?[.65,.55,0]:[2.72,1.79,0]
+ const k=three?Math.min((w-43)/6.3,(h-35)/5.65):Math.min((w-40)/3.1,(h-45)/2.65)
+ function xy(q){
+  const [x,y,z]=sub(q,ctr),X=x*Math.cos(yaw)-y*Math.sin(yaw),Y=x*Math.sin(yaw)+y*Math.cos(yaw)
+  return [w/2+X*k,h/2+8+k*(Y*Math.cos(pitch)-z*Math.sin(pitch))]
+ }
+ const L=(v,col,width=1,dash=[])=>line(c,v.map(xy),col,width,dash)
+ const [x,y]=ctr,r=three?3:1.6
+ for(let j=-6;j<=6;j++){
+  const q=j*r/6
+  L([[x-r,y+q,0],[x+r,y+q,0]],'#243b4c')
+  L([[x+q,y-r,0],[x+q,y+r,0]],'#243b4c')
+ }
+ for(const [i,poly] of D.polys.entries())if(three||i===2){
+  line(c,poly.map(q=>xy([...q,0])),'#639494',1,[],'#14383b')
+ }
+ if(three){
+  const tilt=+$('tilt').value*deg
+  $('value').textContent=$('tilt').value+'°'
+  for(const [key,pt] of Object.entries(D.points))if(/^[rslm]\d/.test(key))dot(c,xy(pt),'#7494a7',2.5)
+  a.C.forEach((q,i)=>{
+   const alpha=a.angles[i]*deg,axis=[Math.cos(alpha),Math.sin(alpha),0],origin=[...q,0]
+   const vec=mul(axis,Math.cos(tilt)*1.65);vec[2]=Math.sin(tilt)*1.65
+   const span=mul(axis,[.9,.48,.55][i])
+   L([sub(origin,span),add(origin,span)],mint,3.2)
+   L([sub(origin,vec),add(origin,vec)],gold,1.8,[6,3])
+   const [x,y]=xy(origin);dot(c,[x,y],mint,3.5)
+   text(c,label[i],x,y+(i===1?19:-11),mint,'center')
+  })
+  $('result').textContent='Gold shows one possible tilt for all three paths. Every tilt setting preserves the same three green axes when projected onto the panel.'
+  $('hint').textContent='Change the tilt and compare face-on and edge-on views. The slider imposes a shared tilt for illustration. The photographs do not measure it.'
+ }else{
+  const [start,end]=p.seg,axis=unit(sub(end,start)),at=t=>add(start,mul(axis,t))
+  const [l,r]=p.spans.four[0],tip=D.xyz[2]
+  L(tip,mint,2)
+  for(const q of tip)dot(c,xy(q),mint,3)
+  L([at(l-.28),at(1.41)],gold,1.5,[4,5])
+  L(D.station.map(at),gold,4)
+  L([at(l),at(r)],violet,4)
+  L([p.q,[...p.q.slice(0,2),0]],violet,1.1,[2,3]);dot(c,xy(p.q),violet,4)
+  const [X,Y]=xy(mid(...tip)),[u,v]=xy(at(.75))
+  text(c,'P11',X,Y+22,mint,'center')
+  text(c,'Stripe',u,v-15,gold,'center')
+  $('result').textContent='The violet segment projects inside all four outlines. It is '+(r-l).toFixed(2)+' spacing long. The stripe and P11 span differ by '+fmt(p.stats[1])+'° on the panel.'
+  $('hint').textContent='Drag to rotate. The outline lies on a reference plane. Green joins the two 3D tips. Gold dashes extend the stripe beyond the measured region. The violet point may sit in free space.'
+ }
+ const scale=three?1:.5
+ line(c,[[12,h-12],[12+scale*k,h-12]],dim,1.7);text(c,scale+' spacing',12,h-20)
+ text(c,'Drag to turn',w-9,16,dim,'right')
+ for(const [id,on] of Object.entries({stripe:!three,trio:three,plan:!pitch&&!yaw,side:pitch===Math.PI/2}))$(id).setAttribute('aria-pressed',String(on))
+ $('fitbox').hidden=three;$('anglebox').hidden=!three
+}
+function chart(){
+ const {c,w,h}=surface('crossings'),x=v=>w*.708+v*(w*.0083),y=i=>23+i*18
+ line(c,[[x(0),9],[x(0),h-24]],dim)
+ D.axes.forEach((a,i)=>{
+  const col=a.kind==='outline'?gold:a.kind==='span'?mint:ice
+  const t=['Tips · 3 views','Tips · 7 + 12','Tips · 7 + 15','Tips · 12 + 15','Rim · 7','Flat · 7','Rim · 12','Flat · 12','Rim · 15','Flat · 15'][i]
+  if(i===reading){c.fillStyle='#ffffff13';c.fillRect(0,y(i)-11,w,17)}
+  text(c,t,8,y(i)+2,col,'left',10)
+  line(c,[[x(0),y(i)],[x(a.along),y(i)]],col,3)
+  dot(c,[x(a.along),y(i)],col,i===reading?4:2.6)
+  text(c,(a.along>0?'+':'')+fmt(a.along),w-7,y(i)+3,col,'right',10)
+ })
+ text(c,'−30',x(-30),h-8,dim,'center',10);text(c,'0',x(0),h-8,dim,'center',10);text(c,'+15',x(15),h-8,dim,'center',10)
+ const a=D.axes[reading]
+ $('angles').textContent=label.map((k,i)=>k+' '+fmt(a.angles[i])+'°').join('  ·  ')+'. Angles use the row of round centres as zero.'
+ $('cross').textContent='The least-squares crossing lies at '+(a.along>0?'+':'')+fmt(a.along)+' spacings along the mean axis. The three lines miss it by '+a.rms.toFixed(2)+' spacing RMS. No depth is measured.'
+}
+function draw(){photo();scene();graph();chart()}
+function choose(n){view=n;photo();graph()}
+for(const n of ['context',...D.ids]){
+ const b=buttons[n]=document.createElement('button');b.textContent=n==='context'?'Panel':n
+ b.onclick=()=>choose(n);$('views').appendChild(b)
+}
+D.tests.forEach((t,i)=>$('fit').add(new Option(i===0?'All four photos':i===5?'Picked ends only':'Omit '+t.omit,i)))
+D.axes.forEach((a,i)=>$('reading').add(new Option(({span:'3D tips',outline:'Rim',flat_span:'Flat tips'})[a.kind]+' · '+a.view,i)))
+$('fit').onchange=()=>{sample=+$('fit').value;photo();scene()}
+$('reading').onchange=()=>{reading=+$('reading').value;three=true;scene();chart()}
+$('marks').onchange=$('close').onchange=photo
+$('trio').onclick=()=>{three=true;choose('context');scene()}
+$('stripe').onclick=()=>{three=false;if(view==='context')choose('J007');scene()}
+$('tilt').oninput=scene
+function rotate(a,b){yaw=a;pitch=b;scene()}
+$('plan').onclick=()=>rotate(0,0)
+$('side').onclick=()=>rotate(-.59,Math.PI/2)
+const box=$('scene')
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);press=[e.clientX,e.clientY,yaw,pitch]}
+box.onpointermove=e=>{if(press)rotate(press[2]+(e.clientX-press[0])*.012,press[3]+(e.clientY-press[1])*.012)}
+box.onpointerup=box.onpointercancel=box.onlostpointercapture=()=>press=null
+box.onkeydown=e=>{
+ const v={ArrowRight:[.16,0],ArrowLeft:[-.16,0],ArrowUp:[0,-.16],ArrowDown:[0,.16]}[e.key]
+ if(v){e.preventDefault();rotate(yaw+v[0],pitch+v[1])}
+}
+window.addEventListener('resize',draw);draw()
+for(const [id,bytes] of Object.entries(D.pics)){
+ const im=new Image();im.onload=()=>{imgs[id]=im;if(view===id)photo()};im.src='data:image/webp;base64,'+bytes
+}
+</script></body></html>

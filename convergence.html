@@ -1,0 +1,742 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Trace convergence on the aircraft</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;margin:0;color:var(--foreground,#e5eff5);font:14px/1.45 var(--font-sans,system-ui,sans-serif)}
+main{max-width:1350px;margin:auto;padding:9px 0}h1,h2,p{margin:0}h1{font-size:clamp(19px,3.3vw,27px);line-height:1.25;letter-spacing:-.03em}h2{font-size:15px}
+#intro{margin:6px 0 10px;font-size:13px}nav,header,.row{display:flex;align-items:center;flex-wrap:wrap;gap:5px}nav,header,#tilts{justify-content:space-between}button,select{background:#14293b;color:#deebf6;border:1px solid #385267;border-radius:6px;padding:7px 9px;font:600 12px var(--font-sans,system-ui,sans-serif);cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#153a42;color:#92f6e4;border-color:#5fcbbd}:focus-visible{outline:2px solid #ffcd73}#groups{display:grid;grid-template-columns:repeat(10,auto);gap:4px;margin:9px 0}#groups button{font-size:12px;padding:7px 2px;display:flex;align-items:center;justify-content:center;gap:5px}
+#groups button[aria-pressed=false]{opacity:.58}#groups button[aria-pressed=true]{color:#ebf4ff;background:#152c3f;border-color:#4f6779}
+#groups i{width:9px;height:9px;background:var(--swatch);border-radius:50%;box-shadow:0 0 0 1px #071523}
+section,aside{background:#0e2030;border:1px solid #30475a;color:#e9f2ff;border-radius:var(--radius,10px);overflow:hidden}nav{padding:8px}
+#stage{height:clamp(385px,53vw,660px);position:relative}canvas{position:absolute;display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#legend{font-size:12px;color:#bed5e3;padding:9px 12px}#tilts{padding:10px 12px;border-top:1px solid #344d60;gap:12px;font-size:12px}#slope{flex:1;display:flex;gap:8px;min-width:200px;align-items:center}input{accent-color:#75e8d5;cursor:pointer}input[type=range]{min-width:65px;flex:1}output{font:13px ui-monospace,monospace;color:#ffcb78;min-width:36px}
+aside{margin-top:9px;padding:13px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}small{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9eb7c7}strong{display:block;font-size:clamp(17px,3vw,23px);line-height:1.25;font-weight:600;color:#9ef2e3;font-variant-numeric:tabular-nums}
+#summary,#location{grid-column:1/-1;font-size:13px}#location{color:#b9cddb;font-size:12px}#point{color:#ffcf80}details{margin-top:10px}summary{cursor:pointer;font-weight:600}details p{font-size:13px;margin-top:8px}table{width:100%;text-align:right;font-size:12px;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #73899a55;padding:5px 1px}td:first-child,th:first-child{text-align:left}label{cursor:pointer}#toggle{gap:10px}
+@media(max-width:685px){#groups{grid-template-columns:repeat(5,auto)}#stage{height:370px}button,select{font-size:11px;padding:6px}aside{gap:8px}#tools,#views{gap:4px}#tilts{gap:6px}}
+@media(max-width:415px){#stage{height:325px}#groups button{font-size:11px;gap:2px}#groups i{width:6px;height:6px}#legend{font-size:11px}small{font-size:10px}}
+</style></head>
+<body><main>
+<header><h1>MH17 · Where do the traces cross?</h1><select id="sample" aria-label="Photo readings"><option value="all">All 27 photo axes</option><option value="means">9 mean axes</option><option>J007</option><option>J012</option><option>J015</option></select></header>
+<p id="intro">Each line passes through its opening on the model. The white cross marks the point closest to the lines as a group. A crossing on screen may disappear when you rotate.</p>
+<div id="groups" aria-label="Include or exclude openings"></div>
+<section>
+<nav><div class="row" id="views"></div><div class="row" id="tools"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></nav>
+<div id="stage"><canvas id="plane" tabindex="0" aria-label="Aircraft with extended axes. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas></div>
+<div class="row" id="tilts"><label id="slope">Assumed tilt <input id="tilt" type="range" min="-80" max="80" step="1" value="0"><output id="degrees">0°</output></label><button id="flat">Zero</button><div class="row" id="toggle"><label><input type="checkbox" id="free">Fit tilts</label><label><input type="checkbox" id="gaps">Show gaps</label><label><input type="checkbox" id="hiddenLines" checked>Hidden lines</label></div></div>
+<p id="legend"></p>
+</section>
+<aside aria-live="polite">
+<div><small>Closest to</small><strong id="point"></strong></div>
+<div><small>RMS gap</small><strong id="rms"></strong></div>
+<div><small>Largest gap</small><strong id="worst"></strong></div>
+<p id="summary"></p><p id="location"></p>
+</aside>
+<details><summary>Distances from the cross to each line</summary><table><thead><tr><th>Opening</th><th>J007</th><th>J012</th><th>J015</th><th>Mean axis</th></tr></thead><tbody id="distances"></tbody></table><p>Gaps are the shortest distances in 3D at the trial scale. They measure disagreement between the lines. They do not give a source radius.</p></details>
+<details><summary>What the lines mean</summary>
+<p>Three photographs by Jeroen Akkermans give one long axis per opening per image. All readings for an opening use its J007 centre on the left reference shell. The July panel is aligned using the H03 trial, with contact imposed. The H1 and H2 positions conflict with the schematic window guide. The panel view omits those guides.</p>
+<p>Zero tilt extends the axes in the photographed regional sheet planes. The slider rotates every axis toward or away from its own outward normal using the same angle. For each opening we orient J007 toward increasing horizontal coordinate on the July panel and align the other readings with it. Positive tilt raises that end toward the outward normal. Both directions are displayed.</p>
+<p>Fit tilts lets each line tilt independently to pass as close as possible to a single point. This is a favourable geometric construction. It preserves the measured bearing, subject to a limiting perpendicular case. No photograph supplies those tilts. The cross minimizes the sum of squared distances in metres. The earlier shared-origin test minimized the worst change in angle.</p>
+<p>The lines show possible extensions. None of the nine openings has a verified second impact to establish the path or direction of travel.</p>
+</details>
+</main><script>(()=>{const DATA={"S":{"profile":[[356.8,1011.4,1011.4,0],[357.5,1009,1014,2],[360.6,1005.1,1017.3,5],[366.3,1002,1021,8.6],[374,995,1023.5,12.7],[384,990.7,1026.3,16.7],[395,987,1029.2,20.1],[405,984.6,1031.1,22.7],[416,982.3,1032.5,24.9],[428,980.7,1033,26.6],[442,979.75,1033.1,27.4],[740.6,979.75,1033,27.4],[761,979.75,1030.5,26.2],[778.7,980.1,1028,24.4],[799.6,980.8,1023.35,21.6],[813,981.5,1020.3,19.1],[836,984,1015.2,13.7],[858,986.6,1010.25,11.6],[878,989,1005.8,6],[898.2,991.5,1001.3,1]],"doors":[6.72,17.1,36.4,49.64],"wing":[[2.25,21.02,34.85,-1.24],[3.1,21.58,34.85,-1.2],[8.6,25.4,34.85,-0.66],[10.8,26.85,35.2,-0.41],[21,33.64,38.74,0.72],[30.465,39.94,42.06,1.9]],"fin":[[1.7,46.4,59.1,0],[2.95,46.9,59.47,0],[3.22,50.15,59.58,0],[3.6,51.6,59.72,0],[4.1,52.35,59.91,0],[12.34,60.38,63,0],[12.79,61.26,63.18,0]],"engine":[20.3,9.61,-2.7],"tail":[[0.6,53.6,59.8,0.75],[2.2,54.6,60.5,1],[10.38,61.15,63.58,2.22],[10.765,61.88,63.73,2.27]]},"fits":{"N13":{"registrationXZ":[51.46803717331781,-0.33956817391508387]},"Z03":{"registrationXZ":[52.172400125616335,-0.2916171492314537]}},"cloud":"","mesh":"","count":0,"openings":[{"id":"P10","p":[2.7093973180184867,-1.6381269904457172,0.2805201192788583],"n":[-0.3747103932919299,-0.9009416249306439,0.2188522552461787],"vectors":[[0.7303880343015944,-0.43224467300325087,-0.5288646915888469],[0.7603513680523405,-0.4336888428738681,-0.48350779173417674],[0.6483007590795494,-0.42335849276882687,-0.6328299237373243],[0.71522375845811,-0.43109628926078214,-0.5501008677712113]],"ring":[[2.690855662974996,-1.6260530619747267,0.2947616137958447],[2.695326018195378,-1.6272599732197794,0.29706920762783273],[2.7015556276368606,-1.6300169961603983,0.2967289502624308],[2.7066846450494118,-1.6324809138517473,0.29580722678087024],[2.713378051831,-1.6369613900962403,0.29042031675665775],[2.7236591571831834,-1.6439009146917765,0.28116937313205115],[2.727405886297288,-1.6467250202705443,0.2759584790157282],[2.7302612290163855,-1.6495928714579413,0.26904130142542365],[2.730242554061928,-1.651393472895238,0.2615968522811041],[2.724447892862445,-1.6482593799689453,0.26457747039679125],[2.7204000074341748,-1.6461285767491127,0.2664186420767567],[2.71476129747588,-1.64345548719785,0.2677684770027702],[2.708913451182544,-1.640429534059679,0.27021285826893116],[2.7024334189837456,-1.637816248472879,0.26987602074951045],[2.6979868060074543,-1.6352482669117947,0.2728342236820959],[2.6953727951105173,-1.6330829201641583,0.2772726242140006],[2.692786710755589,-1.6302801198388086,0.28350201880232084],[2.691422478519452,-1.627894964901611,0.2894683641874443]]},{"id":"Below P10","p":[2.717664238261808,-1.6511292041426242,0.24114865111460967],"n":[-0.3747103932919299,-0.9009416249306439,0.2188522552461787],"vectors":[[0.7396488368351879,-0.43281468722008887,-0.5153552606648455],[0.7783028722513176,-0.43394021011724404,-0.45380671335795764],[0.7234319460095247,-0.43174986260741477,-0.5387376686582728],[0.7478063437557164,-0.43322797267479535,-0.5030896499937111]],"ring":[[2.703744900489731,-1.6443193969983532,0.2453501987845268],[2.7075375944367623,-1.6447971713562337,0.2498770657024599],[2.7120403608448034,-1.6461160934384027,0.2521569671237686],[2.717669451474199,-1.6490507148261786,0.24971402315026006],[2.7217700569452736,-1.6514062065091402,0.247038149351757],[2.7261166617797126,-1.6543950826865084,0.24217603380371175],[2.7310197409845527,-1.657581559599466,0.2374532359992548],[2.730169307187698,-1.6580939511140296,0.2338878113462539],[2.728423258124252,-1.6578648221596035,0.23184154082348515],[2.7236294510871715,-1.6561506170757325,0.23069057892812073],[2.718264890640349,-1.653522544127439,0.2323244837613265],[2.713520193325878,-1.6507967735770817,0.2354218827408704],[2.7100393808575576,-1.6483392509579926,0.23957896950126403],[2.706735895806805,-1.6465452140834693,0.24130832026299717]]},{"id":"P11","p":[2.7871913382599764,-1.6771721639881132,0.252980105264579],"n":[-0.3747103932919299,-0.9009416249306439,0.2188522552461787],"vectors":[[0.6753366461077535,-0.4269572643045244,-0.6013550605769671],[0.6934576617267616,-0.4290244599811035,-0.5788389103458537],[0.6478483947614289,-0.42329340971995544,-0.63333651931078],[0.6725025194566953,-0.4266079209716258,-0.6047694131556794]],"ring":[[2.774008779256715,-1.6693587701558108,0.2625745682708179],[2.777474110761103,-1.6704348911709244,0.26407774453257377],[2.7803268668984753,-1.6716213677002858,0.2640777960828569],[2.7828128520082442,-1.6730330074776334,0.2625229545472368],[2.790051130696959,-1.6776976309808382,0.2557133595408446],[2.799347269936963,-1.6835882137068703,0.24738028945111745],[2.8006106658264662,-1.684704082755479,0.2449497670759846],[2.7965224912039037,-1.6836714075025623,0.24220133115239123],[2.7915637065324064,-1.6813061962647644,0.24344787577251437],[2.7880588293389565,-1.6794170484350364,0.24522395070221836],[2.783689218050268,-1.6762047859262927,0.25096628238804136],[2.776050161288157,-1.6712874378066163,0.2581300634503722]]},{"id":"H1","p":[3.0564900031289777,-1.7691893584329856,0.3360461832757378],"n":[-0.3934197628250367,-0.8971261442019722,0.20096161725064518],"vectors":[[0.4295624595824527,-0.3726375243807828,-0.8225675466129428],[0.6739942455558251,-0.4301100823754897,-0.6006139142548933],[0.44705703896946464,-0.37768675269915597,-0.8108592484170245],[0.5230457463513917,-0.3981785747136334,-0.7535761208151011]],"ring":[[3.050299959757487,-1.7642539041884877,0.3436136422612037],[3.052485102589298,-1.7642854642704955,0.3465357840118823],[3.05549937469275,-1.765603496274113,0.34639944534456046],[3.0581298336487035,-1.7672829562815926,0.34454994583132015],[3.06149599339241,-1.769939133365376,0.340525427654877],[3.0651689379927896,-1.7727314709289386,0.336446884490278],[3.064619522701452,-1.7734155976490602,0.3326822038139555],[3.0617956335782486,-1.7732797618937668,0.32836700842474353],[3.0591992621873,-1.7726717175613407,0.32638846206329253],[3.0567004148846983,-1.771676822338792,0.3261707903588604],[3.053348766663661,-1.769934828269689,0.3275566339825783],[3.0521620555875937,-1.7687497416724074,0.3303868278711014],[3.0494103255653373,-1.7672822221309152,0.3316782853998957],[3.049728307570917,-1.7664159486012938,0.33575289441215517],[3.0479931644342075,-1.765153631387429,0.33747801754189616],[3.0500464451201705,-1.7653048741362605,0.3398262662829628]]},{"id":"H2","p":[3.115523342853538,-1.7947213123879122,0.3328400538641389],"n":[-0.3934197628250367,-0.8971261442019722,0.20096161725064518],"vectors":[[0.7906989370606,-0.4417043439425667,-0.42390147849884197],[0.7947648194535093,-0.4417562362077753,-0.4161734128107795],[0.804740124973932,-0.4417376093703853,-0.3965617426387443],[0.7968012513411884,-0.4417696682124963,-0.4122466811370807]],"ring":[[3.100657497080322,-1.7843205621000502,0.34772126634916095],[3.106103296304302,-1.786493869460282,0.34815486517452404],[3.107523771462288,-1.7868814805422706,0.34885413356382233],[3.1126619292349784,-1.789367819603151,0.34783827409097157],[3.119750013173487,-1.79349847745173,0.344145618288048],[3.1217940979688854,-1.7954636002845696,0.34055024322804295],[3.1254363880830254,-1.79720320523303,0.3397340860348652],[3.129150954462635,-1.7999142262503451,0.33498552431172146],[3.1296584060776516,-1.8009511295574228,0.3315928647405902],[3.1354585063750178,-1.8033654734153808,0.3316655161585137],[3.1379090813463018,-1.8052138649717655,0.32828630449467194],[3.1364147314511595,-1.805490723020922,0.324567137573174],[3.132051063656909,-1.8045348976554445,0.3209697149132881],[3.124201270329473,-1.801402440568432,0.3203152692367355],[3.1167654475390787,-1.7983831428696984,0.31990954908382857],[3.1107908920923566,-1.7958086261034911,0.32019514461444887],[3.1053937425512537,-1.7925492308528173,0.32429683088515887],[3.101277900513547,-1.7901667334389444,0.327000318705463],[3.098178305117997,-1.787812138705197,0.3313431093213359],[3.0990214720102953,-1.7865979561214784,0.3377969049206883]]},{"id":"V1","p":[3.0477052020539848,-1.8101795039318043,0.13317517780460397],"n":[-0.4490458318155393,-0.8764933676176437,0.17354312850520065],"vectors":[[0.23411065596120612,-0.30285631362343185,-0.923834538250135],[0.2862567448883723,-0.3251119999623225,-0.9013097489134426],[0.087594966824052,-0.23647477121097227,-0.9676811480894996],[0.20359790509680198,-0.2894896304412567,-0.9352773101637711]],"ring":[[3.0402898447056526,-1.805753232694206,0.14107823692277544],[3.0419199681527624,-1.8059965022709505,0.14350504746102694],[3.044853251529237,-1.8069253830105547,0.14506940133524154],[3.048195119175563,-1.8084634209064865,0.14411399855933782],[3.0506974765297956,-1.8098965251261387,0.14179267441874055],[3.051332295321835,-1.8106610991164664,0.13891553437564946],[3.0551463330460327,-1.8125173805844572,0.13724918857208235],[3.0560692159379013,-1.8134111146291667,0.13430918971563965],[3.0555877054731675,-1.8144874470321797,0.12704057415884495],[3.0520096605027107,-1.8133253059301087,0.12529832096110338],[3.0469119212703557,-1.8118620826735339,0.12171758165604318],[3.0441367424826797,-1.810841039889841,0.12104913033455178],[3.041810692312601,-1.8095902955159293,0.12274248534840493],[3.0429796725195644,-1.808984072180938,0.1289374483915804],[3.0409824999853847,-1.8070240723308222,0.13544760848501625]]},{"id":"V2","p":[3.0935388018515653,-1.8271493820140428,0.14360561816258932],"n":[-0.4490458318155393,-0.8764933676176437,0.17354312850520065],"vectors":[[0.6098311617787748,-0.4425982265591533,-0.6574289041183409],[0.6127092020964046,-0.44343027356325854,-0.6541842448072264],[0.5515827598898074,-0.42472710295422095,-0.7178881159404007],[0.5918853101512986,-0.43729602318307614,-0.6770849043771158]],"ring":[[3.0820539623327985,-1.8197843807936604,0.15875385522849805],[3.0862630709452654,-1.8214884330601562,0.15888073409782588],[3.0902029272373186,-1.823342496223755,0.1575214973884952],[3.093873415996379,-1.8253474770645384,0.1546707012214712],[3.098507266755829,-1.8282677528008977,0.14885160870337455],[3.0996424618972886,-1.8293672470873399,0.14523437592582505],[3.0987247779714373,-1.8292851313107656,0.1435553031276915],[3.103519711244586,-1.8315257496820003,0.14170320493219418],[3.1092371961669194,-1.8346840058231673,0.13656636647356146],[3.107464599760208,-1.8347415615029021,0.1319427383982117],[3.1033357896416733,-1.8335143951334252,0.12933520337047777],[3.0958555049330125,-1.8301551211510925,0.13142248640257825],[3.0929760572762612,-1.8283342504643927,0.13539043659362837],[3.0878613648509594,-1.8259775516577696,0.13700548213386482],[3.084019771877303,-1.8237844076797074,0.1405295384661217],[3.082143461710677,-1.822249266102286,0.14489823356346482],[3.0821032842185296,-1.821152771618142,0.15106100010553247]]},{"id":"R1","p":[3.056968386059644,-1.827548444201601,0.05267490109426287],"n":[-0.4205505701989355,-0.8990554814739152,0.12180500456490923],"vectors":[[0.6070078915699786,-0.3786022422036135,-0.6987143635064087],[0.6551145130835708,-0.3937986271271863,-0.6447849378048618],[0.41317950115867497,-0.30931347180042923,-0.8565091219508607],[0.5642065113003379,-0.3642986810411955,-0.7409166509115227]],"ring":[[3.0456905586495857,-1.8209408696992386,0.06558859896933045],[3.0514211321288967,-1.8234183732786984,0.06456519659661342],[3.058339622897861,-1.8268437671242872,0.06072545056375822],[3.0617544163785944,-1.8289885738740834,0.05610732045682887],[3.063411901082646,-1.830492119674349,0.04997954010464589],[3.0665777679272734,-1.832030077703563,0.04794912585200062],[3.070419794568843,-1.834401847202652,0.041591862851824035],[3.067038558491459,-1.8332678065439671,0.03984251425090335],[3.0608434293741773,-1.8307047866438786,0.04037556117956731],[3.057766822136569,-1.8288314476774117,0.04526662128741643],[3.053325944171607,-1.826533707787258,0.04919634083255908],[3.0495463474092572,-1.8247714050739503,0.05105179046913544],[3.0478723061336668,-1.8232773186882483,0.056845161572751435],[3.045349075816488,-1.8215812032111431,0.0609248725996121]]},{"id":"R2","p":[3.1365719126954503,-1.8698452880873113,-0.03893790244598949],"n":[-0.4205505701989355,-0.8990554814739152,0.12180500456490923],"vectors":[[0.6781904931696033,-0.4006977713690736,-0.6160348618335072],[0.6619772241103976,-0.39587926421202246,-0.6364477692050156],[0.6702357684250093,-0.39835115872932203,-0.6261791828723985],[0.6701737471227491,-0.3983327283392592,-0.6262572843498555]],"ring":[[3.1236505337208493,-1.863849759779523,-0.03007525216106044],[3.1260860587714165,-1.8647171853873492,-0.029048660157266926],[3.129678239328056,-1.866170098606441,-0.029316491924159527],[3.132285531456102,-1.8669802911448348,-0.027001628682598033],[3.1348875920874226,-1.8680469580213308,-0.027341685377665015],[3.1369616131565623,-1.8693119643878113,-0.0318720642660032],[3.1421431640511965,-1.8717286929935748,-0.035554247646575776],[3.146373545463214,-1.8740051363922374,-0.04167541911811745],[3.149163471820543,-1.8755437911331123,-0.04609579877538228],[3.148634551586567,-1.8757451100657927,-0.05032030705151502],[3.1423637426227824,-1.8731905266213111,-0.04966528366111134],[3.1372462229571685,-1.8709931174546364,-0.047973999797470634],[3.1325160076288867,-1.8686669208562998,-0.043380593086396746],[3.127805444972202,-1.8663504047115302,-0.03880643270230466],[3.1242346871367177,-1.8643875847116602,-0.03321529551424973]]}],"extra":null};
+function airframe(S,fits,paneSegments=1){
+ const parts={},PI=Math.PI, {sin,cos,sqrt,abs,max,min}=Math
+ let group='Fuselage',color=0xe9eff5
+ const white=0xf6f8fb, grey=0xb2bdcd, steel=0x8995aa, navy=0x183569, red=0xd72b3a, glass=0x19364d
+ function tri(a,b,c,k=color){
+  const u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2],x=c[0]-a[0],y=c[1]-a[1],z=c[2]-a[2]
+  const p=v*z-w*y,q=w*x-u*z,r=u*y-v*x,l=Math.hypot(p,q,r)
+  if(l>1e-8)(parts[group]??=[]).push([a,b,c,k,[p/l,q/l,r/l]])
+ }
+ function quad(a,b,c,d,k=color){tri(a,b,c,k);tri(a,c,d,k)}
+ function blend(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t)}
+ function at(rows,x){
+  const i=rows.findIndex(p=>p[0]>=x)
+  if(i<=0)return i<0?rows.at(-1):rows[0]
+  const a=rows[i-1],b=rows[i]
+  return blend(a,b,(x-a[0])/(b[0]-a[0]))
+ }
+ const profile=S.profile.map(([x,a,b,w])=>[(x-356.8)*62.94/541.4,(1006.4-(a+b)/2)/8.6,(b-a)/17.2,w*3.1/27.4])
+ function skin(x,z,s,offset=0){
+  const [,c,h,w]=at(profile,x)
+  return [x,s*(w*sqrt(max(0,1-((z-c)/max(h,1e-8))**2))+offset),z]
+ }
+ function barrel(rows,centre,segments=52){
+  let last
+  for(const [x,r,z,k] of rows){
+   const ring=Array.from({length:segments},(_,j)=>[x,centre+r*cos(2*PI*j/segments),z+r*sin(2*PI*j/segments)])
+   if(last)for(let j=0;j<segments;j++){const n=(j+1)%segments;quad(last[j],last[n],ring[n],ring[j],k)}
+   last=ring
+  }
+ }
+ const stations=[...new Set([...profile.map(x=>x[0]),...Array.from({length:56},(_,i)=>i+1)])].sort((a,b)=>a-b)
+ // Split the cross-section at the three paint boundaries to avoid floating stripes.
+ for(const s of [-1,1]){
+  let prev
+  for(const x of stations){
+   const [,c,h,w]=at(profile,x),t=min(1,max(0,(x-32)/21)),rise=max(0,(x-53)*.12)
+   const bands=[-PI/2,...[-.58-t*2+rise,-.265-t*1.1+rise,.055+rise].map(z=>Math.asin(min(1,max(-1,(z-c)/max(h,.0001))))),PI/2]
+   const ring=[]
+   for(let k=0;k<4;k++){
+    const count=[19,7,6,20][k]
+    for(let j=0;j<count;j++){
+     let a=bands[k]+(bands[k+1]-bands[k])*j/count
+     ring.push([x,s*w*cos(a),c+h*sin(a)])
+    }
+   }
+   ring.push([x,0,c+h])
+   if(prev)for(let j=0;j<ring.length-1;j++)quad(prev[j],prev[j+1],ring[j+1],ring[j],j<19?grey:j<26?navy:j<32?red:white)
+   prev=ring
+  }
+  for(let i=0;i<prev.length-1;i++)tri(prev[i],prev[i+1],[62.94,0,profile.at(-1)[1]],0x525f70)
+ }
+ function patch(x0,x1,z0,z1,s,k,off=.015,n=4){
+  for(let j=0;j<n;j++){
+   const a=z0+(z1-z0)*j/n,b=z0+(z1-z0)*(j+1)/n
+   quad(skin(x0,a,s,off),skin(x1,a,s,off),skin(x1,b,s,off),skin(x0,b,s,off),k)
+  }
+ }
+ group='Windows and door guides'
+ for(const s of [-1,1]){
+  for(const [start,count] of [[7.94,13],[19.4,7],[24.28,9],[30.28,10],[38.15,18]]){
+   for(let j=0;j<count;j++){
+    const x=start+j*.548,centre=skin(x,.416,s,.022)
+    const ring=Array.from({length:12},(_,i)=>{
+     const ang=i*PI/6,curve=a=>Math.sign(a)*abs(a)**.74
+     return skin(x+.142*curve(cos(ang)),.416+.204*curve(sin(ang)),s,.018)
+    })
+    ring.forEach((p,i)=>tri(p,ring[(i+1)%12],centre,glass))
+   }
+  }
+  for(const x of S.doors){
+   for(const d of [-1,1]){
+    patch(x+.59*d-.021,x+.59*d+.021,-.61,1.45,s,steel,.021,12)
+    patch(x-.59,x+.59,.42+1.03*d-.024,.42+1.03*d+.024,s,steel,.022,1)
+   }
+   patch(x+.19,x+.33,.23,.59,s,glass)
+   patch(x-.23,x+.08,.32,.39,s,steel)
+  }
+  // Windscreens wrap across the nose. A guide for orientation only.
+  const pane=(x,a)=>{const [,c,h,w]=at(profile,x);return [x,s*(w+.025)*sin(a),c+(h+.025)*cos(a)]}
+  function windshield(A,B,C,D){
+   for(let j=0;j<6;j++){
+    // Subdivide in both directions for close views so a long flat chord
+    // across the windscreen does not disappear behind the curved nose.
+    const atPane=(t,h)=>pane(...blend(blend(A,B,t),blend(D,C,t),h))
+    for(let k=0;k<paneSegments;k++){
+     const a=j/6,b=(j+1)/6,u=k/paneSegments,v=(k+1)/paneSegments
+     quad(atPane(a,u),atPane(b,u),atPane(b,v),atPane(a,v),glass)
+    }
+   }
+  }
+  windshield([1.56,.024],[1.88,.77],[2.46,.73],[2.33,.022])
+  windshield([1.92,.81],[2.40,1.16],[2.85,1.11],[2.49,.78])
+  windshield([2.46,1.20],[3.09,1.35],[3.24,1.27],[2.91,1.14])
+ }
+ function foil(rows,s,vertical=false){
+  const wing=rows===S.wing
+  const chord=[0,.012,.037,.075,.105,.165,.27,.39,.54,.68,.73,.75,.86,.93,.97,1]
+  const strips=[]
+  for(let j=1;j<rows.length;j++){
+   const n=Math.max(1,Math.ceil((rows[j][0]-rows[j-1][0])/2.6))
+   for(let k=0;k<n;k++)strips.push(blend(rows[j-1],rows[j],k/n))
+  }
+  strips.push(rows.at(-1))
+  function vertex([y,le,te,z],t,d){
+   const len=te-le,thick=(vertical?.084:wing?.112:.095)*len*.5
+   const h=thick*(.022+1.56*sqrt(t)*(1-t)*(2.03-.82*t))*d
+   const camber=vertical?0:len*(.012*sin(PI*t)-.014*t)
+   return vertical?[le+len*t,h,y]:[le+len*t,y*s,z+h+camber]
+  }
+  for(let j=1;j<strips.length;j++){
+   const a=strips[j-1],b=strips[j]
+   for(let i=1;i<chord.length;i++){
+    const u=chord[i-1],v=chord[i]
+    for(const d of [-1,1]){
+     const k=vertical?(u===.73?0xb6c2cf:white):u<.105?0xb9c5d2:u===.73?steel:u>.73?0xd0d9e2:0xe2e9f0
+     quad(vertex(a,u,d),vertex(b,u,d),vertex(b,v,d),vertex(a,v,d),k)
+    }
+    if(j===strips.length-1)quad(vertex(b,u,1),vertex(b,v,1),vertex(b,v,-1),vertex(b,u,-1),grey)
+   }
+   for(const t of [0,1])quad(vertex(a,t,1),vertex(b,t,1),vertex(b,t,-1),vertex(a,t,-1),grey)
+  }
+  return vertex
+ }
+ group='Vertical stabilizer'
+ const vert=foil(S.fin,1,true)
+ // Approximate red and dark blue areas on the fin from the intact photographs.
+ group='Fin paint guide'
+ for(const d of [-1,1])for(const sign of [-1,1]){
+  function flag(u,t){
+   const z=6.6+sign*t*2.04
+   const row=at(S.fin,z)
+   const f=.18+.58*u+.10*t*sign
+   const [x,y]=vert(row,f,d)
+   return [x,y+d*.015,z]
+  }
+  for(let i=0;i<10;i++){
+   const t=i/10,b=(i+1)/10
+   const bend=v=>.38*v*v
+   for(const [u,v] of [[.02,.2],[.31,.95]]){
+    const p=(x,t)=>flag(.5+(x-.5)*(1-.32*t)-bend(t)*sign,t)
+    quad(p(u,t),p(v,t),p(v,b),p(u,b),sign===1?red:navy)
+   }
+  }
+ }
+ for(const s of [-1,1]){
+  const side=s===1?'Right':'Left'
+  group=side+' wing'
+  foil(S.wing,s)
+  group=side+' tailplane'
+  foil(S.tail,s)
+  group=side+' engine'
+  const [x,lat,z]=S.engine,y=s*lat
+  barrel([[x+.55,0,z],[x+.55,1.51,z,0x1c2b39],[x+.09,1.54,z,0x465770],[x,1.61,z,steel],
+   [x+.02,1.71,z,0xdeebf5],[x+.15,1.79,z,0xc0cfde],[x+.46,1.84,z,grey],[x+1.32,1.91,z,white],
+   [x+2.85,1.93,z,white],[x+4.86,1.72,z+.05,0xe3eaf1],[x+5,1.69,z+.05,steel],
+   [x+5.02,1.46,z+.05,0x465564],[x+4.9,1.08,z+.05,0x283745],[x+5.44,1.04,z+.05,0x596775],
+   [x+6.32,.85,z+.05,steel],[x+6.35,.61,z+.05,0x384452],[x+7.04,.08,z+.05,0x6f8291],[x+7.04,0,z+.05,0x344050]],y)
+  barrel([[x+.08,0,z],[x+.10,.09,z,steel],[x+.46,.36,z,0x526174],[x+.555,.39,z,0x2f394d]],y,24)
+  for(let j=0;j<22;j++){
+   const p=(r,a)=>[x+.53,y+r*sin(a+j*PI/11),z+r*cos(a+j*PI/11)]
+   quad(p(.34,0),p(1.5,.38),p(1.5,.55),p(.34,.16),0x435263)
+  }
+  group=side+' pylon'
+  barrel([[21.7,.06,-1.01],[22.8,.26,-.91,grey],[25.8,.47,-.64,grey],[28,.4,-.6,grey],[31.9,.05,-.78,grey]],y,12)
+ }
+ // Raster-like glyphs on the two historically observed locations. Optional in viewer.
+ group='Registration guides'
+ const letters={'9':[14,17,17,15,1,2,12],M:[17,27,21,21,17,17,17],'-':[0,0,0,14,0,0,0],R:[30,17,17,30,20,18,17],D:[30,17,17,17,17,17,30]}
+ for(const side of [-1,1]){
+  const [cx,cz]=fits[side===1?'N13':'Z03'].registrationXZ
+  ;[...'9M-MRD'].forEach((ch,i)=>letters[ch].forEach((bits,j)=>{
+   for(let col=0;col<5;col++)if(bits&(16>>col)){
+    const x=cx+side*(i*6+col-17)*.055,z=cz+(.5-j/6)*.255
+    patch(x-.028,x+.028,z-.022,z+.022,-side,white,.037,1)
+   }
+  }))
+ }
+ return parts
+}
+function closest(rows,tilt=0,free=false){
+ const add=(a,b)=>a.map((v,j)=>v+b[j]),sub=(a,b)=>a.map((v,j)=>v-b[j]),mul=(a,k)=>a.map(v=>v*k)
+ const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0)
+ const unit=a=>mul(a,1/Math.hypot(...a))
+ const t=tilt*Math.PI/180
+ const eq=Array.from({length:3},()=>[0,0,0,0])
+ const lines=rows.map(({a,n,p,index,view})=>{
+  const v=unit(add(mul(a,Math.cos(t)),mul(n,Math.sin(t))))
+  const b=unit([a[1]*n[2]-a[2]*n[1],a[2]*n[0]-a[0]*n[2],a[0]*n[1]-a[1]*n[0]])
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+   const x=free?b[i]*b[j]:Number(i===j)-v[i]*v[j]
+   eq[i][j]+=x
+   eq[i][3]+=x*p[j]
+  }
+  return {p,v,b,index,view}
+ })
+ const none={lines:free?lines.map((l,i)=>({...l,v:rows[i].a})):lines}
+ if(new Set(rows.map(l=>l.index)).size<2)return none
+ for(let j=0;j<3;j++){
+  let k=j
+  for(let i=j+1;i<3;i++)if(Math.abs(eq[i][j])>Math.abs(eq[k][j]))k=i
+  if(Math.abs(eq[k][j])<1e-9*rows.length)return none
+  ;[eq[k],eq[j]]=[eq[j],eq[k]]
+  eq[j]=mul(eq[j],1/eq[j][j])
+  for(let i=0;i<3;i++)if(i!==j)eq[i]=sub(eq[i],mul(eq[j],eq[i][j]))
+ }
+ const point=eq.map(row=>row[3])
+ for(const [i,l] of lines.entries()){
+  const u=sub(point,l.p)
+  if(free){
+   const proj=sub(u,mul(l.b,dot(u,l.b)))
+   l.v=Math.hypot(...proj)<1e-9?rows[i].a:unit(proj)
+  }
+  l.foot=add(l.p,mul(l.v,dot(l.v,u)))
+  l.miss=Math.hypot(...sub(l.foot,point))
+ }
+ return {point,lines,rms:Math.sqrt(lines.reduce((s,l)=>s+l.miss*l.miss,0)/lines.length),worst:Math.max(...lines.map(l=>l.miss))}
+}
+const {abs,max,min,cos,sin,sqrt,floor,ceil,PI}=Math
+const rad=PI/180,add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k)
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>mul(a,1/Math.hypot(...a)),mid=(a,b)=>mul(add(a,b),.5)
+const clamp=(x,lo,hi)=>min(hi,max(lo,x)),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
+const ink='#0a1926',subtle='#a7c3d6',text='#f1f7fa',aqua='#64ffe0',gold='#ffc575',blue='#99d5ff'
+const angles={gap:[-113,0],all:[-35,24],shared:[-35,24],three:[-35,24],port:[0,0],top:[0,90],nose:[-146,10],origin:[0,0],depth:[-18,28]}
+let orbit=angles.three.slice(),rotate=[-6,5],mode='three',zoom=1,show=true,images=[],texture
+function paper(w,h){
+ const canvas=document.createElement('canvas')
+ canvas.width=w;canvas.height=h
+ return canvas
+}
+function setup(list){
+ images=list
+ const im=list[1],p=paper(im.width,im.height),ctx=p.getContext('2d')
+ ctx.drawImage(im,0,0)
+ texture={w:p.width,h:p.height,data:ctx.getImageData(0,0,p.width,p.height).data}
+}
+const unpack=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)
+const xyz=unpack(DATA.cloud,Int16Array),cloud=[]
+for(let i=0;i<xyz.length;i+=3)cloud.push([xyz[i]/1000,xyz[i+1]/1000,xyz[i+2]/1000])
+const raw=unpack(DATA.mesh,Uint16Array),panel=[],triangles=[]
+for(let i=0;i<DATA.count*5;i+=5)panel.push([raw[i]/5000-3,raw[i+1]/5000-3,raw[i+2]/5000-3,raw[i+3]/65535,raw[i+4]/65535])
+for(let i=5*panel.length;i<raw.length;i+=3)triangles.push([raw[i],raw[i+1],raw[i+2]])
+const verts=[],faces=[],hash=new Map()
+for(const [part,tris] of Object.entries(airframe(DATA.S,DATA.fits,12))){
+ for(const [a,b,c,col,normal] of tris){
+  const idx=[a,b,c].map(p=>{
+   const key=part+'/'+p.map(x=>Math.round(x*100000)).join('/')
+   let i=hash.get(key)
+   if(i==null){hash.set(key,i=verts.length);verts.push({p,adj:[]})}
+   verts[i].adj.push(normal)
+   return i
+  })
+  faces.push({idx,col,normal,part})
+ }
+}
+for(const f of faces){
+ f.ns=f.idx.map(i=>{
+  let s=[0,0,0]
+  for(const n of verts[i].adj){
+   const v=dot(n,f.normal)
+   if(abs(v)>.82)s=add(s,mul(n,Math.sign(v)))
+  }
+  return unit(s)
+ })
+}
+const light=unit([-.49,-.24,.84])
+function rect(points){
+ const lo=[Infinity,Infinity],hi=[-Infinity,-Infinity]
+ for(const p of points)for(let j=0;j<2;j++){lo[j]=min(lo[j],p[j]);hi[j]=max(hi[j],p[j])}
+ return [mid(lo,hi),sub(hi,lo)]
+}
+// Shared triangle scan conversion. Closer points have higher depth.
+function raster(w,h,points,list,shade,tex,shadowOnly=false,depthMap=null){
+ const dep=depthMap||new Float32Array(w*h).fill(-Infinity)
+ let tile,ctx,data,buf
+ if(!shadowOnly){tile=paper(w,h);ctx=tile.getContext('2d');data=ctx.createImageData(w,h);buf=data.data}
+ for(let fi=0;fi<list.length;fi++){
+  const f=list[fi],ix=f.idx||f,[i,j,k]=ix,p=points[i],q=points[j],r=points[k]
+  const [x,y,z]=p,a=q[0]-x,b=q[1]-y,c=r[0]-x,d=r[1]-y,det=a*d-b*c
+  if(abs(det)<1e-6)continue
+  const l=max(0,ceil(min(x,q[0],r[0]))),rr=min(w-1,floor(max(x,q[0],r[0]))),t=max(0,ceil(min(y,q[1],r[1]))),bottom=min(h-1,floor(max(y,q[1],r[1])))
+  if(rr<l||bottom<t)continue
+  const vx=d/det,vy=-c/det,ux=-b/det,uy=a/det,s=q[2]-z,g=r[2]-z
+  let m,n,o
+  if(!shadowOnly){
+   if(tex){m=panel[i];n=panel[j];o=panel[k]}
+   else [m,n,o]=shade(f)
+  }
+  for(let Y=t;Y<=bottom;Y++){
+   let v=(l-x)*vx+(Y-y)*vy,u=(l-x)*ux+(Y-y)*uy
+   for(let X=l,index=Y*w+l;X<=rr;X++,index++,v+=vx,u+=ux){
+    const j0=1-u-v
+    if(v<-.00001||u<-.00001||j0<-.00001)continue
+    const zz=z+s*v+g*u
+    if(zz<=dep[index])continue
+    dep[index]=zz
+    if(shadowOnly)continue
+    const dst=index*4
+    if(tex){
+     const tx=clamp((m[3]*j0+n[3]*v+o[3]*u)*tex.w-.5,0,tex.w-1.001),ty=clamp((m[4]*j0+n[4]*v+o[4]*u)*tex.h-.5,0,tex.h-1.001)
+     const dx=tx-floor(tx),dy=ty-floor(ty),ptr=(floor(ty)*tex.w+floor(tx))*4
+     for(let k=0;k<3;k++){
+      const a=ptr+k,b=a+tex.w*4
+      buf[dst+k]=((1-dx)*tex.data[a]+dx*tex.data[a+4])*(1-dy)+((1-dx)*tex.data[b]+dx*tex.data[b+4])*dy
+     }
+    }else{
+     for(let k=0;k<3;k++)buf[dst+k]=j0*m[k]+v*n[k]+u*o[k]
+    }
+    buf[dst+3]=255
+   }
+  }
+ }
+ if(shadowOnly)return dep
+ ctx.putImageData(data,0,0)
+ return tile
+}
+function shadows(){
+ const r=unit(cross([0,0,1],light)),u=cross(r,light)
+ const size=1300
+ const q=verts.map(({p})=>[size/2+dot(r,sub(p,[31,0,0]))*17,size/2+dot(u,sub(p,[31,0,0]))*17,dot(light,p)])
+ const z=raster(size,size,q,faces,null,null,true)
+ q.forEach(([x,y,d],i)=>{
+  let m=0
+  for(let j=-2;j<=2;j++)for(let l=-2;l<=2;l++)if(z[(Math.round(y)+j)*size+Math.round(x)+l]>d+.25)m++
+  verts[i].shade=m/25
+ })
+}
+shadows()
+function fill(c,w,h){
+ const g=c.createRadialGradient(w*.55,h*.4,0,w*.5,h*.45,w*.65)
+ g.addColorStop(0,'#213d52');g.addColorStop(.65,'#112739');g.addColorStop(1,'#091622')
+ c.fillStyle=g;c.fillRect(0,0,w,h)
+}
+function path(c,pts,col,width=1,dash=[]){
+ c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function label(c,str,x,y,col=text,size=13,align='left',wt=600){
+ c.font=wt+' '+size+'px "Lato",system-ui,sans-serif';c.textAlign=align;c.fillStyle=col;c.fillText(str,x,y)
+}
+function mark(c,p,r,col=gold){
+ const [x,y]=p
+ c.beginPath();c.arc(x,y,r,0,PI*2);c.strokeStyle='#071522cc';c.lineWidth=4;c.stroke()
+ c.strokeStyle=col;c.lineWidth=1.65;c.stroke()
+ for(let i=0;i<4;i++){
+  const u=i*PI/2,v=[cos(u),sin(u)]
+  path(c,[add(p,mul(v,r-3)),add(p,mul(v,r+5))],col,1.25)
+ }
+}
+function plane(c,w,h,d=2,close=false,shell=true,locator=null){
+ fill(c,w,h)
+ const [az,el]=(close?closeOrbit:orbit).map(a=>a*rad),near=mode==='nose',mobile=w<530
+ const eye=[sin(az)*cos(el),-cos(az)*cos(el),sin(el)],right=[cos(az),sin(az),0],down=cross(right,eye)
+ const detailLines=mode==='all'&&nearLines
+ const gap=mode==='gap'
+ const base=locator?locator.target:gap?mid(DATA.gapFits[0].center,DATA.gapFits[0].skin):detailLines?DATA.family[0].centre:close?mid(trialPoint(),[2.3,-1.3,.32]):near?[2.23,.53,.28]:[31,0,0]
+ const rot=p=>{const v=sub(p,base);return [dot(v,right),dot(v,down),dot(v,eye)]}
+ const screen=verts.map(v=>rot(v.p)),[center,span]=rect(screen)
+ const size=close?Math.hypot(...sub(base,trialPoint()))*2:0
+ const scale=locator?locator.scale(span):gap?zoom*min(w/1.65,(h-80)/.96):detailLines?zoom*min(w/5.8,(h-64)/3.4):close?min(w/max(5.65,size+2),(h-67)/max(3.1,size+1.8)):zoom*(near?min(w/6.7,(h-47)/3.65):min((w-(mobile?42:88))/span[0],(h-(mobile?85:82))/span[1]))
+ let cx=w/2-(near||close||detailLines||gap||locator?0:center[0])*scale,cy=h/2-(near||close||detailLines||gap||locator?0:center[1])*scale+2
+ if(locator){
+  cx-=center[0]*scale*locator.wide
+  cy-=center[1]*scale*locator.wide
+ }
+ if((mode==='shared'||mode==='all')&&!detailLines&&!close&&zoom>1){
+  const t=rot(mode==='all'?DATA.family[0].centre:trialPoint())
+  cx+=clamp(cx+t[0]*scale,75,w-75)-cx-t[0]*scale
+  cy+=clamp(cy+t[1]*scale,80,h-80)-cy-t[1]*scale
+ }
+ const view=([x,y,z])=>[cx+x*scale,cy+y*scale,z]
+ const project=p=>view(rot(p))
+ const pixels=screen.map(q=>{let [x,y,z]=view(q);return [d*x,d*y,z]})
+ const fine=near||close||detailLines?1:5
+ if(abs(sin(el))>.055)for(let k=-12;k<=16;k++){
+  const line=(a,b)=>path(c,[project(a),project(b)],k===0?'#87b7d132':'#87b7d116',.8,k===0?[5,5]:[])
+  const x=k*fine,y=k*fine
+  line([x,-70,0],[x,70,0]);line([-65,y,0],[98,y,0])
+ }
+ const half=unit(add(eye,light))
+ function shade(f){
+  const col=f.col,r=col>>16,g=col>>8&255,b=col&255
+  const sign=dot(eye,f.normal)>0?1:-1
+  return f.ns.map((n,i)=>{
+   const facing=abs(dot(eye,n)),ill=max(0,sign*dot(light,n))
+   const sky=sign*n[2],sh=verts[f.idx[i]].shade
+   const spec=max(0,sign*dot(n,half))**42*(col===0x19364d?65:15)*(1-sh)
+   const br=(.615+.14*sky+.27*ill+.029*(1-facing))*(1-.24*sh)
+   const rim=13*(1-facing)**3
+   return [r*br+spec+rim*.54,g*br+spec+rim*.8+5*(1-sky),b*br+spec+rim+10*(1-sky)]
+  })
+ }
+ c.save();if(near)c.globalAlpha=shell?.26:0
+ const W=Math.round(w*d),H=Math.round(h*d)
+ const buffer=locator||gap||mode==='all'||mode==='shared'?new Float32Array(W*H).fill(-Infinity):null
+ // Window guides stand 25 mm above the shell. Keep them out of the
+ // locator depth test, while still occluding traces on the far side.
+ const solid=locator?faces.filter(f=>f.part!=='Windows and door guides'):faces
+ const guides=locator&&!locator.hideGuides
+ c.drawImage(raster(W,H,pixels,gap?faces.filter(f=>f.part==='Fuselage'):guides?faces:solid,shade,null,false,guides?null:buffer),0,0,w,h);c.restore()
+ if(guides)raster(W,H,pixels,solid,null,null,true,buffer)
+ if(gap&&showPiece&&texture){
+  const tr=DATA.gapFits[alternate].transform
+  const pixels=panel.map(p=>{
+   const [x,y,z]=project(tr.map(r=>dot(r,p)+r[3]))
+   return [d*x,d*y,z]
+  })
+  c.drawImage(raster(W,H,pixels,triangles,null,texture,false,buffer),0,0,w,h)
+ }
+ // Hide segments behind the reference mesh. A pixel-scale tolerance
+ // prevents coplanar guides from flickering against a sampled surface.
+ if(buffer)project.visible=([x,y,z])=>{
+  const u=Math.round(x*d),v=Math.round(y*d)
+  return u>=0&&u<W&&v>=0&&v<H&&z+1.4/(scale*d)>=buffer[v*W+u]
+ }
+ if(locator)return {project,scale,eye}
+ const sz=clamp(w/65,11,18)
+ if(gap){
+  filmGap(c,w,h,project)
+  c.fillStyle='#081725ef';c.fillRect(0,0,w,38);c.fillRect(0,h-37,w,37)
+  label(c,['ORIGINAL FIT','OMIT Z97 NOSE','ON SKIN'][alternate],12,25,text,sz+1)
+  label(c,alternate===2?'12 / 12 touch by design':DATA.gapFits[alternate].hits+' / 12 axes intersect',w-12,25,gold,sz,'right')
+  if(.2*scale<w*.35){
+   path(c,[[14,h-21],[14,h-14],[14+.2*scale,h-14],[14+.2*scale,h-21]],text,1.5)
+   label(c,'20 cm',22+.2*scale,h-11,text,sz)
+  }
+  label(c,'Reference shell',w-12,h-12,subtle,sz,'right')
+  return
+ }else if(mode==='all'){
+  allOverlay(c,w,h,project)
+ }else if(mode==='shared'){
+  sharedOverlay(c,w,h,project,close)
+ }else if(near){
+  c.fillStyle='#87d8ffaa'
+  for(const p of cloud){let [x,y]=project(p);c.fillRect(x-1,y-1,2,2)}
+  for(const ring of DATA.guides){
+   let pts=[]
+   for(const v of [...ring,null]){
+    if(v)pts.push(project(v))
+    else{if(pts.length>1){path(c,pts,ink,4);path(c,pts,aqua,1.8)}pts=[]}
+   }
+  }
+ }else if(show){
+  const [u,v]=project(DATA.family[0].centre),r=clamp(scale*1.8,11,48)
+  if(u>0&&v>0&&u<w&&v<h){
+   mark(c,[u,v],r)
+   const flip=u>w*.65,k=flip?-1:1,j=v>h*.38?-1:1
+   const a=clamp(u+k*6,15,w-15),b=clamp(v+j*(r+max(46,4.4*sz)),59,h-53)
+   const start=add([u,v],mul(unit2(a-u,b-v),r))
+   path(c,[start,[a,b],[a+18*k,b]],'#142435b0',3)
+   path(c,[start,[a,b],[a+18*k,b]],gold,1.4)
+   const tx=a+23*k,align=flip?'right':'left'
+   const len=sz*4.5+13
+   c.fillStyle='#0c2032ef';c.beginPath();c.roundRect(tx-(flip?len-8:8),b-sz*.93,len,sz*1.82,6);c.fill()
+   c.shadowColor=ink;c.shadowBlur=4
+   label(c,'Cockpit',tx,b+sz*.32,gold,sz+1,align,700);c.shadowBlur=0
+  }
+ }
+ if(close||detailLines){c.fillStyle='#091622e0';c.fillRect(0,0,w,36);c.fillRect(0,h-34,w,34)}
+ label(c,close?'COCKPIT   /   '+['TIP FIT','J007 RIMS','J012 RIMS','J015 RIMS'][choice]:near?'MOUNTED COCKPIT   /   TRIAL FIT':'MH17    /    9M-MRD',16,25,text,sz+1,'left',700)
+ if(!mobile)label(c,close?'TRIAL PLACEMENT':near?'2,101 PHOTO POINTS':'BOEING 777-200ER',w-16,25,subtle,sz-1,'right',600)
+ const spanM=(near||close||detailLines?.5:(scale*10>w*.22?5:10))
+ const bar=spanM*scale
+ if(bar<w*.32){
+  path(c,[[17,h-21],[17,h-15],[17+bar,h-15],[17+bar,h-21]],subtle,1.35)
+  label(c,spanM+' m',23+bar,h-12,subtle,sz-1)
+ }
+ label(c,mode==='all'?(fitLines?'Fitted trial paths':'Projected axes'):close?'Hypothetical paths':near?'Window rims  /  camera fit':'Intact reference',w-15,h-14,subtle,sz,'right')
+ return project
+}
+function unit2(x,y){return mul([x,y],1/Math.hypot(x,y))}
+
+const get=id=>document.getElementById(id),canvas=get('plane')
+const colors=['#ffcb60','#65ffda','#ce9aff','#ff859c','#7cbcff','#aff391','#fca36d','#75f1ff','#f1a0f8','#ffe693','#ff927e','#ffb3ca','#7bdacc','#8aafff','#c4e586','#fe9fef','#daa3ff']
+const names=['Aircraft','Cockpit','Panel','Edge on','Fit point'],photos=['J007','J012','J015']
+const holes=DATA.openings,chosen=holes.map(()=>true)
+const focus=[2.93,-1.75,.15],white='#f8ffff'
+let camera=1,fit,drag,queued=false,hover=-1,hits=[],mini,smallBox
+function button(name,act){
+ const b=document.createElement('button');b.textContent=name;b.onclick=act;return b
+}
+const views=names.map((name,i)=>button(name,()=>view(i)))
+get('views').append(...views)
+const buttons=holes.map((r,i)=>{
+ const b=button(r.id,()=>{
+  if(chosen[i]&&chosen.filter(Boolean).length===1)chosen.fill(true)
+  else chosen[i]=!chosen[i]
+  hover=-1;calculate()
+ })
+ const dot=document.createElement('i');dot.style.setProperty('--swatch',colors[i]);b.prepend(dot)
+ b.onmouseenter=()=>{if(chosen[i]){hover=i;queue()}}
+ b.onmouseleave=()=>{hover=-1;queue()}
+ b.title='Toggle '+r.id
+ return b
+})
+const all=button(DATA.extra?'All 17':'All nine',()=>{chosen.fill(true);hover=-1;calculate()})
+get('groups').append(all,...buttons)
+if(DATA.extra){
+ for(const [label,test] of [['Original 9',(_,i)=>i<9],['Original + 3 repeatable',(r,i)=>i<9||r.stable],['Omit red pair',r=>!['E05','E06'].includes(r.id)],['Omit E01',r=>r.id!=='E01']]){
+  get('presets').append(button(label,()=>{holes.forEach((r,i)=>chosen[i]=test(r,i));hover=-1;calculate()}))
+ }
+ get('others').onchange=queue
+}
+function view(i){
+ camera=i;zoom=1
+ orbit=[[-33,22],[-27,13],[-21,13],[-111,7],[-21,13]][i].slice()
+ views.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+ queue()
+}
+function calculate(){
+ const sample=get('sample').value, tilt=+get('tilt').value,free=get('free').checked
+ const rows=holes.flatMap(({p,n,vectors},index)=>chosen[index]?vectors.flatMap((a,view)=>{
+  if(!(sample==='all'?view<3:sample==='means'?view===3:photos[view]===sample))return []
+  return [{index,view,a,p,n}]
+ }):[])
+ fit=closest(rows,tilt,free)
+ const current=chosen.filter(Boolean).length
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(chosen[i])))
+ all.setAttribute('aria-pressed',String(current===holes.length))
+ get('degrees').textContent=free?'Fit':tilt+'°'
+ get('tilt').disabled=!!free
+ const ready=!!fit.point
+ get('rms').textContent=ready?cm(fit.rms):'—'
+ get('worst').textContent=ready?cm(fit.worst):'—'
+ get('point').textContent='—'
+ get('summary').textContent='Select more openings to determine a unique point. '+(free?'Showing the measured axes until a fit is available.':'')
+ get('location').textContent=''
+ if(ready){
+  const [x,y,z]=fit.point
+  const nearest=holes.map((r,i)=>[Math.hypot(...sub(r.p,fit.point)),i]).filter(([,i])=>chosen[i]).sort((a,b)=>a[0]-b[0])[0]
+  get('point').textContent=holes[nearest[1]].id
+  get('summary').textContent='The closest point is '+cm(nearest[0])+' from the '+holes[nearest[1]].id+' centre. '+(fit.worst>.0001?'The lines miss one another. ':'')+(free?'Each tilt was chosen to reduce the gaps.':tilt?'All lines use an assumed tilt.':'The lines follow the measured surface directions.')+' The cross does not establish an origin.'
+  get('location').textContent='Trial coordinates in metres · '+x.toFixed(2)+' aft of nose · '+abs(y).toFixed(2)+(y<0?' left':' right')+' · '+abs(z).toFixed(2)+(z<0?' below':' above')+' reference level'
+ }
+ get('distances').replaceChildren(...holes.flatMap((h,i)=>{
+  if(!chosen[i])return []
+  const tr=document.createElement('tr')
+  for(const val of [h.id,...[0,1,2,3].map(j=>fit.lines.find(l=>l.index===i&&l.view===j)?.miss)]){
+   const td=document.createElement('td');td.textContent=val==null?'—':typeof val==='number'?cm(val):val;tr.append(td)
+  }
+  return [tr]
+ }))
+ queue()
+}
+function cm(x){return (100*x).toFixed(1)+' cm'}
+function queue(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw()})}}
+function circle(c,p,r,col){
+ c.beginPath();c.arc(p[0],p[1],r,0,PI*2);c.fillStyle=col;c.fill();c.lineWidth=1.4;c.strokeStyle='#021222';c.stroke()
+}
+function inset(){
+ const tile=paper(400,212),ctx=tile.getContext('2d'),before=orbit
+ orbit=[-33,22]
+ const m=plane(ctx,400,212,1,false,true,{target:focus,wide:1,scale:span=>min(356/span[0],172/span[1])})
+ orbit=before
+ mark(ctx,m.project(focus),13,gold)
+ return tile
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h||!fit)return
+ const d=min(drag?1:1.8,window.devicePixelRatio||1)
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+ const c=canvas.getContext('2d');c.scale(d,d)
+ const target=camera===4&&fit.point?fit.point:focus
+ const wide=camera===0,detail=camera>=2
+ const loc={target,wide:wide?1/zoom:0,hideGuides:detail,scale(span){
+  if(wide)return zoom*min((w-100)/span[0],(h-96)/span[1])
+  const field=[[1,1],[6.7,3.8],DATA.extra?[1.93,1.24]:[.93,.68],DATA.extra?[1.6,1.25]:[1.1,.77],[.54,.46]][camera]
+  return zoom*min((w-36)/field[0],(h-83)/field[1])
+ }}
+ const {scale,project}=plane(c,w,h,d,false,true,loc)
+ const point=fit.point&&project(fit.point),see=get('hiddenLines').checked
+ const inside=([x,y])=>x>=0&&x<w&&y>33&&y<h-31
+ const len=max(6,fit.point?Math.hypot(...sub(fit.point,focus))+1:0)
+ c.save();c.beginPath();c.rect(0,32,w,h-62);c.clip()
+ c.fillStyle=detail?'#061b32a6':wide?'#00132b12':'#00193066';c.fillRect(0,0,w,h)
+ const parts=[]
+ for(const l of fit.lines){
+  const p=project(l.p),diff=sub(project(add(l.p,l.v)),p)
+  let lo=-len,hi=len
+  for(const [j,limit] of [[0,w-1],[1,h-1]]){
+   if(abs(diff[j])<1e-9){if(p[j]<0||p[j]>limit)hi=lo-1;continue}
+   const a=-p[j]/diff[j],b=(limit-p[j])/diff[j]
+   lo=max(lo,min(a,b));hi=min(hi,max(a,b))
+  }
+  if(hi<lo)continue
+  const n=clamp(ceil(Math.hypot(diff[0],diff[1])*(hi-lo)*d),2,4000)
+  let start=null,visible=false
+  for(let j=0;j<=n;j++){
+   const q=add(p,mul(diff,lo+(hi-lo)*j/n)),front=project.visible(q)
+   if(start&&(front!==visible||j===n))parts.push({p:[start,q],i:l.index,visible})
+   if(!start||front!==visible){visible=front;start=q}
+  }
+ }
+ parts.sort((a,b)=>(a.i===hover?2:+a.visible)-(b.i===hover?2:+b.visible))
+ for(const {p,i,visible} of parts){
+  if(!visible&&!see)continue
+  const on=hover<0||hover===i
+  const width=(hover===i?2.2:detail?1.35:1.05)
+  const dash=visible?[]:[4,4]
+  c.globalAlpha=(on?1:.13)*(visible?.95:.64)
+  path(c,p,'#07182890',width+1.7,dash);path(c,p,colors[i],width,dash)
+ }
+ c.globalAlpha=1
+ if(get('gaps').checked&&point)for(const l of fit.lines){
+  if(hover>=0&&l.index!==hover)continue
+  const end=project(l.foot)
+  path(c,[point,end],ink,2.2);path(c,[point,end],white,1.1,[2,3]);circle(c,end,2,white)
+ }
+ hits=[]
+ const used=[]
+ function tag(p,name,color,i){
+  if(!inside(p))return
+  const [x,y]=p
+  c.font='600 11px system-ui'
+  const width=c.measureText(name).width+12
+  let X,Y
+  for(const [dx,dy] of (i<0?[[62,-41],[53,37],[-52,31]]:[]).concat([[0,-29],[0,28],[39,-18],[-40,14],[29,40],[-24,-44],[40,4],[-39,-6]])){
+   X=clamp(x+dx,width/2+3,w-width/2-3);Y=clamp(y+dy,46,h-46)
+   if(!used.some(([a,b,r])=>abs(X-a)<(width+r)/2+2&&abs(Y-b)<23)&&!holes.some(q=>{const [u,v]=project(q.p);return abs(X-u)<width/2+6&&abs(Y-v)<13}))break
+  }
+  used.push([X,Y,width])
+  path(c,[p,[X,Y]],ink,2.2);path(c,[p,[X,Y]],color,1)
+  c.fillStyle='#041421f5';c.beginPath();c.roundRect(X-width/2,Y-10,width,20,4);c.fill()
+  label(c,name,X,Y+4,color,11,'center')
+  if(i>=0)hits.push([X,Y,i])
+ }
+ if(point&&(see||project.visible(point)))tag(point,wide?'Trace group':'Closest',white,-1)
+ if(DATA.extra&&get('others').checked&&!wide){
+  for(const q of DATA.extra){
+   const p=project(q.p)
+   if(!inside(p)||!see&&!project.visible(p))continue
+   c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(p[0]-3,p[1]-3,6,6)
+   c.strokeStyle=white;c.lineWidth=1.5;c.strokeRect(p[0]-3,p[1]-3,6,6)
+   if(camera===2&&scale>530&&hover<0)tag(p,q.id,white,-2)
+  }
+ }
+ for(const [i,r] of holes.entries()){
+  if(!chosen[i])continue
+  const p=project(r.p)
+  if(!inside(p)||!see&&!project.visible(p))continue
+  if(scale>370){
+   const ring=r.ring.map(project);path(c,[...ring,ring[0]],ink,3);c.fillStyle='#091523c0';c.fill()
+   path(c,[...ring,ring[0]],colors[i],1.3)
+  }
+  circle(c,p,i===hover?5:wide?1.8:3.2,colors[i]);hits.push([p[0],p[1],i])
+  if((camera===2&&scale>290&&hover<0)||i===hover)tag(p,r.id,colors[i],i)
+ }
+ if(point&&inside(point)&&(see||project.visible(point)))mark(c,point,10,white)
+ c.restore()
+ c.fillStyle='#071825ec';c.fillRect(0,0,w,32);c.fillRect(0,h-30,w,30)
+ label(c,fit.lines.length+' TRACES   /   '+names[camera].toUpperCase(),12,21,white,11)
+ if(w>405)label(c,'TRIAL PLACEMENT',w-12,21,subtle,11,'right')
+ const bar=[10,5,2,1,.5,.2,.1,.05,.02,.01,.005].find(v=>scale*v<w*.20)||.005
+ path(c,[[12,h-17],[12,h-11],[12+bar*scale,h-11],[12+bar*scale,h-17]],subtle,1.5)
+ label(c,bar<1?Math.round(bar*100)+' cm':bar+' m',19+bar*scale,h-10,subtle,11)
+ label(c,detail?'Window guides hidden':'Reference aircraft',w-12,h-10,subtle,11,'right')
+ smallBox=null
+ if(!wide&&camera!==3){
+  mini??=inset()
+  const W=min(w*.245,180),H=W*212/400
+  smallBox=[10,h-H-40,W,H]
+  c.drawImage(mini,...smallBox);c.strokeStyle='#8ea5b7';c.lineWidth=1;c.strokeRect(...smallBox)
+ }
+ get('legend').textContent=(hover>=0?holes[hover].id+' highlighted · ':'')+(wide?'Select the group to zoom in':camera===1?'Select Panel to separate the openings · Drag to rotate':'Drag to rotate · Select a hole to highlight it')+(see?' · Dashes show lines behind the skin':' · Hidden sections omitted')+(get('gaps').checked?' · White dots mark nearest points':'')
+}
+function change(q){zoom=clamp(zoom*q,.45,6);queue()}
+get('in').onclick=()=>change(1.28)
+get('out').onclick=()=>change(.78)
+get('reset').onclick=()=>{chosen.fill(true);get('sample').value='all';get('tilt').value=0;get('hiddenLines').checked=true;get('gaps').checked=get('free').checked=false;hover=-1;view(1);calculate()}
+get('sample').onchange=get('free').onchange=get('tilt').oninput=calculate
+get('flat').onclick=()=>{get('tilt').value=0;get('free').checked=false;calculate()}
+get('hiddenLines').onchange=get('gaps').onchange=queue
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...orbit]}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ orbit=[drag[2]+.46*(e.clientX-drag[0]),clamp(drag[3]-.44*(e.clientY-drag[1]),-89,89)]
+ queue()
+}
+canvas.onpointerup=e=>{
+ if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){
+  const x=e.offsetX,y=e.offsetY
+  if(smallBox&&x>smallBox[0]&&y>smallBox[1]&&x<=smallBox[0]+smallBox[2]&&y<=smallBox[1]+smallBox[3])view(0)
+  else{
+   const near=hits.map(([a,b,i])=>[Math.hypot(x-a,y-b),i]).sort((a,b)=>a[0]-b[0])[0]
+   hover=near&&near[0]<20&&near[1]!==hover?near[1]:-1
+   if(camera===0&&near&&near[0]<22)view(1)
+  }
+ }
+ drag=null;queue()
+}
+canvas.onlostpointercapture=()=>{drag=null;queue()}
+canvas.onkeydown=e=>{
+ const a={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key]
+ if(a){e.preventDefault();orbit=add(orbit,a);orbit[1]=clamp(orbit[1],-89,89);queue()}
+ else if(e.key==='+'||e.key==='=')change(1.25)
+ else if(e.key==='-')change(.8)
+}
+canvas.addEventListener('wheel',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();change(Math.exp(-clamp(e.deltaY,-95,95)*.002))},{passive:false})
+new ResizeObserver(queue).observe(get('stage'))
+view(DATA.extra?2:1);calculate()
+
+})()</script></body></html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH17 · Behind the cockpit sill</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e171e;color:#eef5f7;font:16px/1.48 system-ui,sans-serif}main{max-width:1240px;padding:26px clamp(14px,3vw,46px);margin:auto}
+header,nav,section,.controls,footer{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}header,figcaption,footer{font-size:13px;color:#b0c3cf}
+header strong{font-size:12px;letter-spacing:.17em;color:#97e8d5}h1{font-size:clamp(24px,3vw,36px);font-weight:590;letter-spacing:-.03em;margin:18px 0 4px}p{margin:8px 0 16px;max-width:88ch;color:#d2e0e8}
+a,.cool{color:#8bebd9}button,select{font:inherit;font-size:14px;padding:9px 12px;color:inherit;background:#192b38;border:1px solid #405464;border-radius:7px;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#a4e9d9;color:#132931;border-color:transparent;font-weight:600}nav{gap:6px}section{border-top:1px solid #354750;margin:17px 0 10px;padding-top:13px;justify-content:space-between}.controls{gap:8px}
+label{font-size:14px;color:#d4e2e9}input{accent-color:#87e2cd;vertical-align:middle}select{margin-left:4px}figure{margin:0;min-width:0}figcaption{padding:8px 0;font-weight:600;letter-spacing:.02em}
+canvas{width:100%;display:block;border-radius:6px;background:#091015}#panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}#key{color:#d1dee5;font-size:14px;margin:8px 0 14px}.gold{color:#ffd37f}.pink{color:#ffabce}
+output{display:block;font-weight:550;font-variant-numeric:tabular-nums}#explain{font-size:15px;margin:6px 0 15px}summary{cursor:pointer;padding:10px 0;color:#90e6d6}details,footer{border-top:1px solid #354750;margin-top:12px}footer{padding-top:14px}
+#sources{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}img{width:100%;height:auto;display:block}#sources a{font-weight:400} [hidden]{display:none!important}
+@media(max-width:720px){#panes{grid-template-columns:1fr;gap:4px}#sources{grid-template-columns:1fr 1fr}section{gap:8px}.controls{gap:6px}select{font-size:13px;padding:7px}main{padding-top:15px}header{gap:6px}p{font-size:15px}}
+</style>
+<main>
+<header><strong>MH17 &nbsp; / &nbsp; PHOTO EVIDENCE</strong><span>Field photographs and published close-ups · Separate tests</span></header>
+<h1>What can we see behind the sill?</h1>
+<p id="intro"></p>
+<nav aria-label="Photo study"><button id="rear" aria-pressed="true">01 &nbsp; Rear views</button><button id="piece" aria-pressed="false">02 &nbsp; Channel object</button></nav>
+<section>
+<div class="controls" id="back">
+<label>Left<select id="left"><option value="rear">Rear J058</option><option value="front">Front J007</option><option value="fold">Withheld point</option></select></label>
+<label id="fitLabel">Fit<select id="fit"><option>15 points</option><option>15 points · +5% focal</option><option>15 points · +10% focal</option><option>9 points</option><option>9 points · +5% focal</option><option>9 points · +10% focal</option></select></label>
+<label id="headsLabel"><input type="checkbox" id="heads"> Round heads</label>
+</div>
+<div class="controls" id="object" hidden>
+<label>Compare<select id="other"><option value="six">Loose piece</option><option value="second_channel">Second channel view</option></select></label>
+<label>Mask<select id="radius"><option value="0">Show spots</option><option value="11">11 px</option><option value="16">16 px</option><option value="20">20 px</option></select></label>
+</div>
+<div class="controls"><label><input id="marks" type="checkbox" checked> Markers</label><label><input id="detail" type="checkbox" checked> Zoom in</label></div>
+</section>
+<div id="panes"><figure><canvas id="a" width="1100" height="790"></canvas><figcaption id="ca"></figcaption></figure>
+<figure><canvas id="b" width="1100" height="790"></canvas><figcaption id="cb"></figcaption></figure></div>
+<div id="key"></div>
+<output id="readings" aria-live="polite"></output><p id="explain"></p>
+<details><summary>Inspect the unmarked source photographs</summary><div id="sources"></div></details>
+<footer><span>Jeroen Akkermans · Dutch Public Prosecution Service</span><span><a href="BEHIND.md">Methods and limits</a> &nbsp; <a href="evidence/behind/sources.csv">Sources</a> &nbsp; <a href="wreckage.html">3D wreckage</a></span></footer>
+</main>
+<script>
+const {settings:s,results:r,poses,scores,tips,photos}=/*EVIDENCE*/
+const el=id=>document.getElementById(id),text=(id,t)=>el(id).textContent=t
+const mint='#82ffdf',gold='#ffd16a',pink='#ffa8d0',images={}
+let channel=false
+function photo(id,key,box,flip,zoom){
+ const im=images[key],c=el(id),g=c.getContext('2d')
+ const [x,y,x1,y1]=box||[0,0,im.naturalWidth,im.naturalHeight],w=x1-x,h=y1-y
+ const [cx,cy,width]=el('detail').checked?zoom:[w/2,h/2,Math.max(w,h*c.width/c.height)]
+ const scale=c.width/width
+ g.resetTransform();g.fillStyle='#080e12';g.fillRect(0,0,c.width,c.height)
+ g.translate(c.width/2,c.height/2);g.scale(scale,scale);g.translate(-cx,-cy)
+ g.save();if(flip){g.translate(w,h);g.rotate(Math.PI)}
+ g.drawImage(im,x,y,w,h,0,0,w,h);g.restore();g.translate(.5,.5)
+ const size=scale/2
+ function stroke(color){
+   g.strokeStyle='#07121bd9';g.lineWidth=3.8/size;g.stroke()
+   g.strokeStyle=color;g.lineWidth=1.75/size;g.stroke()
+ }
+ function mark(p,color,kind='ring',label=''){
+   if(!el('marks').checked)return
+   const [x,y]=p,k=(kind==='small'?3.1:7)/size
+   g.beginPath()
+   if(kind==='cross'){g.moveTo(x-k,y);g.lineTo(x+k,y);g.moveTo(x,y-k);g.lineTo(x,y+k)}
+   else g.arc(x,y,k,0,2*Math.PI)
+   stroke(color)
+   if(label){g.font='600 '+(13/size)+'px system-ui';g.lineWidth=3.5/size;g.strokeStyle='#07121b';g.strokeText(label,x+k*1.4,y-k*.68);g.fillStyle=color;g.fillText(label,x+k*1.4,y-k*.68)}
+ }
+ function mask(points){g.beginPath();for(const p of points)g.lineTo(...p);g.closePath();g.fillStyle='#0d1922';g.fill()}
+ function outline(points){
+  if(!el('marks').checked)return
+  g.beginPath();for(const p of points)g.lineTo(...p);g.closePath();stroke(mint)
+ }
+ return {mark,mask,outline}
+}
+function drawField(){
+ const mode=el('left').value,fold=mode==='fold',front=mode==='front',i=fold?0:el('fit').selectedIndex
+ const rows=poses.slice(3*i,3*i+3)
+ text('intro','Three openings are visible from the front. If the fastened strip lies between them and the rear cameras, it could block our view. These marks show where to look. No rear rim has been identified.')
+ el('fitLabel').hidden=el('headsLabel').hidden=fold
+ const a=photo('a',front?'J007':'J058',null,false,front?[461,493,650]:fold?[530,220,520]:[622,656,570])
+ const b=photo('b','J075',null,false,fold?[315,199,430]:[390,466,497])
+ text('ca',front?'J007  ·  Visible openings in the outer sheet':'J058  ·  Rear view, Donetsk 120')
+ text('cb','J075  ·  Rear view, Donetsk 121')
+ if(fold){
+  const error=r.field.errors.find(row=>row[0]===s.holdout)
+  ;[a,b].forEach((p,j)=>{
+   const n=['J058','J075'][j],xy=s.readings[s.holdout][n].map((v,k)=>v*4.5-.5-s.rear[n][k])
+   p.mark(xy,mint,'ring','Read');p.mark(xy.map((v,k)=>v+error[4+2*j+k]),gold,'cross','Fit')
+  })
+  text('key','Mint circle · Manual reading     /     Gold cross · Prediction using the other 15 landmarks')
+  text('readings','The held-out point misses by '+error[2].toFixed(1)+' px in J058 and '+error[3].toFixed(1)+' px in J075.')
+  text('explain','The pale patch on the dark upper edge tests the camera fit away from most controls. It may be difficult to identify from opposite sides. These errors warn against treating a projected centre as a measured hole.')
+  return
+ }
+ rows.forEach((row,j)=>{
+  const tag=['P10','Below','P11'][j]
+  if(front){for(const p of tips[j])a.mark(p,mint,'small');a.mark(tips[j][0].map((v,k)=>(v+tips[j][1][k])/2),mint,'ring',tag)}
+  else a.mark([row.J058_x,row.J058_y],mint,'ring',tag)
+  b.mark([row.J075_x,row.J075_y],mint,'ring',tag);b.mark([row.band_x,row.band_y],gold,'cross')
+ })
+ if(el('heads').checked)r.field.heads.forEach((set,j)=>{if(j||!front)for(const p of set)(j?b:a).mark(p,pink,'small')})
+ text('key','Mint circles · Opening centres projected from the front     /     Gold crosses · Where a point on the strip in J058 would appear in J075'+(el('heads').checked?'     /     Pink · Round heads':''))
+ text('readings','Separation in J075    ·    '+rows.map(t=>t.opening+'  '+t.separation.toFixed(1)+' px').join('     /     '))
+ const changed=rows.filter(t=>!t.between_both).map(t=>t.opening)
+ text('explain',(changed.length?'The strip no longer falls in front of '+changed.join(' and ')+' in this trial.':'This fit places the strip in front of all three centres in both views.')+' The nine-point fit with a 10% longer focal length changes the depth order and fits the strip less well. Try “Withheld point” to see the registration error.')
+}
+function mapped(h,[x,y]){
+ const [a,b,c]=h.map(row=>row[0]*x+row[1]*y+row[2])
+ return [a/c,b/c]
+}
+function drawPiece(){
+ const other=el('other').value,ref=other==='second_channel',radius=+el('radius').value
+ const fit=ref?r.surface.reference:r.surface
+ text('intro','A folded object with orange marks is visible inside a channel. Is it the loose piece on the blue background? The channel has no established connection to the three openings.')
+ const a=photo('a','gal7',s.channel,true,[245,202,375])
+ const b=photo('b',ref?'gal6':'om146',ref?s.secondChannel:s.loose,ref,ref?[239,216,343]:[344,273,634])
+ text('ca','Channel 3  ·  Rotated 180°')
+ text('cb',ref?'Channel 2  ·  Rotated 180°':'Loose object  ·  Published orientation')
+ s.pairs.forEach((pair,i)=>{
+  const p=pair.slice(0,2),xy=pair.slice(2),color=s.fitPairs.includes(i+1)?gold:mint
+  if(radius){
+   const circle=Array.from({length:64},(_,j)=>[p[0]+radius*Math.cos(j*Math.PI/32),p[1]+radius*Math.sin(j*Math.PI/32)])
+   a.mask(circle);b.mask(circle.map(pt=>mapped(fit.H,pt)))
+  }else{
+   a.mark(p,ref?mint:color,'small')
+   if(!ref)b.mark(xy,color,'small')
+   if(ref||color===mint)b.mark(fit.predicted[i],pink,'cross')
+  }
+ })
+ if(radius){
+  const values=scores.filter(z=>z.pairs===other&&z.mask_radius===radius)
+  a.outline(s.colourMask);b.outline(s.colourMask.map(pt=>mapped(fit.H,pt)))
+  text('key','Dark areas · Excluded around all twelve readings. The mint outline marks the area tested. Filtering precedes masking.')
+  text('readings','Masked correlation    ·    Colour '+values[0].corr.toFixed(3)+'     /     Grayscale '+values[1].corr.toFixed(3))
+ }else{
+  text('key',ref?'Mint · Surface readings     /     Pink · Predictions from an automatic alignment of the two channel views':'Gold · Six pairs used for alignment     /     Mint · Six check pairs     /     Pink · Predicted check positions')
+  text('readings',ref?'The two channel photographs show the same neighbouring folds from different angles.':'The six check points miss by 8.3 pixels at the median and up to 24.0 pixels.')
+ }
+ text('explain',ref?'This comparison shows how much texture survives in a closer view of the same scene. The loose piece has different lighting and a different viewing angle, so the two comparisons have different levels of difficulty.':'Try widening the mask. The close colour agreement depends on the neighbourhoods of the selected spots. The loose object remains a possible match. Colour alone cannot establish the material or how it got there.')
+}
+function render(){
+ el('back').hidden=channel;el('object').hidden=!channel
+ el('rear').setAttribute('aria-pressed',!channel);el('piece').setAttribute('aria-pressed',channel)
+ if(channel)drawPiece();else drawField()
+}
+async function start(){
+ const names=['J007 · Front','J058 · Rear','J075 · Rear','Channel 1 · Cover held in place','Channel 2 · Cover moved aside','Channel 3 · Exposed face','Loose piece · Blue background']
+ const pending=Object.entries(photos).map(([key,src],i)=>{
+  const fig=document.createElement('figure'),cap=document.createElement('figcaption'),link=document.createElement('a'),im=new Image()
+  im.alt=names[i];im.src=src;images[key]=im;link.href=src;link.download=key+(key.startsWith('J')?'.png':'.jpg');link.textContent='Save'
+  cap.append(names[i]+' · ',link);fig.append(im,cap);el('sources').append(fig);return im.decode()
+ })
+ await Promise.all(pending)
+ if(window.frameElement?.id==='detail')document.querySelector('a[href="wreckage.html"]').onclick=e=>{
+  e.preventDefault();window.parent.postMessage('view-wreckage','*')
+ }
+ el('rear').onclick=()=>{channel=false;render()};el('piece').onclick=()=>{channel=true;render()}
+ document.querySelectorAll('input,select').forEach(e=>e.onchange=render)
+ render()
+}
+start().catch(e=>text('readings','Unable to load photographs. '+e.message))
+</script></html>

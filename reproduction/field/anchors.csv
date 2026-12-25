@@ -1,0 +1,19 @@
+id,role,Bx,By,Cx,Cy,Jx,Jy,feature
+s1,fit,497,199,693,501,713,469,First cross on the sill after the dark pair
+s2,fit,532,200,740,482,761,447,Second cross
+s3,fit,567,201,788,465,807,426,Third cross
+s4,fit,603,202,834,448,851,404,Fourth cross
+s5,fit,637,203,882,431,895,384,Fifth cross
+s6,fit,673,204,926,415,935,364,Sixth cross by the wire
+s7,fit,709,206,972,399,975,345,Seventh cross before tag
+t1,fit,515,292,762,602,798,596,Dark head on left side of long split
+t2,fit,459,300,685,649,736,649,Dark left end of branched break
+t3,fit,536,357,825,663,870,661,Foot of long split at torn edge
+t4,fit,662,383,1020,635,1028,618,Upper left point of bite out of bottom edge
+u1,fit,675,248,954,456,966,420,Dark spot on raised patch below wire
+u2,fit,698,251,1003,442,1010,401,Adjacent dark pocket below wire
+r1,check,592,282,860,540,892,524,Dark round spot with fleck to its right
+r2,check,659,283,954,508,967,483,Round mark below short streak
+r3,check,681,284,981,497,995,470,Next round mark in row
+r4,check,676,317,992,542,1002,516,Grey depression to right
+r5,check,398,333,603,725,657,743,Small diagonal slot far to left

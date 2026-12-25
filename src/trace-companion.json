@@ -1,0 +1,9 @@
+{
+  "notes": "Manual near and far ends of the shorter pale stripe just above the long stripe. Native pixel centres in evidence/trace/J*-long.png. The photographs were seen before picking.",
+  "ends": {
+    "J007": [[271,133],[295,138]],
+    "J012": [[182,106],[194,109]],
+    "J015": [[185,153],[200,160]],
+    "J014": [[111,136],[118,142]]
+  }
+}

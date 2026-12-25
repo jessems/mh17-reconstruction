@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P10 · From an outline to a bearing</title><style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#e0e9f0);font:14px/1.45 var(--font-sans,system-ui,sans-serif)}.full{background:#101a25;max-width:940px;margin:auto;padding:18px;color-scheme:dark}body:not(.full) .local{display:none}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:12px 0 6px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select{border-radius:7px;background:var(--card,#182839);color:inherit;border:1px solid var(--border,#42536a);padding:6px 9px;cursor:pointer;font:inherit;font-size:13px}button:hover{border-color:var(--ring,#78c8e6)}#photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#photos button{padding:0;overflow:hidden;border:2px solid var(--border,#31465b)}#photos button[aria-pressed=true]{border-color:var(--ring,#3edbd8)}#photos svg{display:block;width:100%}#photos span{display:block;padding:5px 1px}#photos .outline{fill:none;stroke:#12f9ea;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px black)}.plain .outline{display:none}.quiet,small{font-size:12px;color:var(--muted-foreground,#a8bbce)}.row label{font-size:12px}.head{justify-content:space-between;margin:10px 0 7px}.head h3{margin:0}.diagram{background:#102132;border-radius:var(--radius,10px);color:#eff8ff;display:grid;grid-template-columns:1.1fr 1fr;margin:9px 0 11px;overflow:hidden}.diagram svg{display:block;width:100%;height:auto}.diagram text{font-family:system-ui,sans-serif}.diagram svg+svg{border-left:1px solid #355069}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}.controls label{display:flex;justify-content:space-between;font-size:13px}.controls output{font-variant-numeric:tabular-nums;font-weight:600}input[type=range]{margin:6px 0;width:100%;accent-color:#d99b3a}input[type=checkbox]{accent-color:#0b9f9c;vertical-align:middle}p{margin:8px 0}#answer{border-left:3px solid var(--chart-2,#49c6c4);padding-left:10px}a{color:var(--primary,#73cee9)}.buttons{margin:6px 0}#credit{margin:4px 0 10px}summary{cursor:pointer}details{margin-top:10px}
+@media(max-width:510px){#photos{gap:4px}#photos button{font-size:11px}#photos span{display:grid;gap:1px}.diagram{grid-template-columns:1fr}.diagram svg{max-height:248px}.diagram svg+svg{border-left:none;border-top:1px solid #355069}.controls{grid-template-columns:1fr}.row{gap:6px}.full{padding:8px}}
+</style><body>
+<h2 class="local">P10 · How a bearing is tested</h2>
+<div class="row head"><h3>1 &nbsp; Find P10 in three photographs</h3><label><input id="trace" type="checkbox" checked> Show traced edge</label></div>
+<div id="photos"></div>
+<div class="quiet" id="credit">Jeroen Akkermans · July photographs. Choose a view. Angles are measured after correcting for the camera angle.</div>
+<h3>2 &nbsp; Compare the outline with the prediction from 14 other sites</h3>
+<div class="diagram"><svg id="space" viewBox="0 0 350 272" role="img" aria-label="Oblique diagram of the sheet, trial line and its projection"></svg><svg id="face" viewBox="0 0 320 272" role="img" aria-label="Face-on view of P10 with predicted and measured axes"></svg></div>
+<div id="answer" aria-live="polite"></div>
+<h3>3 &nbsp; Move the line</h3>
+<div class="controls"><div><label for="tilt">Tilt above the sheet <output id="tiltVal"></output></label><input id="tilt" type="range" min="0" max="89" step=".1"></div>
+<div><label for="az">Bearing along the sheet <output id="azVal"></output></label><input id="az" type="range" min="0" max="179.9" step=".1"></div></div>
+<div class="row buttons"><button id="reset">Use fitted point</button><button id="align">Match this outline</button><button id="shallow">Try a 20° tilt</button></div>
+<p>Changing tilt leaves the bearing unchanged. Changing bearing rotates the dashed line across the sheet. At exactly 90° the projection shrinks to a point and has no bearing.</p>
+<details><summary>What did we measure?</summary><p>The cyan outline is a manual reading of the visible rim. Each camera ray through that outline meets an estimated plane through nearby sheet landmarks. The long axis describes the direction in which the filled outline spreads most. Zero degrees follows a nearby row of reference marks.</p><p>The fit excluded P10, the mark below it and P11. The vector from P10 to the fitted point projects to 42.94° on the sheet. The hypothetical line rises 67.81° above it. The drawing shortens that line for clarity and keeps the outline centred. The tilt comes from the fitted point. P10 alone cannot determine it.</p><p>Comparing the two axes assumes the long dimension follows the projected path. An irregular object or a torn edge could break that relation. Either direction along the axis gives the same score.</p></details>
+<p class="local"><a href="prediction.html">Compare all five areas</a> · <a href="PREDICTION.md">Method</a> · <a href="evidence/nine/axes.csv">Measured axes</a></p>
+<script>
+const data=/*DATA*/,get=id=>document.getElementById(id),rad=Math.PI/180
+const gold='#ffc15e',ice='#64e9de',white='#edf6ff',grey='#9db7cc',grid='#36536a'
+let chosen=0,az=data.az,tilt=data.tilt
+const pt=p=>p.join(','),path=(ps,c,w=1,d='',fill='none')=>'<polyline points="'+ps.map(pt).join(' ')+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+d+'"/>'
+const label=(x,y,s,c=white,z=12,anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+z+'" text-anchor="'+anchor+'">'+s+'</text>'
+const circ=([x,y],r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const v2=(a,l)=>[Math.cos(a*rad)*l,Math.sin(a*rad)*l],seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
+const photos=data.views.map((p,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<svg viewBox="0 0 '+p.width+' '+p.height+'"><image width="'+p.width+'" height="'+p.height+'" href="data:image/png;base64,'+p.img+'"/><polygon class="outline" points="'+p.trace.map(pt).join(' ')+'"/></svg><span><b>'+p.id+'</b> '+p.angle.toFixed(1)+'°</span>'
+ b.onclick=()=>{chosen=i;draw()};get('photos').append(b);return b
+})
+function draw(){
+ const pic=data.views[chosen],a=pic.angle,err=Math.abs((a-az+270)%180-90)
+ photos.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)))
+ const plane=([x,y,z=0])=>[175+68*x+19*y,171-10*x+32*y-118*z]
+ const ring=pic.ring.map(([x,y])=>[x,y])
+ let s=label(14,22,'Oblique view',white,14)+label(14,40,'Direction only · length shortened',grey,11)
+ const patch=[[-1.85,-1.42],[1.85,-1.42],[1.85,1.42],[-1.85,1.42],[-1.85,-1.42]]
+ s+=path(patch.map(plane),'#688398',1.2,'','#203d51')
+ for(let i=-3;i<=3;i++)s+=path([[i*.5,-1.42],[i*.5,1.42]].map(plane),grid)
+ for(let i=-2;i<=2;i++)s+=path([[-1.85,i*.5],[1.85,i*.5]].map(plane),grid)
+ s+=path([...ring,ring[0]].map(plane),ice,1.6,'','#071421')
+ const foot=v2(az,-1.82*Math.cos(tilt*rad)),end=plane([...foot,Math.sin(tilt*rad)]),base=plane(foot),center=plane([0,0])
+ s+=path([center,base],gold,3,'5 4')+path([base,end],grey,1.4,'3 4')+circ(base,3.4,gold)
+ s+=path([center,end],gold,2.6)+circ(end,4.5,gold)+circ(center,3.5,white)
+ s+=label(Math.min(256,Math.max(7,end[0]+9)),end[1]-6,'Trial line',gold,12)
+ s+=path([[15,253],[41,253]],gold,2.6,'5 4')+label(48,257,'Projection on the sheet',gold)
+ get('space').innerHTML=s
+ const face=([x,y])=>[160+75*x,129+75*y]
+ let f=label(14,22,pic.id+' · Face-on view',white,14)
+ f+=path([[37,129],[282,129]],'#829caf',1,'3 4')+label(283,125,'0°',grey)
+ f+=path([...ring,ring[0]].map(face),ice,1.7,'','#234654')
+ f+=path([face(v2(a,-100/75)),face(v2(a,100/75))],ice,4.6)
+ f+=path([face(v2(az,-110/75)),face(v2(az,110/75))],gold,2.7,'6 4')
+ f+=circ([160,129],3.4,white)
+ f+=path([[14,239],[40,239]],ice,3)+label(47,243,'Long axis   '+a.toFixed(1)+'°',ice)
+ f+=path([[14,257],[40,257]],gold,2.6,'5 4')+label(47,261,'Projected line   '+az.toFixed(1)+'°',gold)
+ get('face').innerHTML=f
+ get('azVal').textContent=az.toFixed(1)+'°';get('tiltVal').textContent=tilt.toFixed(1)+'°'
+ get('answer').innerHTML='<strong>'+pic.id+' · '+err.toFixed(1)+'° apart.</strong> '+(Math.abs(az-data.az)<.00001?'The other sites predict 42.9°. The three P10 readings differ from that prediction by 3.6° on average.':'You changed the bearing. Use the fitted point to return to the prediction.')
+}
+function set(a,t){az=a;tilt=t;get('az').value=a;get('tilt').value=t;draw()}
+get('trace').onchange=e=>get('photos').classList.toggle('plain',!e.target.checked)
+get('tilt').oninput=e=>{tilt=+e.target.value;draw()}
+get('az').oninput=e=>{az=+e.target.value;draw()}
+get('align').onclick=()=>set(data.views[chosen].angle,tilt)
+get('shallow').onclick=()=>set(az,20)
+get('reset').onclick=()=>set(data.az,data.tilt)
+get('reset').onclick()
+</script></body></html>

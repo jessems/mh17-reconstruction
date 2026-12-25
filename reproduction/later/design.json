@@ -1,0 +1,240 @@
+{
+  "labels": [
+    "P10",
+    "Below P10",
+    "P11"
+  ],
+  "frames": {
+    "J007": {
+      "ltrb": [
+        1566,
+        765,
+        2709,
+        1917
+      ],
+      "clock": "2014:07:23 13:53:39",
+      "model": "EK-GC100",
+      "equivalent_mm": 23,
+      "lens_mm": 4.1,
+      "shutter_s": 0.0008,
+      "f_number": 5.0,
+      "sampling": 1,
+      "rgb_sha256": "e281bebf653f1018de70e21b40e8148b4cccfec6e9cacddf2f9c791863b5ef12"
+    },
+    "J008": {
+      "ltrb": [
+        3159,
+        45,
+        3816,
+        603
+      ],
+      "clock": "2014:07:23 13:54:02",
+      "model": "EK-GC100",
+      "equivalent_mm": 23,
+      "lens_mm": 4.1,
+      "shutter_s": 0.0008,
+      "f_number": 4.5,
+      "sampling": 1,
+      "rgb_sha256": "edb31cd8c2dfd5a9d02cf2e519a2044ac9a893e0905558e1ad2f30ce6f7d11d7"
+    },
+    "J010": {
+      "ltrb": [
+        1332,
+        432,
+        1746,
+        774
+      ],
+      "clock": "2014:07:23 13:54:19",
+      "model": "EK-GC100",
+      "equivalent_mm": 23,
+      "lens_mm": 4.1,
+      "shutter_s": 0.00125,
+      "f_number": 4.0,
+      "sampling": 1,
+      "rgb_sha256": "9880ac91b2564d97eb5e51b4815a6a95d54a1435bfc8eeaa067d1754ae301c2b"
+    },
+    "J011": {
+      "ltrb": [
+        1610,
+        980,
+        2510,
+        1960
+      ],
+      "clock": "2014:07:23 15:39:18",
+      "model": "EK-GC100",
+      "equivalent_mm": 216,
+      "lens_mm": 38.6,
+      "shutter_s": 0.004,
+      "f_number": 4.8,
+      "sampling": 1,
+      "rgb_sha256": "1a3267b2a93e2fad9a1a134a24559876bc5c92e8508a1be783b430cec3d26dbe"
+    },
+    "J012": {
+      "ltrb": [
+        2403,
+        738,
+        3375,
+        1620
+      ],
+      "clock": "2014:07:23 13:53:34",
+      "model": "EK-GC100",
+      "equivalent_mm": 23,
+      "lens_mm": 4.1,
+      "shutter_s": 0.0008,
+      "f_number": 4.5,
+      "sampling": 1,
+      "rgb_sha256": "65981c161b42a2d343f8ec9ec701e96621c6ab0a3b3113c776bfd4c54406b7f0"
+    },
+    "J013": {
+      "ltrb": [
+        1719,
+        963,
+        2115,
+        1368
+      ],
+      "clock": "2014:07:23 13:54:27",
+      "model": "EK-GC100",
+      "equivalent_mm": 23,
+      "lens_mm": 4.1,
+      "shutter_s": 0.00125,
+      "f_number": 4.0,
+      "sampling": 1,
+      "rgb_sha256": "5198e3b2da6910ac1a032c9e169f59eeae8494d05ef709b93ee61239e32492e6"
+    },
+    "J014": {
+      "ltrb": [
+        1278,
+        603,
+        1944,
+        1287
+      ],
+      "clock": "2014:07:23 13:54:53",
+      "model": "EK-GC100",
+      "equivalent_mm": 23,
+      "lens_mm": 4.1,
+      "shutter_s": 0.0008,
+      "f_number": 4.5,
+      "sampling": 1,
+      "rgb_sha256": "64df1c9e2d2b725a674eeda311f924f47a9ab393eddaf8016410ddeacbcbd2bc"
+    },
+    "J015": {
+      "ltrb": [
+        531,
+        711,
+        1548,
+        1602
+      ],
+      "clock": "2014:07:23 13:53:47",
+      "model": "EK-GC100",
+      "equivalent_mm": 23,
+      "lens_mm": 4.1,
+      "shutter_s": 0.000625,
+      "f_number": 5.0,
+      "sampling": 1,
+      "rgb_sha256": "be7417e68c93d82ae97b7947136a718893e87f71ef9af0dceb9a43d3433892c3"
+    },
+    "J016": {
+      "ltrb": [
+        1610,
+        870,
+        2590,
+        1790
+      ],
+      "clock": "2014:07:23 15:39:04",
+      "model": "EK-GC100",
+      "equivalent_mm": 216,
+      "lens_mm": 38.6,
+      "shutter_s": 0.004,
+      "f_number": 4.8,
+      "sampling": 1,
+      "rgb_sha256": "61bac5aea3a76fb175a999cf0df7a12fb7f0347f16a783e146527c77ba5101be"
+    },
+    "J060": {
+      "ltrb": [
+        1719,
+        1350,
+        2115,
+        1764
+      ],
+      "clock": "2014:07:23 13:54:30",
+      "model": "EK-GC100",
+      "equivalent_mm": 23,
+      "lens_mm": 4.1,
+      "shutter_s": 0.001,
+      "f_number": 4.0,
+      "sampling": 1,
+      "rgb_sha256": "a722d103e3884e262fb77be91fa7936de7cf2b3350eb4b7d2f3aea80995a6dd6"
+    }
+  },
+  "search_ltrb": [
+    25,
+    365,
+    175,
+    500
+  ],
+  "late": "J016",
+  "companion": "J011",
+  "control_names": [
+    "U15",
+    "U16",
+    "U19",
+    "T03",
+    "T05",
+    "E03",
+    "E10",
+    "T01",
+    "T02",
+    "H1",
+    "H2",
+    "V1",
+    "V2",
+    "R1",
+    "R2",
+    "E05",
+    "E06"
+  ],
+  "screws": [
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
+  ],
+  "screw_photos": [
+    "J012",
+    "J015",
+    "J014"
+  ],
+  "main_rule": {
+    "green": 8,
+    "area": 8,
+    "dark": 100,
+    "radius": 0.16
+  },
+  "thresholds": [
+    5,
+    8,
+    10,
+    15
+  ],
+  "smoothing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "dark_levels": [
+    50,
+    80,
+    100,
+    120,
+    140
+  ],
+  "radii": [
+    0.1,
+    0.16,
+    0.23
+  ]
+}

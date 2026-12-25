@@ -1,0 +1,50 @@
+reader,name,confidence,miss_from_our_fit_px,miss_from_own_fit_px
+A,empty countersunk screw hole in window strip near corner,3,10.4894,9.9927
+A,hole just right of window corner,2,2.4785,2.855
+A,"large dark hole upper right, main part",3,2.8874,3.9106
+A,round hole below window corner,3,0.5918,0.836
+A,larger hole right of it,3,1.8093,1.3217
+A,"small hole far right, white area",3,1.1091,2.4978
+A,"slot hole under window strip, left of seam",3,0.9806,2.232
+A,"hole right of seam, upper",3,3.274,2.5912
+A,"small hole right of seam, below previous",3,0.8714,0.5378
+A,narrow slot further right (sticker partly over it in two),2,1.0917,1.8974
+A,upper opening of tear left of seam,2,1.7241,1.6841
+A,lower end of seam at big tear,3,1.171,1.9361
+A,"hole in white, left of pair above paint boundary",3,1.0198,0.9079
+A,"hole in white, right of pair",3,1.8637,1.3086
+A,hole just below white/red boundary,3,1.3568,1.053
+A,"lower hole of pair at right, red",3,1.924,0.4938
+A,hole in middle of red,3,0.6109,0.2953
+A,"small hole with paint chip, low red",2,1.4813,1.6713
+A,"large hole at tear edge, bottom of red",3,4.5698,4.0393
+A,"inner tip of tear at right edge, red",2,2.8233,1.3407
+A,"rivet hole, blue flap, upper row first",2,18.6298,17.354
+A,larger hole in left red area,2,7.2992,6.5952
+A,small hole in left red area,2,3.853,3.6032
+A,oval hole in left white area,2,32.0995,30.3588
+B,"flap hole left of seam, below window strip",3,1.6369,1.9323
+B,large flap hole right of seam,3,2.2303,2.1467
+B,"smaller hole below it, right of seam",3,1.3484,1.3457
+B,upper hole of cluster left of seam,3,2.2085,2.3109
+B,left hole of cluster left of seam,3,1.6291,1.7723
+B,"twin hole below strip, right area, left one",3,1.3598,1.3798
+B,"twin hole below strip, right area, right one",3,1.2832,1.0743
+B,"small hole in white, mid right",3,0.9138,0.7467
+B,hole right of big heart hole,3,1.0198,0.8086
+B,"ragged hole, upper dark part",3,1.3792,0.3375
+B,hole in red just under white-red boundary,3,1.8867,1.6683
+B,oval hole in red,3,1.0534,2.3204
+B,"lower of two holes near boundary, far right",3,1.7698,0.8247
+B,hole in white near right edge,3,1.0045,0.8918
+B,torn-out hole on right edge,2,6.2506,4.7286
+B,large hole at top right with tail,2,2.0654,1.3697
+B,hole in left red area with paint loss below,3,7.2516,7.9384
+B,square ragged hole low in left red area,2,2.3464,3.2817
+B,hole at left with crack running down,3,1.7949,1.0702
+B,small hole under lower-window lap seam,2,1.7892,0.9992
+B,hole at top of long vertical slit,2,4.4993,4.3038
+B,step in red-blue paint boundary at crease,2,14.026,11.7728
+B,"window strip screw, 3rd visible screw from lower left",2,0.9267,0.2963
+B,"window strip screw, 5th",2,0.9068,0.2427
+B,"window strip screw, 6th, just below seal joint",2,1.0047,0.3618

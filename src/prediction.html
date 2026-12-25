@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MH17 · Predicting an unseen area</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--foreground,#e6edf5);--point:var(--chart-1,#e8a340);--parallel:var(--chart-2,#58c8d4)}
+.full{background:#101821;padding:20px;max-width:1050px;margin:auto;color-scheme:dark}body:not(.full) .local{display:none}h2{font-size:20px;margin:0 0 12px}
+.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}button,select{font:inherit;font-size:13px;padding:6px 9px;border-radius:7px;background:var(--card,#1d2c39);color:inherit;border:1px solid var(--border,#425467);cursor:pointer;min-width:0}option{color:var(--foreground,#fff);background:var(--background,#182331)}button:hover,select:hover{border-color:var(--ring,#ccecff)}#stage{position:relative;margin:10px 0;border-radius:var(--radius,12px);overflow:hidden;background:radial-gradient(ellipse at 44% 48%,#253c50,#0d1825 77%);color:#d3dfec}canvas{display:block;width:100%;height:370px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.full canvas{height:460px}#info,#foot{position:absolute;left:14px;pointer-events:none;font-size:12px;text-shadow:0 1px 3px #14212c}#info{top:10px}#foot{bottom:9px}.bar label{display:flex;align-items:center;gap:4px;font-size:13px}p{margin:8px 0}#story{font-size:14px}small,.quiet{font-size:12px;color:var(--muted-foreground,#aebfcf)}#keys{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;margin:12px 0 6px}i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.p{background:var(--point)}.d{background:var(--parallel)}#chart{display:grid;gap:2px}.row{display:grid;grid-template-columns:85px 1fr 44px 44px;gap:9px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;padding:5px 6px;font-variant-numeric:tabular-nums}.row[aria-pressed=true]{background:var(--secondary,#223344);border-color:var(--border,#405668)}.row:hover{border-color:var(--ring,#6992ad)}.tracks{display:grid;gap:3px;background:linear-gradient(90deg,transparent 49.8%,var(--border,#506074) 50%,transparent 50.2%)}.tracks b{height:6px;border-radius:3px}.score{text-align:right;font-weight:600}.summary{border-top:1px solid var(--border,#334959);padding-top:9px}a{color:var(--primary,#72dce5)}details{margin-top:9px}summary{cursor:pointer}#pointLabel{color:#ffc25d}.zoom{position:absolute;right:12px;top:11px;display:grid;gap:4px}.zoom button{color:white;background:#142538;border:1px solid #4a6071}#zone{max-width:100%}
+@media(max-width:550px){.full{padding:7px}canvas,.full canvas{height:320px}.row{grid-template-columns:73px 1fr 40px 40px;gap:4px;font-size:12px}#info,#foot{font-size:10px}#keys{gap:6px;font-size:12px}}
+</style>
+<body><h2 class="local">MH17 &nbsp; / &nbsp; Can one point predict the other openings?</h2>
+<div class="bar">
+<select id="model" aria-label="Model"><option value="point">Point from bearings</option><option value="parallel">Parallel direction</option><option value="surface">Closest to 51 axes</option><option value="tilt">Closest with free tilt</option></select>
+<select id="zone" aria-label="Area held out"><option value="All">Use all 17 sites</option></select>
+<button id="reset">Reset view</button>
+</div>
+<div id="stage"><canvas id="scene" tabindex="0" aria-label="Drag to rotate the fitted point and cockpit or use arrow keys"></canvas>
+<div id="info">Loading cockpit…</div><div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+<div id="foot">Drag to turn · Scroll to zoom · White cross = original closest point</div></div>
+<div class="bar"><label><input type="checkbox" id="others" checked>Show five refits</label><label><input type="checkbox" id="rims">Measured axes</label><select id="pose" aria-label="Panel placement"><option value="front">Front · free scale</option><option value="fixedScale">Front · fixed scale</option><option value="side">Side fit</option></select></div>
+<p id="story"></p>
+<div id="keys"><strong>Mean error in the hidden area</strong><span><i class="p"></i>Point</span><span><i class="d"></i>Parallel</span><small>Lower is better</small></div>
+<div id="chart"></div>
+<p class="summary" id="total"></p><div class="quiet">Select a row to hide that area. Lines to the gold point are drawn by construction. Only the angle errors test the prediction. No travel direction or source has been verified.</div>
+<details><summary>What changes between the models?</summary>
+<p>The white cross minimizes distance to the 51 outline axes. Free tilt lets each line rotate out of the sheet. The point and parallel models instead fit the angles each line would make when projected onto the sheet. Three photographs describe each of 17 sites.</p>
+<p>Each violet dot repeats the selected point calculation with one area omitted. Their spread shows how strongly the remaining sites affect the answer. In parallel mode, the lines share a direction and there is no common point.</p>
+<p id="sensitivity"></p>
+<p class="quiet">Photographs from D590 and D609 (Dutch Safety Board), H16 (Peter Dejong / AP) and J010 (Jeroen Akkermans).</p></details>
+<p class="local"><a href="assembly.html" target="_blank">Photographic assembly</a> · <a href="PREDICTION.md" target="_blank">Methods</a> · <a href="evidence/prediction/sites.csv" download>Errors by site</a></p>
+<script>
+const pics=/*PHOTOS*/,encoded="_DATA_";
+/*APP*/
+</script></body></html>

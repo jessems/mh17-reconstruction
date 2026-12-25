@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH17 · Cockpit evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,CanvasText);font:14px/1.45 var(--font-sans,system-ui,sans-serif)}main{max-width:1010px;margin:auto}
+h1{font-size:18px;letter-spacing:-.4px;margin:6px 0}h2{font-size:16px;margin:7px 0}p{margin:6px 0 10px}
+nav,.row,.bar,figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.row,figcaption{justify-content:space-between}
+nav{margin:7px 0 12px}button,select{font:inherit;font-size:12px;cursor:pointer;border-radius:var(--radius,7px);color:inherit;border:1px solid var(--border,#8192a1);background:transparent;padding:7px 10px}nav button{flex:1;white-space:nowrap;font-weight:550}option{background:Canvas;color:CanvasText}button[aria-pressed=true]{background:#144957;color:#abf4ed;border-color:#297b85}button:hover{border-color:#41adab}
+small,figcaption,summary,label{font-size:12px}small,summary{opacity:.8}summary{cursor:pointer}details{margin:10px 0;font-size:13px}input{accent-color:#278f8b;vertical-align:middle}
+#top{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(220px,1fr);gap:16px;align-items:center}
+#space{border-radius:var(--radius,12px);background:#0e1d2b;color:#e4eef5;overflow:hidden;padding:12px 14px}
+#space button{padding:4px 8px;border-color:#496378}
+#cloud{display:block;width:100%;height:234px;touch-action:none;cursor:grab}#cloud:active{cursor:grabbing}
+#stage{font-size:12px;font-weight:600;color:#9fe0d7}
+#info{font-size:13px}#result{font-variant-numeric:tabular-nums;font-size:13px}
+#controls{margin-top:12px}#controls select{max-width:195px}#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}#pair.wide{grid-template-columns:1fr}
+figure{margin:0;min-width:0}figure canvas{display:block;width:100%;border-radius:var(--radius,8px);background:#101d2a}figcaption{margin-top:4px}figcaption span{opacity:.75;font-size:11px}
+#note{margin-top:10px;font-size:13px}#credit{font-size:11px;opacity:.78;margin:6px 0 14px}#bars{margin:12px 0}.r{display:flex;align-items:center;gap:8px;font-size:12px;margin:7px 0}.r span{width:75px}.r b{font-variant-numeric:tabular-nums;width:50px;text-align:right}.r i{flex:1;height:9px;background:#75899830;border-radius:3px}.r em{display:block;height:100%;border-radius:3px}
+[hidden]{display:none!important}
+@media(max-width:610px){#top{grid-template-columns:1fr;gap:4px}#cloud{height:205px}nav{display:grid;grid-template-columns:1fr 1fr}#pair{gap:7px}#pair:not(.slot){grid-template-columns:1fr}#controls select{max-width:165px}}
+</style></head>
+<body><main>
+<div class="row"><h1>MH17 · Cockpit evidence</h1><small>Photographic reconstruction</small></div>
+<nav id="nav" aria-label="Evidence groups"><button id="windows">Windscreens</button><button id="oblique">Oblique view</button><button id="plate">Bulkhead</button><button id="roof">Roof section</button><button id="panel">July panel</button><button id="slot">Inside the opening</button></nav>
+<div id="top"><div id="space">
+<div class="row"><span id="stage"></span><div class="bar"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
+<canvas id="cloud" tabindex="0" aria-label="Drag or use the arrow keys to rotate the measured points"></canvas>
+<div class="row"><small>Drag to rotate</small><small id="count"></small></div></div>
+<div id="info"><h2 id="title"></h2><p id="finding"></p><div id="bars"></div><p id="result"></p></div></div>
+<div class="row" id="controls"><div class="bar"><select id="mark" aria-label="Feature"></select><select id="source" aria-label="Comparison photograph"></select></div><label><input type="checkbox" id="pins" checked> Show marks</label></div>
+<div id="pair"></div><p id="note"></p><div id="credit"></div>
+<details><summary>How to read the reconstruction</summary>
+<p>Each point is a surface estimate from at least two photographs. The display and July panel have independent camera fits and scales. The model leaves them separate. Empty regions can result from missing coverage. Colours come from the photographs. The two windscreen guides join approximate frame corners.</p>
+<p>The comparisons use hand-selected landmarks. For each white cross, the selected mark was left out when fitting the other landmarks to the target photograph. All images were visible during selection. A good match supports identity, while a poor match could reflect viewpoint, movement, distortion or an incorrect feature.</p>
+<p>The photographs record damaged material on the ground and on a display. They do not time the damage or establish how it formed. The saved measurements use the original or working files. These embedded previews are compressed for navigation.</p>
+</details></main>
+<script>
+const {clouds,photos,model}=/*PAYLOAD*/
+const $=s=>document.getElementById(s),txt=(k,v)=>$(k).textContent=v
+const cyan='#57e2ce',gold='#ffc36c',ink='#0a1a27'
+const names=['windows','oblique','plate','roof','panel','slot']
+const ob=model.oblique
+const labels={panel:{upper:'Upper opening',notch:'Lower notch',neighbor:'Adjacent tear',sill:'Mark on sill',wedge:'Triangular tear',single:'Isolated diagonal',scoop:'Pale edge',P10:'P10 · wide opening',below:'Below P10',P11:'P11 · narrow opening',tear:'Large ragged opening',red:'Diagonal in red paint',large:'Break near paint fold'},roof:{open:'Irregular opening',round:'Round dark mark',tear:'Break near right streak',start:'Upper end of streak',end:'Lower end of streak',crease:'Turn in long crack',branch:'Junction of tears',spot:'Grey patch',pit:'Small upper mark',scuff:'Short scuff',recess:'Dark recess'}}
+const sources={windows:{front:'H16 · native crop',H12:'H12 · comparison',H16:'H16 · full view'},roof:{L08:'L08 · suspended',D295:'D295 · detached'},panel:{H03:'H03 · side view',side:'H16 · front view'},slot:{all:'Four original crops'}}
+sources.oblique={both:'Both guides',prior:'Two front views',new:'With ABC04',H16:'Gap from H16',H12:'Gap from H12',inside:'View from inside'}
+sources.plate={both:'Both predictions',offset:'Check local offset',stereo:'3D prediction',direct:'2D prediction'}
+labels.plate={upper:'Upper mark',middle:'Middle mark',lower:'Lower speck'}
+const images={},tasks=[]
+for(const [k,p] of Object.entries(photos)){
+ const im=images[k]=new Image();im.src='data:image/webp;base64,'+p.uri;tasks.push(im.decode())
+}
+function map3(c,x){return c.basis.map(r=>r[0]*x[0]+r[1]*x[1]+r[2]*x[2])}
+for(const c of Object.values(clouds)){
+ const a=Uint8Array.from(atob(c.points),x=>x.charCodeAt(0)),v=new DataView(a.buffer)
+ c.xyz=[]
+ for(let i=0;i<a.length;i+=8){
+  const x=c.base.map((lo,j)=>lo+c.step[j]*v.getUint16(i+2*j,true)),u=v.getUint16(i+6,true)
+  const rgb=[(u>>11)*8,((u>>5)&63)*4,(u&31)*8].map(z=>Math.min(255,Math.round(27+.89*z)))
+  c.xyz.push([...map3(c,x),'rgb('+rgb+')'])
+ }
+}
+let mode='windows',yaw=0,pitch=0,zoom=1,drag=null,ready=false,hits=[]
+function line(g,pts,color,size=1,fill){
+ g.beginPath();pts.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y))
+ if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+ g.strokeStyle=color;g.lineWidth=size;g.stroke()
+}
+function ring(g,[x,y],r,col,fill=false){
+ g.beginPath();g.arc(x,y,r,0,Math.PI*2)
+ if(fill){g.fillStyle=col;g.fill()}
+ g.strokeStyle=ink;g.lineWidth=4;g.stroke();g.strokeStyle=col;g.lineWidth=2;g.stroke()
+}
+const canvas=$('cloud')
+function scene(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return
+ const pixel=Math.min(2,window.devicePixelRatio||1)
+ canvas.width=Math.round(w*pixel);canvas.height=Math.round(h*pixel)
+ const g=canvas.getContext('2d');g.scale(pixel,pixel)
+ const panel=mode==='panel'||mode==='slot',c=panel?clouds.panel:clouds.nose
+ const centre=panel?[-.52,.09,2.35]:mode==='roof'?[.93,-.64,4.55]:mode==='plate'?[1.44,-.09,3.91]:mode==='oblique'?[1.08,-.58,4.35]:[1,-.24,4.19]
+ const mag=Math.min(w/2.16,h/(panel?1.38:1.86))*zoom*(mode==='roof'?1.35:1)
+ const co=Math.cos(yaw),si=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
+ function project(q){
+  const x=q[0]-centre[0],y=q[1]-centre[1],z=q[2]-centre[2],d=z*co-x*si
+  return [w/2+mag*(x*co+z*si),h/2+mag*(y*cp-d*sp),d*cp+y*sp,q[3]]
+ }
+ const dots=c.xyz.map(project).sort((a,b)=>b[2]-a[2])
+ const r=Math.min(3.3,Math.max(1,mag*.009))
+ for(const [x,y,z,col] of dots){g.fillStyle=col;g.fillRect(x-r*.6,y-r*.6,1.2*r,1.2*r)}
+ hits=[]
+ if(!panel){
+  for(const [k,d] of Object.entries(model.guides)){
+   if(mode==='oblique'){
+    if(k==='left')continue
+    const source=$('source').value
+    if(source!=='new')outline(g,d.map(p=>project(map3(c,p))),gold)
+    if(source!=='prior')outline(g,ob.right.map(p=>project(map3(c,p))),cyan)
+    continue
+   }
+   const pts=d.map(p=>project(map3(c,p)))
+   const color=k==='left'?gold:cyan
+   line(g,[...pts,pts[0]],color,1.45,color+'18')
+   if(mode==='windows'){
+    const a=pts.reduce((q,v)=>[q[0]+v[0]/4,q[1]+v[1]/4],[0,0])
+    g.font='600 11px system-ui';g.textAlign='center';g.strokeStyle=ink;g.lineWidth=4
+    g.strokeText(k.toUpperCase(),a[0],a[1]+4);g.fillStyle=color;g.fillText(k.toUpperCase(),a[0],a[1]+4)
+   }
+  }
+ }
+ const k=mode==='slot'?'upper':$('mark').value
+ if(mode==='plate'){
+  for(const p of ob.plate){
+   const at=project(map3(c,p.x))
+   ring(g,at,p.name===k?7:3,p.name===k?gold:cyan)
+   hits.push([p.name,at])
+  }
+ }else if(mode!=='windows'&&mode!=='oblique'){
+  const all=model[panel?'panel':'roof']
+  for(const [id,m] of Object.entries(all)){
+   if(!m.keep||id===k||mode==='slot')continue
+   const at=project(map3(c,m.x));ring(g,at,2.6,cyan,true);hits.push([id,at])
+  }
+  const at=project(map3(c,all[k].x));ring(g,at,7,gold);ring(g,at,2,gold,true)
+ }
+ txt('count',c.xyz.length.toLocaleString('en-US')+' samples')
+}
+function option(id,entries){
+ const el=$(id);el.replaceChildren()
+ for(const [k,label] of Object.entries(entries))el.add(new Option(label,k))
+ el.hidden=Object.keys(entries).length<2
+}
+function bars(rows,max){
+ const root=$('bars');root.replaceChildren()
+ for(const [label,value,display,color] of rows){
+  const row=document.createElement('div');row.className='r'
+  row.innerHTML='<span>'+label+'</span><i><em style="width:'+(100*value/max)+'%;background:'+color+'"></em></i><b>'+display+'</b>';root.append(row)
+ }
+ root.hidden=!rows.length
+}
+function photo(id,caption,detail,action){
+ const fig=document.createElement('figure'),c=document.createElement('canvas'),name=document.createElement('figcaption')
+ const im=images[id],box=photos[id].box
+ const w=800,h=Math.round(w*(box[3]-box[1])/(box[2]-box[0]))
+ c.width=w;c.height=h;c.setAttribute('aria-label',caption+' '+detail)
+ const g=c.getContext('2d')
+ g.drawImage(im,0,0,w,h)
+ const map=([x,y])=>[w*(x-box[0])/(box[2]-box[0]),h*(y-box[1])/(box[3]-box[1])]
+ if($('pins').checked)action(g,map)
+ name.innerHTML='<b>'+caption+'</b><span>'+detail+'</span>'
+ fig.append(c,name);$('pair').append(fig)
+}
+function outline(g,p,col){
+ const loop=[...p,p[0]]
+ line(g,loop,ink,4);line(g,loop,col,2)
+}
+function cross(g,[x,y],color){
+ for(const s of [-1,1]){
+  const z=[[x-7,y-7*s],[x+7,y+7*s]]
+  line(g,z,ink,6);line(g,z,color,3)
+ }
+}
+function oblique(source){
+ const gap=ob.transferred[source]
+ txt('stage','Right windscreen · mounted cockpit')
+ if(source==='inside'){
+  txt('title','The upper gap from opposite sides')
+  txt('finding','The broad end of the gap appears on the left from outside and on the right from inside. The interior view also shows wires and support bars across the glazing.')
+  bars([])
+  txt('result','These are unflipped views. The thick diagonal support and the fine grid belong to the display. Their edges can obscure details in the broken glass.')
+  photo('abcFrame','ABC04','From outside',(g,map)=>outline(g,ob.photo.rightGap.map(map),cyan))
+  photo('inside','NOS01','Looking forward from inside',(g,map)=>ring(g,map([913,191]),35,cyan))
+  txt('note','The circle locates the corresponding region. The interior camera has no fitted pose. No measurement of depth or travel direction comes from this comparison.')
+  txt('credit','Edo Tams / BLNDR · ABC News and NOS')
+  return
+ }
+ txt('title',gap?'The gap outlines only partly overlap':'A wider angle changes the frame depth')
+ txt('finding',gap?'The four corners carry the earlier outline in amber onto ABC04. Teal traces the gap visible in ABC04.':'Amber joins corners estimated from H12 and H16. Teal adds ABC04. The D590 corner readings were set aside for both fits.')
+ const med=a=>a.filter(x=>x!==null).sort((a,b)=>a-b)[1]
+ bars(gap?['H12','H16'].map(k=>[k,ob.overlap[k],Math.round(ob.overlap[k]*100)+'%',cyan]):
+  [ob.before,ob.after].map((a,i)=>[i?'With ABC04':'Front pair',med(a),med(a).toFixed(1)+' px',i?cyan:gold]),gap?1:16)
+ txt('result',gap?'Bars show overlap divided by combined area in common frame coordinates. The two frontal outlines overlap by 74%.':'Median miss across three D590 corners. The upper left improves from 66.0 to 2.4 px. The upper right worsens from 2.0 to 5.4 px.')
+ for(const [id,k] of [['abcFrame','ABC04'],['d590Frame','D590']]){
+  photo(id,k,k==='D590'?'Check · three corners':'Front-right view',(g,map)=>{
+   if(gap&&k==='ABC04'){
+    outline(g,gap.map(map),gold);outline(g,ob.photo.rightGap.map(map),cyan);return
+   }
+   ob.projections[k].forEach((a,i)=>{
+    if(source===(i?'prior':'new'))return
+    outline(g,a.map(map),i?cyan:gold)
+   })
+   for(const p of k==='D590'?ob.frameD590:ob.photo.rightFrame)if(p)cross(g,map(p),'white')
+  })
+ }
+ txt('note','White crosses show manual corner picks. The bottom right is obscured in ABC04 and outside D590. The new angle does not show the left sill openings used for the origin estimate.')
+ txt('credit','ABC04 · Edo Tams / BLNDR via ABC News   ·   D590 · Dutch Safety Board')
+}
+function bulkhead(key,source){
+ const p=ob.plate.find(d=>d.name===key)
+ const offset=source==='offset'
+ txt('stage','Front bulkhead · provisional mark centres')
+ txt('title','Three dark features on the exposed plate')
+ txt('finding',offset?'Amber shows the original 3D prediction. Teal subtracts the median offset of 13 nearby landmarks in each photo. White rings mark the readings.':'The amber cross uses a 2D map from H16. The teal cross uses three other views to predict the selected centre. White rings mark the readings.')
+ const a=offset?p.ABC04.error:p.error,b=offset?p.ABC04.miss:p.ABC04.error
+ bars([[offset?'Original':'2D map',a,a.toFixed(1)+' px',gold],[offset?'Shifted':'3D fit',b,b.toFixed(1)+' px',cyan]],7)
+ txt('result',offset?'Miss in ABC04 before and after a local shift. The three dark marks had no role in choosing the shift. This tests alignment only.':'Distances to the selected centre in ABC04. The upper predictions fall on opposite sides. The lowest speck spans just two pixels in each direction.')
+ for(const [id,k] of [['abcPlate','ABC04'],['d609Plate','D609']]){
+  photo(id,k,k==='D609'?'Reverse check · 3D only':'Front-right view',(g,map)=>{
+   for(const d of ob.plate)ring(g,map(d[k].pick),p===d?19:11,p===d?'white':'#b4c6d3')
+   if(offset){cross(g,map(p[k].pred),gold);cross(g,map(p[k].adjusted),cyan);return}
+   if(k==='ABC04'&&source!=='stereo')cross(g,map(p.flat),gold)
+   if(source!=='direct')cross(g,map(p[k].pred),cyan)
+  })
+ }
+ txt('note','Each 3D prediction leaves out the photo being checked. The marks have no established connection to a particular sill opening. Their centres cannot determine a path.')
+ txt('credit','ABC04 · Edo Tams / BLNDR via ABC News   ·   D609 · Dutch Safety Board   ·   NOS08 shows the same exposure as D609.')
+}
+function render(){
+ const key=$('mark').value,source=$('source').value
+ const pair=$('pair');pair.replaceChildren();pair.className=mode==='windows'?'wide':mode
+ scene();if(!ready)return
+ if(mode==='oblique')return oblique(source)
+ if(mode==='plate')return bulkhead(key,source)
+ if(mode==='windows'){
+  const id=source==='H12'?'H12':'X16'
+  const a=id==='H12'?[10.38,3.76]:[9.98,4.69]
+  txt('stage','Mounted cockpit')
+  txt('title','Both front panes are broken')
+  txt('finding','The aircraft’s left pane has a broad diagonal gap. A smaller gap appears near the top of the opposite pane. Compare these two visible gaps as shares of their own frame areas.')
+  bars([['Left pane',a[0],a[0].toFixed(1)+'%',gold],['Right pane',a[1],a[1].toFixed(1)+'%',cyan]],12)
+  txt('result','These are projected areas for two hand-traced gaps. They exclude smaller breaks and say nothing about the order of failure.')
+  photo(source,id==='H12'?'H12 · second view':'H16 · front view','Aircraft left appears on the right',(g,map)=>{
+   for(const side of ['right','left']){
+    const color=side==='left'?gold:cyan
+    const p=k=>model.windows[id][side+k].map(xy=>map(source==='H16'?xy.map(x=>x/2.88):xy))
+    const frame=p('Frame');line(g,[...frame,frame[0]],ink,3);line(g,[...frame,frame[0]],color,1.6)
+    line(g,p('Gap'),color,2.2,color+'62')
+   }
+  })
+  txt('note','The photograph records the display. Dark supports are visible behind the panes. The photograph cannot establish what passed through the windows.')
+  txt('credit','H16 · Peter Dejong / AP   ·   H12 · AD')
+ }else if(mode==='slot'){
+  txt('stage','July panel · upper opening')
+  txt('title','The green detail changes position')
+  txt('finding','I aligned three rim features and measured the horizontal centre of the green pixels in the reference photo’s coordinates.')
+  bars(['J007','J012','J015'].map(n=>[n,model.slot[n].aligned[1],Math.round(model.slot[n].aligned[1])+' px',cyan]),360)
+  txt('result','The shift is about 140 pixels. J014 has too few green samples for the same comparison. Each bar measures horizontal image position in J007.')
+  for(const n of ['J007','J012','J015','J014']){
+   const v=model.slot[n]
+   photo(n+'-slot',n,v.count.toLocaleString('en-US')+' green pixels',(g,map)=>{
+    const x=map([v.raw,0])[0]
+    if(n!=='J014')line(g,[[x,0],[x,327]],cyan,3)
+    for(const i of [0,1,3])ring(g,map(model.picks[n].marks[i]),7,gold)
+   })
+  }
+  txt('note','Gold rings identify the rim features. The vertical line marks the median before alignment. The changing view supports detail behind the rim. Reflections, shadows and partial obstruction can also change colour.')
+  txt('credit','Jeroen Akkermans · 23 July 2014 · Measurements made on the original files')
+ }else{
+  const roof=mode==='roof',first=roof?'D590':'J012',other=source==='side'?'X16':source
+  const q=model[mode][key],test=q.test[other]
+  txt('stage',roof?'Mounted roof · opposite side':'July panel · local 3D fit')
+  txt('title',roof?'A break visible during recovery':'The same pattern appears in July and on display')
+  txt('finding',roof?'Two side windows and a torn roof section appear together in a lifting photograph. The large opening above them shows blue outdoors and green against a different backdrop.':'The upper opening, narrow breaks below the sill and marks in the red paint recur in the mounted side view. The July field model keeps its own scale and orientation.')
+  bars([])
+  txt('result',roof?'Eleven selected marks fit. The two frontal views alone miss the large opening in D590 by 28 pixels. The roof depth remains uncertain.':'With one mark left out at a time, the median miss for 13 selected marks is 1.2 pixels in H03. The front view gives much larger errors.')
+  for(const [id,n] of [[first,first],[source,other]]){
+   photo(id,n==='X16'?'H16 · native crop':n,n===first?(roof?'Mounted roof':'Roadside'):(n==='L08'?'During lifting':n==='D295'?'Detached':'Mounted'),(g,map)=>{
+    for(const [k,a] of Object.entries(model[mode]))if(a.keep&&k!==key&&a.obs[n])ring(g,map(a.obs[n]),4,cyan,true)
+    if(q.obs[n])ring(g,map(q.obs[n]),14,gold)
+    if(n===other&&test){
+     const [x,y]=map(test.xy)
+     for(const [col,size] of [[ink,7],['white',3]]){
+      line(g,[[x-10,y],[x+10,y]],col,size);line(g,[[x,y-10],[x,y+10]],col,size)
+     }
+    }
+   })
+  }
+  txt('note',test?'The gold ring marks the reading. The white cross is its prediction from the other marks, '+test.miss.toFixed(1)+' pixels away in '+(other==='X16'?'H16 at full resolution':other)+'. '+(other==='X16'?'These front-view matches are uncertain.':'A feature can change appearance with lighting and viewpoint.'):'This feature has no reading in the comparison view. Choose a different photograph to check the prediction.')
+  txt('credit',roof?'D590 and D295 · DSB photographs   ·   L08 · RTL / ANP':'J012 · Jeroen Akkermans   ·   H03 · Bloomberg   ·   H16 · Peter Dejong / AP')
+ }
+}
+function reset(){yaw=mode==='oblique'?-.65:0;pitch=0;zoom=mode==='oblique'?1.75:mode==='plate'?1.38:1;scene()}
+function change(id){
+ mode=id;for(const k of names)$(k).setAttribute('aria-pressed',String(k===id))
+ option('mark',labels[id]||{none:'Frame'});option('source',sources[id]);reset();render()
+}
+for(const id of names)$(id).onclick=()=>change(id)
+for(const id of ['mark','source','pins'])$(id).onchange=render
+$('reset').onclick=reset
+$('more').onclick=()=>{zoom=Math.min(3,zoom*1.2);scene()}
+$('less').onclick=()=>{zoom=Math.max(.5,zoom/1.2);scene()}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
+canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.009;pitch=drag[3]+(e.clientY-drag[1])*.009;scene()}
+canvas.onpointerup=e=>{
+ if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4){
+  const r=canvas.getBoundingClientRect(),dist=([id,[x,y]])=>Math.hypot(e.clientX-r.left-x,e.clientY-r.top-y)
+  const near=hits.sort((a,b)=>dist(a)-dist(b))[0]
+  if(near&&dist(near)<12){$('mark').value=near[0];render()}
+ }
+ drag=null
+}
+canvas.onpointercancel=()=>{drag=null}
+canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();yaw+=.12*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch+=.12*((e.key==='ArrowDown')-(e.key==='ArrowUp'));scene()}
+new ResizeObserver(scene).observe(canvas)
+const initial=globalThis.location?.hash.slice(1)
+change(names.includes(initial)?initial:'oblique');Promise.all(tasks).then(()=>{ready=true;render()}).catch(err=>{txt('note','Could not load the photo comparison.');console.error(err)})
+</script></body></html>

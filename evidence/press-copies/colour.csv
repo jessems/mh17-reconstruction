@@ -1,0 +1,9 @@
+study,table,rows,different_rows,different_fields,max_numeric_delta,first_difference
+colour,all-groups.csv,3822,3656,25956,2019.0,"1, C_brightness, 24.329781 to 24.254161"
+colour,background.csv,3,0,0,0.0,
+colour,groups.csv,14,14,36,2.0,"1, C_brightness, 28.206226 to 28.085268"
+colour,pixels.csv,4838,3672,9338,200.0,"264, last, 589 to 588 (row counts 4838 to 4836)"
+colour,samples.csv,32200,21588,21588,1.4074039999999997,"1, C, 94.516493 to 94.625384"
+colour,sensitivity.csv,240,61,64,4.0,"1, discarded, 46 to 45"
+colour,settings.csv,126,18,50,2.0,"46, n, 163 to 162"
+colour,transfers.csv,40,0,0,0.0,

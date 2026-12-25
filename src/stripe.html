@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · P11 · Checking the stripe</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#132c41,#edf5fa));--sub:var(--muted-foreground,light-dark(#44586a,#b3c7d5));--surface:var(--card,light-dark(#f2f6f8,#101f2c));--tap:var(--secondary,light-dark(#e7eff4,#1a3041));--line:var(--border,light-dark(#cedbe2,#2e4759));--sel:var(--primary,light-dark(#04675b,#80e8d6));--r:var(--radius,12px)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1220px;font:13px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+h1,h2,p{margin:0}h1{font-size:clamp(19px,3vw,24px);letter-spacing:-.025em;line-height:1.2}h2{font-size:14px}p,small,label,footer{color:var(--sub)}small,footer,label{font-size:12px}strong{color:var(--ink)}
+header{margin:8px 0 12px}header p{margin-top:6px}
+button,select{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:var(--tap);color:var(--ink);cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{color:var(--sel);border-color:var(--sel)}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.row,nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}nav button{flex:1}
+input{accent-color:var(--sel);vertical-align:middle}main,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+article,section{min-width:0;display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+article{margin-top:10px}canvas{width:100%;display:block;border-radius:7px;height:256px}#scene{cursor:grab;touch-action:none}#scene:active{cursor:grabbing}#contrast{height:102px}#crossings{height:216px}
+.legend{font-size:12px;gap:6px 12px}.legend span{display:flex;align-items:center;gap:5px}.legend i{border:1px solid #405260;width:10px;height:10px;border-radius:50%}
+footer{padding:9px 0}[hidden]{display:none!important}.duo div{min-width:0}.duo p{margin:7px 0}.mode{font-weight:600;color:var(--sel)}
+@media(max-width:650px){main,.duo{grid-template-columns:1fr}canvas{height:230px}#contrast{height:98px}}
+#front{height:210px}#range{height:153px}#depth{height:147px}#scene{height:280px}#rear0,#rear1{height:170px}#slide{width:100%;margin:0}#cases{width:100%}article .row button{flex:auto}.result{font-size:14px}details p{margin-top:7px}summary{cursor:pointer}.duo p{margin:9px 0}.pair{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:510px){.pair{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Does the pale stripe trace an impact?</h1>
+<p>On a detached panel below the cockpit sill, a narrow opening called P11 sits beside two pale stripes. A test line can appear inside the opening in four photos even when it follows no visible mark.</p></header>
+<main>
+<section>
+<h2>1 · Inspect the two stripes</h2>
+<nav id="views" aria-label="Choose an original crop"></nav>
+<canvas id="front" aria-label="Original P11 photograph with a movable test line"></canvas>
+<div class="row spread"><label><input type="checkbox" id="mark" checked> Overlay</label><label><input type="checkbox" id="zoom"> Magnify stripes</label></div>
+<div class="row legend"><span><i style="background:#78ffe0"></i>P11 rim</span><span><i style="background:#ffca72"></i>Test line</span><span><i style="background:#d2b5ff"></i>Shared overlap</span></div>
+<small id="frontNote"></small>
+</section>
+<section>
+<h2>2 · Slide a parallel line across the panel</h2>
+<nav><button id="short">Short stripe</button><button id="long">Long stripe</button><button id="mirror">Mirror</button></nav>
+<canvas id="range" aria-label="Length of the segment that projects inside P11 in all four photographs versus perpendicular shift"></canvas>
+<input id="slide" type="range" min="-3000" max="3000" value="0" step="1" aria-label="Shift the trial line toward or away from the shorter stripe">
+<div class="row spread"><small id="position"></small><strong id="answer"></strong></div>
+<p id="verdict" aria-live="polite"></p>
+<small>The short-stripe test imposes parallelism. Letting it take its own direction almost removes its overlap. The mirror is an equal shift the other way.</small>
+</section>
+</main>
+<article>
+<h2>3 · Compare the stripe with the material beside it</h2>
+<div class="duo">
+<canvas id="depth" aria-label="Perpendicular distances behind two different surface estimates at four positions"></canvas>
+<div><p>The long stripe is tilted <strong>8.57°</strong> relative to a plane through 13 round centres. Against the surface fitted to 70 nearby texture patches, that falls to <strong>0.99°</strong>.</p>
+<p>We excluded the stripe from the local texture measurements. A stripe following the bent surface fits these observations. Its physical cause remains open.</p></div>
+</div>
+<small>Distances use one reference spacing between nearby round centres. Each curve uses its own plane as zero. No sheet thickness is assumed.</small>
+</article>
+<article>
+<div class="row spread"><h2>4 · Check the same point from behind</h2><label><input type="checkbox" id="rearMarks" checked> Show points</label></div>
+<div class="pair"><div><canvas id="rear1" aria-label="J075 round centre and projected point"></canvas><small>J075 · 4.53 px apart</small></div>
+<div><canvas id="rear0" aria-label="J058 round centre and projection of the same point"></canvas><small>J058 · 76.76 px apart</small></div></div>
+<p>Green marks the same round centre in both photos. Gold marks one point on the stripe’s extension chosen to come closest in J075. Holding that point fixed exposes the mismatch in J058. Both photos use the main camera fit.</p>
+</article>
+<article>
+<div class="row spread"><h2>5 · Test the rear strip in 3D</h2><div class="row"><button id="mainFit">Main fit</button><button id="exception">Only crossing</button><button id="reset">Reset view</button></div></div>
+<div class="duo"><canvas id="scene" tabindex="0" aria-label="Rotate the reconstructed strip and extended stripe by dragging or with the arrow keys"></canvas>
+<div><select id="cases" aria-label="Choose one of 32 placements"></select>
+<p class="result" id="gap"></p><p id="caseText"></p>
+<p>Gold extends the long stripe in both directions. Blue points locate 82 matched details on the rear strip. The distance uses their convex hull, which includes the space between them. The nine pale centres show the fastened row.</p></div></div>
+<small>Drag to rotate. A miss applies only to the sampled area. The camera fits share observations and their counts are not probabilities.</small>
+<details><summary>Why a visible alignment is insufficient</summary>
+<p>The four outlines were traced in separate photographs. Their viewing directions overlap in a volume that can include empty space. The graph measures how far each trial line stays inside that volume. It does not measure travel through metal.</p>
+<p>Each position of the slider translates the same straight 3D line in the direction separating the two parallel fits. The local surface check uses the front views only. The rear check also depends on how those cameras are registered to the front. Neither determines when the marks formed or in which direction something moved.</p></details>
+</article>
+<footer>Jeroen Akkermans · 23 July 2014 · Six original-resolution crops. The front and rear photos show the recovered panel in its damaged condition.</footer>
+<script>
+const D=/*DATA*/
+const $=id=>document.getElementById(id),photos={},buttons={},mint='#78ffe0',gold='#ffca72',violet='#d2b5ff',ice='#a2d6ff',dim='#b6cbde',dark='#0b1723'
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,s)=>a.map(v=>v*s),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),mid=(a,b)=>mul(add(a,b),.5)
+const S=D.scene,settings={short:D.delta,long:0,mirror:-D.delta},at=(t,s)=>add(add(S.start,mul(S.axis,t)),mul(S.offset,s))
+let view='J007',shift=0,fit=0,yaw=-.60,pitch=1.85,press=null
+function surface(id){
+ const node=$(id),w=Math.max(160,node.clientWidth),h=Math.max(90,node.clientHeight),r=Math.min(window.devicePixelRatio||1,3)
+ node.width=Math.round(w*r);node.height=Math.round(h*r)
+ const c=node.getContext('2d');c.setTransform(node.width/w,0,0,node.height/h,0,0)
+ c.fillStyle=dark;c.fillRect(0,0,w,h);c.lineJoin='round';c.lineCap='round'
+ return {c,w,h}
+}
+function line(c,pts,colour,width=1,dash=[],fill=null){
+ c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
+ if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+ c.lineWidth=width;c.strokeStyle=colour;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function spot(c,[x,y],colour,r=4){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=colour;c.fill();c.lineWidth=1.4;c.strokeStyle=dark;c.stroke()
+}
+function text(c,t,x,y,col=dim,align='left',size=11){
+ c.font='500 '+size+'px system-ui,sans-serif';c.textAlign=align;c.lineWidth=3;c.strokeStyle=dark;c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)
+}
+function projection(n,q){
+ const world=D.centre.map((v,i)=>v+D.unit*dot(D.basis[i],q)),[x,y,z]=D.camera[n].map(r=>dot(r,[...world,1]))
+ const f=D.f*(1+D.k*(x*x+y*y)/(z*z))/z
+ return sub([2303.5+f*x,1295.5+f*y],D.spec[n].box)
+}
+function picture(id,n,focus){
+ const {c,w,h}=surface(id),[x,y,u,v]=D.boxes[n]
+ const center=focus?focus[0]:[x+(u-1)/2,y+(v-1)/2]
+ const k=focus?Math.min(w/focus[1],h/(focus[1]*.6)):Math.min(w/u,h/v)
+ const xy=q=>add([w/2,h/2],mul(sub(q,center),k))
+ const start=xy([x-.5,y-.5])
+ if(photos[n]){
+  c.imageSmoothingEnabled=k<2
+  c.drawImage(photos[n],...start,u*k,v*k)
+  c.beginPath();c.rect(...start,u*k,v*k);c.clip()
+ }
+ return {c,xy}
+}
+function intervals(s){
+ const out=[]
+ for(const [[a,l],[b],[d,r],[e]] of S.cells){
+  if(s<l||s>=r)continue
+  const t=(s-l)/(r-l)
+  out.push([a+t*(e-a),b+t*(d-b)])
+ }
+ return out
+}
+function lengthAt(s){return intervals(s).reduce((r,[a,b])=>r+b-a,0)}
+function front(){
+ const q=(t,s)=>projection(view,at(t,s)),p=q(.674,0)
+ const {c,xy}=picture('front',view,$('zoom').checked?[p,[98,61,78,52][D.names.indexOf(view)]]:null)
+ for(const [k,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(view===k))
+ $('frontNote').textContent=view+' · The two brightness peaks are '+D.profile[D.names.indexOf(view)][0].toFixed(1)+' source pixels apart at the median. Hide the line to inspect the surface.'
+ if(!$('mark').checked)return
+ const poly=D.outlines[view].map(xy)
+ line(c,[...poly,poly[0]],mint,1.4)
+ function segment(l,r,col,width,dash=[]){
+  const path=Array.from({length:25},(_,i)=>xy(q(l+(r-l)*i/24,shift)))
+  line(c,path,dark,width+1.8,dash);line(c,path,col,width,dash)
+ }
+ segment(-1.65,1.36,gold,1.5,[5,4])
+ for(const [l,r] of intervals(shift))segment(l,r,violet,3)
+ segment(.593,.757,gold,2.6)
+}
+function plot(){
+ const {c,w,h}=surface('range'),x=s=>28+(s+.30)/.60*(w-43),y=t=>h-28-t*(h-53)/.8
+ for(const t of [0,.4,.8]){
+  line(c,[[26,y(t)],[w-14,y(t)]],'#354758')
+  text(c,String(t),21,y(t)+3,dim,'right',10)
+ }
+ const a=Array.from({length:601},(_,i)=>[x((i-300)/1000),y(lengthAt((i-300)/1000))])
+ line(c,a,violet,2)
+ for(const [k,s] of Object.entries(settings)){
+  const active=Math.abs(s-shift)<.0001
+  $(k).setAttribute('aria-pressed',String(active))
+  spot(c,[x(s),y(lengthAt(s))],active?gold:violet,3.5)
+  text(c,k,x(s),h-10,active?gold:dim,'center',11)
+ }
+ line(c,[[x(shift),18],[x(shift),y(0)]],gold,1.3,[3,3])
+ spot(c,[x(shift),y(lengthAt(shift))],gold,4)
+ text(c,'Shared length in row spacings',27,14,dim,'left',10)
+ const value=lengthAt(shift)
+ $('position').textContent='Shift '+(shift>0?'+':'')+shift.toFixed(3)
+ $('answer').textContent=value>0?value.toFixed(3)+' overlap':'No shared overlap'
+ $('verdict').textContent=Math.abs(shift+D.delta)<.0001?'The mirror has no comparable bright trace. Its extension still appears inside P11 in all four photos.':
+ Math.abs(shift-D.delta)<.0001?'This line follows the shorter stripe under the parallel assumption.':
+ Math.abs(shift)<.0001?'The measured long stripe appears to line up with P11. Try Mirror to see how selective this test is.':
+ value>0?'This offset still has a common segment in all four outlines.':'This offset fails the four-view test.'
+}
+function depth(){
+ const {c,w,h}=surface('depth'),x=i=>39+i*(w-69)/3,y=v=>36+v*(h-68)/.2
+ for(const t of [0,.1,.2]){
+  line(c,[[34,y(t)],[w-12,y(t)]],'#344d5c')
+  text(c,t.toFixed(1),27,y(t)+3,dim,'right',10)
+ }
+ for(const [v,col] of [[D.surface,mint],[[.35,.65,.95,1.25].map(t=>-at(t,0)[2]),gold]]){
+  const points=v.map((u,i)=>[x(i),y(u)])
+  line(c,points,col,2);points.forEach(q=>spot(c,q,col,3.4))
+ }
+ text(c,'Nearby texture',12,17,mint);text(c,'Round centres',w-12,17,gold,'right')
+ text(c,'Near P11',33,h-9);text(c,'Farther along stripe',w-12,h-9,dim,'right')
+}
+function rear(){
+ for(const [j,n] of ['J058','J075'].entries()){
+  const {c,xy}=picture('rear'+j,n)
+  if(!$('rearMarks').checked)continue
+  const a=xy(D.pair.slice(2*j,2*j+2)),b=xy(D.pair.slice(5+2*j,7+2*j))
+  line(c,[a,b],dark,3);line(c,[a,b],gold,1.6,[3,3])
+  for(const [pt,col,r] of [[a,mint,10],[b,gold,4]]){
+   c.beginPath();c.arc(...pt,r,0,2*Math.PI)
+   c.strokeStyle=dark;c.lineWidth=4;c.stroke();c.strokeStyle=col;c.lineWidth=2;c.stroke()
+  }
+ }
+}
+function scene(){
+ const p=S.cases[fit],{c,w,h}=surface('scene')
+ const points=[...p.points,...p.heads,...D.tip,at(-1.6,0),at(1.4,0),p.foot,p.near]
+ const project=([x,y,z])=>[x*Math.cos(yaw)-y*Math.sin(yaw),(x*Math.sin(yaw)+y*Math.cos(yaw))*Math.cos(pitch)-z*Math.sin(pitch)]
+ const frame=points.map(project)
+ const bounds=[0,1].map(j=>[Math.min(...frame.map(a=>a[j])),Math.max(...frame.map(a=>a[j]))])
+ const center=bounds.map(([l,r])=>(r+l)/2)
+ const k=Math.min(...[w-48,h-85].map((s,i)=>s/(bounds[i][1]-bounds[i][0])))
+ const xy=q=>add([w/2,h/2-5],mul(sub(project(q),center),k))
+ for(let x=10;x<w;x+=20)for(let y=10;y<h;y+=20){c.fillStyle='#29394a';c.fillRect(x,y,1,1)}
+ const t=dot(sub(p.foot,S.start),S.axis)
+ line(c,[xy(at(Math.min(t,-1.65),0)),xy(at(Math.max(t,1.4),0))],gold,1.7,[5,4])
+ line(c,[xy(at(.344,0)),xy(at(1.26,0))],gold,3.6)
+ line(c,D.tip.map(xy),mint,3)
+ for(const q of p.points)spot(c,xy(q),ice,2.5)
+ for(const q of p.heads)spot(c,xy(q),'#f5f5ed',3.1)
+ const [a,b]=[xy(p.near),xy(p.foot)]
+ line(c,[a,b],violet,2.4);spot(c,a,violet,4.5);spot(c,b,violet,4.5)
+ const label=xy(mid(...D.tip));text(c,'P11',label[0],label[1]-14,mint,'center')
+ text(c,p.gap?'Gap '+p.gap.toFixed(2):'Overlap',12,20,violet)
+ const scale=k>w*.33?.5:1
+ line(c,[[13,h-14],[13+scale*k,h-14]],dim,1.8);text(c,scale+' spacing',13,h-21)
+ text(c,'Drag to turn',w-12,h-12,dim,'right')
+ $('mainFit').setAttribute('aria-pressed',String(fit===0));$('exception').setAttribute('aria-pressed',String(fit===9))
+ $('gap').textContent=p.gap?'The closest approach is '+p.gap.toFixed(2)+' spacings, shown in violet.':'The extended line intersects the reconstructed strip volume.'
+ $('caseText').textContent=p.gap?'In 31 of 32 camera placements, the extended stripe misses this measured part of the fastened strip.':'This camera fit also reverses the order of two features elsewhere. Its crossing lies within the length of the visible stripe itself.'
+}
+function move(s){shift=s;$('slide').value=Math.round(s*10000);plot();front()}
+function setFit(i){fit=i;$('cases').value=String(i);scene()}
+for(const n of D.names){
+ const b=buttons[n]=document.createElement('button')
+ b.textContent=n;b.onclick=()=>{view=n;front()};$('views').appendChild(b)
+}
+for(const [k,s] of Object.entries(settings))$(k).onclick=()=>move(s)
+$('slide').oninput=()=>move(+$('slide').value/10000)
+$('mark').onchange=$('zoom').onchange=front;$('rearMarks').onchange=rear
+S.cases.forEach((p,i)=>$('cases').add(new Option((i+1)+' · '+p.name,i)))
+$('cases').onchange=()=>setFit(+$('cases').value)
+$('mainFit').onclick=()=>setFit(0);$('exception').onclick=()=>setFit(9)
+function rotate(y,t){yaw=y;pitch=t;scene()}
+$('reset').onclick=()=>rotate(-.60,1.85)
+const box=$('scene')
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);press=[e.clientX,e.clientY,yaw,pitch]}
+box.onpointermove=e=>{if(press)rotate(press[2]+(e.clientX-press[0])*.012,press[3]+(e.clientY-press[1])*.012)}
+box.onpointerup=box.onpointercancel=box.onlostpointercapture=()=>press=null
+box.onkeydown=e=>{
+ const v={ArrowRight:[.16,0],ArrowLeft:[-.16,0],ArrowUp:[0,-.16],ArrowDown:[0,.16]}[e.key]
+ if(v){e.preventDefault();rotate(yaw+v[0],pitch+v[1])}
+}
+function draw(){front();plot();depth();rear();scene()}
+window.addEventListener('resize',draw);draw()
+for(const [id,data] of Object.entries(D.images)){
+ const img=new Image();img.onload=()=>{photos[id]=img;front();rear()};img.src='data:image/webp;base64,'+data
+}
+</script></body></html>

@@ -1,0 +1,3 @@
+reader,pairs,median_px,within_3px,within_6px,own_fit_median_px,largest_move_m,move_along_view_m,move_across_view_m,free_size,shuffled_median_px
+A,24,1.8365,17,20,1.9168,0.0581,0.055,0.0023,0.5364,76.1782
+B,25,1.6369,21,22,1.3697,0.1469,0.1458,0.0015,0.5396,70.4419

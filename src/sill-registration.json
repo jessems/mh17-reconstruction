@@ -1,0 +1,6 @@
+{
+ "photo":"H03",
+ "size":[1200,779],
+ "description":"Approximate image positions for mirrored cockpit.referenceXYZ corners, extracted from the displayed side. Index 3 missing. Corners 0 and 2 are partly inferred.",
+ "picks":[[744,246],[596,289],[634,118],null,[567,282],[418,277],[507,136],[602,108]]
+}

@@ -1,0 +1,13 @@
+label,x_qb,y_qb,x_ref,y_ref,use
+Road crossing,669,197,653,216,check
+Eastern junction,827,235,794,252,fit
+West field edge,102,163,100,220,fit
+Western shed NW,88,599,105,600,fit
+Eastern shed SE,200,804,209,792,fit
+Isolated field mark,833,445,807,448,check
+Woodland point,397,625,397,622,check
+Pond corner,380,778,379,771,check
+Pale roof centre,101,854,118,841,check
+Building top east of road,799,29,775,61,fit
+Field edge at road,654,264,638,282,fit
+Woodland fork,145,459,156,459,check

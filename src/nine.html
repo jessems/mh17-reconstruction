@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Nine openings and possible paths</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;margin:0;color:var(--foreground,#e5eff5);font:14px/1.48 var(--font-sans,system-ui,sans-serif)}
+main{max-width:1250px;margin:auto;padding:9px 0}h1,h2,p,figure{margin:0}h1{font-size:clamp(20px,3vw,27px);letter-spacing:-.035em;line-height:1.2}h2{font-size:19px;line-height:1.2}#intro{margin:6px 0 12px;font-size:13px}
+.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:5px}nav{margin-bottom:9px}
+button,select{background:#112738;color:#ddebfa;border:1px solid #385267;border-radius:6px;padding:7px 10px;font:600 12px var(--font-sans,system-ui,sans-serif);cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#133f43;color:#84f2dd;border-color:#65d7c8}button:focus-visible,canvas:focus-visible,select:focus-visible{outline:2px solid #ffc76a}
+#picks{display:grid;grid-template-columns:repeat(9,auto);gap:4px;margin:0 0 10px}#picks button{padding:6px 1px}#picks button[aria-pressed=true]{color:#ffcd79;border-color:#e9b260;background:#3c301f}
+section{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,28%,360px);gap:9px}
+aside,figure,#shared{background:#0e2030;border:1px solid #2c4658;color:#e5f2fb;border-radius:var(--radius,10px);overflow:hidden}
+#bar{padding:8px;justify-content:space-between}#frame{position:relative;height:clamp(320px,38vw,510px);background:#091a28}
+canvas,#reverse{width:100%;height:100%;display:block;position:absolute;inset:0}canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#reverse img,#reverse svg{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+#legend{padding:9px 12px;font-size:12px;color:#bbd3df}aside{padding:15px;display:flex;flex-direction:column;gap:10px}
+#eyebrow,small{font-size:11px;letter-spacing:.08em;color:#84e6d5;text-transform:uppercase;font-weight:650}#stats{color:#ffce83;font-size:13px}#test{color:#d1dfeb;border-left:2px solid #5b9db8;padding-left:9px;font-size:13px}#note{color:#adc3d4;font-size:12px}#shared{padding:14px;margin-top:10px}#shared .row{justify-content:space-between;margin-bottom:8px}#summary{color:#cfdfec;font-size:13px;margin-top:8px}
+#bars{display:grid;grid-template-columns:115px 1fr 59px;align-items:center;gap:5px;font:12px ui-monospace,monospace}#bars div{height:9px;border-radius:4px;background:#20384c;overflow:hidden}#bars i{height:100%;display:block}#bars strong{text-align:right}
+details{margin-top:11px}summary{cursor:pointer;font-weight:620}details p{font-size:13px;margin-top:6px}table{border-collapse:collapse;width:100%;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #56748765;padding:6px 2px}td:first-child,th:first-child{text-align:left}td button{padding:5px} [hidden]{display:none!important}
+@media(max-width:940px){section{grid-template-columns:1fr}#frame{height:clamp(320px,52vw,440px)}aside{display:grid;gap:6px 15px;grid-template-columns:1fr 1fr;padding:12px}#eyebrow,#stats,#note{grid-column:1/-1}#test{grid-column:2;grid-row:2/4}}
+@media(max-width:590px){aside{display:flex}#picks{grid-template-columns:repeat(5,1fr)}#picks button{font-size:11px}button,select{font-size:11px;padding:7px}#frame{height:315px}#bars{grid-template-columns:93px 1fr 47px;font-size:11px}#table{overflow:auto}table{min-width:440px}}
+</style></head><body><main>
+<h1>MH17 · Can we trace a path through the panel?</h1>
+<p id="intro">We tested nine openings against a strip photographed from behind. Three consistently line up with the strip under the assumptions below. None has a confirmed second impact.</p>
+<nav><div class="row" id="modes" aria-label="Analysis"></div><button id="onAircraft">All traces on aircraft ↗</button></nav>
+<div id="picks" aria-label="Select an opening"></div>
+<section><figure>
+<div class="row" id="bar"><div class="row" id="choices"></div><div class="row" id="tools"><button id="front">Face on</button><button id="edge">Side</button><button id="reset">Reset</button></div></div>
+<div id="frame"><canvas id="plot" tabindex="0" aria-label="Rotate the local 3D model by dragging or using arrow keys. Select a marked opening."></canvas><div id="reverse" hidden><img id="photo" alt=""><svg id="overlay" aria-hidden="true"></svg></div></div>
+<figcaption id="legend"></figcaption></figure>
+<aside aria-live="polite"><small id="eyebrow"></small><h2 id="heading"></h2><p id="body"></p><p id="stats"></p><p id="test"></p><p id="note"></p></aside>
+</section>
+<div id="shared"><div class="row"><h2>Does a common point fit better?</h2><select id="sample" aria-label="Openings used in comparison"><option value="0">All nine openings</option><option value="1">Original three</option><option value="2">Five with ≤6° spread</option></select></div>
+<div id="bars"></div><p id="summary"></p></div>
+<details id="results"><summary>Measurements for all nine</summary><div id="table"><table><thead><tr><th>Opening</th><th>J007</th><th>J012</th><th>J015</th><th>Spread</th><th>Fits / 32</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Angles follow each opening’s long axis, projected into the July sill plane. Zero follows the reference row, increasing toward the bottom of the panel. Opposite directions are equivalent. Spread is the largest difference in each opening’s own local plane. Fits count camera placements where all three readings could reach the sampled strip, each at its own tilt.</p></details>
+<details><summary>Assumptions and sources</summary>
+<p>We used the original July photographs by Jeroen Akkermans. J007, J012 and J015 show the outer panel. J058 and J075 show the reverse side. The coloured shapes show measured outlines in local coordinates. The rear patch is the convex hull of 82 texture matches flattened onto a fitted plane. Its edges are limits of the sample.</p>
+<p>The test assumes a straight path through the estimated centre with a surface projection parallel to the outline’s long axis. Curvature, folds, overlapping material and camera errors can change this estimate. Tilts are measured from the surrounding sheet. We assign no direction of travel. The camera variations share data and are not probabilities.</p>
+<p>For each common-point fit we used one centre per opening and let the local surface normals differ. We minimized the largest angular mismatch to all three outline readings per opening. The parallel test puts the common point at infinity. The five-opening group was chosen after measuring spread.</p>
+</details>
+</main><script>
+const data=/*MEASUREMENTS*/,holes=data.holes,get=id=>document.getElementById(id),canvas=get('plot'),gold='#ffc56e',teal='#6be6d6',ink='#091925',dim='#c9deee',violet='#c6a3ff'
+const deg=x=>x.toFixed(1)+'°',sub=(x,y)=>x.map((v,i)=>v-y[i]),add=(x,y)=>x.map((v,i)=>v+y[i]),mul=(x,a)=>x.map(v=>v*a)
+let id=2,mode=0,pick=0,back=0,marks=true,orbit=[-17,39],drag=null,targets=[]
+const labels=['Strip test','Outline directions','Reverse photos','Control test']
+const method=['Mean','J007','J012','J015']
+function button(t,f,active){
+ const b=document.createElement('button');b.textContent=t;b.onclick=f
+ if(active!==undefined)b.setAttribute('aria-pressed',String(active))
+ return b
+}
+const comment=[
+ 'The dark spot proposed as a second contact clears one traced edge by only 0.06 pixel. Three fastener centres pass that same alignment test.',
+ 'The result changes with the traced rim and the texture samples used to define the rear strip.',
+ 'The pale stripe beside P11 follows the nearby sheet. Its extension alone cannot determine a path through the opening.',
+ 'This nearly round profile in J012 makes the long axis sensitive to small changes of outline.',
+ 'Its outline is repeatable, yet its direction misses the sampled strip. That leaves other surfaces untested.',
+ 'A strand crosses the visible gap. We found no second mark tied to it.',
+ 'A small change in the outline direction could change the result. A bright lip interrupts the boundary.',
+ 'Averaging hides a disagreement. J015 misses the strip even when the other two photo readings reach it.',
+ 'The long axis repeats across views despite a large change in the visible edge. Reaching this strip requires a shallow line along the sheet.'
+]
+function info(){
+ const h=holes[id],s=h.sections[pick],r=h.reach[0][1],sc=h.screen
+ get('eyebrow').textContent=h.id+'   /   '+labels[mode]
+ get('body').textContent=comment[id]
+ get('stats').textContent='Outline spread '+deg(h.spread)+'  ·  '+r+' of 32 fits reach the strip in all three views'
+ get('note').textContent='The sheet and strip are shown as photographed after the crash. Their earlier alignment is unknown.'
+ if(mode===3){
+  const t=h.control
+  get('heading').textContent=t.main<t.best?'The spot fits slightly better':'A fastener fits better'
+  get('body').textContent='We joined the opening centre to the proposed dark spot and to nine fastener centres. Each line was compared with all three measured outline directions.'
+  get('stats').textContent='Largest mismatch · Spot '+deg(t.main)+' · Fastener '+t.head+' '+deg(t.best)
+  get('test').textContent='At least one ordinary fastener beat the spot in '+t.better+' of '+t.valid+' usable placements. The best fastener was selected after testing all nine.'
+  get('legend').textContent='Gold connects to the dark spot. Violet connects to the best fitting fastener. These are test lines only.'
+  get('note').textContent='Candidates on the wrong side of the sheet are excluded. The result cannot identify a strike.'
+ }else if(mode===0){
+  get('heading').textContent=s?'Possible crossing':'This direction misses'
+  get('test').textContent=s?'If the line met this strip, its tilt from the sheet could range from '+deg(s.lo)+' to '+deg(s.hi)+' in the main fit. The gold fan spans this range.':'The projected direction cannot reach the sampled patch at any tilt in this fit.'+(!pick?' The mean axis would need to turn at least '+deg(h.turn)+'.':'')
+  get('legend').textContent='Teal shows the sampled rear strip. Gold starts at the selected centre. Drag to rotate.'
+ }else if(mode===1){
+  get('heading').textContent='One outline per photograph'
+  get('test').textContent='Projected onto the sill plane, the long axes measure '+h.az.map((a,i)=>data.views[i]+' '+deg(a)).join(' · ')+'. The three photos show the same opening.'
+  get('legend').textContent='Lines have equal display length. They follow the sheet and have no assigned direction of travel.'
+ }else{
+  get('heading').textContent=back?'Does the post obscure it?':'Can we see the reverse side?'
+  get('body').textContent=back?'The predicted centre falls inside the post silhouette in '+sc.post+' of 32 camera placements.':'The fitted strip lies between the camera and this centre in '+sc.covered[0]+' of 32 placements within the sampled area.'
+  get('test').textContent='The ring is the predicted centre. Violet points show other camera placements. A projection cannot identify which material is visible there.'
+  get('stats').textContent='J058 · '+sc.covered[0]+' strip crossings     /     J075 · '+sc.covered[1]+' of 32'
+  get('legend').textContent='Jeroen Akkermans · '+(back?'J075 · Dashed line follows the post':'J058 · Reverse of the assembly')
+  get('note').textContent='These are lines of sight from a camera. A hidden mark could still exist.'
+ }
+}
+function render(){
+ const rev=mode===2
+ get('choices').hidden=mode===3;canvas.hidden=rev;get('tools').hidden=rev;get('reverse').hidden=!rev
+ get('picks').replaceChildren(...holes.map((h,i)=>button(h.id,()=>{id=i;render()},id===i)))
+ get('modes').replaceChildren(...labels.map((s,i)=>button(s,()=>{mode=i;render()},mode===i)))
+ get('choices').replaceChildren(...(rev?['J058','J075',marks?'Hide marks':'Show marks']:method).map((s,i)=>button(s,()=>{if(rev){if(i===2)marks=!marks;else back=i}else pick=i;render()},rev?i===back:i===pick)))
+ info()
+ if(rev){
+  const h=holes[id],pos=h.screen.pixels.map(pair=>pair[back]),[x,y]=pos[0]
+  const svg=get('overlay')
+  get('photo').src=data.photos[back];get('photo').alt=back?'J075 · rear view with concrete post':'J058 · rear view'
+  svg.setAttribute('viewBox',back?'0 0 1210 805':'0 0 1260 1050')
+  svg.innerHTML=marks?((back?'<polyline points="'+data.post.map(([y,x])=>x+','+y).join(' ')+'" stroke="'+teal+'" stroke-width="4" stroke-dasharray="9 7" fill="none"/>':'')+pos.slice(1).map(([u,v])=>'<circle cx="'+u+'" cy="'+v+'" fill="'+violet+'" stroke="'+ink+'" r="5"/>').join('')+'<circle cx="'+x+'" cy="'+y+'" r="22" fill="none" stroke="'+ink+'" stroke-width="9"/><circle cx="'+x+'" cy="'+y+'" r="22" fill="none" stroke="'+gold+'" stroke-width="5"/>'):''
+ }else draw()
+}
+function draw(){
+ if(mode===2)return
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h)return
+ const d=Math.min(2,window.devicePixelRatio||1)
+ canvas.width=w*d;canvas.height=h*d
+ const c=canvas.getContext('2d');c.scale(d,d)
+ const [a,b]=orbit.map(t=>t*Math.PI/180),{sin,cos,min,max}=Math
+ const rotate=([x,y,z])=>[x*cos(a)-y*sin(a),(x*sin(a)+y*cos(a))*cos(b)-z*sin(b)]
+ const p=holes[id],reading=mode===3?0:pick,q=p.sections[reading],k=reading?reading-1:0
+ const scene=[...holes.flatMap(r=>r.rings[k]),...data.patch].map(rotate)
+ const centre=r=>reading?r.centers[k]:r.c,axis=r=>reading?r.axes[k]:r.d
+ const C=centre(p),A=axis(p)
+ let plane
+ if(mode===0&&!q){
+  const mid=data.patch.reduce((v,x)=>add(v,mul(x,1/data.patch.length)),[0,0,0])
+  const diff=sub(mid,C),len=diff.reduce((t,v,i)=>t+v*A[i],0)
+  const v=add(C,mul(A,len))
+  plane=[C,v,sub(v,mul(p.n,3)),sub(C,mul(p.n,3))]
+  scene.push(...plane.map(rotate))
+ }
+ if(mode===3)scene.push(...data.marks.map(rotate))
+ const range=i=>[min(...scene.map(r=>r[i])),max(...scene.map(r=>r[i]))]
+ const [x0,x1]=range(0),[y0,y1]=range(1),s=min((w-88)/(x1-x0),(h-84)/(y1-y0))
+ const proj=v=>{const [x,y]=rotate(v);return [w*.5+(x-(x0+x1)/2)*s,h*.5+(y-(y0+y1)/2)*s]}
+ function line(pts,col,width=1,fill='',dash=[]){
+  c.beginPath();c.setLineDash(dash)
+  pts.forEach((v,i)=>{let [x,y]=proj(v);if(i)c.lineTo(x,y);else c.moveTo(x,y)})
+  if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+  c.lineWidth=width;c.strokeStyle=col;c.stroke();c.setLineDash([])
+ }
+ function dot(v,col,r){
+  const [x,y]=proj(v);c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill();c.strokeStyle=ink;c.lineWidth=1;c.stroke()
+ }
+ c.fillStyle=ink;c.fillRect(0,0,w,h)
+ for(let i=-4;i<=16;i+=2){
+  line([[i,-3,0],[i,15,0]],'#8ab6cf1a')
+  line([[-5,i,0],[15,i,0]],'#8ab6cf1a')
+ }
+ line(data.patch,teal,1.5,'#4accbc39')
+ if(!mode&&q){
+  line([C,...q.ends],gold,1.6,'#ffc56e55')
+  line(q.ends,gold,4)
+  q.ends.forEach(v=>dot(v,gold,3.5))
+ }else if(!mode){
+  line(plane,gold,1,'#ffc56e1c',[6,5])
+ }else if(mode===3){
+  for(const [i,x] of data.marks.entries())dot(x,dim,2.3)
+  for(const [j,color] of [[0,gold],[p.control.head,violet]]){
+   line([C,data.marks[j]],color,2);dot(data.marks[j],color,4.2)
+  }
+ }
+ for(const [i,r] of holes.entries()){
+  line(r.rings[k],i===id?gold:'#bddcec',i===id?2:1,'#739cbb55')
+  if(mode===1||i===id&&mode!==3)line([-1,1].map(f=>add(centre(r),mul(axis(r),2.3*f))),i===id?gold:'#97dbff',i===id?2.4:1.4)
+  dot(centre(r),i===id?gold:dim,i===id?4:2.7)
+ }
+ targets=[]
+ const used=[]
+ function tag(v,name,color,i){
+  const [x,y]=proj(v)
+  c.font='600 11px system-ui'
+  const width=c.measureText(name).width+10
+  let bx,by
+  for(const [dx,dy] of [[0,-23],[0,23],[32,-8],[-32,9],[32,24],[-30,-30],[0,45],[0,-45]]){
+   bx=max(width/2+2,min(w-width/2-2,x+dx));by=max(11,min(h-11,y+dy))
+   if(!used.some(([u,t,l])=>Math.abs(u-bx)<(l+width)/2+3&&Math.abs(t-by)<22)&&!holes.some(r=>{const [u,t]=proj(centre(r));return Math.abs(u-bx)<width/2+5&&Math.abs(t-by)<12}))break
+  }
+  used.push([bx,by,width])
+  c.strokeStyle=color;c.lineWidth=.8;c.beginPath();c.moveTo(x,y);c.lineTo(bx,by);c.stroke()
+  c.fillStyle='#071522f5';c.beginPath();c.roundRect(bx-width/2,by-9,width,18,4);c.fill()
+  c.fillStyle=color;c.textAlign='center';c.fillText(name,bx,by+4)
+  if(i>=0)targets.push([x,y,i],[bx,by,i])
+ }
+ tag(C,p.id,gold,id)
+ holes.forEach((r,i)=>{if(id!==i)tag(centre(r),r.id,dim,i)})
+ if(mode===3){
+  tag(data.marks[0],'Spot',gold,-1)
+  tag(data.marks[p.control.head],'Head '+p.control.head,violet,-1)
+ }else tag(data.patch[5],'Rear strip',teal,-1)
+}
+function shared(){
+ const i=+get('sample').value, pair=data.groups[i]
+ get('bars').innerHTML=pair.map(({deg:x},j)=>'<span>'+['One point','Parallel'][j]+'</span><div><i style="width:'+x*4+'%;background:'+[gold,teal][j]+'"></i></div><strong>'+x.toFixed(2)+'°</strong>').join('')
+ get('summary').textContent='Smallest maximum adjustment to the measured directions. Lower fits better. '+[
+ 'The two fits differ by only about 0.13°. These outlines do not locate a source.',
+ 'The three original outlines are measured on one reference plane. Moving the source perpendicular to that plane leaves the comparison unchanged.',
+ 'Below P10, P11, H2, V2 and R2 have the most consistent directions. This exploratory selection favours a common point more than the full set.'
+ ][i]
+}
+get('sample').onchange=shared
+for(const [i,h] of holes.entries()){
+ const tr=document.createElement('tr')
+ const td=document.createElement('td')
+ td.append(button(h.id,()=>{id=i;mode=0;render();window.scrollTo(0,0)}))
+ tr.append(td)
+ for(const v of [...h.az.map(deg),deg(h.spread),h.reach[0][1]]){
+  const cell=document.createElement('td');cell.textContent=v;tr.append(cell)
+ }
+ get('rows').append(tr)
+}
+get('reset').onclick=()=>{orbit=[-17,39];draw()}
+get('front').onclick=()=>{orbit=[0,0];draw()}
+get('edge').onclick=()=>{orbit=[-17,84];draw()}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...orbit]}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ orbit=[drag[2]+(e.clientX-drag[0])*.45,Math.min(89,Math.max(-89,drag[3]+(e.clientY-drag[1])*.45))]
+ draw()
+}
+canvas.onpointerup=e=>{
+ if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){
+  const hits=targets.map(([x,y,i])=>[Math.hypot(e.offsetX-x,e.offsetY-y),i]).sort((a,b)=>a[0]-b[0])
+  if(hits.length&&hits[0][0]<23){id=hits[0][1];render()}
+ }
+ drag=null
+}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onkeydown=e=>{
+ const arrow={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key]
+ if(arrow){e.preventDefault();orbit=add(orbit,arrow);draw()}
+}
+function start(){
+ const i=['p10','below','p11','h1','h2','v1','v2','r1','r2'].indexOf(window.location.hash.slice(1).toLowerCase())
+ id=i<0?2:i;render()
+}
+window.addEventListener('hashchange',start)
+window.addEventListener('message',e=>{
+ if(e.source===window.parent&&Number.isInteger(e.data?.opening)&&holes[e.data.opening]){
+  id=e.data.opening;mode=0;pick=0;orbit=[-17,39];render()
+ }
+})
+new ResizeObserver(draw).observe(get('frame'))
+get('onAircraft').onclick=()=>{
+ if(window.parent&&window.parent!==window)window.parent.postMessage('trace-aircraft','*')
+ else window.location.href='convergence.html'
+}
+start();shared()
+if(window.parent&&window.parent!==window)window.parent.postMessage('nine-ready','*')
+</script></body></html>

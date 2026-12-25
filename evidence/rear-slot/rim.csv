@@ -1,0 +1,3 @@
+tip,x,y,nearest_vertex_x,nearest_vertex_y,vertex_distance,signed_distance_inside
+narrowLeft,87.5322768,60.3615071,87,59,1.461855,0.7194765
+narrowRight,105.2050358,98.928925,104,98,1.5215166,-1.5215137

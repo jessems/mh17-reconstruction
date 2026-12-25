@@ -1,0 +1,100 @@
+{
+  "N13": {
+    "page": "https://commons.wikimedia.org/wiki/File:Malaysia_Airlines_Boeing_777-200_9M-MRD_NRT_(16073510797).jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Malaysia_Airlines_Boeing_777-200_9M-MRD_NRT_%2816073510797%29.jpg/3840px-Malaysia_Airlines_Boeing_777-200_9M-MRD_NRT_%2816073510797%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "size": [
+      3840,
+      2560
+    ],
+    "sha256": "8a4bbf5e714d70b62366136b048a2cd8f39ba36d99bf28f889c954879e1a8ba4",
+    "crop": [
+      2700,
+      1450,
+      3200,
+      1760
+    ],
+    "workingSize": [
+      960,
+      640
+    ]
+  },
+  "Z03": {
+    "page": "https://commons.wikimedia.org/wiki/File:244ag_-_Malaysia_Airlines_Boeing_777-2H6ER,_9M-MRD@ZRH,06.07.2003_-_Flickr_-_Aero_Icarus.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/bb/244ag_-_Malaysia_Airlines_Boeing_777-2H6ER%2C_9M-MRD%40ZRH%2C06.07.2003_-_Flickr_-_Aero_Icarus.jpg",
+    "size": [
+      5187,
+      3506
+    ],
+    "sha256": "fc15a10a4855fb04155c526cc7ef209c54b5935c8e7da0dc4ee99f783ba352ac",
+    "crop": [
+      983,
+      1845,
+      1510,
+      2150
+    ],
+    "workingSize": [
+      1240,
+      838
+    ]
+  },
+  "Z98": {
+    "page": "https://commons.wikimedia.org/wiki/File:24cv_-_Malaysia_Airlines_Boeing_777-2H6ER;_9M-MRD@ZRH;10.05.1998_(5016239182).jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/9b/24cv_-_Malaysia_Airlines_Boeing_777-2H6ER%3B_9M-MRD%40ZRH%3B10.05.1998_%285016239182%29.jpg",
+    "size": [
+      4665,
+      3150
+    ],
+    "sha256": "fe201d5cc4629f0862bf458d7f3fed54e3a1a200acab372ad796a532029e4b6a",
+    "crop": [
+      3168,
+      1674,
+      3745,
+      1980
+    ],
+    "workingSize": [
+      1240,
+      837
+    ]
+  },
+  "Z97": {
+    "page": "https://commons.wikimedia.org/wiki/File:2bl_-_Malaysia_Airlines_Boeing_777-2H6ER;_9M-MRD@ZRH;14.12.1997_(5016237100).jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/16/2bl_-_Malaysia_Airlines_Boeing_777-2H6ER%3B_9M-MRD%40ZRH%3B14.12.1997_%285016237100%29.jpg",
+    "size": [
+      5186,
+      3505
+    ],
+    "sha256": "663398b855a75ebc9c83e55537781416e4d2777d87762084a94288be78d9d199",
+    "workingSize": [
+      1240,
+      838
+    ]
+  },
+  "X12": {
+    "page": "https://commons.wikimedia.org/wiki/File:Malaysia_Airlines_Boeing_777-2H6ER_(9M-MRD)_at_Hong_Kong_International_Airport.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Malaysia_Airlines_Boeing_777-2H6ER_%289M-MRD%29_at_Hong_Kong_International_Airport.jpg/3840px-Malaysia_Airlines_Boeing_777-2H6ER_%289M-MRD%29_at_Hong_Kong_International_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "size": [
+      3840,
+      2160
+    ],
+    "sha256": "048530ef3ee3ad114dc87205df4332624f28333e92460ac01ab25ea5381494a2",
+    "crop": [
+      664,
+      952,
+      1096,
+      1240
+    ]
+  },
+  "D792": {
+    "page": "https://www.onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf#page=153",
+    "size": [
+      609,
+      534
+    ],
+    "sha256": "9db06c93b488f5e8ecdf5d61e4e4639f26a64fba28c597de34e321cbab2d76cd",
+    "pdfSha256": "79605157d23898089e134eccf7bd4a3bafe85456a0a1110cf8bba04c0b312066"
+  },
+  "Boeing": {
+    "page": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf#page=20",
+    "sha256": "ef189aefb353fc15a33866453c51fe2e6251d54a8ca979ba639e9980e5cf19a5"
+  }
+}

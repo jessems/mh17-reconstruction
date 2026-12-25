@@ -1,0 +1,123 @@
+{
+  "views": [
+    "J007",
+    "J012",
+    "J015",
+    "J014"
+  ],
+  "areas": {
+    "gap": {
+      "name": "Gap by the strip",
+      "extra": "J008",
+      "ends": [
+        "U",
+        "F"
+      ],
+      "routes": {
+        "west": [
+          "Across the diagonal",
+          "U D G S F"
+        ],
+        "east": [
+          "Across the lower slit",
+          "U D E S F"
+        ],
+        "south": [
+          "Past the slit tip",
+          "U D E W S F"
+        ],
+        "across": [
+          "Direct comparison",
+          "U F"
+        ],
+        "patch": [
+          "Nearby surface",
+          "G C"
+        ],
+        "bypass": [
+          "Skip the wire",
+          "U E W S F"
+        ],
+        "bend": [
+          "Via lower face mark",
+          "U E W S hole F"
+        ]
+      },
+      "frame": "G D E S"
+    },
+    "high": {
+      "name": "Upper notch",
+      "extra": "J009",
+      "ends": [
+        "H2a",
+        "H2b"
+      ],
+      "routes": {
+        "west": [
+          "Left of the notch",
+          "H2a b c d H2b"
+        ],
+        "east": [
+          "Right of the notch",
+          "H2a e f H2b"
+        ],
+        "across": [
+          "Direct comparison",
+          "H2a H2b"
+        ],
+        "patch": [
+          "Nearby surface",
+          "b c d"
+        ]
+      },
+      "frame": "b c e f"
+    },
+    "side": {
+      "name": "Jagged opening",
+      "extra": "J008",
+      "ends": [
+        "V2a",
+        "V2c"
+      ],
+      "routes": {
+        "west": [
+          "Left of the lip",
+          "V2a pock2 studR r5 V2c"
+        ],
+        "east": [
+          "Right of the lip",
+          "V2a r3 t3 t4 V2c"
+        ],
+        "across": [
+          "Direct comparison",
+          "V2a V2c"
+        ],
+        "patch": [
+          "Nearby surface",
+          "t3 t4"
+        ]
+      },
+      "frame": "pock2 r3 r5 t4"
+    }
+  },
+  "extraBoxes": {
+    "J008": [
+      3580,
+      50,
+      4340,
+      875
+    ],
+    "J009": [
+      640,
+      1630,
+      1760,
+      2592
+    ]
+  },
+  "main": {
+    "radius": 0.2,
+    "step": 0.0125,
+    "allowance": 6,
+    "trim": 0.12
+  }
+}

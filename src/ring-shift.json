@@ -1,0 +1,29 @@
+{
+  "note": "Positions in the red-strip crop coordinate system for N087 and X16, extended beyond its top and left. H12 and D302 use the original working images. Pixel centres start at zero. All new picks are exploratory and made with earlier predictions available. The paint endpoints come from strip-tilt.",
+  "photos": {
+    "N087":{"crop":[-140,275,460,600],"credit":"Jeroen Akkermans","sha256":"505bc80e0d50815192d68b58d1e27769da40e0410eec03b1e0118e23e5f62c9a"},
+    "X16":{"crop":[-210,-180,442,602],"credit":"Peter Dejong · AP","sha256":"41e6b750962239df3db2353239fa20234026bb56cb603f509dfb043b3966760a"},
+    "H12":{"crop":[746,284,130,165],"credit":"AD","sha256":"29b4a103c73f8561ebc6fc71023d43978a005bac5bd48ac72a0b73eaf76bf41c"}
+  },
+  "breaks": {
+    "outer":{"name":"Break at bright edge","N087":[25,728],"D302":[237,94],"X16":[30,30],"H12":[814,342]},
+    "inner":{"name":"Nick beside red rub","N087":[49,779],"D302":[222,105],"X16":[27,41]},
+    "cross":{"name":"Fine transverse line (tentative)","N087":[-81,752],"X16":[-26,-4]}
+  },
+  "ring": {
+    "loop":{"name":"Top of wire loop","X16":[-173,-145],"H12":[759.5,294.5]},
+    "step":{"name":"Shoulder above rim","X16":[-112,-121],"H12":[777.5,301.6]},
+    "plate":{"name":"End of overlapping plate","X16":[-56,-58],"H12":[792,319.5]},
+    "dot":{"name":"Dark spot on silver rim","X16":[-72,-33],"H12":[783.5,324.5]},
+    "hole":{"name":"Dark oval on rim","X16":[110,198],"H12":[832.2,388]},
+    "slash":{"name":"Upper end of diagonal by blue","X16":[164,344],"H12":[850,428]},
+    "tip":{"name":"Pointed end of pale rim","X16":[158,377],"H12":[845.5,436]}
+  },
+  "fold": {
+    "curl":{"name":"Curled red tip","X16":[126,72],"H12":[840.5,354]},
+    "mark1":{"name":"Left white square","X16":[111,103.5],"H12":[834.5,361.8]},
+    "mark2":{"name":"Right white square","X16":[143,103.5],"H12":[844.1,362.7]},
+    "mark3":{"name":"Lower white square","X16":[161,181],"H12":[849.5,384.4]}
+  },
+  "brackets":{"N087":8,"D302":2,"X16":3}
+}

@@ -1,0 +1,221 @@
+scale,family,model,trial,overlap,all_views_range_m,all_views_rule,parameter
+front,9N314M,point,clean,0.711135403643318,2.0756014766018036,clean,0.0
+front,9N314M,point,extend,0.7063676763741502,3.3781050334349576,extend,0.5
+front,9N314M,point,redistribute,0.711135403643318,2.0756014766018036,clean,0.0
+front,9N314M,point,visible,0.711135403643318,2.0756014766018036,clean,0.0
+front,9N314M,point,combined,0.7063676763741502,3.3781050334349576,extend,0.5
+front,9N314M,parallel,clean,0.7049077601933232,,clean,0.0
+front,9N314M,parallel,extend,0.7028518126461657,,extend,0.5
+front,9N314M,parallel,redistribute,0.7049077601933232,,clean,0.0
+front,9N314M,parallel,visible,0.7049077601933232,,clean,0.0
+front,9N314M,parallel,combined,0.7028518126461657,,extend,0.5
+front,9N314,point,clean,0.7190520498762586,2.4547736127338102,clean,0.0
+front,9N314,point,extend,0.7198476099396717,3.196346864842663,extend,0.5
+front,9N314,point,redistribute,0.7190520498762586,2.4547736127338102,clean,0.0
+front,9N314,point,visible,0.7190520498762586,2.4547736127338102,clean,0.0
+front,9N314,point,combined,0.7198476099396717,3.196346864842663,extend,0.5
+front,9N314,parallel,clean,0.7068921249631619,,clean,0.0
+front,9N314,parallel,extend,0.7023367573750243,,extend,1.0
+front,9N314,parallel,redistribute,0.7068921249631619,,clean,0.0
+front,9N314,parallel,visible,0.7068921249631619,,clean,0.0
+front,9N314,parallel,combined,0.7023367573750243,,extend,1.0
+front,3 boxes,point,clean,0.717124373396791,1.6997098051943977,clean,0.0
+front,3 boxes,point,extend,0.7151576495766638,1.6997098051943977,clean,0.0
+front,3 boxes,point,redistribute,0.717124373396791,1.6997098051943977,clean,0.0
+front,3 boxes,point,visible,0.717124373396791,1.6997098051943977,clean,0.0
+front,3 boxes,point,combined,0.7151576495766638,1.6997098051943977,clean,0.0
+front,3 boxes,parallel,clean,0.7115746085248856,,clean,0.0
+front,3 boxes,parallel,extend,0.704373817507198,,clean,0.0
+front,3 boxes,parallel,redistribute,0.7115746085248856,,clean,0.0
+front,3 boxes,parallel,visible,0.7115746085248856,,clean,0.0
+front,3 boxes,parallel,combined,0.704373817507198,,clean,0.0
+front,3 disks,point,clean,0.6482099746827278,1.9772703477736735,clean,0.0
+front,3 disks,point,extend,0.6492597875744462,2.83428400235237,extend,0.5
+front,3 disks,point,redistribute,0.6482099746827278,1.9772703477736735,clean,0.0
+front,3 disks,point,visible,0.6482099746827278,1.9772703477736735,clean,0.0
+front,3 disks,point,combined,0.6492597875744462,2.83428400235237,extend,0.5
+front,3 disks,parallel,clean,0.6332526279885786,,clean,0.0
+front,3 disks,parallel,extend,0.6338586749573227,,extend,1.0
+front,3 disks,parallel,redistribute,0.6332526279885786,,clean,0.0
+front,3 disks,parallel,visible,0.6332526279885786,,clean,0.0
+front,3 disks,parallel,combined,0.6338586749573227,,extend,1.0
+front,Bow13,point,clean,0.6619982188938542,4.074195951274408,clean,0.0
+front,Bow13,point,extend,0.6631360401828242,10.750400280493697,extend,1.0
+front,Bow13,point,redistribute,0.6564396272601408,4.074195951274408,clean,0.0
+front,Bow13,point,visible,0.6586267736963981,21.93575455890164,visible,0.85
+front,Bow13,point,combined,0.6588262921660324,10.750400280493697,extend,1.0
+front,Bow13,parallel,clean,0.6627632902462138,,clean,0.0
+front,Bow13,parallel,extend,0.6683052817021887,,extend,1.0
+front,Bow13,parallel,redistribute,0.6584398209380762,,redistribute,0.25
+front,Bow13,parallel,visible,0.6589461729698284,,visible,0.85
+front,Bow13,parallel,combined,0.6584398209380762,,extend,1.0
+front,Box13,point,clean,0.6768353849710651,44.5759830260192,clean,0.0
+front,Box13,point,extend,0.6798582028384498,7.5004720581945765,extend,1.0
+front,Box13,point,redistribute,0.6657189515048423,41.9282952476967,redistribute,0.25
+front,Box13,point,visible,0.6645337140427054,25.94638754726293,visible,0.85
+front,Box13,point,combined,0.6657189515048423,7.5004720581945765,extend,1.0
+front,Box13,parallel,clean,0.6788468291263352,,clean,0.0
+front,Box13,parallel,extend,0.6793172679668915,,extend,1.0
+front,Box13,parallel,redistribute,0.6662034799727693,,redistribute,0.25
+front,Box13,parallel,visible,0.6661977479135825,,visible,0.85
+front,Box13,parallel,combined,0.6662034799727693,,extend,1.0
+front,20mm,point,clean,0.45966609919764995,4.918861369938563,clean,0.0
+front,20mm,point,extend,0.4596345389016969,4.918861369938563,clean,0.0
+front,20mm,point,redistribute,0.49362144522322204,1.80847107441572,redistribute,1.0
+front,20mm,point,visible,0.5732655960230776,9.155526597201472,visible,0.55
+front,20mm,point,combined,0.49362144522322204,1.80847107441572,redistribute,1.0
+front,20mm,parallel,clean,0.4595486699275909,,clean,0.0
+front,20mm,parallel,extend,0.4595486699275909,,clean,0.0
+front,20mm,parallel,redistribute,0.4870587317810949,,redistribute,1.0
+front,20mm,parallel,visible,0.5700931151213271,,visible,0.55
+front,20mm,parallel,combined,0.4870587317810949,,redistribute,1.0
+front,23mm,point,clean,0.4098403314042964,17.208448780013818,clean,0.0
+front,23mm,point,extend,0.4098403314042964,17.208448780013818,clean,0.0
+front,23mm,point,redistribute,0.4354760859792451,1.6469105210610235,redistribute,1.0
+front,23mm,point,visible,0.5671999245263215,2.509011541605284,visible,0.55
+front,23mm,point,combined,0.4354760859792451,1.6469105210610235,redistribute,1.0
+front,23mm,parallel,clean,0.4097699844607834,,clean,0.0
+front,23mm,parallel,extend,0.4097699844607834,,clean,0.0
+front,23mm,parallel,redistribute,0.42982515786664416,,redistribute,1.0
+front,23mm,parallel,visible,0.5635864920944845,,visible,0.55
+front,23mm,parallel,combined,0.42982515786664416,,redistribute,1.0
+front,25mm,point,clean,0.37654136891018214,11.639729480193413,clean,0.0
+front,25mm,point,extend,0.37654136891018214,11.639729480193413,clean,0.0
+front,25mm,point,redistribute,0.3949110816483906,2.013689112439024,redistribute,1.0
+front,25mm,point,visible,0.5694871387537854,2.379561481226176,visible,0.4
+front,25mm,point,combined,0.3949110816483906,2.013689112439024,redistribute,1.0
+front,25mm,parallel,clean,0.37649918512637404,,clean,0.0
+front,25mm,parallel,extend,0.37649918512637404,,clean,0.0
+front,25mm,parallel,redistribute,0.39018723938824595,,redistribute,1.0
+front,25mm,parallel,visible,0.5645512891093721,,visible,0.4
+front,25mm,parallel,combined,0.39018723938824595,,redistribute,1.0
+front,27mm,point,clean,0.34475263840725334,23.823928788100453,clean,0.0
+front,27mm,point,extend,0.34475263840725334,23.823928788100453,clean,0.0
+front,27mm,point,redistribute,0.3558690351485065,2.2841910267939327,redistribute,1.0
+front,27mm,point,visible,0.5728672138801476,6.119132656361664,visible,0.4
+front,27mm,point,combined,0.3558690351485065,2.2841910267939327,redistribute,1.0
+front,27mm,parallel,clean,0.3447189723913093,,clean,0.0
+front,27mm,parallel,extend,0.3447189723913093,,clean,0.0
+front,27mm,parallel,redistribute,0.3535069128999043,,redistribute,1.0
+front,27mm,parallel,visible,0.5698727869754129,,visible,0.4
+front,27mm,parallel,combined,0.3535069128999043,,redistribute,1.0
+front,30mm,point,clean,0.3011419495727921,23.497660573936603,clean,0.0
+front,30mm,point,extend,0.3011419495727921,23.497660573936603,clean,0.0
+front,30mm,point,redistribute,0.30463836869417804,4.1144336927947025,redistribute,1.0
+front,30mm,point,visible,0.5702944457288012,2.4227944067032583,visible,0.4
+front,30mm,point,combined,0.30463836869417804,4.1144336927947025,redistribute,1.0
+front,30mm,parallel,clean,0.30113687520458754,,clean,0.0
+front,30mm,parallel,extend,0.30113687520458754,,clean,0.0
+front,30mm,parallel,redistribute,0.30439293317587524,,redistribute,1.0
+front,30mm,parallel,visible,0.5681920984018864,,visible,0.4
+front,30mm,parallel,combined,0.30439293317587524,,redistribute,1.0
+fixedScale,9N314M,point,clean,0.6761763823858347,10.30075711860201,clean,0.0
+fixedScale,9N314M,point,extend,0.6808155239582774,2.5633877505727605,extend,0.5
+fixedScale,9N314M,point,redistribute,0.6761763823858347,10.30075711860201,clean,0.0
+fixedScale,9N314M,point,visible,0.6761763823858347,10.30075711860201,clean,0.0
+fixedScale,9N314M,point,combined,0.6808155239582774,2.5633877505727605,extend,0.5
+fixedScale,9N314M,parallel,clean,0.67245438157739,,clean,0.0
+fixedScale,9N314M,parallel,extend,0.6715159920219695,,clean,0.0
+fixedScale,9N314M,parallel,redistribute,0.67245438157739,,clean,0.0
+fixedScale,9N314M,parallel,visible,0.67245438157739,,clean,0.0
+fixedScale,9N314M,parallel,combined,0.6715159920219695,,clean,0.0
+fixedScale,9N314,point,clean,0.6713293005917724,2.085453494023557,clean,0.0
+fixedScale,9N314,point,extend,0.6845398945677926,2.085453494023557,clean,0.0
+fixedScale,9N314,point,redistribute,0.6713293005917724,2.085453494023557,clean,0.0
+fixedScale,9N314,point,visible,0.6713293005917724,2.085453494023557,clean,0.0
+fixedScale,9N314,point,combined,0.6845398945677926,2.085453494023557,clean,0.0
+fixedScale,9N314,parallel,clean,0.6688828235976012,,clean,0.0
+fixedScale,9N314,parallel,extend,0.6728453931800324,,clean,0.0
+fixedScale,9N314,parallel,redistribute,0.6688828235976012,,clean,0.0
+fixedScale,9N314,parallel,visible,0.6688828235976012,,clean,0.0
+fixedScale,9N314,parallel,combined,0.6728453931800324,,clean,0.0
+fixedScale,3 boxes,point,clean,0.6830037956493683,4.684223305789766,clean,0.0
+fixedScale,3 boxes,point,extend,0.680649354703122,3.7193511447986003,extend,1.0
+fixedScale,3 boxes,point,redistribute,0.6830037956493683,4.684223305789766,clean,0.0
+fixedScale,3 boxes,point,visible,0.6830037956493683,4.684223305789766,clean,0.0
+fixedScale,3 boxes,point,combined,0.680649354703122,3.7193511447986003,extend,1.0
+fixedScale,3 boxes,parallel,clean,0.6730912635616264,,clean,0.0
+fixedScale,3 boxes,parallel,extend,0.673347829320052,,extend,0.5
+fixedScale,3 boxes,parallel,redistribute,0.6730912635616264,,clean,0.0
+fixedScale,3 boxes,parallel,visible,0.6730912635616264,,clean,0.0
+fixedScale,3 boxes,parallel,combined,0.673347829320052,,extend,0.5
+fixedScale,3 disks,point,clean,0.6065892047828343,4.521006992285453,clean,0.0
+fixedScale,3 disks,point,extend,0.6079751933336102,1.6593981159019853,extend,0.25
+fixedScale,3 disks,point,redistribute,0.6065892047828343,4.521006992285453,clean,0.0
+fixedScale,3 disks,point,visible,0.6065892047828343,4.521006992285453,clean,0.0
+fixedScale,3 disks,point,combined,0.6079751933336102,1.6593981159019853,extend,0.25
+fixedScale,3 disks,parallel,clean,0.5957711710206123,,clean,0.0
+fixedScale,3 disks,parallel,extend,0.5950529706965676,,extend,1.0
+fixedScale,3 disks,parallel,redistribute,0.5957711710206123,,clean,0.0
+fixedScale,3 disks,parallel,visible,0.5957711710206123,,clean,0.0
+fixedScale,3 disks,parallel,combined,0.5950529706965676,,extend,1.0
+fixedScale,Bow13,point,clean,0.6544381493315242,8.934948856491737,clean,0.0
+fixedScale,Bow13,point,extend,0.650097752993494,7.42044258972359,extend,0.5
+fixedScale,Bow13,point,redistribute,0.6544381493315242,8.934948856491737,clean,0.0
+fixedScale,Bow13,point,visible,0.6544381493315242,8.934948856491737,clean,0.0
+fixedScale,Bow13,point,combined,0.650097752993494,7.42044258972359,extend,0.5
+fixedScale,Bow13,parallel,clean,0.6537856617368597,,clean,0.0
+fixedScale,Bow13,parallel,extend,0.6521497013412678,,clean,0.0
+fixedScale,Bow13,parallel,redistribute,0.6537856617368597,,clean,0.0
+fixedScale,Bow13,parallel,visible,0.6537856617368597,,clean,0.0
+fixedScale,Bow13,parallel,combined,0.6521497013412678,,clean,0.0
+fixedScale,Box13,point,clean,0.6628776833113247,9.81126734451348,clean,0.0
+fixedScale,Box13,point,extend,0.6519357667849464,9.81126734451348,clean,0.0
+fixedScale,Box13,point,redistribute,0.6628776833113247,9.81126734451348,clean,0.0
+fixedScale,Box13,point,visible,0.6628776833113247,9.81126734451348,clean,0.0
+fixedScale,Box13,point,combined,0.6519357667849464,9.81126734451348,clean,0.0
+fixedScale,Box13,parallel,clean,0.6617594055705076,,clean,0.0
+fixedScale,Box13,parallel,extend,0.6594788522867324,,clean,0.0
+fixedScale,Box13,parallel,redistribute,0.6617594055705076,,clean,0.0
+fixedScale,Box13,parallel,visible,0.6617594055705076,,clean,0.0
+fixedScale,Box13,parallel,combined,0.6594788522867324,,clean,0.0
+fixedScale,20mm,point,clean,0.5208969268195323,4.460907452505328,clean,0.0
+fixedScale,20mm,point,extend,0.5220459088691367,4.835613935823704,extend,1.0
+fixedScale,20mm,point,redistribute,0.5662788940493326,4.651727373204397,redistribute,1.0
+fixedScale,20mm,point,visible,0.572964855895531,11.391600500490807,visible,0.7
+fixedScale,20mm,point,combined,0.5662788940493326,4.651727373204397,redistribute,1.0
+fixedScale,20mm,parallel,clean,0.5199098594489422,,clean,0.0
+fixedScale,20mm,parallel,extend,0.5203343634466476,,extend,1.0
+fixedScale,20mm,parallel,redistribute,0.5618762756575244,,redistribute,1.0
+fixedScale,20mm,parallel,visible,0.5706422459307896,,visible,0.7
+fixedScale,20mm,parallel,combined,0.5618762756575244,,redistribute,1.0
+fixedScale,23mm,point,clean,0.4850467499363374,13.422674116609919,clean,0.0
+fixedScale,23mm,point,extend,0.4854324547556148,13.231784299667368,extend,0.5
+fixedScale,23mm,point,redistribute,0.524973609923895,2.2567375983338818,redistribute,1.0
+fixedScale,23mm,point,visible,0.5726626319880497,2.9766451462265957,visible,0.55
+fixedScale,23mm,point,combined,0.524973609923895,2.2567375983338818,redistribute,1.0
+fixedScale,23mm,parallel,clean,0.48454151290807235,,clean,0.0
+fixedScale,23mm,parallel,extend,0.4845371206853235,,extend,0.5
+fixedScale,23mm,parallel,redistribute,0.5192836589435476,,redistribute,1.0
+fixedScale,23mm,parallel,visible,0.5656830467250689,,visible,0.55
+fixedScale,23mm,parallel,combined,0.5192836589435476,,redistribute,1.0
+fixedScale,25mm,point,clean,0.460492992519317,6.527217237103818,clean,0.0
+fixedScale,25mm,point,extend,0.4605026536298331,6.527217237103818,clean,0.0
+fixedScale,25mm,point,redistribute,0.4944959663557628,2.2666818154063346,redistribute,1.0
+fixedScale,25mm,point,visible,0.5737467580314003,11.259237655596209,visible,0.55
+fixedScale,25mm,point,combined,0.4944959663557628,2.2666818154063346,redistribute,1.0
+fixedScale,25mm,parallel,clean,0.46036875099856756,,clean,0.0
+fixedScale,25mm,parallel,extend,0.46036875099856756,,clean,0.0
+fixedScale,25mm,parallel,redistribute,0.48804910865321927,,redistribute,1.0
+fixedScale,25mm,parallel,visible,0.5705109732874132,,visible,0.55
+fixedScale,25mm,parallel,combined,0.48804910865321927,,redistribute,1.0
+fixedScale,27mm,point,clean,0.4344215381724811,14.969454641388857,clean,0.0
+fixedScale,27mm,point,extend,0.4344215381724811,14.969454641388857,clean,0.0
+fixedScale,27mm,point,redistribute,0.46377846296592495,2.2040814602637937,redistribute,1.0
+fixedScale,27mm,point,visible,0.5732266855919217,6.855496050777996,visible,0.55
+fixedScale,27mm,point,combined,0.46377846296592495,2.2040814602637937,redistribute,1.0
+fixedScale,27mm,parallel,clean,0.43437123441931313,,clean,0.0
+fixedScale,27mm,parallel,extend,0.43437123441931313,,clean,0.0
+fixedScale,27mm,parallel,redistribute,0.4580481197899414,,redistribute,1.0
+fixedScale,27mm,parallel,visible,0.5690669420030234,,visible,0.55
+fixedScale,27mm,parallel,combined,0.4580481197899414,,redistribute,1.0
+fixedScale,30mm,point,clean,0.3941305071513337,14.194920830769263,clean,0.0
+fixedScale,30mm,point,extend,0.3941305071513337,14.194920830769263,clean,0.0
+fixedScale,30mm,point,redistribute,0.416765216579608,2.1020007134367944,redistribute,1.0
+fixedScale,30mm,point,visible,0.5623103733184136,2.983122531016917,visible,0.4
+fixedScale,30mm,point,combined,0.416765216579608,2.1020007134367944,redistribute,1.0
+fixedScale,30mm,parallel,clean,0.3940823567792435,,clean,0.0
+fixedScale,30mm,parallel,extend,0.3940823567792435,,clean,0.0
+fixedScale,30mm,parallel,redistribute,0.41157506608924604,,redistribute,1.0
+fixedScale,30mm,parallel,visible,0.556785912068625,,visible,0.4
+fixedScale,30mm,parallel,combined,0.41157506608924604,,redistribute,1.0

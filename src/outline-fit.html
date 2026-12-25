@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Which shapes predict another view?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#1c3441);font:14px/1.45 var(--font-sans,system-ui,sans-serif);--line:var(--border,#c8d4d9);--obs:var(--chart-2,#168f95);--mod:var(--chart-1,#d67121)}
+.full{max-width:960px;margin:22px auto;padding:0 16px}body:not(.full) .local{display:none}
+h2{font-size:21px;margin:0}h3,p{margin:0 0 7px}h3{font-size:15px}small,.muted{font-size:12px;color:color-mix(in srgb,currentColor 74%,transparent)}
+.controls,.legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+select,button{background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:13px;padding:5px 8px;border-radius:6px;border:1px solid var(--line)}
+option{color:#182936;background:white}.grid{display:grid;grid-template-columns:minmax(280px,1fr) 1.25fr;gap:20px}.row{display:grid;width:100%;grid-template-columns:78px 1fr 45px;align-items:center;gap:5px;text-align:left;border-color:transparent;padding:4px 5px}.row:hover,.row[aria-pressed=true]{background:color-mix(in srgb,var(--mod) 10%,transparent);border-color:var(--mod)}.row b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}.track{background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:2px}.track i{display:block;background:var(--obs);height:8px;border-radius:2px}.row[aria-pressed=true] i{background:var(--mod)}
+.photos{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}.photos svg{width:100%;display:block;max-height:186px;border-radius:6px}.legend i{display:inline-block;width:16px;border-top:3px solid var(--obs);vertical-align:middle;margin-right:4px}.legend i.dash{border-top:2px dashed var(--mod)}
+.legend{gap:12px;font-size:12px}#score{font-weight:600;font-variant-numeric:tabular-nums}#photo{cursor:pointer}.hide polygon{display:none}footer{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}a{color:var(--info,#17708d)}input{vertical-align:middle}
+@media(max-width:610px){.grid{grid-template-columns:1fr;gap:14px}.photos svg{max-height:160px}.row{padding:3px 6px}}
+</style><body class="CLASS">
+<h2 class="local">Which shape best predicts another photograph?</h2>
+<div class="controls"><select id="site" aria-label="Opening"></select><select id="view" aria-label="Photo left out"><option>J007</option><option>J012</option><option>J015</option></select><select id="mode" aria-label="Projection"><option value="All">31-site point</option><option value="Flat">No directional stretch</option><option value="Hide Panel">Point excluding panel</option></select></div>
+<div class="grid"><section>
+<h3>Mean overlap across three views</h3><p class="muted">Choose a shape. A perfect match scores 100%.</p>
+<div id="chart"></div><small id="repeat"></small></section>
+<section><h3 id="title"></h3>
+<div class="photos"><svg id="photo" role="img" viewBox="0 0 288 288" aria-label="Source crop, tap to toggle the trace"></svg><svg id="plot" viewBox="-1.85 -1.85 3.7 3.7" role="img" aria-label="Observed outline and predicted cut, both centred and scaled to equal area"></svg></div>
+<div class="legend"><span><i></i>Traced opening</span><span><i class="dash"></i>Predicted cut</span></div>
+<p id="score"></p><p id="details" class="muted"></p>
+<small>Tap the photo to hide the trace. The comparison removes perspective, centres both outlines and matches their areas.</small>
+</section></div>
+<footer><p id="overall"></p>
+<p class="muted">The score is the shared area divided by the combined area. The fit assumes a clean cut through a flat sheet. Photos by Jeroen Akkermans, 23 July 2014.</p>
+<p class="local"><a id="link">Open cockpit viewer</a> · <a href="OUTLINE-FIT.md">Method</a> · <a href="evidence/outline-fit/views.csv">All scores</a></p></footer>
+<script>
+const data=/*DATA*/,get=k=>document.getElementById(k),pct=v=>(100*v).toFixed(1)+'%',mean=a=>a.reduce((s,t)=>s+t.iou,0)/a.length
+const names={Capsule:'Round slot',Taper:'Trapezoid',Waisted:'Waisted'}
+const nameOf=k=>names[k]||k
+let shape='Ellipse'
+for(const k of Object.keys(data.sites))get('site').append(new Option(k,k))
+function draw(){
+ const k=get('site').value,s=data.sites[k],mode=get('mode').value,j=get('view').selectedIndex
+ const fits=s.fits[mode],pred=fits[shape][j],[v,img,rim]=s.photos[j]
+ const names=Object.keys(fits).filter(t=>t!=='Other traces').sort((a,b)=>mean(fits[b])-mean(fits[a]))
+ get('chart').replaceChildren()
+ for(const n of names){
+  const score=pct(mean(fits[n])),b=document.createElement('button')
+  b.className='row';b.setAttribute('aria-pressed',String(n===shape))
+  b.innerHTML=nameOf(n)+'<span class="track"><i style="width:'+score+'"></i></span><b>'+score+'</b>'
+  b.onclick=()=>{shape=n;draw()};get('chart').append(b)
+ }
+ get('repeat').textContent='Photo-to-photo overlap at '+k+' averages '+pct(mean(fits['Other traces']))+'.'
+ get('title').textContent=k+' · '+v+' left out of shape fitting'
+ get('photo').innerHTML='<image width="288" height="288" href="data:image/webp;base64,'+img+'"/><polygon points="'+rim.join(' ')+'" fill="none" stroke="#ffdf74" stroke-width="2.5"/>'
+ get('plot').innerHTML='<path stroke="var(--line)" stroke-width=".015" d="M-1.6 0H1.6M0 -1.6V1.6"/><polygon points="'+s.traces[j].join(' ')+'" fill="var(--obs)" fill-opacity=".13" stroke="var(--obs)" stroke-width=".04"/><polygon points="'+pred.p.join(' ')+'" fill="none" stroke="var(--mod)" stroke-dasharray=".105 .055" stroke-width=".04"/>'
+ get('score').textContent=nameOf(shape)+' · '+pct(pred.iou)+' overlap in '+v
+ get('details').textContent='Fitted to '+s.photos.filter((p,i)=>i!==j).map(p=>p[0]).join(' and ')+'. '+(shape==='Circle'||shape==='Square'?'Equal width and height before projection.':'Profile proportions before projection · '+pred.r.toFixed(2)+' to 1.')
+ const rows=data.scores.filter(t=>t.placement===mode).sort((a,b)=>b.local-a.local),sel=rows.find(r=>r.shape===shape)
+ get('overall').textContent='Across 17 sites, '+nameOf(shape).toLowerCase()+' overlap averages '+pct(sel.local)+' when proportions are fitted individually and '+pct(sel.shared)+' when learned from the other 16 sites.'
+ get('link').href=k.includes(" ")?"joint.html":"joint.html#"+k
+}
+get('photo').onclick=()=>get('photo').classList.toggle('hide')
+for(const k of ['mode','site','view'])get(k).onchange=draw
+draw()
+</script></body></html>

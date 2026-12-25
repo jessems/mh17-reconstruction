@@ -1,0 +1,3 @@
+-r requirements-core.txt
+# Pinned for the extraction and the historical 400 dpi AGARD scan rendering.
+PyMuPDF==2.3

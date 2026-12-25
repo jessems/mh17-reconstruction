@@ -1,0 +1,22 @@
+group,selection,n,both_under_22,both_over_50,large_ids
+prior,45,15,8,0,
+prior,60,15,10,2,DB209 DB224
+prior,75,15,10,3,DB209 DB223 DB224
+prior,90,15,9,1,DB224
+prior,105,15,9,1,DB224
+prior,120,15,9,1,DB224
+prior,traces,15,12,3,DB209 DB223 DB224
+reported,45,14,8,0,
+reported,60,14,10,1,DB224
+reported,75,14,10,2,DB223 DB224
+reported,90,14,9,1,DB224
+reported,105,14,9,1,DB224
+reported,120,14,9,1,DB224
+reported,traces,14,12,2,DB223 DB224
+numeric,45,12,7,0,
+numeric,60,12,9,0,
+numeric,75,12,9,1,DB223
+numeric,90,12,8,0,
+numeric,105,12,8,0,
+numeric,120,12,8,0,
+numeric,traces,12,11,1,DB223

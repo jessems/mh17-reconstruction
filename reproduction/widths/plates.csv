@@ -1,0 +1,8 @@
+id,page,x,y,half_width,part
+18UL,18,1629,993,110,top left
+18UR,18,2338,985,110,top right (9D-114)
+18LL,18,1607,1742,110,bottom left
+18LR,18,2273,1771,110,bottom right (reference)
+19UL,19,2144,816,110,top left (9D-114 repeated)
+19UR,19,2940,756,110,top right
+19LL,19,2152,1488,230,bottom left

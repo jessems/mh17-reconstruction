@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Cockpit bearings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#eaf1f7);font:14px/1.42 var(--font-sans,system-ui,sans-serif);--muted:color-mix(in srgb,currentColor 68%,transparent);--rule:color-mix(in srgb,currentColor 19%,transparent);--gold:#f5b74b;--blue:#47b5ce}
+.full{background:#0c1620;max-width:1100px;margin:auto;padding:20px;color-scheme:dark}body:not(.full) .local{display:none}
+h2,h3,p{margin:0}h2{font-size:20px;letter-spacing:-.4px}h3{font-size:15px}p{margin:5px 0 8px}small,.small{font-size:12px;color:var(--muted)}
+.bar,.key{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 0}button,select{border-radius:6px;border:1px solid var(--rule);padding:6px 8px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;max-width:100%}option{background:white;color:#122334}button:hover,button.on{background:#6896b82b}label{font-size:12px}input{vertical-align:middle}a{color:#62c8df}canvas{width:100%;height:clamp(290px,45vw,435px);display:block;touch-action:none;background:radial-gradient(ellipse at 42% 55%,#22374b,#08131d 85%);border-radius:9px;cursor:grab}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:12px;margin-top:10px}
+.key{font-size:12px;gap:12px}i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.row{display:grid;grid-template-columns:78px auto 47px 47px;align-items:center;gap:5px;width:100%;border:0;text-align:left;font-variant-numeric:tabular-nums;padding:6px 3px}.row span{text-align:right}.row b{display:block;height:6px;border-radius:2px;margin:2px 0}.row div{background:linear-gradient(to right,transparent 49.6%,var(--rule) 50%,transparent 50.4%)}.row strong{font-weight:500}.detail{display:flex;gap:12px;align-items:flex-start}#photo{position:relative;flex:0 0 32%;max-width:165px}#photo svg,#photo img{display:block;width:100%;border-radius:6px}#photo svg{position:absolute;top:0}#photo:empty{display:none}#photo button{width:100%;font-size:11px;padding:4px 0}.full #site{flex:1}#site{max-width:100%}#summary,#score{font-variant-numeric:tabular-nums}#summary{font-size:13px}
+@media(max-width:610px){.grid{grid-template-columns:1fr}.full{padding:12px}.bar{gap:5px}select,button{font-size:12px}.key{gap:7px}}
+</style><body class="FULL">
+<h2>Does one point explain the cockpit marks?</h2>
+<p class="small">336 records · 62 mapped features · 31 with measured orientations · 97 readings</p>
+<div class="bar"><select id="fit" aria-label="Fit selection"></select><select id="pose" aria-label="Panel placement"><option value="front">Front placement</option><option value="fixedScale">Fixed scale</option><option value="side">Side placement</option><option value="measured">Corrected matches</option></select><button id="reset">Overview</button><button id="close">Cockpit</button><label><input type="checkbox" id="axes" checked>Axes</label><label><input type="checkbox" id="rays" checked>Point links</label></div>
+<canvas id="scene" aria-label="Photo-textured cockpit geometry. Drag to rotate, scroll to zoom or choose a mark below."></canvas>
+<div class="key"><span><i style="background:var(--gold)"></i>Trial point</span><span><i style="background:#55dbd4"></i>Used</span><span><i style="background:#ee8b78"></i>Excluded</span><span>○ Position only</span><span><i style="background:#ee83cf"></i>Outline axes</span><span>Drag to rotate · scroll to zoom</span></div>
+<p id="summary"></p>
+<p class="small">Links meet by construction. Pink strokes show local orientations. A mark alone gives neither a flight path nor a direction of travel. Markers remain visible through surfaces.</p>
+<div class="grid"><section><h3>Predict each region in turn</h3>
+<p class="small">Select a row to exclude that region and test it. Mean angle error, 0–90°. Shorter is better.</p>
+<div class="key"><span><i style="background:var(--gold)"></i>Shared point</span><span><i style="background:var(--blue)"></i>Parallel lines</span></div>
+<div id="chart"></div><p id="overall"></p><small id="window"></small></section>
+<section><h3>Inspect a record</h3>
+<div class="bar"><select id="filter" aria-label="Record group"><option value="all">All 336</option><option value="angles">31 angular</option><option value="placed">31 position only</option><option value="unplaced">274 unplaced</option></select><select id="site" aria-label="Record"></select><button id="focus">Locate</button></div>
+<div class="detail"><div id="photo"></div><div><strong id="status"></strong><p id="score"></p><p id="influence"></p><p id="note" class="small"></p><a id="source" class="local" target="_blank" rel="noopener">Open photo record ↗</a></div></div>
+<small>Tap a traced photo to toggle its outline. <span class="local">Use the photo button to cycle through views.</span></small>
+</section></div>
+<p class="local small"><a href="JOINT.md" target="_blank">Method</a> · <a href="evidence/joint/inventory.csv" target="_blank">Inventory</a> · <a href="evidence/joint/fits.csv" target="_blank">All trials</a> · <a href="evidence/joint/errors.csv" target="_blank">Photo errors</a> · <a href="evidence/joint/windows.csv" target="_blank">Window checks</a></p>
+<script>/*APP*/</script></body></html>

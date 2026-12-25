@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MH17 · Cockpit assembly</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.42 var(--font-sans,system-ui,sans-serif);color:var(--foreground,#e9f0f8)}body.full{background:#10171f;color-scheme:dark;padding:18px;max-width:1340px;margin:auto}button,select{color:inherit;border:1px solid var(--border,#3c4b5c);border-radius:7px;background:var(--card,#18232e);padding:6px 9px;font:inherit;font-size:13px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--ring,#8fadc3)}option{background:var(--background,#18232e);color:var(--foreground,#e9f0f8)}.bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px}label{display:inline-flex;align-items:center;gap:5px;font-size:13px}input{accent-color:#00aba3;margin:0}#stage{position:relative;border-radius:var(--radius,12px);background:radial-gradient(ellipse at 49% 42%,#263748,#101c29 67%,#0c1621);overflow:hidden}#scene{width:100%;height:418px;display:block;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}.full #scene{height:570px}
+#badges{position:absolute;left:15px;top:14px;display:flex;gap:8px;flex-direction:column;pointer-events:none;color:#e6f3ff;font:11px var(--font-mono,monospace);text-shadow:0 1px 2px #102132}.zoom{position:absolute;right:13px;top:13px;display:grid;gap:4px}.zoom button{background:#132231dd;color:#eef7ff;border:1px solid #435164}.zoom button:first-child,.zoom button:nth-child(2){font-size:17px;padding:3px}#status{position:absolute;bottom:11px;left:14px;color:#c3d6df;font-size:12px;pointer-events:none}#stage .legend{position:absolute;bottom:12px;right:14px;color:#ffc873;font-size:12px;pointer-events:none}.quiet,small{color:var(--muted-foreground,#96aabd);font-size:12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:11px 0}.grow{flex:1}.photo{flex:1;min-width:0;padding:0;text-align:left;overflow:hidden;border-radius:8px}.photo canvas{display:block;width:100%;height:auto}.photo span{display:block;padding:4px 7px;font-size:12px}.photos{display:flex;gap:8px}p{margin:8px 0}strong{font-weight:600}#name{font-size:16px}#metric{font-variant-numeric:tabular-nums}dialog{padding:12px;background:var(--background,#172435);color:inherit;border:1px solid var(--border,#5b6f81);border-radius:12px;width:min(96%,1060px)}dialog::backdrop{background:#030d18bd}#source{width:100%;max-height:650px;object-fit:contain}a{color:var(--primary,#7cdeed)}#notice{margin-top:12px;border-top:1px solid var(--border,#354552);padding-top:10px}details{margin-top:10px}summary{cursor:pointer}.full .photos{max-width:920px}.full .photo{max-width:310px}.full #main{display:grid;grid-template-columns:minmax(0,1fr) 333px;gap:20px}.full .photos{display:grid;grid-template-columns:1fr 1fr}.full .photo span{font-size:11px}.full .row{margin-top:0}.full .report{padding-top:10px}h2{margin:0 0 14px;font-size:21px;font-weight:550}body:not(.full) h2{display:none}
+@media(max-width:960px){.full #main{display:block}.full #scene{height:450px}.full .photos{display:flex}.full .row{margin-top:9px}}
+@media(max-width:550px){body.full{padding:7px}#scene,.full #scene{height:350px}.photos,.full .photos{display:grid;grid-template-columns:repeat(2,1fr)}#status{font-size:10px}.legend{display:none}.photo span{font-size:11px}.bar{gap:6px}#badges{font-size:10px}label{font-size:12px}.row{gap:5px}}
+#shifts div{display:grid;grid-template-columns:92px 1fr 62px;gap:8px;align-items:center;font-size:12px;margin:7px 0}#shifts i{background:var(--chart-2,#68cec3);height:7px;border-radius:2px}#layers label{margin:4px 0}
+</style>
+<body><h2>MH17 &nbsp; / &nbsp; Cockpit assembly from photographs</h2>
+<div class="bar">
+<select id="section" aria-label="Isolate a section"><option value="All">Entire cockpit</option><option>Roof</option><option>Windows</option><option>Sills</option><option>Plate</option><option>July panel</option></select>
+<select id="pose" aria-label="Panel alignment"><option value="front">Front fit · free scale</option><option value="fixedScale">Front fit · fixed scale</option><option value="side">Earlier side fit</option></select>
+<button id="origin">Find closest point</button><button id="home">Front</button><button id="over">Above</button><button id="port">Left</button><button id="right">Right</button>
+</div>
+<div id="main"><div>
+<div id="stage"><canvas id="scene" aria-label="3D cockpit. Drag to turn, scroll to zoom, or use arrow keys." tabindex="0"></canvas>
+<div id="badges"><b id="piece">Loading photographs…</b><span id="count"></span></div>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Reset</button></div>
+<div id="status">Drag to turn · Scroll to zoom · Pick a mark</div><div class="legend">◎ Selected feature</div></div>
+<div class="row"><label><input id="dots" type="checkbox" checked>Marks</label><label><input id="lines" type="checkbox" checked>51 panel axes</label><label><input id="bearing" type="checkbox">Compare bearings</label><label><input id="shell" type="checkbox">Nose guide</label><label><input id="tint" type="checkbox">Separate parts</label></div>
+<details><summary>Show or hide individual surfaces</summary><div class="row" id="layers"></div><button id="restore">Show all surfaces</button></details>
+<p id="point"></p><p id="metric"></p><div class="quiet" id="fit"></div>
+<details><summary>How far does the closest point move?</summary>
+<div id="shifts"></div><small>The bars measure displacement from the free fit. Both frontal fits use the same nine controls. All three use the same 51 axes.</small></details>
+</div><div class="report">
+<div class="row"><select class="grow" id="mark" aria-label="Photographic feature"></select><button id="focus">Locate</button></div>
+<strong id="name"></strong><div id="coord" class="quiet"></div>
+<p id="detail"></p>
+<div id="photos" class="photos"></div>
+<p class="quiet" id="caption"></p>
+</div></div>
+<div id="notice"><strong>Does the same point explain the other damage?</strong> The five extra outlines give no reliable confirmation. Each gold mark identifies a photographed feature. A tear, a missing patch of glass and a through-hole can leave very different outlines.</div>
+<details><summary>How to read the reconstruction</summary><p>The white cross is the point closest in least squares to all 51 extended panel axes. Cyan strokes show the selected outline’s long axes in different photos. The dashed gold line shows the direction towards the cross projected onto that surface. A mismatch tests only this shape assumption. None of these lines has a verified direction of travel.</p><p>Each surface follows an estimated plane or curve. Mark positions come from separate photo measurements and can stand off the surface. The broken front screens use window frame guides. The July panel was photographed separately. The nose wireframe gives nominal scale only. Gaps and overlaps are unresolved.</p><p id="sources"></p></details>
+<dialog id="dlg"><div class="bar"><strong class="grow" id="credit"></strong><button id="close">Close</button></div><canvas id="source"></canvas><p id="about"></p></dialog>
+<script>
+const pics=/*PHOTOS*/,encoded="_DATA_";
+/*APP*/
+</script></body></html>

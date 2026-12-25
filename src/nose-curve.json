@@ -1,0 +1,18 @@
+{
+ "note": "Columns in original nose crops. Rows in order white/red, red/blue, blue/grey. Each entry gives seam x or guide x, guide y, search slope, first and last column. Only N13 and HKG near supply seam x readings. HKG far covers the aircraft left.",
+ "guides": {
+  "N13": [[81.4,182,-0.025,85,131],[80.2,199,-0.025,84,130],[80,217,-0.025,85,131]],
+  "HKG near": [[324,481,0.26,269,322],[309.5,509,0.316,256,307],[306,539,0.303,246,303]],
+  "HKG far": [[475,478,-0.65,477,492],[490,507,-1.1,491,501],[492,536,-1.2,492,500]],
+  "Z97": [[370,248,-0.02,318,369],[366,277,-0.018,313,365],[364,304,-0.02,311,363]],
+  "Z03": [[262,180,-0.052,217,260],[264,201,-0.052,216,262],[263,222,-0.055,215,262]],
+  "Z98": [[150,274,-0.12,191,239],[151,291,-0.11,156,204],[152,315,-0.11,157,205]]
+ },
+ "field": {
+  "comment": "N087 crop, from the white/red corner along the forward edge. R01 is doubtful, R03 is the test, R28 lies on a raised tear. The narrow end beyond the gap stays separate.",
+  "edge": [[53,675],[152,698],[315,751],[470,798],[625,848],[700,872],[1201,1035]],
+  "upper": [[54,672],[150,369]],
+  "lower": [[1201,1035],[1290,801]],
+  "exclude": [1,3,28]
+ }
+}

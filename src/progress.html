@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Guided investigation</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--tone:#77ebd6;--dim:#a9c3d4;--rim:#293f51}
+body{margin:0;font:14px/1.47 var(--font-sans,system-ui,sans-serif);color:var(--foreground,#e8f1f7)}
+main{max-width:1300px;margin:auto;padding:9px 0 13px}
+h1,h2,p{margin:0}h1{font-size:clamp(20px,3vw,28px);letter-spacing:-.035em}h2{font-size:clamp(19px,2.4vw,25px);line-height:1.2;letter-spacing:-.02em}
+header,.tools,.row,footer,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+header,footer,.pair{justify-content:space-between}
+header{margin-bottom:7px}header span,#type{letter-spacing:.1em;font-size:11px;font-weight:650;text-transform:uppercase}
+header span{opacity:.74}#type{color:var(--tone)}
+button,select{font:inherit;font-size:12px;border:1px solid #39546a;color:#deebf4;background:#152839;border-radius:6px;padding:6px 10px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover,button[aria-pressed=true]{border-color:var(--tone);color:var(--tone);background:#16383e}
+:focus-visible{outline:2px solid #e9bb67;outline-offset:2px}
+#next{background:#8aebdb;color:#072c32;font-weight:700;border-color:#8aebdb}
+#steps{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}
+#steps button{padding:8px 5px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#steps b{font:11px ui-monospace,monospace;opacity:.72}
+#steps [aria-pressed=true]{box-shadow:inset 0 -2px var(--tone)}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,28%,359px);gap:10px}
+.viewer,article{border-radius:var(--radius,11px);background:#0e2030;color:#e7f0f5;border:1px solid var(--rim);overflow:hidden}
+.viewer{display:flex;flex-direction:column}
+.tools{padding:8px 10px;justify-content:space-between;min-height:48px}
+#options{gap:4px}#options button{padding:5px 8px}
+#tools button{padding:5px 9px}
+#stage{position:relative;flex:1;min-height:clamp(320px,37vw,545px);background:#0b1926}
+canvas{position:absolute;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#hint{padding:9px 12px;font-size:12px;color:#bed3df}
+article{padding:17px;display:flex;flex-direction:column;gap:10px}
+#what{font-size:14px}#open{color:#c2d4df;font-size:13px;border-left:2px solid #efb962;padding-left:10px}
+#photo{display:block;overflow:hidden;width:100%;padding:0;position:relative;margin-top:auto;background:#07111a}
+#photo img{display:block;width:100%;object-fit:contain;height:clamp(124px,13vw,190px)}
+#photo span{position:absolute;right:6px;top:6px;background:#071928de;color:white;font-size:11px;padding:3px 6px;border-radius:5px}
+#caption,#credit{font-size:11px;color:var(--dim)}#inspect{width:100%;color:var(--tone)}
+footer{margin-top:11px;font-size:12px}
+#count{font:12px ui-monospace,monospace}
+#status{font-size:13px;margin-bottom:6px}
+dialog{background:#0d1c2a;color:#e7f0f5;padding:12px;border:1px solid #49667c;border-radius:12px;max-width:94%;width:850px}
+dialog::backdrop{background:#03090edc}dialog img{width:100%;max-height:480px;object-fit:contain;display:block;margin:10px 0}
+a{color:#85e4db}#photos button{font-size:12px} [hidden]{display:none!important}
+@media(max-width:960px){#layout{grid-template-columns:1fr}article{display:grid;grid-template-columns:1fr 215px;grid-template-rows:auto auto auto 1fr;gap:6px 15px;padding:13px}#photo{grid-column:2;grid-row:1/4;margin:0}#photo img{height:128px}#caption{grid-column:2;grid-row:4}#inspect{grid-column:1;justify-self:start;width:auto}#stage{min-height:clamp(305px,52vw,463px)}#steps button{gap:3px;padding:7px 2px}}
+@media(max-width:670px){#steps{grid-template-columns:repeat(4,1fr)}#steps button{font-size:11px}article{display:flex}#photo img{height:155px}#caption{align-self:flex-start}#inspect{width:100%}#tools{gap:4px}#tools button{padding:5px 7px}.tools{padding:6px}#stepName{display:none}#options button{padding:5px 7px}#stage{min-height:290px}header span{display:none}#status{font-size:12px}}
+#finder{margin:10px 0;gap:7px}#finder strong{font-size:13px;margin-right:5px}
+#finder button[aria-pressed=true]{color:#ffd58c;border-color:#eaae52;background:#372a18}
+#photoFrame{position:relative;margin:10px 0}#photoFrame img{margin:0}
+.trace{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#zoomrow{display:flex;gap:10px;align-items:center;padding:7px 12px 2px;font-size:12px}
+#range{flex:1;min-width:50px;accent-color:#ffc575}
+#finder button{padding:6px 10px} #finder small{opacity:.75}
+#compareFit{accent-color:#a890ff}#trial{cursor:pointer}
+@media(max-width:670px){#finder{gap:4px}#finder button{padding:5px 7px}#finder small{display:none}}
+
+header{gap:4px;margin:0 0 12px}#position{font:600 12px ui-monospace,monospace;letter-spacing:.055em;opacity:.85}
+#status{opacity:.84;margin:3px 0 0}
+#steps{grid-template-columns:repeat(11,1fr);gap:3px;margin:0 0 13px}
+#steps button{border:none;border-top:3px solid var(--rim);background:transparent;color:inherit;border-radius:0;display:grid;justify-content:start;gap:1px;padding:5px;font-size:12px;text-align:left}
+#steps button[data-earlier=true]{border-color:#488b88}
+#steps button[aria-pressed=true],#steps button:hover{border-color:var(--tone);color:#acf7ea;background:#153337;box-shadow:none}
+#type{font-weight:700;letter-spacing:.12em}#open{font-size:13px}
+#hint{padding:8px 13px}#cue{padding:10px 13px;color:#c6f1eb;background:#13343c;font-size:13px}
+#next{font-size:14px;padding:9px 16px}#prev{font-size:13px;padding:9px 14px}
+#count{padding:0 5px}#finder{border-top:1px solid #58718052;padding-top:10px}#resume{margin-left:auto;color:var(--tone)}
+#compare{display:grid;grid-template-columns:1fr 1fr;flex:1;gap:6px;padding:6px;background:#091826;align-items:center}
+#compare button{padding:5px;min-width:0;text-align:left;overflow:hidden}#compare span{display:block;padding:4px;color:var(--tone)}
+#compare svg{width:100%;display:block}
+@media(max-width:960px){#steps button{font-size:11px;padding:5px 2px}#stage{min-height:clamp(280px,45vw,415px)}#photo{align-self:start}}
+@media(max-width:760px){#steps{grid-template-columns:repeat(6,1fr)}#steps button{display:flex;justify-content:center;gap:3px}#steps b{font-size:10px}}
+@media(max-width:530px){#steps{grid-template-columns:repeat(4,1fr)}#compare{grid-template-columns:1fr}#position{font-size:10px}footer{position:sticky;z-index:3;bottom:0;background:var(--background,#091924);padding:7px;color:var(--foreground,#e8f1f7);border-radius:7px}#next,#prev{font-size:12px;padding:8px}#latest{font-size:11px;padding:4px}#count{padding:0}#stage{min-height:248px}#resume{margin-left:0}#finder{margin-top:3px}#photo img{height:128px}}
+#photoCheck{margin:7px 0;font-size:13px;color:#e1eff7}#clearMark,#projectRim{margin-top:6px}
+#finder{gap:5px}#finder button{padding:6px 9px}
+#finder[data-active=true]{padding:7px 0;border:none;position:relative}
+@media(max-width:540px){#finder strong{width:100%}#photoFrame img{max-height:330px}}
+</style></head><body>
+<main>
+<header><div><h1>MH17 · A guided investigation</h1><p id="status"></p></div><span id="position"></span></header>
+<div id="findSlot"></div><nav id="steps" aria-label="Tour stops"></nav>
+<div id="layout">
+<section class="viewer" aria-label="Interactive 3D reconstruction">
+<div class="tools"><div class="row" id="options"></div><div class="row" id="tools">
+<button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
+<div id="stage"><canvas id="scene" tabindex="0" aria-label="Rotate with drag or arrow keys, zoom with plus and minus, Shift-drag to pan"></canvas></div>
+<div id="compare" hidden></div>
+<div id="zoomrow" hidden><span>Plane</span><input id="range" aria-label="Zoom from aircraft to opening" type="range" min="0" max="200" step="1" value="100"><span>Detail</span><label id="trial"><input type="checkbox" id="compareFit">Alternate fits</label></div>
+<div id="hint"></div><p id="cue" aria-live="polite"></p>
+</section>
+<article aria-live="polite">
+<div id="type"></div><h2 id="heading"></h2>
+<p id="what"></p><p id="open"></p>
+<button id="photo" aria-label="Enlarge source photo"><img id="thumb" alt=""><svg id="pinSmall" class="trace" aria-hidden="true"></svg><span>Inspect photo ↗</span></button>
+<div id="caption"></div><button id="convergenceStudy" hidden>Draw all traces on the aircraft ↗</button><button id="nineStudy" hidden>Test paths for all nine ↗</button><button id="inspect" hidden>Open detailed study ↗</button>
+</article>
+</div>
+<footer><div class="row"><button id="prev">← Back</button><span id="count"></span><button id="next">Next →</button></div><button id="latest">Jump to findings</button></footer>
+<div id="finder" class="row"><strong>Find on plane</strong><button id="pin10">P10</button><button id="pinBelow">Below P10</button><button id="pin11">P11</button><button id="pinH1">H1</button><button id="pinH2">H2</button><button id="pinV1">V1</button><button id="pinV2">V2</button><button id="pinR1">R1</button><button id="pinR2">R2</button><button id="resume" hidden>Resume tour</button></div>
+
+</main>
+<dialog id="lightbox"><div class="pair"><b id="subject"></b><button id="close">Close ×</button></div><div id="photoFrame"><img id="large" alt=""><svg id="pinLarge" class="trace" aria-hidden="true"></svg></div><div class="row" id="photos"></div><p id="photoCheck" hidden></p><button id="clearMark" hidden>Hide mark</button><button id="projectRim" hidden>Compare projection</button><p id="credit"></p></dialog>
+<script>/*APP*/</script></body></html>

@@ -1,0 +1,6 @@
+# Tested on CPython 3.11. The field-photo test uses the first three packages.
+numpy==2.4.6
+scipy==1.17.1
+Pillow==13.0.0
+# Used for extracts from the original PDF
+PyMuPDF==1.26.5

@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Cockpit edge depth</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font:14px/1.43 var(--font-sans,system-ui,sans-serif);color:var(--foreground,#dfecf4)}
+main{max-width:1000px;margin:auto;padding-block:6px}nav,header,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+nav{border-bottom:1px solid var(--border,#395060);padding-bottom:9px}nav label{margin-left:auto}
+button,select{border-radius:var(--radius,7px);font:inherit;font-size:12px;padding:6px 9px;cursor:pointer;border:1px solid var(--border,#3b5365);background:var(--card,#132633);color:inherit;max-width:100%}
+button[aria-pressed=true]{background:var(--accent,#134646);border-color:var(--chart-2,#5ccdb7);color:var(--accent-foreground,#affff1)}
+button:hover,select:hover{border-color:var(--ring,#87c1ed)}
+label,small,footer,.caption{font-size:12px;color:var(--muted-foreground,#afc6d6)}
+h2{font-size:clamp(17px,3.3vw,21px);line-height:1.25;font-weight:630;margin:12px 0 5px}
+p{margin:5px 0 9px}input{vertical-align:middle;accent-color:var(--chart-2,#68e5cc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 5px}article{min-width:0}
+header{justify-content:space-between;margin-bottom:6px;min-height:30px}
+canvas{display:block;width:100%;border-radius:var(--radius,8px)}.orbit{touch-action:none;cursor:grab}
+.panel{padding:16px;background:var(--card,#102434);margin:10px 0;border-radius:var(--radius,10px)}
+.panel strong{font-size:15px;font-weight:600}footer{padding:2px 0 12px}
+.chart{display:grid;grid-template-columns:90px 1fr 120px;gap:3px 8px;align-items:center;font-size:12px;margin:10px 0}
+.chart button{text-align:left;padding:4px 5px}.axis{display:flex;justify-content:space-between;font-size:11px}
+.track{height:25px;position:relative;background:var(--secondary,#1c3544);border-radius:4px}
+.track:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--foreground,#cedeef);opacity:.75}
+i{position:absolute;height:7px;top:9px;border-radius:4px;background:var(--chart-2,#6dd4c3)}
+i.open{background:var(--chart-4,#dfaa65)}.dot{position:absolute;top:7px;height:11px;width:11px;margin-left:-5px;border-radius:50%;border:2px solid #17283d;background:#fff}
+.range{font-variant-numeric:tabular-nums;text-align:right}#depthTools,#rearTools{gap:8px 12px}
+[hidden]{display:none!important}
+@media(max-width:590px){.grid{grid-template-columns:1fr}nav label{margin:0}.chart{grid-template-columns:72px 1fr 88px;gap:4px}.chart button,.range{font-size:11px}.panel{padding:12px}button,select{padding:5px 6px}}
+</style></head>
+<body><main>
+<nav aria-label="Evidence"><button id="front">3D edge depth</button><button id="flat">Photo check</button><button id="back">Rear search</button><label><input type="checkbox" id="guides" checked> Guides</label></nav>
+<h2 id="heading"></h2><p id="intro"></p>
+<div class="tools" id="targets"><button id="F">F · Lower corner</button><button id="U">U · Upper corner</button><button id="K">K · Diagonal bend</button></div>
+<div class="grid">
+<article><header><b id="lhead"></b><select id="source" aria-label="Photograph"></select></header><canvas id="left" width="900" height="680" aria-label="Evidence crop"></canvas></article>
+<article><header><b id="rhead"></b><span id="angles"><button id="side">Profile</button> <button id="reset">Reset</button></span><small id="rnote"></small></header><canvas id="right" width="900" height="680" aria-label="Local 3D points or second source crop"></canvas></article>
+</div>
+<div class="caption" id="key"></div>
+<section class="panel">
+<div class="tools" id="depthTools">
+<label>Reading allowance <select id="width"></select></label><label>Reference <select id="triangle"></select></label>
+<label><input type="checkbox" id="stretch"> Depth ×4</label></div>
+<div class="tools" id="rearTools"><label>Camera fit <select id="case"></select></label><label>Candidate <select id="candidate"></select></label><label><input type="checkbox" id="scatter" checked> All predictions</label></div>
+<p><strong id="result"></strong></p>
+<div class="chart" id="chart" aria-label="Signed depths relative to the chosen triangles"></div>
+<p id="summary"></p><div class="caption" id="limit"></div>
+</section>
+<footer id="credit"></footer>
+</main>
+<script>
+const M=/*PAYLOAD*/, S=M.source, $=id=>document.getElementById(id)
+const set=(id,t)=>$(id).textContent=t, pressed=(k,b)=>$(k).setAttribute('aria-pressed',String(b))
+const amber='#ffc269',teal='#69f2d3',pink='#ff9aca',pale='#edf4ff',slate='#112331'
+const photos={}, modes=['front','flat','back'],labels={F:'Lower corner',U:'Upper corner',K:'Diagonal'}, targets=Object.keys(labels)
+let mode='front',mark='F',photo='J007',yaw=-.22,pitch=1.07,drag=null,ready=false
+const read=id=>Number($(id).value), fmt=(x,d=2)=>x.toFixed(d).replace('-','−')
+function choices(id,pairs,selected){
+ const e=$(id);e.replaceChildren()
+ for(const [v,t] of pairs)e.add(new Option(t,String(v)))
+ e.value=String(selected)
+}
+choices('width',M.widths.map((w,i)=>[i,'±'+w+' px']),1)
+choices('case',M.rear.map((c,i)=>[i,c.name]),0)
+choices('candidate',Object.keys(S.candidates).map(k=>[k,k]),'High light')
+const ctx=id=>$(id).getContext('2d')
+function clear(c){c.fillStyle=slate;c.fillRect(0,0,900,680)}
+function line(c,points,color,w=3,dash=[],fill=null){
+ c.beginPath()
+ points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
+ if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+ c.lineWidth=w;c.strokeStyle=color;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function ring(c,[x,y],color,label='',r=14,filled=false){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.strokeStyle='#071623cb';c.lineWidth=10;c.stroke()
+ c.strokeStyle=color;c.lineWidth=4;c.stroke();if(filled){c.fillStyle=color;c.fill()}
+ if(label){
+  c.font='bold 29px system-ui';c.lineWidth=7;c.lineJoin='round';c.strokeStyle='#0b1e2c'
+  const xx=x>830?x-r-26:x+r+6,yy=y<45?y+32:y-7
+  c.strokeText(label,xx,yy);c.fillStyle=color;c.fillText(label,xx,yy)
+ }
+}
+function crop(id,n){
+ const c=ctx(id),[x,y,u,v]=S.boxes[n],w=u-x,h=v-y
+ const scale=Math.min(900/w,680/h),ox=(900-w*scale)/2,oy=(680-h*scale)/2
+ const at=([i,j])=>[ox+(i-x+.5)*scale,oy+(j-y+.5)*scale]
+ clear(c)
+ if(ready)c.drawImage(photos[n],ox,oy,w*scale,h*scale)
+ return {c,at}
+}
+function target(k){
+ mark=k
+ choices('triangle',M.depths[k].map((a,i)=>[i,(i?'Alt '+i:'Main')+' · '+a.refs.join('')]),0)
+ for(const id of targets)pressed(id,id===k)
+ render()
+}
+function select(m){
+ mode=m
+ for(const k of modes)pressed(k,m===k)
+ for(const k of ['angles','chart','depthTools'])$(k).hidden=m!=='front'
+ $('rearTools').hidden=m!=='back'
+ $('targets').hidden=$('source').hidden=m==='back'
+ $('rnote').hidden=m==='front'
+ $('right').className=m==='front'?'orbit':''
+ const names=m==='front'?S.fit:['J015','J014','J012','J010','J013','J060','J008']
+ photo=names[0];choices('source',names.map(k=>[k,k]),photo)
+ render()
+}
+function orbit(record){
+ const c=ctx('right'),factor=$('stretch').checked?4:1
+ clear(c)
+ const co=Math.cos(yaw),si=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
+ function at([x,y,z]){
+  const r=x*co-y*si,d=x*si+y*co
+  return [450+100*r,335+100*(cp*d-sp*z*factor)]
+ }
+ const p=M.points,refs=record.refs
+ const [x,y,z]=p[mark], foot=[x,y,z-record.h]
+ for(let j=-3;j<=3;j++){
+  line(c,[at([-3,j,0]),at([3,j,0])],'#294252',1.5)
+  line(c,[at([j,-3,0]),at([j,3,0])],'#294252',1.5)
+ }
+ line(c,refs.map(k=>at(p[k])),teal,3,[9,6],'#4cb79b24')
+ for(const k of Object.keys(p))if(!refs.includes(k)&&!targets.includes(k))ring(c,at(p[k]),'#7893a6','',4,true)
+ line(c,[at(foot),at(p[mark])],amber,4,[6,5])
+ ring(c,at(foot),pale,'',6)
+ for(const k of refs)ring(c,at(p[k]),teal,k,9,true)
+ for(const k of targets)if(k!==mark&&!refs.includes(k))ring(c,at(p[k]),'#b8c6d0',k,7,true)
+ ring(c,at(p[mark]),amber,mark,12,true)
+ c.fillStyle='#c3d4e5';c.font='24px system-ui';c.fillText('Drag to rotate   /   '+(factor===4?'Depth ×4':'Equal scales'),24,652)
+}
+function chart(){
+ const el=$('chart');el.replaceChildren()
+ const rows=targets.map(k=>[k,M.depths[k][k===mark?read('triangle'):0]])
+ const lim=Math.max(.6,Math.ceil(Math.max(...rows.flatMap(([,t])=>(t.bounds[read('width')]||[0]).map(Math.abs)))*10)/10)
+ const position=q=>50+50*q/lim
+ const add=(tag,name,txt='')=>{const e=document.createElement(tag);e.className=name;e.textContent=txt;el.append(e);return e}
+ add('small','','Mark')
+ const axis=add('div','axis')
+ for(const val of ['Behind','0','In front']){const v=document.createElement('span');v.textContent=val;axis.append(v)}
+ add('small','range','Row spacings')
+ for(const [k,t] of rows){
+  const btn=add('button','',k+' · '+t.refs.join(''));btn.setAttribute('aria-pressed',String(k===mark));btn.onclick=()=>target(k)
+  const track=add('div','track'),b=t.bounds[read('width')]
+  if(b){
+   const bar=document.createElement('i');if(b[0]<=0&&b[1]>=0)bar.className='open'
+   bar.style.left=position(b[0])+'%';bar.style.width=(position(b[1])-position(b[0]))+'%';track.append(bar)
+   const pt=document.createElement('span');pt.className='dot';pt.style.left=position(t.h)+'%';track.append(pt)
+  }
+  add('span','range',b?fmt(b[0])+' to '+fmt(b[1]):'No fit')
+ }
+}
+function front(){
+ const record=M.depths[mark][read('triangle')], b=record.bounds[read('width')], refs=record.refs
+ set('heading','Two corners sit behind nearby reference marks')
+ set('intro','Viewed from outside, the upper and lower corners of the gap sit farther back than the nearby marks predict. The bend on the diagonal could lie on either side of its reference.')
+ set('lhead','Exterior photograph');set('rhead','Local 3D fit')
+ const {c,at}=crop('left',photo),xy=k=>at(S.front[k][photo])
+ if($('guides').checked){
+  line(c,refs.concat(refs[0]).map(xy),teal,3,[10,7])
+  for(const k of refs)ring(c,xy(k),teal,k,12)
+  for(const k of targets)if(k!==mark&&!refs.includes(k))ring(c,xy(k),pale,k,10)
+  ring(c,xy(mark),amber,mark,19)
+ }
+ orbit(record);chart()
+ set('key','Turquoise joins three reference marks. The amber point is measured against that triangle. The grid shows orientation. All connecting lines are measurement guides.')
+ set('result',mark+' · '+S.label[mark]+' · '+fmt(record.h,3)+' spacings')
+ set('summary',!b?'These readings cannot all fit inside the chosen allowance. Increase it to include this reference.':(b[1]<0?'The selected point stays behind the triangle.':b[0]>0?'The selected point stays in front of the triangle.':'Both sides of the triangle are possible.')+' The bars allow all four readings in each photo to move up to '+M.widths[read('width')]+' pixels per axis. The white dot is the fitted depth.')
+ set('limit','Each row uses its own triangle. One unit is the median spacing of three adjacent pairs of round marks on this panel. The ranges test image readings with fixed cameras. They do not measure travel or impact direction.')
+}
+function check(){
+ const flat=S.fit.includes(photo),a=crop('left',photo),b=crop('right','J007')
+ set('heading',flat?'Would a flat patch put the corner here?':'Can the other cameras see this mark?')
+ set('intro',flat?'Four nearby marks carry a flat prediction from J007 into another photograph. The separation between prediction and observation tests how closely the selected point follows those marks.':'These photographs were available during the search. Their corner readings were excluded from the four-view fit.')
+ set('lhead',flat?'Test photograph':'Outside the fit');set('rhead','Reference');set('rnote','J007')
+ const pred=M.extra[photo][mark],q=flat?S.front[mark][photo]:S.checks[photo]?.[mark]
+ if($('guides').checked){
+  if(flat)for(const [obj,n] of [[a,photo],[b,'J007']])for(const k of 'GDES')ring(obj.c,obj.at(S.front[k][n]),teal,k,11)
+  ring(b.c,b.at(S.front[mark].J007),amber,mark,16)
+  if(q)ring(a.c,a.at(q),amber,mark,17)
+  ring(a.c,a.at(pred),pink,'',9)
+ }
+ set('key','Amber marks the reading. Pink shows the '+(flat?'flat prediction. The turquoise marks determine it.':'projection from 3D. Some angles hide the selected corner.'))
+ set('result',q?photo+' · '+mark+' · '+fmt(Math.hypot(pred[0]-q[0],pred[1]-q[1]))+' px from prediction':photo+' · No clear reading for '+mark)
+ set('summary',flat?'This test uses image positions alone. A changing silhouette, a mismatch or image distortion could also contribute to the separation.':'J010, J013 and J060 give approximate checks on F and U. The last two views are nearly alike. J008 is so oblique that I could not reliably identify either corner.')
+ set('limit','The photo previews are compressed. Measurements use pixels in the native files.')
+}
+function back(){
+ const i=read('case'),fit=M.rear[i],candidate=$('candidate').value
+ const pair=M.pairs.find(r=>Number(r[0])===i&&r[2]===candidate)
+ set('heading','Can we recognise the same edge from behind?')
+ set('intro','The rear photographs show a strip with a row of round heads. The predicted diagonal falls near its lower boundary. Change the camera fit to see why its position remains uncertain.')
+ set('lhead','J058 · Rear');set('rhead','J075 · Rear');set('rnote','4 seconds later')
+ for(const [side,n] of ['J058','J075'].entries()){
+  const {c,at}=crop(side?'right':'left',n)
+  if(!$('guides').checked)continue
+  if($('scatter').checked)for(const m of M.rear)line(c,m.pred[side].slice(0,3).map(at),'#79ecda45',3)
+  line(c,S.boundary[n].map(at),pale,3,[8,8])
+  const points=fit.pred[side].map(at)
+  line(c,points.slice(0,3),teal,4)
+  M.target_ids.forEach((k,j)=>ring(c,points[j],j<3?teal:amber,k==='K'?'':k,8))
+  ring(c,at(S.candidates[candidate][side]),pink,'',15)
+ }
+ set('key','Turquoise predicts the diagonal. Amber predicts F and U. White dashes follow the visible lower margin. Pink rings mark a possible rear pair. The predictions are unconfirmed.')
+ set('result','Rear pair alone · '+fmt(+pair[3],1)+' px maximum miss')
+ set('summary','The closest sampled position along the diagonal misses this pair by '+fmt(+pair[7],1)+' px in the worse view. The misses for U and F are '+fmt(+pair[12],1)+' and '+fmt(+pair[13],1)+' px. A good match between rear images alone cannot identify a front edge.')
+ set('limit','The 33 variants share photographs and landmarks. Some shift the prediction by more than the full length of the diagonal. No reverse rim was confirmed.')
+}
+function render(){
+ ;({front,flat:check,back})[mode]()
+ set('credit','MH17 · 23 July 2014 · Photographs by Jeroen Akkermans. The measurements describe the detached piece as photographed. The original shape, timing and applied forces remain unknown.')
+}
+for(const k of modes)$(k).onclick=()=>select(k)
+for(const k of targets)$(k).onclick=()=>target(k)
+for(const k of ['guides','triangle','width','stretch','case','candidate','scatter'])$(k).onchange=render
+$('source').onchange=()=>{photo=$('source').value;render()}
+$('side').onclick=()=>{pitch=Math.PI/2;yaw=0;render()}
+$('reset').onclick=()=>{pitch=1.07;yaw=-.22;$('stretch').checked=false;render()}
+$('right').onpointerdown=e=>{if(mode==='front'){drag=[e.clientX,e.clientY,yaw,pitch];$('right').setPointerCapture(e.pointerId)}}
+$('right').onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=drag[3]-(e.clientY-drag[1])*.01;render()}}
+$('right').onpointercancel=$('right').onpointerup=$('right').onlostpointercapture=()=>drag=null
+choices('triangle',M.depths.F.map((t,i)=>[i,(i?'Alt '+i:'Main')+' · '+t.refs.join('')]),0)
+pressed('F',true);select('front')
+Promise.all(Object.entries(M.images).map(([n,src])=>{const im=photos[n]=new Image();im.src='data:image/webp;base64,'+src;return im.decode()})).then(()=>{ready=true;render()}).catch(()=>set('credit','Please open the native photographs in evidence/edge-depth.'))
+</script></body></html>

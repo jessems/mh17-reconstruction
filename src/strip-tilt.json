@@ -1,0 +1,17 @@
+{
+ "note": "X16 uses the existing crop. Other mounted picks use full working images. End columns are manual readings of the metal lip and break, measured after seeing the predictions. The bracket is a sensitivity test in pixels for each end. Runs give the columns over which to fit the colour transition. Guide gives starting row at the lip, slope and Gaussian sigma.",
+ "end_y87": 370,
+ "mounted": {
+  "X16":  {"ends":[43,94], "bracket":4, "run":[50,88], "guide":[36,0.36,2], "crop":[0,0,130,104], "credit":"Peter Dejong · AP"},
+  "H03":  {"ends":[172.5,194], "bracket":1, "run":[176,192], "guide":[423.4,0.02,0.9], "crop":[158,405,54,43], "credit":"Bloomberg"},
+  "H12":  {"ends":[816,830], "bracket":2, "run":[818,828], "guide":[345,0.36,1], "crop":[796,328,52,42], "credit":"AD"},
+  "D609": {"ends":[952,966], "bracket":3, "run":[954,963], "guide":[133,0.21,1.1], "crop":[933,115,52,42], "credit":"Dutch Safety Board · p. 123"},
+  "D616": {"ends":[800,809], "bracket":3, "run":[802,808], "guide":[665,0.2,1], "crop":[781,647,50,40], "credit":"Dutch Safety Board · p. 124"}
+ },
+ "field": {"N088":[0,215,266,300], "N087":[435,146,266,300]},
+ "hashes": {
+  "X16":"a61c8beb662c826b17eb1b849ab80c4073b7252ce32a486364186aec64fc22e4",
+  "N088":"156a268831ddcef10e8fa844bc5edf0df77660aa1fe5e29b7a4a5a58dd24a71b",
+  "N087":"fc81918b1de6a9f9583a19e3fe7e6a64d00af2edf958fcf4618a30a6b20ee36d"
+ }
+}

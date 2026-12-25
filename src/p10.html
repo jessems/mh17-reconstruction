@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · P10 in three dimensions</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.44 var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+main{margin:auto;max-width:1060px}
+button,select{font:inherit;color:inherit;cursor:pointer;border-radius:7px;padding:6px 9px;font-size:12px;background:transparent;border:1px solid var(--border,#647789)}
+button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #48b2a8;outline-offset:2px}
+button:hover,select:hover{border-color:#48b2a8}option{background:white;color:#0e2030}
+p{margin:8px 0 12px}
+.row,header,.tools,.angles,.choices,figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+header,.row{justify-content:space-between}header{margin:5px 0 10px}label{font-size:12px;display:flex;align-items:center;gap:6px}
+input{accent-color:#36ad9d}
+small,footer,summary{font-size:12px;color:var(--muted-foreground,#8798a6)}
+summary{cursor:pointer}
+#lab{background:#0d1b28;color:#e4eff6;border-radius:var(--radius,12px);padding:16px;display:grid;grid-template-columns:minmax(0,1.52fr) minmax(226px,1fr);gap:16px}
+#lab button,#lab select{border-color:#476071}
+#lab button[aria-pressed=true]{background:#234455;color:#cbfff4;border-color:#519a9b}
+#lab small{color:#afc4d1}
+#lab>div{min-width:0}
+#plot{display:block;width:100%;height:255px;touch-action:none;cursor:grab}
+#plot:active{cursor:grabbing}
+#readings{border-left:1px solid #354b5f;padding-left:15px;align-self:stretch}
+#readings .title{font-size:13px;font-weight:620;margin:4px 0 3px}
+#ruler{display:flex;justify-content:space-between;margin:10px 42px 3px 28px;gap:2px;color:#a9c1d2;font-size:11px}
+#bars button{display:grid;grid-template-columns:19px minmax(80px,1fr) 40px;align-items:center;gap:4px;width:100%;height:34px;text-align:left;font-size:13px;padding:3px;border-color:transparent}
+#bars button:hover{background:#1c3347}
+#bars button[aria-pressed=true]{background:#1b3649;border-color:#3b617c}
+#bars b,#bars output{color:var(--ink)}
+#bars output{text-align:right;font:12px var(--font-mono,monospace)}
+.track{height:24px;position:relative;background:linear-gradient(#415569,#415569) center/100% 1px no-repeat}
+.track:before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:#a3aeba}
+.interval,.dot{position:absolute;background:var(--ink);border-radius:6px;top:10px;height:4px}
+.dot{height:10px;width:10px;top:7px;border:1px solid #0e1924;transform:translateX(-50%)}
+#bound{display:block;margin-top:7px;font-size:12px;min-height:36px}
+#modelNote{font-size:13px;margin:9px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}
+figure{margin:0;min-width:0}figure canvas,figure img{display:block;width:100%;border-radius:7px}
+figcaption{font-size:12px;margin:5px 0 0}figcaption span{font-size:11px;opacity:.78}
+#photoNote{font-size:13px}details,footer{margin-top:12px}footer{padding:8px 0}
+[hidden]{display:none!important}
+@media(max-width:640px){
+ #lab{grid-template-columns:1fr;gap:10px}
+ #plot{height:214px}#readings{border-left:none;padding:8px 0 0;border-top:1px solid #354b5f}
+ #bars button{height:29px}
+ .grid{grid-template-columns:1fr 1fr}
+ header{gap:6px}#bound{min-height:20px}
+}
+</style>
+</head>
+<body><main>
+<header><strong>P10 · Depth of the visible edges</strong>
+<label>Fit<select id="mode"><option value="free">Five points</option><option value="tilted">One tilted plane</option></select></label></header>
+<div id="lab">
+ <div>
+  <div class="angles"><button id="angle">Oblique</button><button id="side">Profile</button><button id="face">Face on</button><label><input type="checkbox" id="surface" checked>Sheet</label></div>
+  <canvas id="plot" tabindex="0" aria-label="Rotate the five estimated points by dragging or using arrow keys. The grid represents the nearby sheet."></canvas>
+  <small>Drag to rotate · J007 projected onto the grid for context</small>
+ </div>
+ <div id="readings">
+  <div class="row"><div class="title">Depth in row spacings</div><label id="limitLabel">Allow<select id="allow"><option>1.5</option><option selected>2.5</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option></select>px</label></div>
+  <div id="ruler"><span>Behind</span><span>0</span><span>Front</span></div>
+  <div id="bars"></div>
+  <small id="bound"></small>
+ </div>
+</div>
+<p id="modelNote" aria-live="polite"></p>
+<div class="row"><strong id="feature"></strong><div class="tools"><label><input type="checkbox" id="zoom">Detail</label><label><input type="checkbox" id="pins" checked>Markers</label></div></div>
+<div class="grid" id="pictures"></div>
+<p id="photoNote"></p>
+<details><summary>Other views and limits</summary>
+<div class="grid" id="extra"></div>
+<p>All eight crops come from the original field files. J008 looks across the opening, J010 lacks clear contrast and J013 and J060 show very little detail at this scale. None resolves both ends of the strip.</p>
+<p>The zero plane passes through a least-squares fit to 13 nearby round centres. One unit is the median spacing of four centres along one row. Front means toward the cameras. The dashed line is the J007 outline projected onto the reference plane. The actual rim can rise above or dip below it.</p>
+<p>The coloured bars show how far individual depths could move if each reading shifts horizontally and vertically by the selected pixel allowance. These are sensitivity limits under fixed camera fits. The pairing test allows the five points to change partners between views. Real corners may disappear or be mistaken for a different feature.</p>
+<p>Switch to the tilted plane to see a different arrangement that fits all four photos within four pixels per axis. Its shaded area illustrates a mathematical plane. The photographs leave material continuity, attachment and impact direction unresolved.</p>
+</details>
+<footer>Jeroen Akkermans · 23 July 2014 · Native crops at different magnifications</footer>
+</main>
+<script>
+const {data,model,photos}=/*P10*/
+const $=n=>document.getElementById(n),set=(n,s)=>$(n).textContent=s
+if(window.frameElement?.id==='reliefP10')document.body.style.color='#e1eef6'
+const keys=Object.keys(model.points),warm='#ffbb68',cool='#5de2ce',ink=k=>k==='A'?warm:cool
+const sign=n=>(n<0?'−':'+')+Math.abs(n).toFixed(2)
+const tilted=()=>$('mode').value==='tilted'
+const xyz=k=>tilted()?model.example.positions[k]:model.points[k].position
+let chosen='A',yaw=.15,pitch=1.18,drag,hit=[],ready=false,texture=null
+const controls={},views=[],pending=[]
+for(const k of keys){
+ const b=document.createElement('button')
+ b.innerHTML='<b>'+k+'</b><span class="track"><i class="interval"></i><i class="dot"></i></span><output></output>'
+ b.style.setProperty('--ink',ink(k));b.title=data.labels[k];b.onclick=()=>{chosen=k;render()}
+ $('bars').append(b);controls[k]=b
+}
+const numbers={J007:111,J012:110,J015:112,J014:122,J008:114,J010:117,J013:118,J060:119}
+for(const [n,uri] of Object.entries(photos)){
+ const j=data.views.indexOf(n),fig=document.createElement('figure'),cap=document.createElement('figcaption'),im=new Image()
+ im.alt='Donetsk '+numbers[n]+', opening P10';im.src=uri
+ cap.innerHTML='<b>'+n+'</b><span>'+(j===3?'Side check':'Donetsk '+numbers[n])+'</span>'
+ if(j>=0){
+  const c=document.createElement('canvas');c.setAttribute('aria-label',im.alt)
+  fig.append(c,cap);$('pictures').append(fig);views.push({im,c,j,n});pending.push(im.decode())
+ }else{fig.append(im,cap);$('extra').append(fig)}
+}
+function context(c,w,h){
+ const d=Math.min(3,window.devicePixelRatio||1)
+ c.width=Math.round(w*d);c.height=Math.round(h*d)
+ const g=c.getContext('2d');g.scale(d,d);g.lineJoin=g.lineCap='round'
+ return g
+}
+function line(g,p,color,width=1,fill=null){
+ g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
+ if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+ g.strokeStyle=color;g.lineWidth=width;g.stroke()
+}
+function dot(g,x,y,r,fill,edge,width=1.5){
+ g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=fill;g.fill();g.strokeStyle=edge;g.lineWidth=width;g.stroke()
+}
+function pictures(){
+ for(const {c,im,j,n} of views){
+  const w=320,h=232,g=context(c,w,h)
+  const [x,y]=data.marks[chosen][j]
+  let width=im.naturalWidth,height=im.naturalHeight
+  const detail=$('zoom').checked
+  const s=detail?w/[120,90,70,67][j]:Math.min(w/width,h/height)
+  const dx=detail?Math.min(0,Math.max(w-s*width,w/2-s*(x+.5))):(w-s*width)/2
+  const dy=detail?Math.min(0,Math.max(h-s*height,h/2-s*(y+.5))):(h-s*height)/2
+  g.fillStyle='#0d1b28';g.fillRect(0,0,w,h);g.drawImage(im,dx,dy,width*s,height*s)
+  if(!$('pins').checked)continue
+  const xy=([a,b])=>[dx+s*(a+.5),dy+s*(b+.5)]
+  for(const k of keys){
+   if(k===chosen)continue
+   const [u,v]=xy(data.marks[k][j])
+   dot(g,u,v,3.5,ink(k),'#11202b',1.8)
+  }
+  const [u,v]=xy([x,y])
+  dot(g,u,v,12,'transparent','#0a101c',5);dot(g,u,v,12,'transparent',ink(chosen),2.8)
+  if(chosen==='C'&&!tilted()&&j<3){
+   const [a,b]=xy(model.overlap.flap[n])
+   line(g,[[a,b-6],[a+6,b],[a,b+6],[a-6,b],[a,b-6]],'#2d1429',2,'#ffa0c8')
+  }
+  if(tilted()||j===3){
+   const [a,b]=xy(tilted()?model.example.pixels[chosen][n]:model.points[chosen].predicted[n])
+   for(const [color,weight] of [['#071322',5],['#fff',2.3]]){
+    line(g,[[a-6,b],[a+6,b]],color,weight);line(g,[[a,b-6],[a,b+6]],color,weight)
+   }
+  }
+ }
+}
+function makeTexture(im){
+ const sheet=document.createElement('canvas'),source=document.createElement('canvas')
+ source.width=im.naturalWidth;source.height=im.naturalHeight
+ const raw=source.getContext('2d')
+ raw.drawImage(im,0,0)
+ const pixels=raw.getImageData(0,0,source.width,source.height).data
+ const {transform,f,k,principal}=model.context
+ const w=sheet.width=322,h=sheet.height=310
+ const g=sheet.getContext('2d'),rgba=g.createImageData(w,h)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const [a,b,z]=transform.map(([u,v,w])=>u*((x+.5)/200-.92)+v*((y+.5)/200-.72)+w)
+  const scale=f*(1+k*(a*a+b*b)/(z*z))/z
+  const i=Math.round(principal[0]+a*scale),j=Math.round(principal[1]+b*scale)
+  if(i<0||j<0||i>=source.width||j>=source.height)continue
+  const index=4*(j*source.width+i)
+  rgba.data.set(pixels.subarray(index,index+4),4*(y*w+x))
+ }
+ g.putImageData(rgba,0,0)
+ g.globalCompositeOperation='destination-out'
+ line(g,model.rim.map(([x,y])=>[(x+.92)*200,(y+.72)*200]),'black',12,'black')
+ return sheet
+}
+function scene(){
+ const c=$('plot'),w=c.clientWidth,h=c.clientHeight
+ if(!w||!h)return
+ const g=context(c,w,h),co=Math.cos(yaw),si=Math.sin(yaw),cs=Math.cos(pitch),sn=Math.sin(pitch)
+ const scale=Math.min(w/1.7,h/(1.27+.52*Math.abs(cs)))
+ function project([a,b,z]){
+  const x=a+.17,y=b-.08
+  return [w/2+scale*(co*x-si*y),h/2+scale*(cs*(si*x+co*y)-sn*(z-.08))]
+ }
+ const grid=[[[-.92,-.72,0],[.69,-.72,0],[.69,.83,0],[-.92,.83,0]]]
+ g.save()
+ g.beginPath();g.rect(0,0,w,h);g.clip()
+ line(g,grid[0].map(project),'#466175',1,'#152e40')
+ if(texture&&$('surface').checked&&Math.abs(cs)>.01){
+  const [a,b]=project(grid[0][0])
+  g.save();g.globalAlpha=.43
+  g.transform(co*scale,cs*si*scale,-si*scale,cs*co*scale,a,b)
+  g.drawImage(texture,0,0,1.61,1.55);g.restore()
+ }
+ for(let i=-4;i<=4;i++){
+  const v=i*.2
+  if(v>=-.92&&v<=.69)line(g,[[v,-.72,0],[v,.83,0]].map(project),'#47607166')
+  if(v>=-.72&&v<=.83)line(g,[[-.92,v,0],[.69,v,0]].map(project),'#47607166')
+ }
+ g.setLineDash([4,4]);line(g,[...model.rim,model.rim[0]].map(project),'#a7bacb',1.3);g.setLineDash([])
+ if(tilted()){
+  const {axis:[a,b,d],offset:t}=model.example
+  const sheet=[[-.40,-.30],[-.06,-.30],[-.06,.54],[-.40,.54]].map(([x,z])=>[x,(t-a*x-d*z)/b,z])
+  line(g,sheet.map(project),'#cec0ff',1.3,'#aba0ff44')
+ }
+ for(const k of keys){
+  const p=xyz(k),bottom=project([p[0],p[1],0]),top=project(p)
+  g.setLineDash([3,3]);line(g,[bottom,top],ink(k)+'aa',1.4);g.setLineDash([])
+  dot(g,...bottom,2.8,'#172c38','#b5cbdc',1)
+ }
+ hit=[]
+ const positions={A:[-29,23],B:[-22,-29],C:[-36,-12],D:[34,-10],E:[24,24]}
+ const path=keys.map(k=>[k,project(xyz(k))])
+ const labels=[]
+ for(const [k,[x,y]] of path){
+  const d=positions[k]
+  const score=([a,b])=>{
+   if(a<12||a>w-12||b<12||b>h-12)return Infinity
+   const dist=([u,v])=>Math.hypot(a-u,b-v)
+   return Math.hypot(a-x-d[0],b-y-d[1])+path.reduce((q,p)=>q+Math.max(0,22-dist(p[1]))*10,0)+labels.reduce((q,p)=>q+Math.max(0,28-dist(p))*10,0)
+  }
+  const points=[30,41,52].flatMap(r=>Array.from({length:24},(_,i)=>[x+r*Math.cos(i*Math.PI/12),y+r*Math.sin(i*Math.PI/12)]))
+  const at=points.sort((a,b)=>score(a)-score(b))[0];labels.push(at)
+  line(g,[[x,y],at],ink(k)+'cc',1.1)
+  hit.push([x,y,k],[...at,k])
+ }
+ for(const [i,[k,[x,y]]] of path.entries()){
+  const [a,b]=labels[i],active=k===chosen
+  dot(g,x,y,active?6:4,ink(k),'#08111a',1.4)
+  if(active)dot(g,x,y,9,'transparent',ink(k))
+  dot(g,a,b,10,active?ink(k):'#112331',ink(k),1.2)
+  g.fillStyle=active?'#0b1823':ink(k);g.font='bold 12px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(k,a,b+.3)
+ }
+ g.restore()
+}
+function render(){
+ const mode=tilted(),w=$('allow').value
+ $('limitLabel').hidden=mode
+ for(const k of keys){
+  const btn=controls[k],p=xyz(k),[low,high]=model.points[k].bounds[w]
+  btn.setAttribute('aria-pressed',String(k===chosen))
+  btn.querySelector('output').textContent=sign(p[2])
+  const bar=btn.querySelector('.interval');bar.hidden=mode
+  bar.style.left=(50+low*65)+'%';bar.style.width=((high-low)*65)+'%'
+  btn.querySelector('.dot').style.left=(50+p[2]*65)+'%'
+ }
+ const [a,b]=model.points[chosen].bounds[w]
+ set('feature',chosen+' · '+data.labels[chosen])
+ set('bound',mode?'Example tilt '+model.example.tilt.toFixed(1)+'° from the nearby sheet. Only the five marked positions are tested.':chosen+' can range from '+sign(a)+' to '+sign(b)+' with ±'+w+' px per axis, holding the chosen matches fixed.')
+ const [n,,split]=model.counts[w]
+ set('modelNote',mode?'The violet plane passes through all five adjusted points. Each projects within four pixels per axis in every view. The spaces between the marks remain unmeasured.':(n===1?'One of 14,400 assignments fits':'Of 14,400 assignments, '+n+' fit')+' at ±'+w+' px per axis. '+(n===1?'That fit puts':split===n?'All '+n+' put':split+' require')+' A behind the reference plane and B through E toward the cameras.')
+ set('photoNote',!$('pins').checked?'Unmarked crops from the original files.':mode?'Circles mark the original readings. White crosses show the tilted-plane example.':'Circles mark the selected reading. The first three photos set its position. The white cross in J014 is the prediction, '+Math.hypot(...model.points[chosen].predicted.J014.map((v,i)=>v-data.marks[chosen][3][i])).toFixed(1)+' px from the reading.')
+ if(chosen==='C'&&!mode&&$('pins').checked){
+  $('photoNote').textContent+=' Pink diamonds mark the earlier lower-left rim candidate. It nearly overlaps C in J015. Leaving J015 out still places C toward the cameras at ±4 px.'
+ }
+ scene();if(ready)pictures()
+}
+function view(id){
+ const a={angle:[.15,1.18],side:[0,Math.PI/2],face:[0,0]}[id]
+ if(a)[yaw,pitch]=a
+ for(const k of ['angle','side','face'])$(k).setAttribute('aria-pressed',String(k===id))
+ scene()
+}
+const c=$('plot')
+for(const k of ['angle','side','face'])$(k).onclick=()=>view(k)
+for(const id of ['mode','allow','zoom','pins','surface'])$(id).onchange=render
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>3){
+ yaw=drag[2]+(e.clientX-drag[0])/100;pitch=Math.max(-1.57,Math.min(1.57,drag[3]-(e.clientY-drag[1])/113));view('')
+}}
+c.onpointerup=e=>{
+ if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<=3){
+  const [distance,k]=hit.map(([x,y,key])=>[Math.hypot(e.offsetX-x,e.offsetY-y),key]).sort((a,b)=>a[0]-b[0])[0]
+  if(distance<17){chosen=k;render()}
+ }
+ drag=null
+}
+c.onpointercancel=c.onlostpointercapture=()=>{drag=null}
+c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch=Math.max(-1.57,Math.min(1.57,pitch+.1*((e.key==='ArrowDown')-(e.key==='ArrowUp'))));view('')}}
+view('angle');render()
+Promise.all(pending).then(()=>{ready=true;pictures();texture=makeTexture(views[0].im);scene()}).catch(()=>set('photoNote','Could not display all original crops and the sheet texture.'))
+new ResizeObserver(scene).observe(c)
+</script></body></html>

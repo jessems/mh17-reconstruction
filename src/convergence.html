@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Trace convergence on the aircraft</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;margin:0;color:var(--foreground,#e5eff5);font:14px/1.45 var(--font-sans,system-ui,sans-serif)}
+main{max-width:1350px;margin:auto;padding:9px 0}h1,h2,p{margin:0}h1{font-size:clamp(19px,3.3vw,27px);line-height:1.25;letter-spacing:-.03em}h2{font-size:15px}
+#intro{margin:6px 0 10px;font-size:13px}nav,header,.row{display:flex;align-items:center;flex-wrap:wrap;gap:5px}nav,header,#tilts{justify-content:space-between}button,select{background:#14293b;color:#deebf6;border:1px solid #385267;border-radius:6px;padding:7px 9px;font:600 12px var(--font-sans,system-ui,sans-serif);cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#153a42;color:#92f6e4;border-color:#5fcbbd}:focus-visible{outline:2px solid #ffcd73}#groups{display:grid;grid-template-columns:repeat(10,auto);gap:4px;margin:9px 0}#groups button{font-size:12px;padding:7px 2px;display:flex;align-items:center;justify-content:center;gap:5px}
+#groups button[aria-pressed=false]{opacity:.58}#groups button[aria-pressed=true]{color:#ebf4ff;background:#152c3f;border-color:#4f6779}
+#groups i{width:9px;height:9px;background:var(--swatch);border-radius:50%;box-shadow:0 0 0 1px #071523}
+section,aside{background:#0e2030;border:1px solid #30475a;color:#e9f2ff;border-radius:var(--radius,10px);overflow:hidden}nav{padding:8px}
+#stage{height:clamp(385px,53vw,660px);position:relative}canvas{position:absolute;display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#legend{font-size:12px;color:#bed5e3;padding:9px 12px}#tilts{padding:10px 12px;border-top:1px solid #344d60;gap:12px;font-size:12px}#slope{flex:1;display:flex;gap:8px;min-width:200px;align-items:center}input{accent-color:#75e8d5;cursor:pointer}input[type=range]{min-width:65px;flex:1}output{font:13px ui-monospace,monospace;color:#ffcb78;min-width:36px}
+aside{margin-top:9px;padding:13px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}small{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9eb7c7}strong{display:block;font-size:clamp(17px,3vw,23px);line-height:1.25;font-weight:600;color:#9ef2e3;font-variant-numeric:tabular-nums}
+#summary,#location{grid-column:1/-1;font-size:13px}#location{color:#b9cddb;font-size:12px}#point{color:#ffcf80}details{margin-top:10px}summary{cursor:pointer;font-weight:600}details p{font-size:13px;margin-top:8px}table{width:100%;text-align:right;font-size:12px;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #73899a55;padding:5px 1px}td:first-child,th:first-child{text-align:left}label{cursor:pointer}#toggle{gap:10px}
+@media(max-width:685px){#groups{grid-template-columns:repeat(5,auto)}#stage{height:370px}button,select{font-size:11px;padding:6px}aside{gap:8px}#tools,#views{gap:4px}#tilts{gap:6px}}
+@media(max-width:415px){#stage{height:325px}#groups button{font-size:11px;gap:2px}#groups i{width:6px;height:6px}#legend{font-size:11px}small{font-size:10px}}
+</style></head>
+<body><main>
+<header><h1>MH17 · Where do the traces cross?</h1><select id="sample" aria-label="Photo readings"><option value="all">All 27 photo axes</option><option value="means">9 mean axes</option><option>J007</option><option>J012</option><option>J015</option></select></header>
+<p id="intro">Each line passes through its opening on the model. The white cross marks the point closest to the lines as a group. A crossing on screen may disappear when you rotate.</p>
+<div id="groups" aria-label="Include or exclude openings"></div>
+<section>
+<nav><div class="row" id="views"></div><div class="row" id="tools"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></nav>
+<div id="stage"><canvas id="plane" tabindex="0" aria-label="Aircraft with extended axes. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas></div>
+<div class="row" id="tilts"><label id="slope">Assumed tilt <input id="tilt" type="range" min="-80" max="80" step="1" value="0"><output id="degrees">0°</output></label><button id="flat">Zero</button><div class="row" id="toggle"><label><input type="checkbox" id="free">Fit tilts</label><label><input type="checkbox" id="gaps">Show gaps</label><label><input type="checkbox" id="hiddenLines" checked>Hidden lines</label></div></div>
+<p id="legend"></p>
+</section>
+<aside aria-live="polite">
+<div><small>Closest to</small><strong id="point"></strong></div>
+<div><small>RMS gap</small><strong id="rms"></strong></div>
+<div><small>Largest gap</small><strong id="worst"></strong></div>
+<p id="summary"></p><p id="location"></p>
+</aside>
+<details><summary>Distances from the cross to each line</summary><table><thead><tr><th>Opening</th><th>J007</th><th>J012</th><th>J015</th><th>Mean axis</th></tr></thead><tbody id="distances"></tbody></table><p>Gaps are the shortest distances in 3D at the trial scale. They measure disagreement between the lines. They do not give a source radius.</p></details>
+<details><summary>What the lines mean</summary>
+<p>Three photographs by Jeroen Akkermans give one long axis per opening per image. All readings for an opening use its J007 centre on the left reference shell. The July panel is aligned using the H03 trial, with contact imposed. The H1 and H2 positions conflict with the schematic window guide. The panel view omits those guides.</p>
+<p>Zero tilt extends the axes in the photographed regional sheet planes. The slider rotates every axis toward or away from its own outward normal using the same angle. For each opening we orient J007 toward increasing horizontal coordinate on the July panel and align the other readings with it. Positive tilt raises that end toward the outward normal. Both directions are displayed.</p>
+<p>Fit tilts lets each line tilt independently to pass as close as possible to a single point. This is a favourable geometric construction. It preserves the measured bearing, subject to a limiting perpendicular case. No photograph supplies those tilts. The cross minimizes the sum of squared distances in metres. The earlier shared-origin test minimized the worst change in angle.</p>
+<p>The lines show possible extensions. None of the nine openings has a verified second impact to establish the path or direction of travel.</p>
+</details>
+</main><script>/*PROGRAM*/</script></body></html>

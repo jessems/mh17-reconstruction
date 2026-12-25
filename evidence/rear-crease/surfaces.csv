@@ -1,0 +1,6 @@
+surface,rear_marks,hidden_fixed,hidden_parallel,hidden_trend,hidden_point,facing_away_when_hidden,facing_away_penalty,rear_fixed,rear_parallel,rear_trend,rear_point,band_marks,band_from_square_published,band_from_square_refit,aft,right,up,strip_miss
+As measured,634,682.03,683.83,723.57,733.61,105,-174.82,326.13,324.73,335.08,338.07,266,85.03,82.35,0.56,-1.53,1.32,6.32
+Smooth curve through the whole panel,634,685.17,676.43,724.34,731.08,1,-6.86,330.68,329.53,336.37,338.73,266,77.55,75.06,0.55,-1.52,1.32,6.68
+Smooth curve from the front part only,634,686.78,676.26,722.59,731.87,0,0.0,331.72,329.2,335.04,339.52,266,73.91,70.01,0.53,-1.58,1.33,6.11
+Maker's outline drawing,634,693.39,690.66,713.67,732.78,5,-8.93,336.82,337.09,328.55,338.56,266,77.4,81.57,0.61,-1.21,1.27,10.99
+Control: bent as far the wrong way,634,678.19,668.31,720.21,725.81,103,-335.36,320.65,314.78,331.22,331.5,266,92.34,77.89,0.23,-2.06,1.52,4.53

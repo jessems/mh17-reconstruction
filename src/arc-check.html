@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · P10 edge comparison</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;color:var(--foreground,#dfebf3);background:var(--background,#09131c);font:14px/1.45 var(--font-sans,system-ui,sans-serif)}
+main{width:98%;max-width:1100px;margin:auto;padding:12px 0}
+h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:-.025em}h2{font-size:14px}
+p{margin:6px 0 10px}.line,header,.keys{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
+label,.keys,.note,small{font-size:12px}
+label{white-space:nowrap}select,button{border:1px solid #405970;background:#172c3d;color:#e3edf1;border-radius:6px;padding:5px 7px;font:inherit;cursor:pointer}
+input{vertical-align:middle;accent-color:#ffc464}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+section{background:#0f2131;color:#e3edf2;border:1px solid #283d50;border-radius:10px;overflow:hidden}
+.line,.keys,.note{padding:8px 11px}.keys{justify-content:flex-start;gap:6px 16px}.note{color:#c0d0dd}
+canvas{display:block;width:100%;height:clamp(192px,28vw,330px);background:#07121d}
+#scene{touch-action:none;cursor:grab}#chart{height:177px;cursor:crosshair}
+.gold{color:#ffcb70}#station{width:106px}
+#result{padding:0 11px 9px;color:#d5e6f1;font-size:13px}
+footer{font-size:12px;opacity:.85;margin-top:9px}
+@media(max-width:590px){.panels{grid-template-columns:1fr}canvas{height:204px}h1{font-size:19px}}
+</style></head>
+<body><main>
+<header><h1>Which edge do the photos share?</h1><small>MH17 · P10 upper arc</small></header>
+<p>Each photograph can show several edges. The gold points mark heights where all four comparison photos show a strong brightness change along the same sightline from J007.</p>
+<header>
+<label>Move J007 trace <select id="shift" aria-label="Trace offset in pixels"><option>-12</option><option>-8</option><option>-4</option><option>-2</option><option>-1</option><option selected>0</option><option>1</option><option>2</option><option>4</option><option>8</option><option>12</option></select> px</label>
+<label>Station <input id="station" type="range" min="24" max="38" value="34"> <b id="number">34</b></label>
+<button id="reset">Reset</button>
+</header>
+<div class="panels">
+<section><div class="line"><h2>3D edge and nearby surface</h2><label><input id="stretch" type="checkbox" checked>3× height</label></div>
+<canvas id="scene" tabindex="0" aria-label="Rotate the local point cloud using drag or arrow keys"></canvas>
+<div class="note">Drag to rotate · White ring marks the selected station. Blank areas lack matched surface detail.</div></section>
+<section><div class="line"><select id="camera" aria-label="Photo"><option>J007</option><option>J008</option><option>J012</option><option>J015</option><option selected>J014</option></select><label><input id="marks" type="checkbox" checked>Marks</label></div>
+<canvas id="photo" aria-label="July photograph with projected heights"></canvas>
+<div class="note" id="caption"></div></section></div>
+<section>
+<div class="line"><h2>Height by station</h2><label>Individual searches <select id="range"><option value="wide">−0.40 to +0.80</option><option value="limited">−0.10 to +0.50</option></select></label></div>
+<canvas id="chart" aria-label="Height in mark spacings from the reference plane, stations 24 to 38. Click to select a station."></canvas>
+<div class="keys"><span class="gold">◆ Shared edge</span><span style="color:#6ff2d5">● J008</span><span style="color:#98baff">● J012</span><span style="color:#ee9cf8">● J015</span><span style="color:#ff8468">● J014</span></div>
+<div id="result" aria-live="polite"></div>
+</section>
+<footer>Heights use the spacing between upper-row marks. Each coloured dot is the strongest brightness change in one photo. A gold diamond requires at least 40 grey levels of contrast in the expected direction in each photo over the wider search. The display uses the exterior texture correction for J008. Stations are adjacent samples of one selected boundary. They cannot establish attachment or travel direction. Photos © Jeroen Akkermans.</footer>
+</main>
+<script>
+const {model,t,photos,cloud,wide,limited,joint}=/*DATA*/
+const el=id=>document.getElementById(id),views=['J008','J012','J015','J014'],colors=['#6ff2d5','#98baff','#ee9cf8','#ff8468'],gold='#ffcb70',white='#fff'
+const imgs={}
+let yaw=-.45,tilt=.86,drag=null
+function pick(){
+ const k=el('shift').value,i=+el('station').value
+ return {k,i,j:i-24,Z:joint[k][0],score:joint[k][1],D:(el('range').value==='wide'?wide:limited)[k]}
+}
+function point(k,i,z){
+ const [a,b]=model.rays[k][i]
+ return a.map((x,j)=>x+z*(b[j]-x))
+}
+function dot(c,[x,y],r,fill,border='#07121d'){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();c.strokeStyle=border;c.lineWidth=1.2;c.stroke()
+}
+function diamond(c,[x,y]){
+ c.beginPath();c.moveTo(x,y-5);c.lineTo(x+5,y);c.lineTo(x,y+5);c.lineTo(x-5,y);c.closePath();c.fillStyle=gold;c.fill();c.strokeStyle='#473527';c.lineWidth=.9;c.stroke()
+}
+function line(c,a,b,color){
+ c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineWidth=1;c.strokeStyle=color;c.stroke()
+}
+function prepare(id){
+ const o=el(id),w=o.clientWidth,h=o.clientHeight,d=Math.min(window.devicePixelRatio||1,2)
+ o.width=Math.round(w*d);o.height=Math.round(h*d)
+ const c=o.getContext('2d');c.scale(d,d)
+ return [c,w,h]
+}
+function scene(){
+ const {k,i,j,Z,score,D}=pick(),[c,w,h]=prepare('scene')
+ const f=el('stretch').checked?3:1,s=Math.min(w/3.75,h/3.25),cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt)
+ function proj([x,y,z]){
+  x+=.16;y-=.25;z=(z-.13)*f
+  const v=x*sy+y*cy
+  return [w/2+s*(x*cy-y*sy),h/2+s*(v*ct-z*st),v*st+z*ct]
+ }
+ const pts=cloud.map(([u,v,z,g])=>[...proj([u*.02-2.5,v*.02-1.8,z*.005]),g]).sort((a,b)=>a[2]-b[2])
+ for(const [x,y,depth,g] of pts){
+  c.fillStyle='rgb('+[.45*g,.68*g,.8*g].map(Math.round).join(',')+')'
+  c.fillRect(x-s*.02,y-s*.02,s*.04,s*.04)
+ }
+ for(let n=0;n<15;n++)if(score[n]>=40)dot(c,proj(point(k,n+24,Z[n])),3,gold)
+ const a=D.map(v=>v[i])
+ line(c,proj(point(k,i,Math.min(...a))).slice(0,2),proj(point(k,i,Math.max(...a))).slice(0,2),'#b5c6d6')
+ D.forEach((v,p)=>dot(c,proj(point(k,i,v[i])),3.4,colors[p]))
+ const centre=proj(point(k,i,Z[j]))
+ if(score[j]>=40)diamond(c,centre)
+ dot(c,centre,8,'transparent',white)
+}
+function mult(A,x){return A.map(r=>r.reduce((a,b,i)=>a+b*x[i],0))}
+function project(n,P){
+ const world=mult(t.basis,P).map((v,i)=>v*t.unit+t.center[i])
+ const [x,y,z]=mult(t.camera[n],[...world,1]),f=t.f*(1+t.k*(x*x+y*y)/(z*z))
+ return [x,y].map((u,j)=>u*f/z+[2303.5,1295.5][j]-model.bounds[n][j]+(n==='J008'?model.offsets.affine[j]:0))
+}
+function photo(){
+ const {k,i,j,Z,score,D}=pick(),[c,w,h]=prepare('photo'),n=el('camera').value,p=photos[n],img=imgs[n],a=views.indexOf(n)
+ el('caption').textContent=n==='J007'?'Anchor photograph · the search follows sightlines through this trace.':'Gold shows shared heights. The coloured circle marks the strongest edge in '+n+'.'
+ if(!img.complete||!img.naturalWidth)return
+ const centre=project(n,point('0',31,.25)),size=n==='J007'?168:n==='J008'?178:111
+ const s=Math.min(w/size,h/(size*.82)),ox=w/2-(centre[0]+.5)*s,oy=h/2-(centre[1]+.5)*s
+ c.drawImage(img,ox,oy,p.w*s,p.h*s)
+ if(!el('marks').checked)return
+ const xy=(l,z)=>project(n,point(k,l,z)).map((u,r)=>[ox,oy][r]+(u+.5)*s)
+ for(let l=0;l<15;l++)if(score[l]>=40)dot(c,xy(l+24,Z[l]),2.4,gold)
+ if(a>=0)dot(c,xy(i,D[a][i]),4.2,colors[a])
+ dot(c,xy(i,Z[j]),7,'transparent',white)
+}
+function chart(){
+ const {k,i,j,Z,score,D}=pick(),[c,w,h]=prepare('chart')
+ const x=n=>40+(w-59)*(n-24)/14,y=z=>11+(.8-z)*(h-38)/1.2
+ c.font='11px system-ui';c.fillStyle='#acc2d1';c.textAlign='right'
+ for(let a=-2;a<=4;a++){
+  const z=a*.2;line(c,[34,y(z)],[w-6,y(z)],a===0?'#6e8596':'#263c4c')
+  c.fillText(z.toFixed(1),30,y(z)+4)
+ }
+ c.textAlign='center'
+ for(let n=24;n<=38;n++){
+  if(n===i){c.fillStyle='#ffffff14';c.fillRect(x(n)-9,1,18,h-3)}
+  c.fillStyle=n===i?white:'#adc4d6';c.fillText(String(n),x(n),h-6)
+  D.forEach((v,a)=>dot(c,[x(n)+(a-1.5)*3.6,y(v[n])],2.9,colors[a]))
+  if(score[n-24]>=40)diamond(c,[x(n),y(Z[n-24])])
+ }
+ const spread=D.map(v=>v[i])
+ el('result').textContent=score.filter(x=>x>=40).length+' of 15 stations pass. At '+i+', '+(score[j]>=40?'the shared height is '+Z[j].toFixed(3):'no shared height passes')+'. Individual picks span '+Math.min(...spread).toFixed(3)+' to '+Math.max(...spread).toFixed(3)+' spacings.'
+ el('number').textContent=i
+}
+function paint(){scene();photo();chart()}
+for(const n of ['station','shift','range','camera','marks','stretch'])el(n).oninput=paint
+el('chart').onclick=e=>{el('station').value=String(Math.min(38,Math.max(24,Math.round((e.offsetX-40)*14/(el('chart').clientWidth-59))+24)));paint()}
+const o=el('scene')
+function rotate(dx,dy){yaw+=dx;tilt=Math.max(-1.55,Math.min(1.55,tilt+dy));scene()}
+o.onpointerdown=e=>{o.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+o.onpointermove=e=>{if(drag){rotate((e.clientX-drag[0])*.01,(drag[1]-e.clientY)*.01);drag=[e.clientX,e.clientY]}}
+o.onlostpointercapture=()=>{drag=null}
+o.onkeydown=e=>{const d={ArrowUp:[0,.1],ArrowDown:[0,-.1],ArrowLeft:[-.1,0],ArrowRight:[.1,0]}[e.key];if(d){e.preventDefault();rotate(...d)}}
+el('reset').onclick=()=>{el('shift').value='0';el('camera').value='J014';el('range').value='wide';el('station').value='34';el('marks').checked=el('stretch').checked=true;yaw=-.45;tilt=.86;paint()}
+for(const [key,p] of Object.entries(photos)){const img=imgs[key]=new Image();img.onload=photo;img.src=p.src}
+window.addEventListener('resize',paint);paint()
+</script></body></html>

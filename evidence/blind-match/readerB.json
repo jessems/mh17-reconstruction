@@ -1,0 +1,302 @@
+[
+ {
+  "name": "flap hole left of seam, below window strip",
+  "one": [
+   1303,
+   1082
+  ],
+  "two": [
+   1580,
+   872
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "large flap hole right of seam",
+  "one": [
+   1565,
+   1112
+  ],
+  "two": [
+   1685,
+   965
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "smaller hole below it, right of seam",
+  "one": [
+   1595,
+   1215
+  ],
+  "two": [
+   1733,
+   1068
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "upper hole of cluster left of seam",
+  "one": [
+   1355,
+   1255
+  ],
+  "two": [
+   1615,
+   1025
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "left hole of cluster left of seam",
+  "one": [
+   1200,
+   1393
+  ],
+  "two": [
+   1568,
+   1103
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "twin hole below strip, right area, left one",
+  "one": [
+   2202,
+   787
+  ],
+  "two": [
+   1928,
+   915
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "twin hole below strip, right area, right one",
+  "one": [
+   2312,
+   762
+  ],
+  "two": [
+   1985,
+   908
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "small hole in white, mid right",
+  "one": [
+   2483,
+   1034
+  ],
+  "two": [
+   2135,
+   1255
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "hole right of big heart hole",
+  "one": [
+   2300,
+   1250
+  ],
+  "two": [
+   2066,
+   1402
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "ragged hole, upper dark part",
+  "one": [
+   2378,
+   1180
+  ],
+  "two": [
+   2103,
+   1350
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "hole in red just under white-red boundary",
+  "one": [
+   2368,
+   1415
+  ],
+  "two": [
+   2130,
+   1597
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "oval hole in red",
+  "one": [
+   2545,
+   1553
+  ],
+  "two": [
+   2272,
+   1835
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "lower of two holes near boundary, far right",
+  "one": [
+   2955,
+   1222
+  ],
+  "two": [
+   2412,
+   1777
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "hole in white near right edge",
+  "one": [
+   2888,
+   795
+  ],
+  "two": [
+   2280,
+   1243
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "torn-out hole on right edge",
+  "one": [
+   2988,
+   962
+  ],
+  "two": [
+   2375,
+   1440
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "large hole at top right with tail",
+  "one": [
+   2500,
+   615
+  ],
+  "two": [
+   2030,
+   860
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "hole in left red area with paint loss below",
+  "one": [
+   1245,
+   2065
+  ],
+  "two": [
+   1702,
+   1735
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "square ragged hole low in left red area",
+  "one": [
+   1300,
+   2315
+  ],
+  "two": [
+   1783,
+   1970
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "hole at left with crack running down",
+  "one": [
+   400,
+   1630
+  ],
+  "two": [
+   1305,
+   1075
+  ],
+  "confidence": 3
+ },
+ {
+  "name": "small hole under lower-window lap seam",
+  "one": [
+   300,
+   1290
+  ],
+  "two": [
+   1195,
+   787
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "hole at top of long vertical slit",
+  "one": [
+   755,
+   1797
+  ],
+  "two": [
+   1497,
+   1268
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "step in red-blue paint boundary at crease",
+  "one": [
+   2768,
+   1966
+  ],
+  "two": [
+   2465,
+   2437
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "window strip screw, 3rd visible screw from lower left",
+  "one": [
+   1372,
+   843
+  ],
+  "two": [
+   1538,
+   701
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "window strip screw, 5th",
+  "one": [
+   1585,
+   742
+  ],
+  "two": [
+   1613,
+   672
+  ],
+  "confidence": 2
+ },
+ {
+  "name": "window strip screw, 6th, just below seal joint",
+  "one": [
+   1687,
+   696
+  ],
+  "two": [
+   1649,
+   662
+  ],
+  "confidence": 2
+ }
+]

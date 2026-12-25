@@ -1,0 +1,269 @@
+fit,source_label,candidate_label,distance_px,same_label
+J006-J008,red,red,0.50335,1
+J006-J008,red,light2,38.69756,0
+J006-J008,red,pale,52.38439,0
+J006-J008,red,jagged,63.74991,0
+J006-J008,red,edge,78.39501,0
+J006-J008,red,light1,80.35787,0
+J006-J008,red,C09,81.99129,0
+J006-J008,pale,pale,1.25334,1
+J006-J008,pale,jagged,24.2584,0
+J006-J008,pale,C09,32.50979,0
+J006-J008,pale,edge,41.68405,0
+J006-J008,pale,light2,49.91342,0
+J006-J008,pale,light1,51.26785,0
+J006-J008,pale,red,52.13836,0
+J006-J008,edge,edge,3.81151,1
+J006-J008,edge,light1,14.31334,0
+J006-J008,edge,C09,26.23089,0
+J006-J008,edge,pale,37.25595,0
+J006-J008,edge,light2,49.19993,0
+J006-J008,edge,jagged,59.1767,0
+J006-J008,edge,red,75.06664,0
+J006-J008,jagged,jagged,2.63289,1
+J006-J008,jagged,pale,26.69352,0
+J006-J008,jagged,C09,45.7572,0
+J006-J008,jagged,red,63.57964,0
+J006-J008,jagged,edge,64.09167,0
+J006-J008,jagged,light2,73.28792,0
+J006-J008,jagged,light1,75.27506,0
+J006-J008,C09,C09,4.57911,1
+J006-J008,C09,edge,24.66844,0
+J006-J008,C09,pale,35.4538,0
+J006-J008,C09,light1,37.64631,0
+J006-J008,C09,jagged,47.70083,0
+J006-J008,C09,light2,69.1579,0
+J006-J008,C09,red,85.78918,0
+J006-J008,light1,light1,4.71043,1
+J006-J008,light1,edge,16.20198,0
+J006-J008,light1,C09,42.27407,0
+J006-J008,light1,light2,52.6818,0
+J006-J008,light1,pale,54.57672,0
+J006-J008,light1,jagged,77.20198,0
+J006-J008,light1,red,85.22303,0
+J006-J008,light2,light2,0.82622,1
+J006-J008,light2,red,38.125,0
+J006-J008,light2,pale,49.55282,0
+J006-J008,light2,light1,49.62236,0
+J006-J008,light2,edge,52.84819,0
+J006-J008,light2,C09,67.8545,0
+J006-J008,light2,jagged,72.12454,0
+J008-J012,red,red,9.41251,1
+J008-J012,red,pale,21.40248,0
+J008-J012,red,jagged,28.59742,0
+J008-J012,red,edge,36.48721,0
+J008-J012,red,C09,38.29876,0
+J008-J012,pale,pale,7.63299,1
+J008-J012,pale,jagged,10.28967,0
+J008-J012,pale,C09,17.74432,0
+J008-J012,pale,edge,30.72352,0
+J008-J012,pale,red,32.4463,0
+J008-J012,edge,edge,8.83593,1
+J008-J012,edge,C09,13.38188,0
+J008-J012,edge,pale,18.37855,0
+J008-J012,edge,jagged,33.83633,0
+J008-J012,edge,red,37.06633,0
+J008-J012,jagged,jagged,7.0326,1
+J008-J012,jagged,pale,23.7554,0
+J008-J012,jagged,C09,28.88902,0
+J008-J012,jagged,red,44.36029,0
+J008-J012,jagged,edge,46.39254,0
+J008-J012,C09,C09,6.1625,1
+J008-J012,C09,pale,15.55303,0
+J008-J012,C09,jagged,20.43298,0
+J008-J012,C09,edge,27.21399,0
+J008-J012,C09,red,42.75387,0
+J006-J008-masked,red,red,0.44947,1
+J006-J008-masked,red,light2,38.88018,0
+J006-J008-masked,red,pale,52.45802,0
+J006-J008-masked,red,jagged,63.7548,0
+J006-J008-masked,red,edge,78.53842,0
+J006-J008-masked,red,light1,80.51784,0
+J006-J008-masked,red,C09,82.09049,0
+J006-J008-masked,pale,pale,1.4457,1
+J006-J008-masked,pale,jagged,24.19107,0
+J006-J008-masked,pale,C09,32.70354,0
+J006-J008-masked,pale,edge,41.86043,0
+J006-J008-masked,pale,light2,49.892,0
+J006-J008-masked,pale,light1,51.42335,0
+J006-J008-masked,pale,red,51.9842,0
+J006-J008-masked,edge,edge,4.1086,1
+J006-J008-masked,edge,light1,14.57617,0
+J006-J008-masked,edge,C09,26.08436,0
+J006-J008-masked,edge,pale,36.92803,0
+J006-J008-masked,edge,light2,49.04246,0
+J006-J008-masked,edge,jagged,58.87024,0
+J006-J008-masked,edge,red,74.79171,0
+J006-J008-masked,jagged,jagged,2.72533,1
+J006-J008-masked,jagged,pale,26.67152,0
+J006-J008-masked,jagged,C09,45.83542,0
+J006-J008-masked,jagged,red,63.45073,0
+J006-J008-masked,jagged,edge,64.1231,0
+J006-J008-masked,jagged,light2,73.21257,0
+J006-J008-masked,jagged,light1,75.29234,0
+J006-J008-masked,C09,C09,4.37411,1
+J006-J008-masked,C09,edge,24.73952,0
+J006-J008-masked,C09,pale,35.27212,0
+J006-J008-masked,C09,light1,37.73044,0
+J006-J008-masked,C09,jagged,47.49607,0
+J006-J008-masked,C09,light2,69.09111,0
+J006-J008-masked,C09,red,85.64298,0
+J006-J008-masked,light1,light1,4.2891,1
+J006-J008-masked,light1,edge,15.84482,0
+J006-J008-masked,light1,C09,41.96279,0
+J006-J008-masked,light1,light2,52.39085,0
+J006-J008-masked,light1,pale,54.1528,0
+J006-J008-masked,light1,jagged,76.79378,0
+J006-J008-masked,light1,red,84.84744,0
+J006-J008-masked,light2,light2,1.22587,1
+J006-J008-masked,light2,red,37.72285,0
+J006-J008-masked,light2,pale,49.36662,0
+J006-J008-masked,light2,light1,49.84848,0
+J006-J008-masked,light2,edge,52.98328,0
+J006-J008-masked,light2,C09,67.84222,0
+J006-J008-masked,light2,jagged,71.87575,0
+A-J012-masked,red,red,1.85824,1
+A-J012-masked,red,pale,26.08943,0
+A-J012-masked,red,jagged,35.73195,0
+A-J012-masked,red,edge,36.10917,0
+A-J012-masked,red,C09,42.12388,0
+A-J012-masked,red,left,128.61044,0
+A-J012-masked,red,right,130.02253,0
+A-J012-masked,red,middle,133.30949,0
+A-J012-masked,pale,pale,1.65921,1
+A-J012-masked,pale,jagged,15.80752,0
+A-J012-masked,pale,C09,17.46095,0
+A-J012-masked,pale,edge,25.77493,0
+A-J012-masked,pale,red,27.87073,0
+A-J012-masked,pale,left,102.02579,0
+A-J012-masked,pale,right,103.98488,0
+A-J012-masked,pale,middle,106.83928,0
+A-J012-masked,edge,edge,2.78777,1
+A-J012-masked,edge,C09,20.41669,0
+A-J012-masked,edge,pale,24.36032,0
+A-J012-masked,edge,red,38.21714,0
+A-J012-masked,edge,jagged,40.70603,0
+A-J012-masked,edge,right,99.80828,0
+A-J012-masked,edge,left,103.94877,0
+A-J012-masked,edge,middle,105.77544,0
+A-J012-masked,jagged,jagged,1.93503,1
+A-J012-masked,jagged,pale,19.28697,0
+A-J012-masked,jagged,C09,27.76698,0
+A-J012-masked,jagged,red,38.35169,0
+A-J012-masked,jagged,edge,42.92541,0
+A-J012-masked,jagged,left,97.25408,0
+A-J012-masked,jagged,right,103.30034,0
+A-J012-masked,jagged,middle,103.9354,0
+A-J012-masked,C09,C09,0.40333,1
+A-J012-masked,C09,pale,16.91962,0
+A-J012-masked,C09,edge,21.80653,0
+A-J012-masked,C09,jagged,26.06033,0
+A-J012-masked,C09,red,42.77148,0
+A-J012-masked,C09,right,88.28983,0
+A-J012-masked,C09,left,88.67832,0
+A-J012-masked,C09,middle,92.2504,0
+A-J012-masked,left,left,1.57182,1
+A-J012-masked,left,middle,13.5533,0
+A-J012-masked,left,right,25.55265,0
+A-J012-masked,left,C09,89.32525,0
+A-J012-masked,left,jagged,97.65589,0
+A-J012-masked,left,pale,103.46838,0
+A-J012-masked,left,edge,107.76908,0
+A-J012-masked,left,red,130.74407,0
+A-J012-masked,middle,middle,2.68714,1
+A-J012-masked,middle,left,10.11118,0
+A-J012-masked,middle,right,15.91153,0
+A-J012-masked,middle,C09,92.08131,0
+A-J012-masked,middle,jagged,102.9983,0
+A-J012-masked,middle,pale,107.17497,0
+A-J012-masked,middle,edge,109.06611,0
+A-J012-masked,middle,red,134.43471,0
+A-J012-masked,right,right,1.21729,1
+A-J012-masked,right,middle,12.59444,0
+A-J012-masked,right,left,23.80115,0
+A-J012-masked,right,C09,89.08664,0
+A-J012-masked,right,jagged,103.54745,0
+A-J012-masked,right,edge,103.75697,0
+A-J012-masked,right,pale,105.22605,0
+A-J012-masked,right,red,132.09286,0
+A-J007-masked,left,left,4.4011,1
+A-J007-masked,left,middle,21.29159,0
+A-J007-masked,left,right,43.5466,0
+A-J007-masked,middle,middle,3.37976,1
+A-J007-masked,middle,left,14.13918,0
+A-J007-masked,middle,right,26.43065,0
+A-J007-masked,right,right,1.79936,1
+A-J007-masked,right,middle,23.98474,0
+A-J007-masked,right,left,39.07871,0
+N026-N025,left head,left head,0.70816,1
+N026-N025,left head,upper tip,106.86908,0
+N026-N025,left head,nut opening,178.09933,0
+N026-N025,left head,right head,229.96466,0
+N026-N025,left head,lower tip,265.71616,0
+N026-N025,left head,far head,354.61584,0
+N026-N025,right head,right head,2.80272,1
+N026-N025,right head,nut opening,78.23503,0
+N026-N025,right head,lower tip,84.19116,0
+N026-N025,right head,upper tip,120.47182,0
+N026-N025,right head,far head,127.3271,0
+N026-N025,right head,left head,226.9759,0
+N026-N025,far head,far head,3.17627,1
+N026-N025,far head,right head,126.16323,0
+N026-N025,far head,lower tip,129.09407,0
+N026-N025,far head,nut opening,193.09656,0
+N026-N025,far head,upper tip,249.29069,0
+N026-N025,far head,left head,355.78337,0
+N026-N025,upper tip,upper tip,8.14988,1
+N026-N025,upper tip,nut opening,82.96083,0
+N026-N025,upper tip,left head,113.25843,0
+N026-N025,upper tip,right head,116.85296,0
+N026-N025,upper tip,lower tip,165.11461,0
+N026-N025,upper tip,far head,241.40799,0
+N026-N025,nut opening,nut opening,14.82956,1
+N026-N025,nut opening,right head,72.18093,0
+N026-N025,nut opening,lower tip,73.04305,0
+N026-N025,nut opening,upper tip,96.86288,0
+N026-N025,nut opening,far head,179.04928,0
+N026-N025,nut opening,left head,192.26667,0
+N026-N025,lower tip,lower tip,21.04189,1
+N026-N025,lower tip,right head,95.95223,0
+N026-N025,lower tip,nut opening,108.57317,0
+N026-N025,lower tip,far head,117.45105,0
+N026-N025,lower tip,upper tip,188.31136,0
+N026-N025,lower tip,left head,286.17944,0
+N026-N025-masked,left head,left head,0.87587,1
+N026-N025-masked,left head,upper tip,106.15078,0
+N026-N025-masked,left head,nut opening,177.46063,0
+N026-N025-masked,left head,right head,229.24886,0
+N026-N025-masked,left head,lower tip,265.07822,0
+N026-N025-masked,left head,far head,353.90016,0
+N026-N025-masked,right head,right head,1.80704,1
+N026-N025-masked,right head,nut opening,79.27302,0
+N026-N025-masked,right head,lower tip,84.46559,0
+N026-N025-masked,right head,upper tip,121.34789,0
+N026-N025-masked,right head,far head,126.43806,0
+N026-N025-masked,right head,left head,227.86429,0
+N026-N025-masked,far head,far head,2.11397,1
+N026-N025-masked,far head,right head,125.39746,0
+N026-N025-masked,far head,lower tip,129.0015,0
+N026-N025-masked,far head,nut opening,192.59503,0
+N026-N025-masked,far head,upper tip,248.52726,0
+N026-N025-masked,far head,left head,355.03066,0
+N026-N025-masked,upper tip,upper tip,9.3486,1
+N026-N025-masked,upper tip,nut opening,82.39285,0
+N026-N025-masked,upper tip,left head,114.50536,0
+N026-N025-masked,upper tip,right head,115.65104,0
+N026-N025-masked,upper tip,lower tip,164.26738,0
+N026-N025-masked,upper tip,far head,240.19373,0
+N026-N025-masked,nut opening,nut opening,16.67191,1
+N026-N025-masked,nut opening,right head,70.58254,0
+N026-N025-masked,nut opening,lower tip,71.42443,0
+N026-N025-masked,nut opening,upper tip,98.10501,0
+N026-N025-masked,nut opening,far head,177.06644,0
+N026-N025-masked,nut opening,left head,193.95909,0
+N026-N025-masked,lower tip,lower tip,22.72813,1
+N026-N025-masked,lower tip,right head,96.0408,0
+N026-N025-masked,lower tip,nut opening,110.12404,0
+N026-N025-masked,lower tip,far head,115.51329,0
+N026-N025-masked,lower tip,upper tip,189.57304,0
+N026-N025-masked,lower tip,left head,287.71687,0

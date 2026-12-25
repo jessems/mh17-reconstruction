@@ -1,0 +1,36 @@
+{
+  "front": ["J012", "J007", "J015", "J014", "J010"],
+  "rear": ["J058", "J075"],
+  "size": [1024, 576],
+  "front_controls": ["L09","U05","P06","U11","P09","U15","U16","U19","T03","T05","E02","E03","E10"],
+  "rear_controls": ["tip","peak","wire","wireEnd","end","lip","P01","low","P02","C03","notch","P03","P04","P05","small"],
+  "holdout": "fold",
+  "focal": 654,
+  "distortion": 0,
+  "focals": [580, 654, 720, 800],
+  "radial": [-0.05, 0, 0.05],
+  "post_interiors": {
+    "J058": [[246,0],[386,0],[395,166],[247,166]],
+    "J075": [[146,0],[268,0],[281,190],[163,190]]
+  },
+  "texture": {
+    "J058": {
+      "ltrb": [
+        1107,
+        0,
+        1778,
+        747
+      ],
+      "grey_sha256": "dce16f8462f46c8101f9b9c66a7f3f77ab047087456101eaf8c26f662fafb5b4"
+    },
+    "J075": {
+      "ltrb": [
+        657,
+        0,
+        1265,
+        855
+      ],
+      "grey_sha256": "8d9dd59275bc1ecef45edca75baf2c9ee8e1c7560b3c427c9a2ea0e9708cb4d1"
+    }
+  }
+}

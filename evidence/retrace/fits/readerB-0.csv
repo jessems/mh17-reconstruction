@@ -1,0 +1,2245 @@
+reader,seed,scale,family,model,held,site,score
+readerB,0,front,9N314M,point,J007,U03,0.61603
+readerB,0,front,9N314M,point,J007,U07,0.8241
+readerB,0,front,9N314M,point,J007,P07,0.83678
+readerB,0,front,9N314M,point,J007,P10,0.73428
+readerB,0,front,9N314M,point,J007,Below P10,0.83373
+readerB,0,front,9N314M,point,J007,P11,0.83934
+readerB,0,front,9N314M,point,J007,H1,0.74619
+readerB,0,front,9N314M,point,J007,H2,0.77877
+readerB,0,front,9N314M,point,J007,T01,0.66737
+readerB,0,front,9N314M,point,J007,T02,0.63615
+readerB,0,front,9N314M,point,J007,V1,0.63478
+readerB,0,front,9N314M,point,J007,V2,0.50549
+readerB,0,front,9N314M,point,J007,R1,0.70834
+readerB,0,front,9N314M,point,J007,R2,0.74901
+readerB,0,front,9N314M,point,J007,E01,0.66284
+readerB,0,front,9N314M,point,J007,E05,0.62464
+readerB,0,front,9N314M,point,J007,E06,0.79261
+readerB,0,front,9N314M,parallel,J007,U03,0.64293
+readerB,0,front,9N314M,parallel,J007,U07,0.79834
+readerB,0,front,9N314M,parallel,J007,P07,0.83861
+readerB,0,front,9N314M,parallel,J007,P10,0.76117
+readerB,0,front,9N314M,parallel,J007,Below P10,0.82624
+readerB,0,front,9N314M,parallel,J007,P11,0.72654
+readerB,0,front,9N314M,parallel,J007,H1,0.77297
+readerB,0,front,9N314M,parallel,J007,H2,0.66607
+readerB,0,front,9N314M,parallel,J007,T01,0.59767
+readerB,0,front,9N314M,parallel,J007,T02,0.59572
+readerB,0,front,9N314M,parallel,J007,V1,0.70857
+readerB,0,front,9N314M,parallel,J007,V2,0.69144
+readerB,0,front,9N314M,parallel,J007,R1,0.72413
+readerB,0,front,9N314M,parallel,J007,R2,0.81603
+readerB,0,front,9N314M,parallel,J007,E01,0.7192
+readerB,0,front,9N314M,parallel,J007,E05,0.82407
+readerB,0,front,9N314M,parallel,J007,E06,0.6828
+readerB,0,front,9N314M,point,J012,U03,0.59343
+readerB,0,front,9N314M,point,J012,U07,0.78286
+readerB,0,front,9N314M,point,J012,P07,0.79434
+readerB,0,front,9N314M,point,J012,P10,0.70778
+readerB,0,front,9N314M,point,J012,Below P10,0.76316
+readerB,0,front,9N314M,point,J012,P11,0.83039
+readerB,0,front,9N314M,point,J012,H1,0.69969
+readerB,0,front,9N314M,point,J012,H2,0.77813
+readerB,0,front,9N314M,point,J012,T01,0.5694
+readerB,0,front,9N314M,point,J012,T02,0.60151
+readerB,0,front,9N314M,point,J012,V1,0.59276
+readerB,0,front,9N314M,point,J012,V2,0.74724
+readerB,0,front,9N314M,point,J012,R1,0.58157
+readerB,0,front,9N314M,point,J012,R2,0.83823
+readerB,0,front,9N314M,point,J012,E01,0.71017
+readerB,0,front,9N314M,point,J012,E05,0.67014
+readerB,0,front,9N314M,point,J012,E06,0.75135
+readerB,0,front,9N314M,parallel,J012,U03,0.56945
+readerB,0,front,9N314M,parallel,J012,U07,0.76473
+readerB,0,front,9N314M,parallel,J012,P07,0.80401
+readerB,0,front,9N314M,parallel,J012,P10,0.68381
+readerB,0,front,9N314M,parallel,J012,Below P10,0.78427
+readerB,0,front,9N314M,parallel,J012,P11,0.67769
+readerB,0,front,9N314M,parallel,J012,H1,0.74016
+readerB,0,front,9N314M,parallel,J012,H2,0.68649
+readerB,0,front,9N314M,parallel,J012,T01,0.56399
+readerB,0,front,9N314M,parallel,J012,T02,0.59065
+readerB,0,front,9N314M,parallel,J012,V1,0.72131
+readerB,0,front,9N314M,parallel,J012,V2,0.72361
+readerB,0,front,9N314M,parallel,J012,R1,0.61819
+readerB,0,front,9N314M,parallel,J012,R2,0.81116
+readerB,0,front,9N314M,parallel,J012,E01,0.73003
+readerB,0,front,9N314M,parallel,J012,E05,0.81449
+readerB,0,front,9N314M,parallel,J012,E06,0.71089
+readerB,0,front,9N314M,point,J015,U03,0.48598
+readerB,0,front,9N314M,point,J015,U07,0.6952
+readerB,0,front,9N314M,point,J015,P07,0.82108
+readerB,0,front,9N314M,point,J015,P10,0.58969
+readerB,0,front,9N314M,point,J015,Below P10,0.261
+readerB,0,front,9N314M,point,J015,P11,0.6496
+readerB,0,front,9N314M,point,J015,H1,0.5196
+readerB,0,front,9N314M,point,J015,H2,0.72264
+readerB,0,front,9N314M,point,J015,T01,0.60057
+readerB,0,front,9N314M,point,J015,T02,0.64852
+readerB,0,front,9N314M,point,J015,V1,0.53433
+readerB,0,front,9N314M,point,J015,V2,0.5025
+readerB,0,front,9N314M,point,J015,R1,0.4991
+readerB,0,front,9N314M,point,J015,R2,0.72136
+readerB,0,front,9N314M,point,J015,E01,0.53167
+readerB,0,front,9N314M,point,J015,E05,0.67186
+readerB,0,front,9N314M,point,J015,E06,0.47184
+readerB,0,front,9N314M,parallel,J015,U03,0.53375
+readerB,0,front,9N314M,parallel,J015,U07,0.77732
+readerB,0,front,9N314M,parallel,J015,P07,0.82119
+readerB,0,front,9N314M,parallel,J015,P10,0.60485
+readerB,0,front,9N314M,parallel,J015,Below P10,0.26015
+readerB,0,front,9N314M,parallel,J015,P11,0.68162
+readerB,0,front,9N314M,parallel,J015,H1,0.57482
+readerB,0,front,9N314M,parallel,J015,H2,0.69489
+readerB,0,front,9N314M,parallel,J015,T01,0.57751
+readerB,0,front,9N314M,parallel,J015,T02,0.64686
+readerB,0,front,9N314M,parallel,J015,V1,0.54448
+readerB,0,front,9N314M,parallel,J015,V2,0.53059
+readerB,0,front,9N314M,parallel,J015,R1,0.45572
+readerB,0,front,9N314M,parallel,J015,R2,0.74432
+readerB,0,front,9N314M,parallel,J015,E01,0.61505
+readerB,0,front,9N314M,parallel,J015,E05,0.59057
+readerB,0,front,9N314M,parallel,J015,E06,0.47165
+readerB,0,front,9N314,point,J007,U03,0.73866
+readerB,0,front,9N314,point,J007,U07,0.79046
+readerB,0,front,9N314,point,J007,P07,0.83909
+readerB,0,front,9N314,point,J007,P10,0.80147
+readerB,0,front,9N314,point,J007,Below P10,0.82282
+readerB,0,front,9N314,point,J007,P11,0.72144
+readerB,0,front,9N314,point,J007,H1,0.7682
+readerB,0,front,9N314,point,J007,H2,0.76107
+readerB,0,front,9N314,point,J007,T01,0.59886
+readerB,0,front,9N314,point,J007,T02,0.60306
+readerB,0,front,9N314,point,J007,V1,0.70759
+readerB,0,front,9N314,point,J007,V2,0.69203
+readerB,0,front,9N314,point,J007,R1,0.72081
+readerB,0,front,9N314,point,J007,R2,0.81586
+readerB,0,front,9N314,point,J007,E01,0.72048
+readerB,0,front,9N314,point,J007,E05,0.79992
+readerB,0,front,9N314,point,J007,E06,0.7504
+readerB,0,front,9N314,parallel,J007,U03,0.73664
+readerB,0,front,9N314,parallel,J007,U07,0.79717
+readerB,0,front,9N314,parallel,J007,P07,0.83343
+readerB,0,front,9N314,parallel,J007,P10,0.80079
+readerB,0,front,9N314,parallel,J007,Below P10,0.82266
+readerB,0,front,9N314,parallel,J007,P11,0.71867
+readerB,0,front,9N314,parallel,J007,H1,0.7697
+readerB,0,front,9N314,parallel,J007,H2,0.75964
+readerB,0,front,9N314,parallel,J007,T01,0.59774
+readerB,0,front,9N314,parallel,J007,T02,0.60079
+readerB,0,front,9N314,parallel,J007,V1,0.70872
+readerB,0,front,9N314,parallel,J007,V2,0.68937
+readerB,0,front,9N314,parallel,J007,R1,0.71733
+readerB,0,front,9N314,parallel,J007,R2,0.82115
+readerB,0,front,9N314,parallel,J007,E01,0.71956
+readerB,0,front,9N314,parallel,J007,E05,0.79979
+readerB,0,front,9N314,parallel,J007,E06,0.75406
+readerB,0,front,9N314,point,J012,U03,0.59831
+readerB,0,front,9N314,point,J012,U07,0.76176
+readerB,0,front,9N314,point,J012,P07,0.82206
+readerB,0,front,9N314,point,J012,P10,0.70578
+readerB,0,front,9N314,point,J012,Below P10,0.7781
+readerB,0,front,9N314,point,J012,P11,0.67384
+readerB,0,front,9N314,point,J012,H1,0.74212
+readerB,0,front,9N314,point,J012,H2,0.77537
+readerB,0,front,9N314,point,J012,T01,0.54815
+readerB,0,front,9N314,point,J012,T02,0.59337
+readerB,0,front,9N314,point,J012,V1,0.72392
+readerB,0,front,9N314,point,J012,V2,0.71832
+readerB,0,front,9N314,point,J012,R1,0.6109
+readerB,0,front,9N314,point,J012,R2,0.81846
+readerB,0,front,9N314,point,J012,E01,0.73036
+readerB,0,front,9N314,point,J012,E05,0.81361
+readerB,0,front,9N314,point,J012,E06,0.72665
+readerB,0,front,9N314,parallel,J012,U03,0.60159
+readerB,0,front,9N314,parallel,J012,U07,0.76265
+readerB,0,front,9N314,parallel,J012,P07,0.81821
+readerB,0,front,9N314,parallel,J012,P10,0.70456
+readerB,0,front,9N314,parallel,J012,Below P10,0.77577
+readerB,0,front,9N314,parallel,J012,P11,0.67307
+readerB,0,front,9N314,parallel,J012,H1,0.7414
+readerB,0,front,9N314,parallel,J012,H2,0.7715
+readerB,0,front,9N314,parallel,J012,T01,0.55104
+readerB,0,front,9N314,parallel,J012,T02,0.57274
+readerB,0,front,9N314,parallel,J012,V1,0.72611
+readerB,0,front,9N314,parallel,J012,V2,0.71176
+readerB,0,front,9N314,parallel,J012,R1,0.60054
+readerB,0,front,9N314,parallel,J012,R2,0.82904
+readerB,0,front,9N314,parallel,J012,E01,0.72895
+readerB,0,front,9N314,parallel,J012,E05,0.79531
+readerB,0,front,9N314,parallel,J012,E06,0.72444
+readerB,0,front,9N314,point,J015,U03,0.3558
+readerB,0,front,9N314,point,J015,U07,0.69358
+readerB,0,front,9N314,point,J015,P07,0.80049
+readerB,0,front,9N314,point,J015,P10,0.64239
+readerB,0,front,9N314,point,J015,Below P10,0.27357
+readerB,0,front,9N314,point,J015,P11,0.65013
+readerB,0,front,9N314,point,J015,H1,0.56082
+readerB,0,front,9N314,point,J015,H2,0.74621
+readerB,0,front,9N314,point,J015,T01,0.55575
+readerB,0,front,9N314,point,J015,T02,0.64728
+readerB,0,front,9N314,point,J015,V1,0.5605
+readerB,0,front,9N314,point,J015,V2,0.51007
+readerB,0,front,9N314,point,J015,R1,0.45685
+readerB,0,front,9N314,point,J015,R2,0.73839
+readerB,0,front,9N314,point,J015,E01,0.61624
+readerB,0,front,9N314,point,J015,E05,0.68837
+readerB,0,front,9N314,point,J015,E06,0.45308
+readerB,0,front,9N314,parallel,J015,U03,0.50423
+readerB,0,front,9N314,parallel,J015,U07,0.81243
+readerB,0,front,9N314,parallel,J015,P07,0.80008
+readerB,0,front,9N314,parallel,J015,P10,0.63436
+readerB,0,front,9N314,parallel,J015,Below P10,0.26017
+readerB,0,front,9N314,parallel,J015,P11,0.65197
+readerB,0,front,9N314,parallel,J015,H1,0.52072
+readerB,0,front,9N314,parallel,J015,H2,0.75835
+readerB,0,front,9N314,parallel,J015,T01,0.5527
+readerB,0,front,9N314,parallel,J015,T02,0.62951
+readerB,0,front,9N314,parallel,J015,V1,0.5607
+readerB,0,front,9N314,parallel,J015,V2,0.50876
+readerB,0,front,9N314,parallel,J015,R1,0.45477
+readerB,0,front,9N314,parallel,J015,R2,0.73149
+readerB,0,front,9N314,parallel,J015,E01,0.63461
+readerB,0,front,9N314,parallel,J015,E05,0.68437
+readerB,0,front,9N314,parallel,J015,E06,0.46187
+readerB,0,front,3 boxes,point,J007,U03,0.63666
+readerB,0,front,3 boxes,point,J007,U07,0.7869
+readerB,0,front,3 boxes,point,J007,P07,0.83822
+readerB,0,front,3 boxes,point,J007,P10,0.80207
+readerB,0,front,3 boxes,point,J007,Below P10,0.82019
+readerB,0,front,3 boxes,point,J007,P11,0.71934
+readerB,0,front,3 boxes,point,J007,H1,0.7691
+readerB,0,front,3 boxes,point,J007,H2,0.7593
+readerB,0,front,3 boxes,point,J007,T01,0.5989
+readerB,0,front,3 boxes,point,J007,T02,0.60401
+readerB,0,front,3 boxes,point,J007,V1,0.70862
+readerB,0,front,3 boxes,point,J007,V2,0.69002
+readerB,0,front,3 boxes,point,J007,R1,0.71905
+readerB,0,front,3 boxes,point,J007,R2,0.8183
+readerB,0,front,3 boxes,point,J007,E01,0.72025
+readerB,0,front,3 boxes,point,J007,E05,0.79932
+readerB,0,front,3 boxes,point,J007,E06,0.67178
+readerB,0,front,3 boxes,parallel,J007,U03,0.64522
+readerB,0,front,3 boxes,parallel,J007,U07,0.79964
+readerB,0,front,3 boxes,parallel,J007,P07,0.83326
+readerB,0,front,3 boxes,parallel,J007,P10,0.80016
+readerB,0,front,3 boxes,parallel,J007,Below P10,0.8243
+readerB,0,front,3 boxes,parallel,J007,P11,0.71961
+readerB,0,front,3 boxes,parallel,J007,H1,0.76878
+readerB,0,front,3 boxes,parallel,J007,H2,0.76085
+readerB,0,front,3 boxes,parallel,J007,T01,0.5978
+readerB,0,front,3 boxes,parallel,J007,T02,0.60043
+readerB,0,front,3 boxes,parallel,J007,V1,0.70798
+readerB,0,front,3 boxes,parallel,J007,V2,0.6907
+readerB,0,front,3 boxes,parallel,J007,R1,0.71819
+readerB,0,front,3 boxes,parallel,J007,R2,0.81973
+readerB,0,front,3 boxes,parallel,J007,E01,0.71976
+readerB,0,front,3 boxes,parallel,J007,E05,0.80014
+readerB,0,front,3 boxes,parallel,J007,E06,0.68433
+readerB,0,front,3 boxes,point,J012,U03,0.55628
+readerB,0,front,3 boxes,point,J012,U07,0.76352
+readerB,0,front,3 boxes,point,J012,P07,0.81921
+readerB,0,front,3 boxes,point,J012,P10,0.71493
+readerB,0,front,3 boxes,point,J012,Below P10,0.78167
+readerB,0,front,3 boxes,point,J012,P11,0.66979
+readerB,0,front,3 boxes,point,J012,H1,0.743
+readerB,0,front,3 boxes,point,J012,H2,0.77048
+readerB,0,front,3 boxes,point,J012,T01,0.54476
+readerB,0,front,3 boxes,point,J012,T02,0.60763
+readerB,0,front,3 boxes,point,J012,V1,0.72067
+readerB,0,front,3 boxes,point,J012,V2,0.72508
+readerB,0,front,3 boxes,point,J012,R1,0.62274
+readerB,0,front,3 boxes,point,J012,R2,0.81056
+readerB,0,front,3 boxes,point,J012,E01,0.73097
+readerB,0,front,3 boxes,point,J012,E05,0.79647
+readerB,0,front,3 boxes,point,J012,E06,0.73487
+readerB,0,front,3 boxes,parallel,J012,U03,0.57066
+readerB,0,front,3 boxes,parallel,J012,U07,0.7664
+readerB,0,front,3 boxes,parallel,J012,P07,0.80154
+readerB,0,front,3 boxes,parallel,J012,P10,0.71695
+readerB,0,front,3 boxes,parallel,J012,Below P10,0.787
+readerB,0,front,3 boxes,parallel,J012,P11,0.67469
+readerB,0,front,3 boxes,parallel,J012,H1,0.74137
+readerB,0,front,3 boxes,parallel,J012,H2,0.77845
+readerB,0,front,3 boxes,parallel,J012,T01,0.54294
+readerB,0,front,3 boxes,parallel,J012,T02,0.59385
+readerB,0,front,3 boxes,parallel,J012,V1,0.72197
+readerB,0,front,3 boxes,parallel,J012,V2,0.72245
+readerB,0,front,3 boxes,parallel,J012,R1,0.61668
+readerB,0,front,3 boxes,parallel,J012,R2,0.81694
+readerB,0,front,3 boxes,parallel,J012,E01,0.73033
+readerB,0,front,3 boxes,parallel,J012,E05,0.81447
+readerB,0,front,3 boxes,parallel,J012,E06,0.71299
+readerB,0,front,3 boxes,point,J015,U03,0.45687
+readerB,0,front,3 boxes,point,J015,U07,0.69358
+readerB,0,front,3 boxes,point,J015,P07,0.86662
+readerB,0,front,3 boxes,point,J015,P10,0.64239
+readerB,0,front,3 boxes,point,J015,Below P10,0.27357
+readerB,0,front,3 boxes,point,J015,P11,0.65013
+readerB,0,front,3 boxes,point,J015,H1,0.57699
+readerB,0,front,3 boxes,point,J015,H2,0.74621
+readerB,0,front,3 boxes,point,J015,T01,0.55575
+readerB,0,front,3 boxes,point,J015,T02,0.64728
+readerB,0,front,3 boxes,point,J015,V1,0.5605
+readerB,0,front,3 boxes,point,J015,V2,0.51007
+readerB,0,front,3 boxes,point,J015,R1,0.45685
+readerB,0,front,3 boxes,point,J015,R2,0.73839
+readerB,0,front,3 boxes,point,J015,E01,0.61624
+readerB,0,front,3 boxes,point,J015,E05,0.59057
+readerB,0,front,3 boxes,point,J015,E06,0.47487
+readerB,0,front,3 boxes,parallel,J015,U03,0.53615
+readerB,0,front,3 boxes,parallel,J015,U07,0.77773
+readerB,0,front,3 boxes,parallel,J015,P07,0.80159
+readerB,0,front,3 boxes,parallel,J015,P10,0.64325
+readerB,0,front,3 boxes,parallel,J015,Below P10,0.26283
+readerB,0,front,3 boxes,parallel,J015,P11,0.68351
+readerB,0,front,3 boxes,parallel,J015,H1,0.57142
+readerB,0,front,3 boxes,parallel,J015,H2,0.74305
+readerB,0,front,3 boxes,parallel,J015,T01,0.57522
+readerB,0,front,3 boxes,parallel,J015,T02,0.65128
+readerB,0,front,3 boxes,parallel,J015,V1,0.53918
+readerB,0,front,3 boxes,parallel,J015,V2,0.53302
+readerB,0,front,3 boxes,parallel,J015,R1,0.46097
+readerB,0,front,3 boxes,parallel,J015,R2,0.73359
+readerB,0,front,3 boxes,parallel,J015,E01,0.61916
+readerB,0,front,3 boxes,parallel,J015,E05,0.58815
+readerB,0,front,3 boxes,parallel,J015,E06,0.46786
+readerB,0,front,3 disks,point,J007,U03,0.64581
+readerB,0,front,3 disks,point,J007,U07,0.66721
+readerB,0,front,3 disks,point,J007,P07,0.85308
+readerB,0,front,3 disks,point,J007,P10,0.79412
+readerB,0,front,3 disks,point,J007,Below P10,0.81048
+readerB,0,front,3 disks,point,J007,P11,0.6203
+readerB,0,front,3 disks,point,J007,H1,0.56754
+readerB,0,front,3 disks,point,J007,H2,0.73496
+readerB,0,front,3 disks,point,J007,T01,0.47843
+readerB,0,front,3 disks,point,J007,T02,0.43518
+readerB,0,front,3 disks,point,J007,V1,0.59077
+readerB,0,front,3 disks,point,J007,V2,0.57314
+readerB,0,front,3 disks,point,J007,R1,0.67942
+readerB,0,front,3 disks,point,J007,R2,0.82227
+readerB,0,front,3 disks,point,J007,E01,0.55856
+readerB,0,front,3 disks,point,J007,E05,0.66447
+readerB,0,front,3 disks,point,J007,E06,0.61692
+readerB,0,front,3 disks,parallel,J007,U03,0.72415
+readerB,0,front,3 disks,parallel,J007,U07,0.67922
+readerB,0,front,3 disks,parallel,J007,P07,0.80225
+readerB,0,front,3 disks,parallel,J007,P10,0.81622
+readerB,0,front,3 disks,parallel,J007,Below P10,0.82408
+readerB,0,front,3 disks,parallel,J007,P11,0.62962
+readerB,0,front,3 disks,parallel,J007,H1,0.59259
+readerB,0,front,3 disks,parallel,J007,H2,0.71904
+readerB,0,front,3 disks,parallel,J007,T01,0.45758
+readerB,0,front,3 disks,parallel,J007,T02,0.38376
+readerB,0,front,3 disks,parallel,J007,V1,0.60342
+readerB,0,front,3 disks,parallel,J007,V2,0.54244
+readerB,0,front,3 disks,parallel,J007,R1,0.63668
+readerB,0,front,3 disks,parallel,J007,R2,0.76812
+readerB,0,front,3 disks,parallel,J007,E01,0.63434
+readerB,0,front,3 disks,parallel,J007,E05,0.66361
+readerB,0,front,3 disks,parallel,J007,E06,0.62394
+readerB,0,front,3 disks,point,J012,U03,0.57035
+readerB,0,front,3 disks,point,J012,U07,0.62756
+readerB,0,front,3 disks,point,J012,P07,0.87001
+readerB,0,front,3 disks,point,J012,P10,0.69981
+readerB,0,front,3 disks,point,J012,Below P10,0.75177
+readerB,0,front,3 disks,point,J012,P11,0.60506
+readerB,0,front,3 disks,point,J012,H1,0.45211
+readerB,0,front,3 disks,point,J012,H2,0.74529
+readerB,0,front,3 disks,point,J012,T01,0.44026
+readerB,0,front,3 disks,point,J012,T02,0.40332
+readerB,0,front,3 disks,point,J012,V1,0.57937
+readerB,0,front,3 disks,point,J012,V2,0.59272
+readerB,0,front,3 disks,point,J012,R1,0.67063
+readerB,0,front,3 disks,point,J012,R2,0.889
+readerB,0,front,3 disks,point,J012,E01,0.56227
+readerB,0,front,3 disks,point,J012,E05,0.65753
+readerB,0,front,3 disks,point,J012,E06,0.63719
+readerB,0,front,3 disks,parallel,J012,U03,0.62909
+readerB,0,front,3 disks,parallel,J012,U07,0.61733
+readerB,0,front,3 disks,parallel,J012,P07,0.78219
+readerB,0,front,3 disks,parallel,J012,P10,0.6999
+readerB,0,front,3 disks,parallel,J012,Below P10,0.75782
+readerB,0,front,3 disks,parallel,J012,P11,0.60614
+readerB,0,front,3 disks,parallel,J012,H1,0.56992
+readerB,0,front,3 disks,parallel,J012,H2,0.72066
+readerB,0,front,3 disks,parallel,J012,T01,0.4281
+readerB,0,front,3 disks,parallel,J012,T02,0.32618
+readerB,0,front,3 disks,parallel,J012,V1,0.60382
+readerB,0,front,3 disks,parallel,J012,V2,0.57875
+readerB,0,front,3 disks,parallel,J012,R1,0.59745
+readerB,0,front,3 disks,parallel,J012,R2,0.83141
+readerB,0,front,3 disks,parallel,J012,E01,0.65368
+readerB,0,front,3 disks,parallel,J012,E05,0.65006
+readerB,0,front,3 disks,parallel,J012,E06,0.60949
+readerB,0,front,3 disks,point,J015,U03,0.36048
+readerB,0,front,3 disks,point,J015,U07,0.79762
+readerB,0,front,3 disks,point,J015,P07,0.84497
+readerB,0,front,3 disks,point,J015,P10,0.65692
+readerB,0,front,3 disks,point,J015,Below P10,0.33162
+readerB,0,front,3 disks,point,J015,P11,0.74312
+readerB,0,front,3 disks,point,J015,H1,0.55623
+readerB,0,front,3 disks,point,J015,H2,0.72123
+readerB,0,front,3 disks,point,J015,T01,0.54894
+readerB,0,front,3 disks,point,J015,T02,0.45154
+readerB,0,front,3 disks,point,J015,V1,0.47574
+readerB,0,front,3 disks,point,J015,V2,0.49597
+readerB,0,front,3 disks,point,J015,R1,0.56383
+readerB,0,front,3 disks,point,J015,R2,0.69484
+readerB,0,front,3 disks,point,J015,E01,0.42843
+readerB,0,front,3 disks,point,J015,E05,0.62782
+readerB,0,front,3 disks,point,J015,E06,0.5736
+readerB,0,front,3 disks,parallel,J015,U03,0.55159
+readerB,0,front,3 disks,parallel,J015,U07,0.75378
+readerB,0,front,3 disks,parallel,J015,P07,0.83297
+readerB,0,front,3 disks,parallel,J015,P10,0.65422
+readerB,0,front,3 disks,parallel,J015,Below P10,0.32679
+readerB,0,front,3 disks,parallel,J015,P11,0.72834
+readerB,0,front,3 disks,parallel,J015,H1,0.58222
+readerB,0,front,3 disks,parallel,J015,H2,0.71623
+readerB,0,front,3 disks,parallel,J015,T01,0.53338
+readerB,0,front,3 disks,parallel,J015,T02,0.43377
+readerB,0,front,3 disks,parallel,J015,V1,0.48124
+readerB,0,front,3 disks,parallel,J015,V2,0.36605
+readerB,0,front,3 disks,parallel,J015,R1,0.57359
+readerB,0,front,3 disks,parallel,J015,R2,0.61637
+readerB,0,front,3 disks,parallel,J015,E01,0.47363
+readerB,0,front,3 disks,parallel,J015,E05,0.57762
+readerB,0,front,3 disks,parallel,J015,E06,0.59599
+readerB,0,front,Square8,point,J007,U03,0.60842
+readerB,0,front,Square8,point,J007,U07,0.78048
+readerB,0,front,Square8,point,J007,P07,0.84453
+readerB,0,front,Square8,point,J007,P10,0.50846
+readerB,0,front,Square8,point,J007,Below P10,0.82832
+readerB,0,front,Square8,point,J007,P11,0.84784
+readerB,0,front,Square8,point,J007,H1,0.69328
+readerB,0,front,Square8,point,J007,H2,0.47911
+readerB,0,front,Square8,point,J007,T01,0.50695
+readerB,0,front,Square8,point,J007,T02,0.65948
+readerB,0,front,Square8,point,J007,V1,0.67928
+readerB,0,front,Square8,point,J007,V2,0.64185
+readerB,0,front,Square8,point,J007,R1,0.68452
+readerB,0,front,Square8,point,J007,R2,0.69867
+readerB,0,front,Square8,point,J007,E01,0.52939
+readerB,0,front,Square8,point,J007,E05,0.54251
+readerB,0,front,Square8,point,J007,E06,0.74517
+readerB,0,front,Square8,parallel,J007,U03,0.67756
+readerB,0,front,Square8,parallel,J007,U07,0.76045
+readerB,0,front,Square8,parallel,J007,P07,0.73635
+readerB,0,front,Square8,parallel,J007,P10,0.62196
+readerB,0,front,Square8,parallel,J007,Below P10,0.7748
+readerB,0,front,Square8,parallel,J007,P11,0.84109
+readerB,0,front,Square8,parallel,J007,H1,0.77645
+readerB,0,front,Square8,parallel,J007,H2,0.45545
+readerB,0,front,Square8,parallel,J007,T01,0.42584
+readerB,0,front,Square8,parallel,J007,T02,0.44252
+readerB,0,front,Square8,parallel,J007,V1,0.66945
+readerB,0,front,Square8,parallel,J007,V2,0.59305
+readerB,0,front,Square8,parallel,J007,R1,0.64593
+readerB,0,front,Square8,parallel,J007,R2,0.7291
+readerB,0,front,Square8,parallel,J007,E01,0.6425
+readerB,0,front,Square8,parallel,J007,E05,0.62067
+readerB,0,front,Square8,parallel,J007,E06,0.81829
+readerB,0,front,Square8,point,J012,U03,0.57561
+readerB,0,front,Square8,point,J012,U07,0.76665
+readerB,0,front,Square8,point,J012,P07,0.77994
+readerB,0,front,Square8,point,J012,P10,0.41727
+readerB,0,front,Square8,point,J012,Below P10,0.74799
+readerB,0,front,Square8,point,J012,P11,0.71843
+readerB,0,front,Square8,point,J012,H1,0.74779
+readerB,0,front,Square8,point,J012,H2,0.45112
+readerB,0,front,Square8,point,J012,T01,0.42608
+readerB,0,front,Square8,point,J012,T02,0.49047
+readerB,0,front,Square8,point,J012,V1,0.63221
+readerB,0,front,Square8,point,J012,V2,0.53084
+readerB,0,front,Square8,point,J012,R1,0.45523
+readerB,0,front,Square8,point,J012,R2,0.80033
+readerB,0,front,Square8,point,J012,E01,0.61735
+readerB,0,front,Square8,point,J012,E05,0.57695
+readerB,0,front,Square8,point,J012,E06,0.77778
+readerB,0,front,Square8,parallel,J012,U03,0.63977
+readerB,0,front,Square8,parallel,J012,U07,0.78034
+readerB,0,front,Square8,parallel,J012,P07,0.76483
+readerB,0,front,Square8,parallel,J012,P10,0.42477
+readerB,0,front,Square8,parallel,J012,Below P10,0.72301
+readerB,0,front,Square8,parallel,J012,P11,0.72635
+readerB,0,front,Square8,parallel,J012,H1,0.69046
+readerB,0,front,Square8,parallel,J012,H2,0.38169
+readerB,0,front,Square8,parallel,J012,T01,0.32406
+readerB,0,front,Square8,parallel,J012,T02,0.30844
+readerB,0,front,Square8,parallel,J012,V1,0.72289
+readerB,0,front,Square8,parallel,J012,V2,0.62259
+readerB,0,front,Square8,parallel,J012,R1,0.62104
+readerB,0,front,Square8,parallel,J012,R2,0.86839
+readerB,0,front,Square8,parallel,J012,E01,0.76298
+readerB,0,front,Square8,parallel,J012,E05,0.69332
+readerB,0,front,Square8,parallel,J012,E06,0.66983
+readerB,0,front,Square8,point,J015,U03,0.36422
+readerB,0,front,Square8,point,J015,U07,0.85966
+readerB,0,front,Square8,point,J015,P07,0.84682
+readerB,0,front,Square8,point,J015,P10,0.361
+readerB,0,front,Square8,point,J015,Below P10,0.25175
+readerB,0,front,Square8,point,J015,P11,0.63727
+readerB,0,front,Square8,point,J015,H1,0.53202
+readerB,0,front,Square8,point,J015,H2,0.42681
+readerB,0,front,Square8,point,J015,T01,0.46633
+readerB,0,front,Square8,point,J015,T02,0.5873
+readerB,0,front,Square8,point,J015,V1,0.53878
+readerB,0,front,Square8,point,J015,V2,0.47227
+readerB,0,front,Square8,point,J015,R1,0.48718
+readerB,0,front,Square8,point,J015,R2,0.71071
+readerB,0,front,Square8,point,J015,E01,0.52439
+readerB,0,front,Square8,point,J015,E05,0.72275
+readerB,0,front,Square8,point,J015,E06,0.47883
+readerB,0,front,Square8,parallel,J015,U03,0.43624
+readerB,0,front,Square8,parallel,J015,U07,0.77248
+readerB,0,front,Square8,parallel,J015,P07,0.83652
+readerB,0,front,Square8,parallel,J015,P10,0.44415
+readerB,0,front,Square8,parallel,J015,Below P10,0.22047
+readerB,0,front,Square8,parallel,J015,P11,0.63331
+readerB,0,front,Square8,parallel,J015,H1,0.51919
+readerB,0,front,Square8,parallel,J015,H2,0.49022
+readerB,0,front,Square8,parallel,J015,T01,0.4921
+readerB,0,front,Square8,parallel,J015,T02,0.46568
+readerB,0,front,Square8,parallel,J015,V1,0.64726
+readerB,0,front,Square8,parallel,J015,V2,0.43964
+readerB,0,front,Square8,parallel,J015,R1,0.46229
+readerB,0,front,Square8,parallel,J015,R2,0.75979
+readerB,0,front,Square8,parallel,J015,E01,0.52051
+readerB,0,front,Square8,parallel,J015,E05,0.68862
+readerB,0,front,Square8,parallel,J015,E06,0.48353
+readerB,0,front,Box13,point,J007,U03,0.47121
+readerB,0,front,Box13,point,J007,U07,0.77219
+readerB,0,front,Box13,point,J007,P07,0.70982
+readerB,0,front,Box13,point,J007,P10,0.7183
+readerB,0,front,Box13,point,J007,Below P10,0.79754
+readerB,0,front,Box13,point,J007,P11,0.68189
+readerB,0,front,Box13,point,J007,H1,0.76705
+readerB,0,front,Box13,point,J007,H2,0.59602
+readerB,0,front,Box13,point,J007,T01,0.58331
+readerB,0,front,Box13,point,J007,T02,0.57136
+readerB,0,front,Box13,point,J007,V1,0.73115
+readerB,0,front,Box13,point,J007,V2,0.68039
+readerB,0,front,Box13,point,J007,R1,0.70906
+readerB,0,front,Box13,point,J007,R2,0.81339
+readerB,0,front,Box13,point,J007,E01,0.70311
+readerB,0,front,Box13,point,J007,E05,0.49291
+readerB,0,front,Box13,point,J007,E06,0.74462
+readerB,0,front,Box13,parallel,J007,U03,0.49838
+readerB,0,front,Box13,parallel,J007,U07,0.76542
+readerB,0,front,Box13,parallel,J007,P07,0.71421
+readerB,0,front,Box13,parallel,J007,P10,0.70644
+readerB,0,front,Box13,parallel,J007,Below P10,0.79201
+readerB,0,front,Box13,parallel,J007,P11,0.66295
+readerB,0,front,Box13,parallel,J007,H1,0.76171
+readerB,0,front,Box13,parallel,J007,H2,0.62208
+readerB,0,front,Box13,parallel,J007,T01,0.61932
+readerB,0,front,Box13,parallel,J007,T02,0.63232
+readerB,0,front,Box13,parallel,J007,V1,0.73691
+readerB,0,front,Box13,parallel,J007,V2,0.70354
+readerB,0,front,Box13,parallel,J007,R1,0.70743
+readerB,0,front,Box13,parallel,J007,R2,0.79423
+readerB,0,front,Box13,parallel,J007,E01,0.63885
+readerB,0,front,Box13,parallel,J007,E05,0.44649
+readerB,0,front,Box13,parallel,J007,E06,0.67191
+readerB,0,front,Box13,point,J012,U03,0.60104
+readerB,0,front,Box13,point,J012,U07,0.71567
+readerB,0,front,Box13,point,J012,P07,0.74161
+readerB,0,front,Box13,point,J012,P10,0.63028
+readerB,0,front,Box13,point,J012,Below P10,0.75439
+readerB,0,front,Box13,point,J012,P11,0.63853
+readerB,0,front,Box13,point,J012,H1,0.6738
+readerB,0,front,Box13,point,J012,H2,0.59696
+readerB,0,front,Box13,point,J012,T01,0.52584
+readerB,0,front,Box13,point,J012,T02,0.47739
+readerB,0,front,Box13,point,J012,V1,0.70629
+readerB,0,front,Box13,point,J012,V2,0.67825
+readerB,0,front,Box13,point,J012,R1,0.70503
+readerB,0,front,Box13,point,J012,R2,0.84214
+readerB,0,front,Box13,point,J012,E01,0.72826
+readerB,0,front,Box13,point,J012,E05,0.512
+readerB,0,front,Box13,point,J012,E06,0.78078
+readerB,0,front,Box13,parallel,J012,U03,0.64551
+readerB,0,front,Box13,parallel,J012,U07,0.69205
+readerB,0,front,Box13,parallel,J012,P07,0.76669
+readerB,0,front,Box13,parallel,J012,P10,0.6218
+readerB,0,front,Box13,parallel,J012,Below P10,0.74584
+readerB,0,front,Box13,parallel,J012,P11,0.6355
+readerB,0,front,Box13,parallel,J012,H1,0.68882
+readerB,0,front,Box13,parallel,J012,H2,0.62034
+readerB,0,front,Box13,parallel,J012,T01,0.54307
+readerB,0,front,Box13,parallel,J012,T02,0.51683
+readerB,0,front,Box13,parallel,J012,V1,0.71907
+readerB,0,front,Box13,parallel,J012,V2,0.70014
+readerB,0,front,Box13,parallel,J012,R1,0.69277
+readerB,0,front,Box13,parallel,J012,R2,0.81115
+readerB,0,front,Box13,parallel,J012,E01,0.67512
+readerB,0,front,Box13,parallel,J012,E05,0.46003
+readerB,0,front,Box13,parallel,J012,E06,0.72911
+readerB,0,front,Box13,point,J015,U03,0.31521
+readerB,0,front,Box13,point,J015,U07,0.65876
+readerB,0,front,Box13,point,J015,P07,0.74814
+readerB,0,front,Box13,point,J015,P10,0.54689
+readerB,0,front,Box13,point,J015,Below P10,0.31555
+readerB,0,front,Box13,point,J015,P11,0.78342
+readerB,0,front,Box13,point,J015,H1,0.47911
+readerB,0,front,Box13,point,J015,H2,0.65079
+readerB,0,front,Box13,point,J015,T01,0.58226
+readerB,0,front,Box13,point,J015,T02,0.71929
+readerB,0,front,Box13,point,J015,V1,0.66351
+readerB,0,front,Box13,point,J015,V2,0.45879
+readerB,0,front,Box13,point,J015,R1,0.43924
+readerB,0,front,Box13,point,J015,R2,0.71915
+readerB,0,front,Box13,point,J015,E01,0.43821
+readerB,0,front,Box13,point,J015,E05,0.60748
+readerB,0,front,Box13,point,J015,E06,0.31042
+readerB,0,front,Box13,parallel,J015,U03,0.25274
+readerB,0,front,Box13,parallel,J015,U07,0.74318
+readerB,0,front,Box13,parallel,J015,P07,0.73558
+readerB,0,front,Box13,parallel,J015,P10,0.6
+readerB,0,front,Box13,parallel,J015,Below P10,0.27642
+readerB,0,front,Box13,parallel,J015,P11,0.81276
+readerB,0,front,Box13,parallel,J015,H1,0.46457
+readerB,0,front,Box13,parallel,J015,H2,0.6796
+readerB,0,front,Box13,parallel,J015,T01,0.63013
+readerB,0,front,Box13,parallel,J015,T02,0.63128
+readerB,0,front,Box13,parallel,J015,V1,0.66934
+readerB,0,front,Box13,parallel,J015,V2,0.44927
+readerB,0,front,Box13,parallel,J015,R1,0.43558
+readerB,0,front,Box13,parallel,J015,R2,0.69643
+readerB,0,front,Box13,parallel,J015,E01,0.48127
+readerB,0,front,Box13,parallel,J015,E05,0.64676
+readerB,0,front,Box13,parallel,J015,E06,0.36889
+readerB,0,front,20mm,point,J007,U03,0.23412
+readerB,0,front,20mm,point,J007,U07,0.64195
+readerB,0,front,20mm,point,J007,P07,0.46241
+readerB,0,front,20mm,point,J007,P10,0.53172
+readerB,0,front,20mm,point,J007,Below P10,0.52672
+readerB,0,front,20mm,point,J007,P11,0.3555
+readerB,0,front,20mm,point,J007,H1,0.46951
+readerB,0,front,20mm,point,J007,H2,0.57482
+readerB,0,front,20mm,point,J007,T01,0.57352
+readerB,0,front,20mm,point,J007,T02,0.45312
+readerB,0,front,20mm,point,J007,V1,0.58484
+readerB,0,front,20mm,point,J007,V2,0.48853
+readerB,0,front,20mm,point,J007,R1,0.42285
+readerB,0,front,20mm,point,J007,R2,0.46296
+readerB,0,front,20mm,point,J007,E01,0.31606
+readerB,0,front,20mm,point,J007,E05,0.20032
+readerB,0,front,20mm,point,J007,E06,0.32687
+readerB,0,front,20mm,parallel,J007,U03,0.23443
+readerB,0,front,20mm,parallel,J007,U07,0.63952
+readerB,0,front,20mm,parallel,J007,P07,0.46222
+readerB,0,front,20mm,parallel,J007,P10,0.53234
+readerB,0,front,20mm,parallel,J007,Below P10,0.52661
+readerB,0,front,20mm,parallel,J007,P11,0.35568
+readerB,0,front,20mm,parallel,J007,H1,0.47088
+readerB,0,front,20mm,parallel,J007,H2,0.57332
+readerB,0,front,20mm,parallel,J007,T01,0.57357
+readerB,0,front,20mm,parallel,J007,T02,0.45182
+readerB,0,front,20mm,parallel,J007,V1,0.58595
+readerB,0,front,20mm,parallel,J007,V2,0.48832
+readerB,0,front,20mm,parallel,J007,R1,0.4222
+readerB,0,front,20mm,parallel,J007,R2,0.46206
+readerB,0,front,20mm,parallel,J007,E01,0.31715
+readerB,0,front,20mm,parallel,J007,E05,0.20097
+readerB,0,front,20mm,parallel,J007,E06,0.32954
+readerB,0,front,20mm,point,J012,U03,0.30829
+readerB,0,front,20mm,point,J012,U07,0.64749
+readerB,0,front,20mm,point,J012,P07,0.46335
+readerB,0,front,20mm,point,J012,P10,0.48821
+readerB,0,front,20mm,point,J012,Below P10,0.54516
+readerB,0,front,20mm,point,J012,P11,0.32625
+readerB,0,front,20mm,point,J012,H1,0.56564
+readerB,0,front,20mm,point,J012,H2,0.59069
+readerB,0,front,20mm,point,J012,T01,0.47432
+readerB,0,front,20mm,point,J012,T02,0.36344
+readerB,0,front,20mm,point,J012,V1,0.6275
+readerB,0,front,20mm,point,J012,V2,0.41442
+readerB,0,front,20mm,point,J012,R1,0.55053
+readerB,0,front,20mm,point,J012,R2,0.49703
+readerB,0,front,20mm,point,J012,E01,0.31656
+readerB,0,front,20mm,point,J012,E05,0.19944
+readerB,0,front,20mm,point,J012,E06,0.33817
+readerB,0,front,20mm,parallel,J012,U03,0.30811
+readerB,0,front,20mm,parallel,J012,U07,0.64191
+readerB,0,front,20mm,parallel,J012,P07,0.46181
+readerB,0,front,20mm,parallel,J012,P10,0.48964
+readerB,0,front,20mm,parallel,J012,Below P10,0.5453
+readerB,0,front,20mm,parallel,J012,P11,0.32613
+readerB,0,front,20mm,parallel,J012,H1,0.56668
+readerB,0,front,20mm,parallel,J012,H2,0.58913
+readerB,0,front,20mm,parallel,J012,T01,0.47292
+readerB,0,front,20mm,parallel,J012,T02,0.36188
+readerB,0,front,20mm,parallel,J012,V1,0.6289
+readerB,0,front,20mm,parallel,J012,V2,0.41399
+readerB,0,front,20mm,parallel,J012,R1,0.54923
+readerB,0,front,20mm,parallel,J012,R2,0.49666
+readerB,0,front,20mm,parallel,J012,E01,0.31894
+readerB,0,front,20mm,parallel,J012,E05,0.20146
+readerB,0,front,20mm,parallel,J012,E06,0.34294
+readerB,0,front,20mm,point,J015,U03,0.12673
+readerB,0,front,20mm,point,J015,U07,0.51886
+readerB,0,front,20mm,point,J015,P07,0.49234
+readerB,0,front,20mm,point,J015,P10,0.50653
+readerB,0,front,20mm,point,J015,Below P10,0.15728
+readerB,0,front,20mm,point,J015,P11,0.45703
+readerB,0,front,20mm,point,J015,H1,0.30251
+readerB,0,front,20mm,point,J015,H2,0.53967
+readerB,0,front,20mm,point,J015,T01,0.46349
+readerB,0,front,20mm,point,J015,T02,0.40658
+readerB,0,front,20mm,point,J015,V1,0.48321
+readerB,0,front,20mm,point,J015,V2,0.41929
+readerB,0,front,20mm,point,J015,R1,0.34117
+readerB,0,front,20mm,point,J015,R2,0.54559
+readerB,0,front,20mm,point,J015,E01,0.26408
+readerB,0,front,20mm,point,J015,E05,0.36847
+readerB,0,front,20mm,point,J015,E06,0.2113
+readerB,0,front,20mm,parallel,J015,U03,0.12679
+readerB,0,front,20mm,parallel,J015,U07,0.51422
+readerB,0,front,20mm,parallel,J015,P07,0.49045
+readerB,0,front,20mm,parallel,J015,P10,0.50879
+readerB,0,front,20mm,parallel,J015,Below P10,0.15642
+readerB,0,front,20mm,parallel,J015,P11,0.45717
+readerB,0,front,20mm,parallel,J015,H1,0.30225
+readerB,0,front,20mm,parallel,J015,H2,0.53994
+readerB,0,front,20mm,parallel,J015,T01,0.46376
+readerB,0,front,20mm,parallel,J015,T02,0.40623
+readerB,0,front,20mm,parallel,J015,V1,0.48317
+readerB,0,front,20mm,parallel,J015,V2,0.41936
+readerB,0,front,20mm,parallel,J015,R1,0.34134
+readerB,0,front,20mm,parallel,J015,R2,0.54449
+readerB,0,front,20mm,parallel,J015,E01,0.26452
+readerB,0,front,20mm,parallel,J015,E05,0.3696
+readerB,0,front,20mm,parallel,J015,E06,0.21264
+readerB,0,front,23mm,point,J007,U03,0.17605
+readerB,0,front,23mm,point,J007,U07,0.4881
+readerB,0,front,23mm,point,J007,P07,0.40494
+readerB,0,front,23mm,point,J007,P10,0.5336
+readerB,0,front,23mm,point,J007,Below P10,0.41888
+readerB,0,front,23mm,point,J007,P11,0.32664
+readerB,0,front,23mm,point,J007,H1,0.35714
+readerB,0,front,23mm,point,J007,H2,0.65238
+readerB,0,front,23mm,point,J007,T01,0.51951
+readerB,0,front,23mm,point,J007,T02,0.43024
+readerB,0,front,23mm,point,J007,V1,0.44415
+readerB,0,front,23mm,point,J007,V2,0.44391
+readerB,0,front,23mm,point,J007,R1,0.3887
+readerB,0,front,23mm,point,J007,R2,0.40179
+readerB,0,front,23mm,point,J007,E01,0.24047
+readerB,0,front,23mm,point,J007,E05,0.1523
+readerB,0,front,23mm,point,J007,E06,0.24908
+readerB,0,front,23mm,parallel,J007,U03,0.17717
+readerB,0,front,23mm,parallel,J007,U07,0.48741
+readerB,0,front,23mm,parallel,J007,P07,0.40433
+readerB,0,front,23mm,parallel,J007,P10,0.53384
+readerB,0,front,23mm,parallel,J007,Below P10,0.41881
+readerB,0,front,23mm,parallel,J007,P11,0.3268
+readerB,0,front,23mm,parallel,J007,H1,0.35804
+readerB,0,front,23mm,parallel,J007,H2,0.6519
+readerB,0,front,23mm,parallel,J007,T01,0.52021
+readerB,0,front,23mm,parallel,J007,T02,0.42959
+readerB,0,front,23mm,parallel,J007,V1,0.44429
+readerB,0,front,23mm,parallel,J007,V2,0.44378
+readerB,0,front,23mm,parallel,J007,R1,0.38836
+readerB,0,front,23mm,parallel,J007,R2,0.40214
+readerB,0,front,23mm,parallel,J007,E01,0.24037
+readerB,0,front,23mm,parallel,J007,E05,0.15207
+readerB,0,front,23mm,parallel,J007,E06,0.25025
+readerB,0,front,23mm,point,J012,U03,0.23204
+readerB,0,front,23mm,point,J012,U07,0.49097
+readerB,0,front,23mm,point,J012,P07,0.38066
+readerB,0,front,23mm,point,J012,P10,0.49959
+readerB,0,front,23mm,point,J012,Below P10,0.47
+readerB,0,front,23mm,point,J012,P11,0.29896
+readerB,0,front,23mm,point,J012,H1,0.43039
+readerB,0,front,23mm,point,J012,H2,0.65323
+readerB,0,front,23mm,point,J012,T01,0.48261
+readerB,0,front,23mm,point,J012,T02,0.35919
+readerB,0,front,23mm,point,J012,V1,0.47917
+readerB,0,front,23mm,point,J012,V2,0.37811
+readerB,0,front,23mm,point,J012,R1,0.50338
+readerB,0,front,23mm,point,J012,R2,0.42526
+readerB,0,front,23mm,point,J012,E01,0.24178
+readerB,0,front,23mm,point,J012,E05,0.1525
+readerB,0,front,23mm,point,J012,E06,0.26005
+readerB,0,front,23mm,parallel,J012,U03,0.23297
+readerB,0,front,23mm,parallel,J012,U07,0.48896
+readerB,0,front,23mm,parallel,J012,P07,0.37854
+readerB,0,front,23mm,parallel,J012,P10,0.49995
+readerB,0,front,23mm,parallel,J012,Below P10,0.46922
+readerB,0,front,23mm,parallel,J012,P11,0.29885
+readerB,0,front,23mm,parallel,J012,H1,0.43091
+readerB,0,front,23mm,parallel,J012,H2,0.65289
+readerB,0,front,23mm,parallel,J012,T01,0.48273
+readerB,0,front,23mm,parallel,J012,T02,0.35834
+readerB,0,front,23mm,parallel,J012,V1,0.47956
+readerB,0,front,23mm,parallel,J012,V2,0.37804
+readerB,0,front,23mm,parallel,J012,R1,0.50338
+readerB,0,front,23mm,parallel,J012,R2,0.4262
+readerB,0,front,23mm,parallel,J012,E01,0.2421
+readerB,0,front,23mm,parallel,J012,E05,0.1528
+readerB,0,front,23mm,parallel,J012,E06,0.26172
+readerB,0,front,23mm,point,J015,U03,0.09566
+readerB,0,front,23mm,point,J015,U07,0.39323
+readerB,0,front,23mm,point,J015,P07,0.40482
+readerB,0,front,23mm,point,J015,P10,0.60193
+readerB,0,front,23mm,point,J015,Below P10,0.11932
+readerB,0,front,23mm,point,J015,P11,0.4072
+readerB,0,front,23mm,point,J015,H1,0.2329
+readerB,0,front,23mm,point,J015,H2,0.58338
+readerB,0,front,23mm,point,J015,T01,0.51244
+readerB,0,front,23mm,point,J015,T02,0.43011
+readerB,0,front,23mm,point,J015,V1,0.36941
+readerB,0,front,23mm,point,J015,V2,0.33361
+readerB,0,front,23mm,point,J015,R1,0.28175
+readerB,0,front,23mm,point,J015,R2,0.51566
+readerB,0,front,23mm,point,J015,E01,0.2011
+readerB,0,front,23mm,point,J015,E05,0.28059
+readerB,0,front,23mm,point,J015,E06,0.16628
+readerB,0,front,23mm,parallel,J015,U03,0.09577
+readerB,0,front,23mm,parallel,J015,U07,0.39284
+readerB,0,front,23mm,parallel,J015,P07,0.4043
+readerB,0,front,23mm,parallel,J015,P10,0.60201
+readerB,0,front,23mm,parallel,J015,Below P10,0.11926
+readerB,0,front,23mm,parallel,J015,P11,0.40713
+readerB,0,front,23mm,parallel,J015,H1,0.23295
+readerB,0,front,23mm,parallel,J015,H2,0.58335
+readerB,0,front,23mm,parallel,J015,T01,0.51228
+readerB,0,front,23mm,parallel,J015,T02,0.4298
+readerB,0,front,23mm,parallel,J015,V1,0.36942
+readerB,0,front,23mm,parallel,J015,V2,0.33362
+readerB,0,front,23mm,parallel,J015,R1,0.28181
+readerB,0,front,23mm,parallel,J015,R2,0.51564
+readerB,0,front,23mm,parallel,J015,E01,0.20097
+readerB,0,front,23mm,parallel,J015,E05,0.28041
+readerB,0,front,23mm,parallel,J015,E06,0.16639
+readerB,0,front,25mm,point,J007,U03,0.14959
+readerB,0,front,25mm,point,J007,U07,0.41328
+readerB,0,front,25mm,point,J007,P07,0.358
+readerB,0,front,25mm,point,J007,P10,0.51971
+readerB,0,front,25mm,point,J007,Below P10,0.35483
+readerB,0,front,25mm,point,J007,P11,0.30486
+readerB,0,front,25mm,point,J007,H1,0.30301
+readerB,0,front,25mm,point,J007,H2,0.66353
+readerB,0,front,25mm,point,J007,T01,0.48529
+readerB,0,front,25mm,point,J007,T02,0.41227
+readerB,0,front,25mm,point,J007,V1,0.37601
+readerB,0,front,25mm,point,J007,V2,0.41006
+readerB,0,front,25mm,point,J007,R1,0.35988
+readerB,0,front,25mm,point,J007,R2,0.36023
+readerB,0,front,25mm,point,J007,E01,0.20363
+readerB,0,front,25mm,point,J007,E05,0.12879
+readerB,0,front,25mm,point,J007,E06,0.21159
+readerB,0,front,25mm,parallel,J007,U03,0.14962
+readerB,0,front,25mm,parallel,J007,U07,0.41276
+readerB,0,front,25mm,parallel,J007,P07,0.35762
+readerB,0,front,25mm,parallel,J007,P10,0.51938
+readerB,0,front,25mm,parallel,J007,Below P10,0.35453
+readerB,0,front,25mm,parallel,J007,P11,0.30464
+readerB,0,front,25mm,parallel,J007,H1,0.30311
+readerB,0,front,25mm,parallel,J007,H2,0.66329
+readerB,0,front,25mm,parallel,J007,T01,0.48526
+readerB,0,front,25mm,parallel,J007,T02,0.41203
+readerB,0,front,25mm,parallel,J007,V1,0.37606
+readerB,0,front,25mm,parallel,J007,V2,0.4101
+readerB,0,front,25mm,parallel,J007,R1,0.36005
+readerB,0,front,25mm,parallel,J007,R2,0.36075
+readerB,0,front,25mm,parallel,J007,E01,0.20361
+readerB,0,front,25mm,parallel,J007,E05,0.12886
+readerB,0,front,25mm,parallel,J007,E06,0.21206
+readerB,0,front,25mm,point,J012,U03,0.19672
+readerB,0,front,25mm,point,J012,U07,0.41549
+readerB,0,front,25mm,point,J012,P07,0.3233
+readerB,0,front,25mm,point,J012,P10,0.49289
+readerB,0,front,25mm,point,J012,Below P10,0.40036
+readerB,0,front,25mm,point,J012,P11,0.27689
+readerB,0,front,25mm,point,J012,H1,0.3653
+readerB,0,front,25mm,point,J012,H2,0.6581
+readerB,0,front,25mm,point,J012,T01,0.47862
+readerB,0,front,25mm,point,J012,T02,0.35408
+readerB,0,front,25mm,point,J012,V1,0.40603
+readerB,0,front,25mm,point,J012,V2,0.35185
+readerB,0,front,25mm,point,J012,R1,0.4643
+readerB,0,front,25mm,point,J012,R2,0.37571
+readerB,0,front,25mm,point,J012,E01,0.20513
+readerB,0,front,25mm,point,J012,E05,0.12936
+readerB,0,front,25mm,point,J012,E06,0.22163
+readerB,0,front,25mm,parallel,J012,U03,0.19698
+readerB,0,front,25mm,parallel,J012,U07,0.41496
+readerB,0,front,25mm,parallel,J012,P07,0.32264
+readerB,0,front,25mm,parallel,J012,P10,0.49289
+readerB,0,front,25mm,parallel,J012,Below P10,0.40008
+readerB,0,front,25mm,parallel,J012,P11,0.27681
+readerB,0,front,25mm,parallel,J012,H1,0.36534
+readerB,0,front,25mm,parallel,J012,H2,0.65812
+readerB,0,front,25mm,parallel,J012,T01,0.47874
+readerB,0,front,25mm,parallel,J012,T02,0.35394
+readerB,0,front,25mm,parallel,J012,V1,0.40606
+readerB,0,front,25mm,parallel,J012,V2,0.35186
+readerB,0,front,25mm,parallel,J012,R1,0.4644
+readerB,0,front,25mm,parallel,J012,R2,0.376
+readerB,0,front,25mm,parallel,J012,E01,0.20501
+readerB,0,front,25mm,parallel,J012,E05,0.1293
+readerB,0,front,25mm,parallel,J012,E06,0.2218
+readerB,0,front,25mm,point,J015,U03,0.0807
+readerB,0,front,25mm,point,J015,U07,0.33329
+readerB,0,front,25mm,point,J015,P07,0.34909
+readerB,0,front,25mm,point,J015,P10,0.63857
+readerB,0,front,25mm,point,J015,Below P10,0.10108
+readerB,0,front,25mm,point,J015,P11,0.36321
+readerB,0,front,25mm,point,J015,H1,0.19731
+readerB,0,front,25mm,point,J015,H2,0.5902
+readerB,0,front,25mm,point,J015,T01,0.53385
+readerB,0,front,25mm,point,J015,T02,0.44093
+readerB,0,front,25mm,point,J015,V1,0.31261
+readerB,0,front,25mm,point,J015,V2,0.28351
+readerB,0,front,25mm,point,J015,R1,0.24934
+readerB,0,front,25mm,point,J015,R2,0.4775
+readerB,0,front,25mm,point,J015,E01,0.17032
+readerB,0,front,25mm,point,J015,E05,0.23755
+readerB,0,front,25mm,point,J015,E06,0.14276
+readerB,0,front,25mm,parallel,J015,U03,0.08099
+readerB,0,front,25mm,parallel,J015,U07,0.33303
+readerB,0,front,25mm,parallel,J015,P07,0.34842
+readerB,0,front,25mm,parallel,J015,P10,0.63848
+readerB,0,front,25mm,parallel,J015,Below P10,0.10105
+readerB,0,front,25mm,parallel,J015,P11,0.3632
+readerB,0,front,25mm,parallel,J015,H1,0.19738
+readerB,0,front,25mm,parallel,J015,H2,0.59029
+readerB,0,front,25mm,parallel,J015,T01,0.53385
+readerB,0,front,25mm,parallel,J015,T02,0.44057
+readerB,0,front,25mm,parallel,J015,V1,0.31254
+readerB,0,front,25mm,parallel,J015,V2,0.28342
+readerB,0,front,25mm,parallel,J015,R1,0.24937
+readerB,0,front,25mm,parallel,J015,R2,0.47757
+readerB,0,front,25mm,parallel,J015,E01,0.16997
+readerB,0,front,25mm,parallel,J015,E05,0.23697
+readerB,0,front,25mm,parallel,J015,E06,0.14276
+readerB,0,front,27mm,point,J007,U03,0.12789
+readerB,0,front,27mm,point,J007,U07,0.35442
+readerB,0,front,27mm,point,J007,P07,0.30891
+readerB,0,front,27mm,point,J007,P10,0.49604
+readerB,0,front,27mm,point,J007,Below P10,0.30423
+readerB,0,front,27mm,point,J007,P11,0.27797
+readerB,0,front,27mm,point,J007,H1,0.2598
+readerB,0,front,27mm,point,J007,H2,0.65664
+readerB,0,front,27mm,point,J007,T01,0.46691
+readerB,0,front,27mm,point,J007,T02,0.39467
+readerB,0,front,27mm,point,J007,V1,0.32241
+readerB,0,front,27mm,point,J007,V2,0.37559
+readerB,0,front,27mm,point,J007,R1,0.32677
+readerB,0,front,27mm,point,J007,R2,0.31894
+readerB,0,front,27mm,point,J007,E01,0.17475
+readerB,0,front,27mm,point,J007,E05,0.11057
+readerB,0,front,27mm,point,J007,E06,0.18157
+readerB,0,front,27mm,parallel,J007,U03,0.12831
+readerB,0,front,27mm,parallel,J007,U07,0.35402
+readerB,0,front,27mm,parallel,J007,P07,0.30819
+readerB,0,front,27mm,parallel,J007,P10,0.49591
+readerB,0,front,27mm,parallel,J007,Below P10,0.30405
+readerB,0,front,27mm,parallel,J007,P11,0.27788
+readerB,0,front,27mm,parallel,J007,H1,0.25993
+readerB,0,front,27mm,parallel,J007,H2,0.65674
+readerB,0,front,27mm,parallel,J007,T01,0.46692
+readerB,0,front,27mm,parallel,J007,T02,0.39454
+readerB,0,front,27mm,parallel,J007,V1,0.32237
+readerB,0,front,27mm,parallel,J007,V2,0.37555
+readerB,0,front,27mm,parallel,J007,R1,0.32693
+readerB,0,front,27mm,parallel,J007,R2,0.31934
+readerB,0,front,27mm,parallel,J007,E01,0.17449
+readerB,0,front,27mm,parallel,J007,E05,0.11039
+readerB,0,front,27mm,parallel,J007,E06,0.18175
+readerB,0,front,27mm,point,J012,U03,0.16798
+readerB,0,front,27mm,point,J012,U07,0.35667
+readerB,0,front,27mm,point,J012,P07,0.27806
+readerB,0,front,27mm,point,J012,P10,0.47793
+readerB,0,front,27mm,point,J012,Below P10,0.34353
+readerB,0,front,27mm,point,J012,P11,0.24948
+readerB,0,front,27mm,point,J012,H1,0.31332
+readerB,0,front,27mm,point,J012,H2,0.64587
+readerB,0,front,27mm,point,J012,T01,0.46278
+readerB,0,front,27mm,point,J012,T02,0.34861
+readerB,0,front,27mm,point,J012,V1,0.34805
+readerB,0,front,27mm,point,J012,V2,0.3242
+readerB,0,front,27mm,point,J012,R1,0.4248
+readerB,0,front,27mm,point,J012,R2,0.32577
+readerB,0,front,27mm,point,J012,E01,0.176
+readerB,0,front,27mm,point,J012,E05,0.11094
+readerB,0,front,27mm,point,J012,E06,0.19003
+readerB,0,front,27mm,parallel,J012,U03,0.16863
+readerB,0,front,27mm,parallel,J012,U07,0.35612
+readerB,0,front,27mm,parallel,J012,P07,0.27725
+readerB,0,front,27mm,parallel,J012,P10,0.47775
+readerB,0,front,27mm,parallel,J012,Below P10,0.34321
+readerB,0,front,27mm,parallel,J012,P11,0.24931
+readerB,0,front,27mm,parallel,J012,H1,0.31337
+readerB,0,front,27mm,parallel,J012,H2,0.64596
+readerB,0,front,27mm,parallel,J012,T01,0.46304
+readerB,0,front,27mm,parallel,J012,T02,0.34847
+readerB,0,front,27mm,parallel,J012,V1,0.34807
+readerB,0,front,27mm,parallel,J012,V2,0.32422
+readerB,0,front,27mm,parallel,J012,R1,0.42507
+readerB,0,front,27mm,parallel,J012,R2,0.32635
+readerB,0,front,27mm,parallel,J012,E01,0.17577
+readerB,0,front,27mm,parallel,J012,E05,0.11084
+readerB,0,front,27mm,parallel,J012,E06,0.19027
+readerB,0,front,27mm,point,J015,U03,0.06936
+readerB,0,front,27mm,point,J015,U07,0.28547
+readerB,0,front,27mm,point,J015,P07,0.30036
+readerB,0,front,27mm,point,J015,P10,0.64035
+readerB,0,front,27mm,point,J015,Below P10,0.0866
+readerB,0,front,27mm,point,J015,P11,0.31692
+readerB,0,front,27mm,point,J015,H1,0.16908
+readerB,0,front,27mm,point,J015,H2,0.58645
+readerB,0,front,27mm,point,J015,T01,0.54703
+readerB,0,front,27mm,point,J015,T02,0.44403
+readerB,0,front,27mm,point,J015,V1,0.26807
+readerB,0,front,27mm,point,J015,V2,0.2431
+readerB,0,front,27mm,point,J015,R1,0.2146
+readerB,0,front,27mm,point,J015,R2,0.43311
+readerB,0,front,27mm,point,J015,E01,0.14596
+readerB,0,front,27mm,point,J015,E05,0.20365
+readerB,0,front,27mm,point,J015,E06,0.12311
+readerB,0,front,27mm,parallel,J015,U03,0.06935
+readerB,0,front,27mm,parallel,J015,U07,0.28557
+readerB,0,front,27mm,parallel,J015,P07,0.3007
+readerB,0,front,27mm,parallel,J015,P10,0.6404
+readerB,0,front,27mm,parallel,J015,Below P10,0.08663
+readerB,0,front,27mm,parallel,J015,P11,0.31707
+readerB,0,front,27mm,parallel,J015,H1,0.16922
+readerB,0,front,27mm,parallel,J015,H2,0.58623
+readerB,0,front,27mm,parallel,J015,T01,0.54588
+readerB,0,front,27mm,parallel,J015,T02,0.44295
+readerB,0,front,27mm,parallel,J015,V1,0.26793
+readerB,0,front,27mm,parallel,J015,V2,0.24297
+readerB,0,front,27mm,parallel,J015,R1,0.21492
+readerB,0,front,27mm,parallel,J015,R2,0.43343
+readerB,0,front,27mm,parallel,J015,E01,0.14577
+readerB,0,front,27mm,parallel,J015,E05,0.20327
+readerB,0,front,27mm,parallel,J015,E06,0.12322
+readerB,0,front,30mm,point,J007,U03,0.10342
+readerB,0,front,30mm,point,J007,U07,0.28725
+readerB,0,front,30mm,point,J007,P07,0.25057
+readerB,0,front,30mm,point,J007,P10,0.45018
+readerB,0,front,30mm,point,J007,Below P10,0.24655
+readerB,0,front,30mm,point,J007,P11,0.22811
+readerB,0,front,30mm,point,J007,H1,0.21055
+readerB,0,front,30mm,point,J007,H2,0.62351
+readerB,0,front,30mm,point,J007,T01,0.45339
+readerB,0,front,30mm,point,J007,T02,0.37281
+readerB,0,front,30mm,point,J007,V1,0.26103
+readerB,0,front,30mm,point,J007,V2,0.3256
+readerB,0,front,30mm,point,J007,R1,0.27161
+readerB,0,front,30mm,point,J007,R2,0.26021
+readerB,0,front,30mm,point,J007,E01,0.14151
+readerB,0,front,30mm,point,J007,E05,0.08947
+readerB,0,front,30mm,point,J007,E06,0.14709
+readerB,0,front,30mm,parallel,J007,U03,0.1039
+readerB,0,front,30mm,parallel,J007,U07,0.28695
+readerB,0,front,30mm,parallel,J007,P07,0.24994
+readerB,0,front,30mm,parallel,J007,P10,0.44998
+readerB,0,front,30mm,parallel,J007,Below P10,0.2464
+readerB,0,front,30mm,parallel,J007,P11,0.228
+readerB,0,front,30mm,parallel,J007,H1,0.2106
+readerB,0,front,30mm,parallel,J007,H2,0.62367
+readerB,0,front,30mm,parallel,J007,T01,0.4536
+readerB,0,front,30mm,parallel,J007,T02,0.37273
+readerB,0,front,30mm,parallel,J007,V1,0.26101
+readerB,0,front,30mm,parallel,J007,V2,0.32556
+readerB,0,front,30mm,parallel,J007,R1,0.27186
+readerB,0,front,30mm,parallel,J007,R2,0.26058
+readerB,0,front,30mm,parallel,J007,E01,0.14124
+readerB,0,front,30mm,parallel,J007,E05,0.08931
+readerB,0,front,30mm,parallel,J007,E06,0.14717
+readerB,0,front,30mm,point,J012,U03,0.13611
+readerB,0,front,30mm,point,J012,U07,0.28895
+readerB,0,front,30mm,point,J012,P07,0.22528
+readerB,0,front,30mm,point,J012,P10,0.44722
+readerB,0,front,30mm,point,J012,Below P10,0.27831
+readerB,0,front,30mm,point,J012,P11,0.20349
+readerB,0,front,30mm,point,J012,H1,0.25387
+readerB,0,front,30mm,point,J012,H2,0.61191
+readerB,0,front,30mm,point,J012,T01,0.42331
+readerB,0,front,30mm,point,J012,T02,0.33885
+readerB,0,front,30mm,point,J012,V1,0.28184
+readerB,0,front,30mm,point,J012,V2,0.28283
+readerB,0,front,30mm,point,J012,R1,0.36776
+readerB,0,front,30mm,point,J012,R2,0.26398
+readerB,0,front,30mm,point,J012,E01,0.1425
+readerB,0,front,30mm,point,J012,E05,0.08979
+readerB,0,front,30mm,point,J012,E06,0.15395
+readerB,0,front,30mm,parallel,J012,U03,0.13654
+readerB,0,front,30mm,parallel,J012,U07,0.2887
+readerB,0,front,30mm,parallel,J012,P07,0.2249
+readerB,0,front,30mm,parallel,J012,P10,0.44707
+readerB,0,front,30mm,parallel,J012,Below P10,0.27816
+readerB,0,front,30mm,parallel,J012,P11,0.20341
+readerB,0,front,30mm,parallel,J012,H1,0.25391
+readerB,0,front,30mm,parallel,J012,H2,0.61201
+readerB,0,front,30mm,parallel,J012,T01,0.42353
+readerB,0,front,30mm,parallel,J012,T02,0.33862
+readerB,0,front,30mm,parallel,J012,V1,0.28179
+readerB,0,front,30mm,parallel,J012,V2,0.2828
+readerB,0,front,30mm,parallel,J012,R1,0.36803
+readerB,0,front,30mm,parallel,J012,R2,0.26438
+readerB,0,front,30mm,parallel,J012,E01,0.14225
+readerB,0,front,30mm,parallel,J012,E05,0.08965
+readerB,0,front,30mm,parallel,J012,E06,0.15405
+readerB,0,front,30mm,point,J015,U03,0.05597
+readerB,0,front,30mm,point,J015,U07,0.2314
+readerB,0,front,30mm,point,J015,P07,0.24445
+readerB,0,front,30mm,point,J015,P10,0.6057
+readerB,0,front,30mm,point,J015,Below P10,0.07017
+readerB,0,front,30mm,point,J015,P11,0.25722
+readerB,0,front,30mm,point,J015,H1,0.13698
+readerB,0,front,30mm,point,J015,H2,0.56368
+readerB,0,front,30mm,point,J015,T01,0.5172
+readerB,0,front,30mm,point,J015,T02,0.42651
+readerB,0,front,30mm,point,J015,V1,0.21713
+readerB,0,front,30mm,point,J015,V2,0.19692
+readerB,0,front,30mm,point,J015,R1,0.174
+readerB,0,front,30mm,point,J015,R2,0.36426
+readerB,0,front,30mm,point,J015,E01,0.11836
+readerB,0,front,30mm,point,J015,E05,0.16517
+readerB,0,front,30mm,point,J015,E06,0.09992
+readerB,0,front,30mm,parallel,J015,U03,0.05619
+readerB,0,front,30mm,parallel,J015,U07,0.23127
+readerB,0,front,30mm,parallel,J015,P07,0.24398
+readerB,0,front,30mm,parallel,J015,P10,0.60567
+readerB,0,front,30mm,parallel,J015,Below P10,0.07017
+readerB,0,front,30mm,parallel,J015,P11,0.25725
+readerB,0,front,30mm,parallel,J015,H1,0.13707
+readerB,0,front,30mm,parallel,J015,H2,0.56395
+readerB,0,front,30mm,parallel,J015,T01,0.51754
+readerB,0,front,30mm,parallel,J015,T02,0.42631
+readerB,0,front,30mm,parallel,J015,V1,0.21705
+readerB,0,front,30mm,parallel,J015,V2,0.19683
+readerB,0,front,30mm,parallel,J015,R1,0.17407
+readerB,0,front,30mm,parallel,J015,R2,0.36454
+readerB,0,front,30mm,parallel,J015,E01,0.11808
+readerB,0,front,30mm,parallel,J015,E05,0.16467
+readerB,0,front,30mm,parallel,J015,E06,0.0999
+readerB,0,fixedScale,9N314M,point,J007,U03,0.77842
+readerB,0,fixedScale,9N314M,point,J007,U07,0.75333
+readerB,0,fixedScale,9N314M,point,J007,P07,0.86677
+readerB,0,fixedScale,9N314M,point,J007,P10,0.75161
+readerB,0,fixedScale,9N314M,point,J007,Below P10,0.81321
+readerB,0,fixedScale,9N314M,point,J007,P11,0.75477
+readerB,0,fixedScale,9N314M,point,J007,H1,0.67641
+readerB,0,fixedScale,9N314M,point,J007,H2,0.72259
+readerB,0,fixedScale,9N314M,point,J007,T01,0.63171
+readerB,0,fixedScale,9N314M,point,J007,T02,0.68074
+readerB,0,fixedScale,9N314M,point,J007,V1,0.59752
+readerB,0,fixedScale,9N314M,point,J007,V2,0.68294
+readerB,0,fixedScale,9N314M,point,J007,R1,0.67555
+readerB,0,fixedScale,9N314M,point,J007,R2,0.76288
+readerB,0,fixedScale,9N314M,point,J007,E01,0.6246
+readerB,0,fixedScale,9N314M,point,J007,E05,0.66147
+readerB,0,fixedScale,9N314M,point,J007,E06,0.74768
+readerB,0,fixedScale,9N314M,parallel,J007,U03,0.57799
+readerB,0,fixedScale,9N314M,parallel,J007,U07,0.75659
+readerB,0,fixedScale,9N314M,parallel,J007,P07,0.83685
+readerB,0,fixedScale,9N314M,parallel,J007,P10,0.6884
+readerB,0,fixedScale,9N314M,parallel,J007,Below P10,0.73306
+readerB,0,fixedScale,9N314M,parallel,J007,P11,0.86043
+readerB,0,fixedScale,9N314M,parallel,J007,H1,0.69769
+readerB,0,fixedScale,9N314M,parallel,J007,H2,0.58726
+readerB,0,fixedScale,9N314M,parallel,J007,T01,0.53031
+readerB,0,fixedScale,9N314M,parallel,J007,T02,0.56978
+readerB,0,fixedScale,9N314M,parallel,J007,V1,0.69789
+readerB,0,fixedScale,9N314M,parallel,J007,V2,0.66326
+readerB,0,fixedScale,9N314M,parallel,J007,R1,0.66362
+readerB,0,fixedScale,9N314M,parallel,J007,R2,0.68763
+readerB,0,fixedScale,9N314M,parallel,J007,E01,0.71606
+readerB,0,fixedScale,9N314M,parallel,J007,E05,0.75218
+readerB,0,fixedScale,9N314M,parallel,J007,E06,0.70239
+readerB,0,fixedScale,9N314M,point,J012,U03,0.45742
+readerB,0,fixedScale,9N314M,point,J012,U07,0.74452
+readerB,0,fixedScale,9N314M,point,J012,P07,0.83033
+readerB,0,fixedScale,9N314M,point,J012,P10,0.58972
+readerB,0,fixedScale,9N314M,point,J012,Below P10,0.67104
+readerB,0,fixedScale,9N314M,point,J012,P11,0.79139
+readerB,0,fixedScale,9N314M,point,J012,H1,0.60101
+readerB,0,fixedScale,9N314M,point,J012,H2,0.63871
+readerB,0,fixedScale,9N314M,point,J012,T01,0.51217
+readerB,0,fixedScale,9N314M,point,J012,T02,0.56323
+readerB,0,fixedScale,9N314M,point,J012,V1,0.72704
+readerB,0,fixedScale,9N314M,point,J012,V2,0.6531
+readerB,0,fixedScale,9N314M,point,J012,R1,0.67998
+readerB,0,fixedScale,9N314M,point,J012,R2,0.66458
+readerB,0,fixedScale,9N314M,point,J012,E01,0.719
+readerB,0,fixedScale,9N314M,point,J012,E05,0.75492
+readerB,0,fixedScale,9N314M,point,J012,E06,0.73638
+readerB,0,fixedScale,9N314M,parallel,J012,U03,0.4868
+readerB,0,fixedScale,9N314M,parallel,J012,U07,0.76255
+readerB,0,fixedScale,9N314M,parallel,J012,P07,0.79594
+readerB,0,fixedScale,9N314M,parallel,J012,P10,0.59514
+readerB,0,fixedScale,9N314M,parallel,J012,Below P10,0.68442
+readerB,0,fixedScale,9N314M,parallel,J012,P11,0.79483
+readerB,0,fixedScale,9N314M,parallel,J012,H1,0.59839
+readerB,0,fixedScale,9N314M,parallel,J012,H2,0.6275
+readerB,0,fixedScale,9N314M,parallel,J012,T01,0.49859
+readerB,0,fixedScale,9N314M,parallel,J012,T02,0.52022
+readerB,0,fixedScale,9N314M,parallel,J012,V1,0.72377
+readerB,0,fixedScale,9N314M,parallel,J012,V2,0.63408
+readerB,0,fixedScale,9N314M,parallel,J012,R1,0.66077
+readerB,0,fixedScale,9N314M,parallel,J012,R2,0.69544
+readerB,0,fixedScale,9N314M,parallel,J012,E01,0.72959
+readerB,0,fixedScale,9N314M,parallel,J012,E05,0.73357
+readerB,0,fixedScale,9N314M,parallel,J012,E06,0.73969
+readerB,0,fixedScale,9N314M,point,J015,U03,0.42248
+readerB,0,fixedScale,9N314M,point,J015,U07,0.62135
+readerB,0,fixedScale,9N314M,point,J015,P07,0.84174
+readerB,0,fixedScale,9N314M,point,J015,P10,0.48289
+readerB,0,fixedScale,9N314M,point,J015,Below P10,0.27464
+readerB,0,fixedScale,9N314M,point,J015,P11,0.73451
+readerB,0,fixedScale,9N314M,point,J015,H1,0.61334
+readerB,0,fixedScale,9N314M,point,J015,H2,0.6788
+readerB,0,fixedScale,9N314M,point,J015,T01,0.56931
+readerB,0,fixedScale,9N314M,point,J015,T02,0.63832
+readerB,0,fixedScale,9N314M,point,J015,V1,0.54014
+readerB,0,fixedScale,9N314M,point,J015,V2,0.49538
+readerB,0,fixedScale,9N314M,point,J015,R1,0.52119
+readerB,0,fixedScale,9N314M,point,J015,R2,0.69578
+readerB,0,fixedScale,9N314M,point,J015,E01,0.55244
+readerB,0,fixedScale,9N314M,point,J015,E05,0.54299
+readerB,0,fixedScale,9N314M,point,J015,E06,0.41477
+readerB,0,fixedScale,9N314M,parallel,J015,U03,0.49079
+readerB,0,fixedScale,9N314M,parallel,J015,U07,0.67454
+readerB,0,fixedScale,9N314M,parallel,J015,P07,0.8457
+readerB,0,fixedScale,9N314M,parallel,J015,P10,0.54279
+readerB,0,fixedScale,9N314M,parallel,J015,Below P10,0.29603
+readerB,0,fixedScale,9N314M,parallel,J015,P11,0.62923
+readerB,0,fixedScale,9N314M,parallel,J015,H1,0.61106
+readerB,0,fixedScale,9N314M,parallel,J015,H2,0.70567
+readerB,0,fixedScale,9N314M,parallel,J015,T01,0.58116
+readerB,0,fixedScale,9N314M,parallel,J015,T02,0.59085
+readerB,0,fixedScale,9N314M,parallel,J015,V1,0.5179
+readerB,0,fixedScale,9N314M,parallel,J015,V2,0.48897
+readerB,0,fixedScale,9N314M,parallel,J015,R1,0.51865
+readerB,0,fixedScale,9N314M,parallel,J015,R2,0.67851
+readerB,0,fixedScale,9N314M,parallel,J015,E01,0.5971
+readerB,0,fixedScale,9N314M,parallel,J015,E05,0.59412
+readerB,0,fixedScale,9N314M,parallel,J015,E06,0.42954
+readerB,0,fixedScale,9N314,point,J007,U03,0.51503
+readerB,0,fixedScale,9N314,point,J007,U07,0.78505
+readerB,0,fixedScale,9N314,point,J007,P07,0.74386
+readerB,0,fixedScale,9N314,point,J007,P10,0.69318
+readerB,0,fixedScale,9N314,point,J007,Below P10,0.30949
+readerB,0,fixedScale,9N314,point,J007,P11,0.73453
+readerB,0,fixedScale,9N314,point,J007,H1,0.66901
+readerB,0,fixedScale,9N314,point,J007,H2,0.59045
+readerB,0,fixedScale,9N314,point,J007,T01,0.60897
+readerB,0,fixedScale,9N314,point,J007,T02,0.69981
+readerB,0,fixedScale,9N314,point,J007,V1,0.72383
+readerB,0,fixedScale,9N314,point,J007,V2,0.71217
+readerB,0,fixedScale,9N314,point,J007,R1,0.71933
+readerB,0,fixedScale,9N314,point,J007,R2,0.77789
+readerB,0,fixedScale,9N314,point,J007,E01,0.68351
+readerB,0,fixedScale,9N314,point,J007,E05,0.73553
+readerB,0,fixedScale,9N314,point,J007,E06,0.79048
+readerB,0,fixedScale,9N314,parallel,J007,U03,0.6014
+readerB,0,fixedScale,9N314,parallel,J007,U07,0.80796
+readerB,0,fixedScale,9N314,parallel,J007,P07,0.69468
+readerB,0,fixedScale,9N314,parallel,J007,P10,0.71867
+readerB,0,fixedScale,9N314,parallel,J007,Below P10,0.33059
+readerB,0,fixedScale,9N314,parallel,J007,P11,0.7249
+readerB,0,fixedScale,9N314,parallel,J007,H1,0.70401
+readerB,0,fixedScale,9N314,parallel,J007,H2,0.57964
+readerB,0,fixedScale,9N314,parallel,J007,T01,0.56907
+readerB,0,fixedScale,9N314,parallel,J007,T02,0.63257
+readerB,0,fixedScale,9N314,parallel,J007,V1,0.72604
+readerB,0,fixedScale,9N314,parallel,J007,V2,0.70061
+readerB,0,fixedScale,9N314,parallel,J007,R1,0.71665
+readerB,0,fixedScale,9N314,parallel,J007,R2,0.79906
+readerB,0,fixedScale,9N314,parallel,J007,E01,0.64744
+readerB,0,fixedScale,9N314,parallel,J007,E05,0.76287
+readerB,0,fixedScale,9N314,parallel,J007,E06,0.83366
+readerB,0,fixedScale,9N314,point,J012,U03,0.48453
+readerB,0,fixedScale,9N314,point,J012,U07,0.77735
+readerB,0,fixedScale,9N314,point,J012,P07,0.80649
+readerB,0,fixedScale,9N314,point,J012,P10,0.72128
+readerB,0,fixedScale,9N314,point,J012,Below P10,0.71261
+readerB,0,fixedScale,9N314,point,J012,P11,0.75758
+readerB,0,fixedScale,9N314,point,J012,H1,0.55136
+readerB,0,fixedScale,9N314,point,J012,H2,0.74084
+readerB,0,fixedScale,9N314,point,J012,T01,0.5151
+readerB,0,fixedScale,9N314,point,J012,T02,0.54014
+readerB,0,fixedScale,9N314,point,J012,V1,0.69578
+readerB,0,fixedScale,9N314,point,J012,V2,0.76424
+readerB,0,fixedScale,9N314,point,J012,R1,0.73168
+readerB,0,fixedScale,9N314,point,J012,R2,0.81974
+readerB,0,fixedScale,9N314,point,J012,E01,0.72805
+readerB,0,fixedScale,9N314,point,J012,E05,0.78753
+readerB,0,fixedScale,9N314,point,J012,E06,0.7887
+readerB,0,fixedScale,9N314,parallel,J012,U03,0.49759
+readerB,0,fixedScale,9N314,parallel,J012,U07,0.78386
+readerB,0,fixedScale,9N314,parallel,J012,P07,0.8275
+readerB,0,fixedScale,9N314,parallel,J012,P10,0.63276
+readerB,0,fixedScale,9N314,parallel,J012,Below P10,0.66056
+readerB,0,fixedScale,9N314,parallel,J012,P11,0.8192
+readerB,0,fixedScale,9N314,parallel,J012,H1,0.60471
+readerB,0,fixedScale,9N314,parallel,J012,H2,0.65896
+readerB,0,fixedScale,9N314,parallel,J012,T01,0.46398
+readerB,0,fixedScale,9N314,parallel,J012,T02,0.45535
+readerB,0,fixedScale,9N314,parallel,J012,V1,0.69477
+readerB,0,fixedScale,9N314,parallel,J012,V2,0.56729
+readerB,0,fixedScale,9N314,parallel,J012,R1,0.49044
+readerB,0,fixedScale,9N314,parallel,J012,R2,0.64416
+readerB,0,fixedScale,9N314,parallel,J012,E01,0.77044
+readerB,0,fixedScale,9N314,parallel,J012,E05,0.69853
+readerB,0,fixedScale,9N314,parallel,J012,E06,0.72349
+readerB,0,fixedScale,9N314,point,J015,U03,0.46918
+readerB,0,fixedScale,9N314,point,J015,U07,0.79777
+readerB,0,fixedScale,9N314,point,J015,P07,0.82956
+readerB,0,fixedScale,9N314,point,J015,P10,0.5966
+readerB,0,fixedScale,9N314,point,J015,Below P10,0.27249
+readerB,0,fixedScale,9N314,point,J015,P11,0.73306
+readerB,0,fixedScale,9N314,point,J015,H1,0.50609
+readerB,0,fixedScale,9N314,point,J015,H2,0.7068
+readerB,0,fixedScale,9N314,point,J015,T01,0.53165
+readerB,0,fixedScale,9N314,point,J015,T02,0.60203
+readerB,0,fixedScale,9N314,point,J015,V1,0.56887
+readerB,0,fixedScale,9N314,point,J015,V2,0.5125
+readerB,0,fixedScale,9N314,point,J015,R1,0.55511
+readerB,0,fixedScale,9N314,point,J015,R2,0.63121
+readerB,0,fixedScale,9N314,point,J015,E01,0.61706
+readerB,0,fixedScale,9N314,point,J015,E05,0.56912
+readerB,0,fixedScale,9N314,point,J015,E06,0.42618
+readerB,0,fixedScale,9N314,parallel,J015,U03,0.40227
+readerB,0,fixedScale,9N314,parallel,J015,U07,0.69767
+readerB,0,fixedScale,9N314,parallel,J015,P07,0.80765
+readerB,0,fixedScale,9N314,parallel,J015,P10,0.61706
+readerB,0,fixedScale,9N314,parallel,J015,Below P10,0.23785
+readerB,0,fixedScale,9N314,parallel,J015,P11,0.75141
+readerB,0,fixedScale,9N314,parallel,J015,H1,0.61457
+readerB,0,fixedScale,9N314,parallel,J015,H2,0.7293
+readerB,0,fixedScale,9N314,parallel,J015,T01,0.56485
+readerB,0,fixedScale,9N314,parallel,J015,T02,0.57589
+readerB,0,fixedScale,9N314,parallel,J015,V1,0.53361
+readerB,0,fixedScale,9N314,parallel,J015,V2,0.49586
+readerB,0,fixedScale,9N314,parallel,J015,R1,0.52154
+readerB,0,fixedScale,9N314,parallel,J015,R2,0.6616
+readerB,0,fixedScale,9N314,parallel,J015,E01,0.61677
+readerB,0,fixedScale,9N314,parallel,J015,E05,0.5888
+readerB,0,fixedScale,9N314,parallel,J015,E06,0.43468
+readerB,0,fixedScale,3 boxes,point,J007,U03,0.61907
+readerB,0,fixedScale,3 boxes,point,J007,U07,0.80296
+readerB,0,fixedScale,3 boxes,point,J007,P07,0.74388
+readerB,0,fixedScale,3 boxes,point,J007,P10,0.71834
+readerB,0,fixedScale,3 boxes,point,J007,Below P10,0.32541
+readerB,0,fixedScale,3 boxes,point,J007,P11,0.71744
+readerB,0,fixedScale,3 boxes,point,J007,H1,0.64846
+readerB,0,fixedScale,3 boxes,point,J007,H2,0.61107
+readerB,0,fixedScale,3 boxes,point,J007,T01,0.61703
+readerB,0,fixedScale,3 boxes,point,J007,T02,0.68529
+readerB,0,fixedScale,3 boxes,point,J007,V1,0.71642
+readerB,0,fixedScale,3 boxes,point,J007,V2,0.72037
+readerB,0,fixedScale,3 boxes,point,J007,R1,0.72924
+readerB,0,fixedScale,3 boxes,point,J007,R2,0.76854
+readerB,0,fixedScale,3 boxes,point,J007,E01,0.6652
+readerB,0,fixedScale,3 boxes,point,J007,E05,0.69426
+readerB,0,fixedScale,3 boxes,point,J007,E06,0.81079
+readerB,0,fixedScale,3 boxes,parallel,J007,U03,0.56619
+readerB,0,fixedScale,3 boxes,parallel,J007,U07,0.75863
+readerB,0,fixedScale,3 boxes,parallel,J007,P07,0.842
+readerB,0,fixedScale,3 boxes,parallel,J007,P10,0.75552
+readerB,0,fixedScale,3 boxes,parallel,J007,Below P10,0.70798
+readerB,0,fixedScale,3 boxes,parallel,J007,P11,0.88653
+readerB,0,fixedScale,3 boxes,parallel,J007,H1,0.72303
+readerB,0,fixedScale,3 boxes,parallel,J007,H2,0.63717
+readerB,0,fixedScale,3 boxes,parallel,J007,T01,0.5096
+readerB,0,fixedScale,3 boxes,parallel,J007,T02,0.55597
+readerB,0,fixedScale,3 boxes,parallel,J007,V1,0.70431
+readerB,0,fixedScale,3 boxes,parallel,J007,V2,0.6144
+readerB,0,fixedScale,3 boxes,parallel,J007,R1,0.66302
+readerB,0,fixedScale,3 boxes,parallel,J007,R2,0.64878
+readerB,0,fixedScale,3 boxes,parallel,J007,E01,0.71776
+readerB,0,fixedScale,3 boxes,parallel,J007,E05,0.75119
+readerB,0,fixedScale,3 boxes,parallel,J007,E06,0.68943
+readerB,0,fixedScale,3 boxes,point,J012,U03,0.46772
+readerB,0,fixedScale,3 boxes,point,J012,U07,0.76318
+readerB,0,fixedScale,3 boxes,point,J012,P07,0.81766
+readerB,0,fixedScale,3 boxes,point,J012,P10,0.75161
+readerB,0,fixedScale,3 boxes,point,J012,Below P10,0.71851
+readerB,0,fixedScale,3 boxes,point,J012,P11,0.7505
+readerB,0,fixedScale,3 boxes,point,J012,H1,0.55487
+readerB,0,fixedScale,3 boxes,point,J012,H2,0.73738
+readerB,0,fixedScale,3 boxes,point,J012,T01,0.49353
+readerB,0,fixedScale,3 boxes,point,J012,T02,0.56412
+readerB,0,fixedScale,3 boxes,point,J012,V1,0.71786
+readerB,0,fixedScale,3 boxes,point,J012,V2,0.66767
+readerB,0,fixedScale,3 boxes,point,J012,R1,0.73843
+readerB,0,fixedScale,3 boxes,point,J012,R2,0.74554
+readerB,0,fixedScale,3 boxes,point,J012,E01,0.7159
+readerB,0,fixedScale,3 boxes,point,J012,E05,0.72553
+readerB,0,fixedScale,3 boxes,point,J012,E06,0.78198
+readerB,0,fixedScale,3 boxes,parallel,J012,U03,0.485
+readerB,0,fixedScale,3 boxes,parallel,J012,U07,0.77143
+readerB,0,fixedScale,3 boxes,parallel,J012,P07,0.80753
+readerB,0,fixedScale,3 boxes,parallel,J012,P10,0.71585
+readerB,0,fixedScale,3 boxes,parallel,J012,Below P10,0.68235
+readerB,0,fixedScale,3 boxes,parallel,J012,P11,0.79779
+readerB,0,fixedScale,3 boxes,parallel,J012,H1,0.59762
+readerB,0,fixedScale,3 boxes,parallel,J012,H2,0.68689
+readerB,0,fixedScale,3 boxes,parallel,J012,T01,0.48729
+readerB,0,fixedScale,3 boxes,parallel,J012,T02,0.51031
+readerB,0,fixedScale,3 boxes,parallel,J012,V1,0.72031
+readerB,0,fixedScale,3 boxes,parallel,J012,V2,0.6249
+readerB,0,fixedScale,3 boxes,parallel,J012,R1,0.65979
+readerB,0,fixedScale,3 boxes,parallel,J012,R2,0.64126
+readerB,0,fixedScale,3 boxes,parallel,J012,E01,0.73235
+readerB,0,fixedScale,3 boxes,parallel,J012,E05,0.73384
+readerB,0,fixedScale,3 boxes,parallel,J012,E06,0.71258
+readerB,0,fixedScale,3 boxes,point,J015,U03,0.49415
+readerB,0,fixedScale,3 boxes,point,J015,U07,0.74197
+readerB,0,fixedScale,3 boxes,point,J015,P07,0.75612
+readerB,0,fixedScale,3 boxes,point,J015,P10,0.46919
+readerB,0,fixedScale,3 boxes,point,J015,Below P10,0.2329
+readerB,0,fixedScale,3 boxes,point,J015,P11,0.81887
+readerB,0,fixedScale,3 boxes,point,J015,H1,0.41318
+readerB,0,fixedScale,3 boxes,point,J015,H2,0.63526
+readerB,0,fixedScale,3 boxes,point,J015,T01,0.67477
+readerB,0,fixedScale,3 boxes,point,J015,T02,0.73578
+readerB,0,fixedScale,3 boxes,point,J015,V1,0.61924
+readerB,0,fixedScale,3 boxes,point,J015,V2,0.48466
+readerB,0,fixedScale,3 boxes,point,J015,R1,0.44752
+readerB,0,fixedScale,3 boxes,point,J015,R2,0.6939
+readerB,0,fixedScale,3 boxes,point,J015,E01,0.55854
+readerB,0,fixedScale,3 boxes,point,J015,E05,0.49492
+readerB,0,fixedScale,3 boxes,point,J015,E06,0.48006
+readerB,0,fixedScale,3 boxes,parallel,J015,U03,0.49906
+readerB,0,fixedScale,3 boxes,parallel,J015,U07,0.69167
+readerB,0,fixedScale,3 boxes,parallel,J015,P07,0.81561
+readerB,0,fixedScale,3 boxes,parallel,J015,P10,0.61481
+readerB,0,fixedScale,3 boxes,parallel,J015,Below P10,0.23595
+readerB,0,fixedScale,3 boxes,parallel,J015,P11,0.748
+readerB,0,fixedScale,3 boxes,parallel,J015,H1,0.61517
+readerB,0,fixedScale,3 boxes,parallel,J015,H2,0.72843
+readerB,0,fixedScale,3 boxes,parallel,J015,T01,0.56862
+readerB,0,fixedScale,3 boxes,parallel,J015,T02,0.57509
+readerB,0,fixedScale,3 boxes,parallel,J015,V1,0.52991
+readerB,0,fixedScale,3 boxes,parallel,J015,V2,0.49394
+readerB,0,fixedScale,3 boxes,parallel,J015,R1,0.51805
+readerB,0,fixedScale,3 boxes,parallel,J015,R2,0.6664
+readerB,0,fixedScale,3 boxes,parallel,J015,E01,0.61275
+readerB,0,fixedScale,3 boxes,parallel,J015,E05,0.59071
+readerB,0,fixedScale,3 boxes,parallel,J015,E06,0.43434
+readerB,0,fixedScale,3 disks,point,J007,U03,0.60691
+readerB,0,fixedScale,3 disks,point,J007,U07,0.85885
+readerB,0,fixedScale,3 disks,point,J007,P07,0.75368
+readerB,0,fixedScale,3 disks,point,J007,P10,0.50192
+readerB,0,fixedScale,3 disks,point,J007,Below P10,0.82718
+readerB,0,fixedScale,3 disks,point,J007,P11,0.55443
+readerB,0,fixedScale,3 disks,point,J007,H1,0.6
+readerB,0,fixedScale,3 disks,point,J007,H2,0.40663
+readerB,0,fixedScale,3 disks,point,J007,T01,0.42576
+readerB,0,fixedScale,3 disks,point,J007,T02,0.46609
+readerB,0,fixedScale,3 disks,point,J007,V1,0.63672
+readerB,0,fixedScale,3 disks,point,J007,V2,0.67504
+readerB,0,fixedScale,3 disks,point,J007,R1,0.66341
+readerB,0,fixedScale,3 disks,point,J007,R2,0.72044
+readerB,0,fixedScale,3 disks,point,J007,E01,0.60119
+readerB,0,fixedScale,3 disks,point,J007,E05,0.71077
+readerB,0,fixedScale,3 disks,point,J007,E06,0.68874
+readerB,0,fixedScale,3 disks,parallel,J007,U03,0.61817
+readerB,0,fixedScale,3 disks,parallel,J007,U07,0.78959
+readerB,0,fixedScale,3 disks,parallel,J007,P07,0.73558
+readerB,0,fixedScale,3 disks,parallel,J007,P10,0.59784
+readerB,0,fixedScale,3 disks,parallel,J007,Below P10,0.7465
+readerB,0,fixedScale,3 disks,parallel,J007,P11,0.6094
+readerB,0,fixedScale,3 disks,parallel,J007,H1,0.54803
+readerB,0,fixedScale,3 disks,parallel,J007,H2,0.43818
+readerB,0,fixedScale,3 disks,parallel,J007,T01,0.3971
+readerB,0,fixedScale,3 disks,parallel,J007,T02,0.38463
+readerB,0,fixedScale,3 disks,parallel,J007,V1,0.57196
+readerB,0,fixedScale,3 disks,parallel,J007,V2,0.73911
+readerB,0,fixedScale,3 disks,parallel,J007,R1,0.64626
+readerB,0,fixedScale,3 disks,parallel,J007,R2,0.71325
+readerB,0,fixedScale,3 disks,parallel,J007,E01,0.62491
+readerB,0,fixedScale,3 disks,parallel,J007,E05,0.68892
+readerB,0,fixedScale,3 disks,parallel,J007,E06,0.6813
+readerB,0,fixedScale,3 disks,point,J012,U03,0.57607
+readerB,0,fixedScale,3 disks,point,J012,U07,0.76888
+readerB,0,fixedScale,3 disks,point,J012,P07,0.69536
+readerB,0,fixedScale,3 disks,point,J012,P10,0.44054
+readerB,0,fixedScale,3 disks,point,J012,Below P10,0.82464
+readerB,0,fixedScale,3 disks,point,J012,P11,0.53338
+readerB,0,fixedScale,3 disks,point,J012,H1,0.43129
+readerB,0,fixedScale,3 disks,point,J012,H2,0.41257
+readerB,0,fixedScale,3 disks,point,J012,T01,0.35641
+readerB,0,fixedScale,3 disks,point,J012,T02,0.32654
+readerB,0,fixedScale,3 disks,point,J012,V1,0.68218
+readerB,0,fixedScale,3 disks,point,J012,V2,0.63001
+readerB,0,fixedScale,3 disks,point,J012,R1,0.79114
+readerB,0,fixedScale,3 disks,point,J012,R2,0.78653
+readerB,0,fixedScale,3 disks,point,J012,E01,0.67439
+readerB,0,fixedScale,3 disks,point,J012,E05,0.68035
+readerB,0,fixedScale,3 disks,point,J012,E06,0.64633
+readerB,0,fixedScale,3 disks,parallel,J012,U03,0.53206
+readerB,0,fixedScale,3 disks,parallel,J012,U07,0.72924
+readerB,0,fixedScale,3 disks,parallel,J012,P07,0.75346
+readerB,0,fixedScale,3 disks,parallel,J012,P10,0.48184
+readerB,0,fixedScale,3 disks,parallel,J012,Below P10,0.43653
+readerB,0,fixedScale,3 disks,parallel,J012,P11,0.55288
+readerB,0,fixedScale,3 disks,parallel,J012,H1,0.45956
+readerB,0,fixedScale,3 disks,parallel,J012,H2,0.45312
+readerB,0,fixedScale,3 disks,parallel,J012,T01,0.34299
+readerB,0,fixedScale,3 disks,parallel,J012,T02,0.29492
+readerB,0,fixedScale,3 disks,parallel,J012,V1,0.60494
+readerB,0,fixedScale,3 disks,parallel,J012,V2,0.69391
+readerB,0,fixedScale,3 disks,parallel,J012,R1,0.76604
+readerB,0,fixedScale,3 disks,parallel,J012,R2,0.78807
+readerB,0,fixedScale,3 disks,parallel,J012,E01,0.65048
+readerB,0,fixedScale,3 disks,parallel,J012,E05,0.69934
+readerB,0,fixedScale,3 disks,parallel,J012,E06,0.66505
+readerB,0,fixedScale,3 disks,point,J015,U03,0.45072
+readerB,0,fixedScale,3 disks,point,J015,U07,0.85496
+readerB,0,fixedScale,3 disks,point,J015,P07,0.75674
+readerB,0,fixedScale,3 disks,point,J015,P10,0.37609
+readerB,0,fixedScale,3 disks,point,J015,Below P10,0.24316
+readerB,0,fixedScale,3 disks,point,J015,P11,0.73183
+readerB,0,fixedScale,3 disks,point,J015,H1,0.44783
+readerB,0,fixedScale,3 disks,point,J015,H2,0.43525
+readerB,0,fixedScale,3 disks,point,J015,T01,0.42678
+readerB,0,fixedScale,3 disks,point,J015,T02,0.42521
+readerB,0,fixedScale,3 disks,point,J015,V1,0.4557
+readerB,0,fixedScale,3 disks,point,J015,V2,0.46505
+readerB,0,fixedScale,3 disks,point,J015,R1,0.49881
+readerB,0,fixedScale,3 disks,point,J015,R2,0.74647
+readerB,0,fixedScale,3 disks,point,J015,E01,0.41596
+readerB,0,fixedScale,3 disks,point,J015,E05,0.4859
+readerB,0,fixedScale,3 disks,point,J015,E06,0.584
+readerB,0,fixedScale,3 disks,parallel,J015,U03,0.56429
+readerB,0,fixedScale,3 disks,parallel,J015,U07,0.74426
+readerB,0,fixedScale,3 disks,parallel,J015,P07,0.69937
+readerB,0,fixedScale,3 disks,parallel,J015,P10,0.38713
+readerB,0,fixedScale,3 disks,parallel,J015,Below P10,0.23786
+readerB,0,fixedScale,3 disks,parallel,J015,P11,0.7208
+readerB,0,fixedScale,3 disks,parallel,J015,H1,0.4642
+readerB,0,fixedScale,3 disks,parallel,J015,H2,0.41334
+readerB,0,fixedScale,3 disks,parallel,J015,T01,0.44048
+readerB,0,fixedScale,3 disks,parallel,J015,T02,0.46618
+readerB,0,fixedScale,3 disks,parallel,J015,V1,0.53216
+readerB,0,fixedScale,3 disks,parallel,J015,V2,0.55169
+readerB,0,fixedScale,3 disks,parallel,J015,R1,0.50967
+readerB,0,fixedScale,3 disks,parallel,J015,R2,0.76381
+readerB,0,fixedScale,3 disks,parallel,J015,E01,0.52418
+readerB,0,fixedScale,3 disks,parallel,J015,E05,0.55372
+readerB,0,fixedScale,3 disks,parallel,J015,E06,0.56798
+readerB,0,fixedScale,Square8,point,J007,U03,0.68603
+readerB,0,fixedScale,Square8,point,J007,U07,0.67307
+readerB,0,fixedScale,Square8,point,J007,P07,0.84199
+readerB,0,fixedScale,Square8,point,J007,P10,0.49347
+readerB,0,fixedScale,Square8,point,J007,Below P10,0.79741
+readerB,0,fixedScale,Square8,point,J007,P11,0.79399
+readerB,0,fixedScale,Square8,point,J007,H1,0.72283
+readerB,0,fixedScale,Square8,point,J007,H2,0.35831
+readerB,0,fixedScale,Square8,point,J007,T01,0.33086
+readerB,0,fixedScale,Square8,point,J007,T02,0.33374
+readerB,0,fixedScale,Square8,point,J007,V1,0.57398
+readerB,0,fixedScale,Square8,point,J007,V2,0.64414
+readerB,0,fixedScale,Square8,point,J007,R1,0.73316
+readerB,0,fixedScale,Square8,point,J007,R2,0.812
+readerB,0,fixedScale,Square8,point,J007,E01,0.72617
+readerB,0,fixedScale,Square8,point,J007,E05,0.69889
+readerB,0,fixedScale,Square8,point,J007,E06,0.65026
+readerB,0,fixedScale,Square8,parallel,J007,U03,0.68456
+readerB,0,fixedScale,Square8,parallel,J007,U07,0.66818
+readerB,0,fixedScale,Square8,parallel,J007,P07,0.8414
+readerB,0,fixedScale,Square8,parallel,J007,P10,0.49086
+readerB,0,fixedScale,Square8,parallel,J007,Below P10,0.80095
+readerB,0,fixedScale,Square8,parallel,J007,P11,0.79178
+readerB,0,fixedScale,Square8,parallel,J007,H1,0.72142
+readerB,0,fixedScale,Square8,parallel,J007,H2,0.35864
+readerB,0,fixedScale,Square8,parallel,J007,T01,0.3313
+readerB,0,fixedScale,Square8,parallel,J007,T02,0.33522
+readerB,0,fixedScale,Square8,parallel,J007,V1,0.5744
+readerB,0,fixedScale,Square8,parallel,J007,V2,0.64554
+readerB,0,fixedScale,Square8,parallel,J007,R1,0.73599
+readerB,0,fixedScale,Square8,parallel,J007,R2,0.81159
+readerB,0,fixedScale,Square8,parallel,J007,E01,0.72158
+readerB,0,fixedScale,Square8,parallel,J007,E05,0.69813
+readerB,0,fixedScale,Square8,parallel,J007,E06,0.64907
+readerB,0,fixedScale,Square8,point,J012,U03,0.6334
+readerB,0,fixedScale,Square8,point,J012,U07,0.70284
+readerB,0,fixedScale,Square8,point,J012,P07,0.74931
+readerB,0,fixedScale,Square8,point,J012,P10,0.41758
+readerB,0,fixedScale,Square8,point,J012,Below P10,0.66748
+readerB,0,fixedScale,Square8,point,J012,P11,0.73054
+readerB,0,fixedScale,Square8,point,J012,H1,0.63491
+readerB,0,fixedScale,Square8,point,J012,H2,0.38903
+readerB,0,fixedScale,Square8,point,J012,T01,0.31324
+readerB,0,fixedScale,Square8,point,J012,T02,0.30931
+readerB,0,fixedScale,Square8,point,J012,V1,0.55084
+readerB,0,fixedScale,Square8,point,J012,V2,0.49337
+readerB,0,fixedScale,Square8,point,J012,R1,0.54716
+readerB,0,fixedScale,Square8,point,J012,R2,0.84093
+readerB,0,fixedScale,Square8,point,J012,E01,0.72122
+readerB,0,fixedScale,Square8,point,J012,E05,0.67613
+readerB,0,fixedScale,Square8,point,J012,E06,0.65089
+readerB,0,fixedScale,Square8,parallel,J012,U03,0.63137
+readerB,0,fixedScale,Square8,parallel,J012,U07,0.66717
+readerB,0,fixedScale,Square8,parallel,J012,P07,0.77135
+readerB,0,fixedScale,Square8,parallel,J012,P10,0.41051
+readerB,0,fixedScale,Square8,parallel,J012,Below P10,0.63994
+readerB,0,fixedScale,Square8,parallel,J012,P11,0.73961
+readerB,0,fixedScale,Square8,parallel,J012,H1,0.65257
+readerB,0,fixedScale,Square8,parallel,J012,H2,0.37162
+readerB,0,fixedScale,Square8,parallel,J012,T01,0.32638
+readerB,0,fixedScale,Square8,parallel,J012,T02,0.30051
+readerB,0,fixedScale,Square8,parallel,J012,V1,0.54378
+readerB,0,fixedScale,Square8,parallel,J012,V2,0.49628
+readerB,0,fixedScale,Square8,parallel,J012,R1,0.51515
+readerB,0,fixedScale,Square8,parallel,J012,R2,0.84306
+readerB,0,fixedScale,Square8,parallel,J012,E01,0.71553
+readerB,0,fixedScale,Square8,parallel,J012,E05,0.7438
+readerB,0,fixedScale,Square8,parallel,J012,E06,0.69594
+readerB,0,fixedScale,Square8,point,J015,U03,0.4277
+readerB,0,fixedScale,Square8,point,J015,U07,0.76437
+readerB,0,fixedScale,Square8,point,J015,P07,0.83453
+readerB,0,fixedScale,Square8,point,J015,P10,0.34369
+readerB,0,fixedScale,Square8,point,J015,Below P10,0.27192
+readerB,0,fixedScale,Square8,point,J015,P11,0.73972
+readerB,0,fixedScale,Square8,point,J015,H1,0.63126
+readerB,0,fixedScale,Square8,point,J015,H2,0.36947
+readerB,0,fixedScale,Square8,point,J015,T01,0.39557
+readerB,0,fixedScale,Square8,point,J015,T02,0.39953
+readerB,0,fixedScale,Square8,point,J015,V1,0.49151
+readerB,0,fixedScale,Square8,point,J015,V2,0.46405
+readerB,0,fixedScale,Square8,point,J015,R1,0.55554
+readerB,0,fixedScale,Square8,point,J015,R2,0.74641
+readerB,0,fixedScale,Square8,point,J015,E01,0.58375
+readerB,0,fixedScale,Square8,point,J015,E05,0.58485
+readerB,0,fixedScale,Square8,point,J015,E06,0.44346
+readerB,0,fixedScale,Square8,parallel,J015,U03,0.434
+readerB,0,fixedScale,Square8,parallel,J015,U07,0.75934
+readerB,0,fixedScale,Square8,parallel,J015,P07,0.8154
+readerB,0,fixedScale,Square8,parallel,J015,P10,0.3416
+readerB,0,fixedScale,Square8,parallel,J015,Below P10,0.27406
+readerB,0,fixedScale,Square8,parallel,J015,P11,0.74292
+readerB,0,fixedScale,Square8,parallel,J015,H1,0.63077
+readerB,0,fixedScale,Square8,parallel,J015,H2,0.36873
+readerB,0,fixedScale,Square8,parallel,J015,T01,0.39533
+readerB,0,fixedScale,Square8,parallel,J015,T02,0.39914
+readerB,0,fixedScale,Square8,parallel,J015,V1,0.4933
+readerB,0,fixedScale,Square8,parallel,J015,V2,0.46446
+readerB,0,fixedScale,Square8,parallel,J015,R1,0.55508
+readerB,0,fixedScale,Square8,parallel,J015,R2,0.74751
+readerB,0,fixedScale,Square8,parallel,J015,E01,0.58154
+readerB,0,fixedScale,Square8,parallel,J015,E05,0.58504
+readerB,0,fixedScale,Square8,parallel,J015,E06,0.44279
+readerB,0,fixedScale,Box13,point,J007,U03,0.78553
+readerB,0,fixedScale,Box13,point,J007,U07,0.89327
+readerB,0,fixedScale,Box13,point,J007,P07,0.75688
+readerB,0,fixedScale,Box13,point,J007,P10,0.62189
+readerB,0,fixedScale,Box13,point,J007,Below P10,0.77326
+readerB,0,fixedScale,Box13,point,J007,P11,0.87539
+readerB,0,fixedScale,Box13,point,J007,H1,0.73756
+readerB,0,fixedScale,Box13,point,J007,H2,0.55043
+readerB,0,fixedScale,Box13,point,J007,T01,0.53403
+readerB,0,fixedScale,Box13,point,J007,T02,0.64252
+readerB,0,fixedScale,Box13,point,J007,V1,0.72068
+readerB,0,fixedScale,Box13,point,J007,V2,0.692
+readerB,0,fixedScale,Box13,point,J007,R1,0.6409
+readerB,0,fixedScale,Box13,point,J007,R2,0.66937
+readerB,0,fixedScale,Box13,point,J007,E01,0.60694
+readerB,0,fixedScale,Box13,point,J007,E05,0.45083
+readerB,0,fixedScale,Box13,point,J007,E06,0.67302
+readerB,0,fixedScale,Box13,parallel,J007,U03,0.5609
+readerB,0,fixedScale,Box13,parallel,J007,U07,0.80524
+readerB,0,fixedScale,Box13,parallel,J007,P07,0.71374
+readerB,0,fixedScale,Box13,parallel,J007,P10,0.70385
+readerB,0,fixedScale,Box13,parallel,J007,Below P10,0.73805
+readerB,0,fixedScale,Box13,parallel,J007,P11,0.73612
+readerB,0,fixedScale,Box13,parallel,J007,H1,0.71539
+readerB,0,fixedScale,Box13,parallel,J007,H2,0.55417
+readerB,0,fixedScale,Box13,parallel,J007,T01,0.55001
+readerB,0,fixedScale,Box13,parallel,J007,T02,0.63353
+readerB,0,fixedScale,Box13,parallel,J007,V1,0.73327
+readerB,0,fixedScale,Box13,parallel,J007,V2,0.68098
+readerB,0,fixedScale,Box13,parallel,J007,R1,0.71701
+readerB,0,fixedScale,Box13,parallel,J007,R2,0.8256
+readerB,0,fixedScale,Box13,parallel,J007,E01,0.65586
+readerB,0,fixedScale,Box13,parallel,J007,E05,0.52306
+readerB,0,fixedScale,Box13,parallel,J007,E06,0.59741
+readerB,0,fixedScale,Box13,point,J012,U03,0.701
+readerB,0,fixedScale,Box13,point,J012,U07,0.86108
+readerB,0,fixedScale,Box13,point,J012,P07,0.72456
+readerB,0,fixedScale,Box13,point,J012,P10,0.5163
+readerB,0,fixedScale,Box13,point,J012,Below P10,0.76718
+readerB,0,fixedScale,Box13,point,J012,P11,0.81365
+readerB,0,fixedScale,Box13,point,J012,H1,0.6648
+readerB,0,fixedScale,Box13,point,J012,H2,0.57657
+readerB,0,fixedScale,Box13,point,J012,T01,0.52643
+readerB,0,fixedScale,Box13,point,J012,T02,0.6175
+readerB,0,fixedScale,Box13,point,J012,V1,0.72054
+readerB,0,fixedScale,Box13,point,J012,V2,0.71404
+readerB,0,fixedScale,Box13,point,J012,R1,0.55204
+readerB,0,fixedScale,Box13,point,J012,R2,0.68348
+readerB,0,fixedScale,Box13,point,J012,E01,0.59316
+readerB,0,fixedScale,Box13,point,J012,E05,0.43128
+readerB,0,fixedScale,Box13,point,J012,E06,0.63441
+readerB,0,fixedScale,Box13,parallel,J012,U03,0.69891
+readerB,0,fixedScale,Box13,parallel,J012,U07,0.76638
+readerB,0,fixedScale,Box13,parallel,J012,P07,0.71303
+readerB,0,fixedScale,Box13,parallel,J012,P10,0.51629
+readerB,0,fixedScale,Box13,parallel,J012,Below P10,0.76615
+readerB,0,fixedScale,Box13,parallel,J012,P11,0.83694
+readerB,0,fixedScale,Box13,parallel,J012,H1,0.52808
+readerB,0,fixedScale,Box13,parallel,J012,H2,0.47146
+readerB,0,fixedScale,Box13,parallel,J012,T01,0.41422
+readerB,0,fixedScale,Box13,parallel,J012,T02,0.41007
+readerB,0,fixedScale,Box13,parallel,J012,V1,0.63903
+readerB,0,fixedScale,Box13,parallel,J012,V2,0.64418
+readerB,0,fixedScale,Box13,parallel,J012,R1,0.60404
+readerB,0,fixedScale,Box13,parallel,J012,R2,0.76616
+readerB,0,fixedScale,Box13,parallel,J012,E01,0.74254
+readerB,0,fixedScale,Box13,parallel,J012,E05,0.58671
+readerB,0,fixedScale,Box13,parallel,J012,E06,0.76258
+readerB,0,fixedScale,Box13,point,J015,U03,0.4671
+readerB,0,fixedScale,Box13,point,J015,U07,0.73894
+readerB,0,fixedScale,Box13,point,J015,P07,0.78854
+readerB,0,fixedScale,Box13,point,J015,P10,0.45919
+readerB,0,fixedScale,Box13,point,J015,Below P10,0.24274
+readerB,0,fixedScale,Box13,point,J015,P11,0.78368
+readerB,0,fixedScale,Box13,point,J015,H1,0.41831
+readerB,0,fixedScale,Box13,point,J015,H2,0.5769
+readerB,0,fixedScale,Box13,point,J015,T01,0.61692
+readerB,0,fixedScale,Box13,point,J015,T02,0.77589
+readerB,0,fixedScale,Box13,point,J015,V1,0.69122
+readerB,0,fixedScale,Box13,point,J015,V2,0.52029
+readerB,0,fixedScale,Box13,point,J015,R1,0.47297
+readerB,0,fixedScale,Box13,point,J015,R2,0.63753
+readerB,0,fixedScale,Box13,point,J015,E01,0.45591
+readerB,0,fixedScale,Box13,point,J015,E05,0.62413
+readerB,0,fixedScale,Box13,point,J015,E06,0.36964
+readerB,0,fixedScale,Box13,parallel,J015,U03,0.38469
+readerB,0,fixedScale,Box13,parallel,J015,U07,0.6479
+readerB,0,fixedScale,Box13,parallel,J015,P07,0.69194
+readerB,0,fixedScale,Box13,parallel,J015,P10,0.467
+readerB,0,fixedScale,Box13,parallel,J015,Below P10,0.2468
+readerB,0,fixedScale,Box13,parallel,J015,P11,0.74659
+readerB,0,fixedScale,Box13,parallel,J015,H1,0.41569
+readerB,0,fixedScale,Box13,parallel,J015,H2,0.50157
+readerB,0,fixedScale,Box13,parallel,J015,T01,0.47447
+readerB,0,fixedScale,Box13,parallel,J015,T02,0.56054
+readerB,0,fixedScale,Box13,parallel,J015,V1,0.59894
+readerB,0,fixedScale,Box13,parallel,J015,V2,0.49114
+readerB,0,fixedScale,Box13,parallel,J015,R1,0.47517
+readerB,0,fixedScale,Box13,parallel,J015,R2,0.84121
+readerB,0,fixedScale,Box13,parallel,J015,E01,0.616
+readerB,0,fixedScale,Box13,parallel,J015,E05,0.76526
+readerB,0,fixedScale,Box13,parallel,J015,E06,0.40274
+readerB,0,fixedScale,20mm,point,J007,U03,0.34723
+readerB,0,fixedScale,20mm,point,J007,U07,0.83874
+readerB,0,fixedScale,20mm,point,J007,P07,0.55504
+readerB,0,fixedScale,20mm,point,J007,P10,0.51994
+readerB,0,fixedScale,20mm,point,J007,Below P10,0.63605
+readerB,0,fixedScale,20mm,point,J007,P11,0.40929
+readerB,0,fixedScale,20mm,point,J007,H1,0.63795
+readerB,0,fixedScale,20mm,point,J007,H2,0.4456
+readerB,0,fixedScale,20mm,point,J007,T01,0.53205
+readerB,0,fixedScale,20mm,point,J007,T02,0.46955
+readerB,0,fixedScale,20mm,point,J007,V1,0.70053
+readerB,0,fixedScale,20mm,point,J007,V2,0.54816
+readerB,0,fixedScale,20mm,point,J007,R1,0.4902
+readerB,0,fixedScale,20mm,point,J007,R2,0.5402
+readerB,0,fixedScale,20mm,point,J007,E01,0.42622
+readerB,0,fixedScale,20mm,point,J007,E05,0.2687
+readerB,0,fixedScale,20mm,point,J007,E06,0.43144
+readerB,0,fixedScale,20mm,parallel,J007,U03,0.34097
+readerB,0,fixedScale,20mm,parallel,J007,U07,0.84193
+readerB,0,fixedScale,20mm,parallel,J007,P07,0.55683
+readerB,0,fixedScale,20mm,parallel,J007,P10,0.52111
+readerB,0,fixedScale,20mm,parallel,J007,Below P10,0.6362
+readerB,0,fixedScale,20mm,parallel,J007,P11,0.40924
+readerB,0,fixedScale,20mm,parallel,J007,H1,0.64664
+readerB,0,fixedScale,20mm,parallel,J007,H2,0.43861
+readerB,0,fixedScale,20mm,parallel,J007,T01,0.52672
+readerB,0,fixedScale,20mm,parallel,J007,T02,0.45962
+readerB,0,fixedScale,20mm,parallel,J007,V1,0.70855
+readerB,0,fixedScale,20mm,parallel,J007,V2,0.54178
+readerB,0,fixedScale,20mm,parallel,J007,R1,0.48553
+readerB,0,fixedScale,20mm,parallel,J007,R2,0.53022
+readerB,0,fixedScale,20mm,parallel,J007,E01,0.43772
+readerB,0,fixedScale,20mm,parallel,J007,E05,0.27712
+readerB,0,fixedScale,20mm,parallel,J007,E06,0.44594
+readerB,0,fixedScale,20mm,point,J012,U03,0.44151
+readerB,0,fixedScale,20mm,point,J012,U07,0.86507
+readerB,0,fixedScale,20mm,point,J012,P07,0.57332
+readerB,0,fixedScale,20mm,point,J012,P10,0.46824
+readerB,0,fixedScale,20mm,point,J012,Below P10,0.63114
+readerB,0,fixedScale,20mm,point,J012,P11,0.37898
+readerB,0,fixedScale,20mm,point,J012,H1,0.76339
+readerB,0,fixedScale,20mm,point,J012,H2,0.46233
+readerB,0,fixedScale,20mm,point,J012,T01,0.42934
+readerB,0,fixedScale,20mm,point,J012,T02,0.35801
+readerB,0,fixedScale,20mm,point,J012,V1,0.75034
+readerB,0,fixedScale,20mm,point,J012,V2,0.4725
+readerB,0,fixedScale,20mm,point,J012,R1,0.61788
+readerB,0,fixedScale,20mm,point,J012,R2,0.58452
+readerB,0,fixedScale,20mm,point,J012,E01,0.43226
+readerB,0,fixedScale,20mm,point,J012,E05,0.27236
+readerB,0,fixedScale,20mm,point,J012,E06,0.44695
+readerB,0,fixedScale,20mm,parallel,J012,U03,0.43987
+readerB,0,fixedScale,20mm,parallel,J012,U07,0.8626
+readerB,0,fixedScale,20mm,parallel,J012,P07,0.57301
+readerB,0,fixedScale,20mm,parallel,J012,P10,0.46825
+readerB,0,fixedScale,20mm,parallel,J012,Below P10,0.631
+readerB,0,fixedScale,20mm,parallel,J012,P11,0.37878
+readerB,0,fixedScale,20mm,parallel,J012,H1,0.7661
+readerB,0,fixedScale,20mm,parallel,J012,H2,0.46027
+readerB,0,fixedScale,20mm,parallel,J012,T01,0.42851
+readerB,0,fixedScale,20mm,parallel,J012,T02,0.35617
+readerB,0,fixedScale,20mm,parallel,J012,V1,0.75204
+readerB,0,fixedScale,20mm,parallel,J012,V2,0.4713
+readerB,0,fixedScale,20mm,parallel,J012,R1,0.61492
+readerB,0,fixedScale,20mm,parallel,J012,R2,0.58175
+readerB,0,fixedScale,20mm,parallel,J012,E01,0.43544
+readerB,0,fixedScale,20mm,parallel,J012,E05,0.27477
+readerB,0,fixedScale,20mm,parallel,J012,E06,0.45059
+readerB,0,fixedScale,20mm,point,J015,U03,0.18573
+readerB,0,fixedScale,20mm,point,J015,U07,0.69253
+readerB,0,fixedScale,20mm,point,J015,P07,0.60979
+readerB,0,fixedScale,20mm,point,J015,P10,0.42204
+readerB,0,fixedScale,20mm,point,J015,Below P10,0.20989
+readerB,0,fixedScale,20mm,point,J015,P11,0.53789
+readerB,0,fixedScale,20mm,point,J015,H1,0.39457
+readerB,0,fixedScale,20mm,point,J015,H2,0.46647
+readerB,0,fixedScale,20mm,point,J015,T01,0.43959
+readerB,0,fixedScale,20mm,point,J015,T02,0.42325
+readerB,0,fixedScale,20mm,point,J015,V1,0.57719
+readerB,0,fixedScale,20mm,point,J015,V2,0.51073
+readerB,0,fixedScale,20mm,point,J015,R1,0.42399
+readerB,0,fixedScale,20mm,point,J015,R2,0.62566
+readerB,0,fixedScale,20mm,point,J015,E01,0.33878
+readerB,0,fixedScale,20mm,point,J015,E05,0.46842
+readerB,0,fixedScale,20mm,point,J015,E06,0.25641
+readerB,0,fixedScale,20mm,parallel,J015,U03,0.18046
+readerB,0,fixedScale,20mm,parallel,J015,U07,0.68425
+readerB,0,fixedScale,20mm,parallel,J015,P07,0.60803
+readerB,0,fixedScale,20mm,parallel,J015,P10,0.42153
+readerB,0,fixedScale,20mm,parallel,J015,Below P10,0.21072
+readerB,0,fixedScale,20mm,parallel,J015,P11,0.5356
+readerB,0,fixedScale,20mm,parallel,J015,H1,0.40352
+readerB,0,fixedScale,20mm,parallel,J015,H2,0.45222
+readerB,0,fixedScale,20mm,parallel,J015,T01,0.42363
+readerB,0,fixedScale,20mm,parallel,J015,T02,0.4024
+readerB,0,fixedScale,20mm,parallel,J015,V1,0.58604
+readerB,0,fixedScale,20mm,parallel,J015,V2,0.52288
+readerB,0,fixedScale,20mm,parallel,J015,R1,0.4307
+readerB,0,fixedScale,20mm,parallel,J015,R2,0.5957
+readerB,0,fixedScale,20mm,parallel,J015,E01,0.35767
+readerB,0,fixedScale,20mm,parallel,J015,E05,0.49389
+readerB,0,fixedScale,20mm,parallel,J015,E06,0.27439
+readerB,0,fixedScale,23mm,point,J007,U03,0.27864
+readerB,0,fixedScale,23mm,point,J007,U07,0.73421
+readerB,0,fixedScale,23mm,point,J007,P07,0.49348
+readerB,0,fixedScale,23mm,point,J007,P10,0.5213
+readerB,0,fixedScale,23mm,point,J007,Below P10,0.56956
+readerB,0,fixedScale,23mm,point,J007,P11,0.37188
+readerB,0,fixedScale,23mm,point,J007,H1,0.54509
+readerB,0,fixedScale,23mm,point,J007,H2,0.51385
+readerB,0,fixedScale,23mm,point,J007,T01,0.57957
+readerB,0,fixedScale,23mm,point,J007,T02,0.46283
+readerB,0,fixedScale,23mm,point,J007,V1,0.6498
+readerB,0,fixedScale,23mm,point,J007,V2,0.50901
+readerB,0,fixedScale,23mm,point,J007,R1,0.44304
+readerB,0,fixedScale,23mm,point,J007,R2,0.48713
+readerB,0,fixedScale,23mm,point,J007,E01,0.36468
+readerB,0,fixedScale,23mm,point,J007,E05,0.23059
+readerB,0,fixedScale,23mm,point,J007,E06,0.37486
+readerB,0,fixedScale,23mm,parallel,J007,U03,0.27763
+readerB,0,fixedScale,23mm,parallel,J007,U07,0.7339
+readerB,0,fixedScale,23mm,parallel,J007,P07,0.49218
+readerB,0,fixedScale,23mm,parallel,J007,P10,0.51862
+readerB,0,fixedScale,23mm,parallel,J007,Below P10,0.56842
+readerB,0,fixedScale,23mm,parallel,J007,P11,0.37029
+readerB,0,fixedScale,23mm,parallel,J007,H1,0.55235
+readerB,0,fixedScale,23mm,parallel,J007,H2,0.50632
+readerB,0,fixedScale,23mm,parallel,J007,T01,0.5769
+readerB,0,fixedScale,23mm,parallel,J007,T02,0.45872
+readerB,0,fixedScale,23mm,parallel,J007,V1,0.654
+readerB,0,fixedScale,23mm,parallel,J007,V2,0.50576
+readerB,0,fixedScale,23mm,parallel,J007,R1,0.43907
+readerB,0,fixedScale,23mm,parallel,J007,R2,0.48074
+readerB,0,fixedScale,23mm,parallel,J007,E01,0.3725
+readerB,0,fixedScale,23mm,parallel,J007,E05,0.23615
+readerB,0,fixedScale,23mm,parallel,J007,E06,0.38607
+readerB,0,fixedScale,23mm,point,J012,U03,0.36536
+readerB,0,fixedScale,23mm,point,J012,U07,0.74758
+readerB,0,fixedScale,23mm,point,J012,P07,0.50506
+readerB,0,fixedScale,23mm,point,J012,P10,0.47416
+readerB,0,fixedScale,23mm,point,J012,Below P10,0.57275
+readerB,0,fixedScale,23mm,point,J012,P11,0.3413
+readerB,0,fixedScale,23mm,point,J012,H1,0.65766
+readerB,0,fixedScale,23mm,point,J012,H2,0.52549
+readerB,0,fixedScale,23mm,point,J012,T01,0.46879
+readerB,0,fixedScale,23mm,point,J012,T02,0.36353
+readerB,0,fixedScale,23mm,point,J012,V1,0.69259
+readerB,0,fixedScale,23mm,point,J012,V2,0.43261
+readerB,0,fixedScale,23mm,point,J012,R1,0.57053
+readerB,0,fixedScale,23mm,point,J012,R2,0.52574
+readerB,0,fixedScale,23mm,point,J012,E01,0.36855
+readerB,0,fixedScale,23mm,point,J012,E05,0.23235
+readerB,0,fixedScale,23mm,point,J012,E06,0.38973
+readerB,0,fixedScale,23mm,parallel,J012,U03,0.36402
+readerB,0,fixedScale,23mm,parallel,J012,U07,0.74502
+readerB,0,fixedScale,23mm,parallel,J012,P07,0.50448
+readerB,0,fixedScale,23mm,parallel,J012,P10,0.47424
+readerB,0,fixedScale,23mm,parallel,J012,Below P10,0.5726
+readerB,0,fixedScale,23mm,parallel,J012,P11,0.34104
+readerB,0,fixedScale,23mm,parallel,J012,H1,0.66068
+readerB,0,fixedScale,23mm,parallel,J012,H2,0.52263
+readerB,0,fixedScale,23mm,parallel,J012,T01,0.46751
+readerB,0,fixedScale,23mm,parallel,J012,T02,0.36165
+readerB,0,fixedScale,23mm,parallel,J012,V1,0.6944
+readerB,0,fixedScale,23mm,parallel,J012,V2,0.43161
+readerB,0,fixedScale,23mm,parallel,J012,R1,0.56824
+readerB,0,fixedScale,23mm,parallel,J012,R2,0.52331
+readerB,0,fixedScale,23mm,parallel,J012,E01,0.37166
+readerB,0,fixedScale,23mm,parallel,J012,E05,0.23466
+readerB,0,fixedScale,23mm,parallel,J012,E06,0.39414
+readerB,0,fixedScale,23mm,point,J015,U03,0.14886
+readerB,0,fixedScale,23mm,point,J015,U07,0.59214
+readerB,0,fixedScale,23mm,point,J015,P07,0.53517
+readerB,0,fixedScale,23mm,point,J015,P10,0.46358
+readerB,0,fixedScale,23mm,point,J015,Below P10,0.18038
+readerB,0,fixedScale,23mm,point,J015,P11,0.48115
+readerB,0,fixedScale,23mm,point,J015,H1,0.34565
+readerB,0,fixedScale,23mm,point,J015,H2,0.49814
+readerB,0,fixedScale,23mm,point,J015,T01,0.44238
+readerB,0,fixedScale,23mm,point,J015,T02,0.40137
+readerB,0,fixedScale,23mm,point,J015,V1,0.54364
+readerB,0,fixedScale,23mm,point,J015,V2,0.46388
+readerB,0,fixedScale,23mm,point,J015,R1,0.37716
+readerB,0,fixedScale,23mm,point,J015,R2,0.55739
+readerB,0,fixedScale,23mm,point,J015,E01,0.30495
+readerB,0,fixedScale,23mm,point,J015,E05,0.42638
+readerB,0,fixedScale,23mm,point,J015,E06,0.23996
+readerB,0,fixedScale,23mm,parallel,J015,U03,0.14867
+readerB,0,fixedScale,23mm,parallel,J015,U07,0.59179
+readerB,0,fixedScale,23mm,parallel,J015,P07,0.53494
+readerB,0,fixedScale,23mm,parallel,J015,P10,0.46304
+readerB,0,fixedScale,23mm,parallel,J015,Below P10,0.1807
+readerB,0,fixedScale,23mm,parallel,J015,P11,0.48104
+readerB,0,fixedScale,23mm,parallel,J015,H1,0.34708
+readerB,0,fixedScale,23mm,parallel,J015,H2,0.49575
+readerB,0,fixedScale,23mm,parallel,J015,T01,0.43943
+readerB,0,fixedScale,23mm,parallel,J015,T02,0.39802
+readerB,0,fixedScale,23mm,parallel,J015,V1,0.54532
+readerB,0,fixedScale,23mm,parallel,J015,V2,0.4655
+readerB,0,fixedScale,23mm,parallel,J015,R1,0.37812
+readerB,0,fixedScale,23mm,parallel,J015,R2,0.5543
+readerB,0,fixedScale,23mm,parallel,J015,E01,0.30691
+readerB,0,fixedScale,23mm,parallel,J015,E05,0.42905
+readerB,0,fixedScale,23mm,parallel,J015,E06,0.24204
+readerB,0,fixedScale,25mm,point,J007,U03,0.23538
+readerB,0,fixedScale,25mm,point,J007,U07,0.64536
+readerB,0,fixedScale,25mm,point,J007,P07,0.46334
+readerB,0,fixedScale,25mm,point,J007,P10,0.53131
+readerB,0,fixedScale,25mm,point,J007,Below P10,0.52824
+readerB,0,fixedScale,25mm,point,J007,P11,0.35596
+readerB,0,fixedScale,25mm,point,J007,H1,0.47205
+readerB,0,fixedScale,25mm,point,J007,H2,0.5727
+readerB,0,fixedScale,25mm,point,J007,T01,0.57422
+readerB,0,fixedScale,25mm,point,J007,T02,0.45338
+readerB,0,fixedScale,25mm,point,J007,V1,0.58784
+readerB,0,fixedScale,25mm,point,J007,V2,0.48918
+readerB,0,fixedScale,25mm,point,J007,R1,0.42336
+readerB,0,fixedScale,25mm,point,J007,R2,0.46369
+readerB,0,fixedScale,25mm,point,J007,E01,0.31777
+readerB,0,fixedScale,25mm,point,J007,E05,0.2014
+readerB,0,fixedScale,25mm,point,J007,E06,0.32864
+readerB,0,fixedScale,25mm,parallel,J007,U03,0.23559
+readerB,0,fixedScale,25mm,parallel,J007,U07,0.64264
+readerB,0,fixedScale,25mm,parallel,J007,P07,0.4631
+readerB,0,fixedScale,25mm,parallel,J007,P10,0.53196
+readerB,0,fixedScale,25mm,parallel,J007,Below P10,0.52801
+readerB,0,fixedScale,25mm,parallel,J007,P11,0.35608
+readerB,0,fixedScale,25mm,parallel,J007,H1,0.47326
+readerB,0,fixedScale,25mm,parallel,J007,H2,0.57132
+readerB,0,fixedScale,25mm,parallel,J007,T01,0.57425
+readerB,0,fixedScale,25mm,parallel,J007,T02,0.45218
+readerB,0,fixedScale,25mm,parallel,J007,V1,0.58888
+readerB,0,fixedScale,25mm,parallel,J007,V2,0.48897
+readerB,0,fixedScale,25mm,parallel,J007,R1,0.42273
+readerB,0,fixedScale,25mm,parallel,J007,R2,0.4628
+readerB,0,fixedScale,25mm,parallel,J007,E01,0.3189
+readerB,0,fixedScale,25mm,parallel,J007,E05,0.20213
+readerB,0,fixedScale,25mm,parallel,J007,E06,0.33133
+readerB,0,fixedScale,25mm,point,J012,U03,0.31046
+readerB,0,fixedScale,25mm,point,J012,U07,0.64661
+readerB,0,fixedScale,25mm,point,J012,P07,0.46386
+readerB,0,fixedScale,25mm,point,J012,P10,0.48934
+readerB,0,fixedScale,25mm,point,J012,Below P10,0.54665
+readerB,0,fixedScale,25mm,point,J012,P11,0.327
+readerB,0,fixedScale,25mm,point,J012,H1,0.56798
+readerB,0,fixedScale,25mm,point,J012,H2,0.58882
+readerB,0,fixedScale,25mm,point,J012,T01,0.47402
+readerB,0,fixedScale,25mm,point,J012,T02,0.36294
+readerB,0,fixedScale,25mm,point,J012,V1,0.62999
+readerB,0,fixedScale,25mm,point,J012,V2,0.415
+readerB,0,fixedScale,25mm,point,J012,R1,0.55104
+readerB,0,fixedScale,25mm,point,J012,R2,0.49806
+readerB,0,fixedScale,25mm,point,J012,E01,0.31893
+readerB,0,fixedScale,25mm,point,J012,E05,0.20119
+readerB,0,fixedScale,25mm,point,J012,E06,0.34177
+readerB,0,fixedScale,25mm,parallel,J012,U03,0.30977
+readerB,0,fixedScale,25mm,parallel,J012,U07,0.64537
+readerB,0,fixedScale,25mm,parallel,J012,P07,0.46322
+readerB,0,fixedScale,25mm,parallel,J012,P10,0.48907
+readerB,0,fixedScale,25mm,parallel,J012,Below P10,0.54616
+readerB,0,fixedScale,25mm,parallel,J012,P11,0.32655
+readerB,0,fixedScale,25mm,parallel,J012,H1,0.56974
+readerB,0,fixedScale,25mm,parallel,J012,H2,0.58673
+readerB,0,fixedScale,25mm,parallel,J012,T01,0.47264
+readerB,0,fixedScale,25mm,parallel,J012,T02,0.36184
+readerB,0,fixedScale,25mm,parallel,J012,V1,0.63157
+readerB,0,fixedScale,25mm,parallel,J012,V2,0.41454
+readerB,0,fixedScale,25mm,parallel,J012,R1,0.54976
+readerB,0,fixedScale,25mm,parallel,J012,R2,0.49765
+readerB,0,fixedScale,25mm,parallel,J012,E01,0.32066
+readerB,0,fixedScale,25mm,parallel,J012,E05,0.20255
+readerB,0,fixedScale,25mm,parallel,J012,E06,0.3447
+readerB,0,fixedScale,25mm,point,J015,U03,0.12742
+readerB,0,fixedScale,25mm,point,J015,U07,0.52166
+readerB,0,fixedScale,25mm,point,J015,P07,0.49387
+readerB,0,fixedScale,25mm,point,J015,P10,0.50468
+readerB,0,fixedScale,25mm,point,J015,Below P10,0.15813
+readerB,0,fixedScale,25mm,point,J015,P11,0.45773
+readerB,0,fixedScale,25mm,point,J015,H1,0.30406
+readerB,0,fixedScale,25mm,point,J015,H2,0.53826
+readerB,0,fixedScale,25mm,point,J015,T01,0.46234
+readerB,0,fixedScale,25mm,point,J015,T02,0.40592
+readerB,0,fixedScale,25mm,point,J015,V1,0.48565
+readerB,0,fixedScale,25mm,point,J015,V2,0.42094
+readerB,0,fixedScale,25mm,point,J015,R1,0.34241
+readerB,0,fixedScale,25mm,point,J015,R2,0.54571
+readerB,0,fixedScale,25mm,point,J015,E01,0.26551
+readerB,0,fixedScale,25mm,point,J015,E05,0.37046
+readerB,0,fixedScale,25mm,point,J015,E06,0.21233
+readerB,0,fixedScale,25mm,parallel,J015,U03,0.12741
+readerB,0,fixedScale,25mm,parallel,J015,U07,0.51712
+readerB,0,fixedScale,25mm,parallel,J015,P07,0.492
+readerB,0,fixedScale,25mm,parallel,J015,P10,0.50676
+readerB,0,fixedScale,25mm,parallel,J015,Below P10,0.15729
+readerB,0,fixedScale,25mm,parallel,J015,P11,0.45769
+readerB,0,fixedScale,25mm,parallel,J015,H1,0.30386
+readerB,0,fixedScale,25mm,parallel,J015,H2,0.53836
+readerB,0,fixedScale,25mm,parallel,J015,T01,0.46249
+readerB,0,fixedScale,25mm,parallel,J015,T02,0.40548
+readerB,0,fixedScale,25mm,parallel,J015,V1,0.48578
+readerB,0,fixedScale,25mm,parallel,J015,V2,0.42107
+readerB,0,fixedScale,25mm,parallel,J015,R1,0.34267
+readerB,0,fixedScale,25mm,parallel,J015,R2,0.54441
+readerB,0,fixedScale,25mm,parallel,J015,E01,0.26615
+readerB,0,fixedScale,25mm,parallel,J015,E05,0.37199
+readerB,0,fixedScale,25mm,parallel,J015,E06,0.21384
+readerB,0,fixedScale,27mm,point,J007,U03,0.20157
+readerB,0,fixedScale,27mm,point,J007,U07,0.55455
+readerB,0,fixedScale,27mm,point,J007,P07,0.43481
+readerB,0,fixedScale,27mm,point,J007,P10,0.53721
+readerB,0,fixedScale,27mm,point,J007,Below P10,0.47489
+readerB,0,fixedScale,27mm,point,J007,P11,0.34117
+readerB,0,fixedScale,27mm,point,J007,H1,0.40581
+readerB,0,fixedScale,27mm,point,J007,H2,0.62661
+readerB,0,fixedScale,27mm,point,J007,T01,0.54657
+readerB,0,fixedScale,27mm,point,J007,T02,0.44255
+readerB,0,fixedScale,27mm,point,J007,V1,0.50533
+readerB,0,fixedScale,27mm,point,J007,V2,0.46713
+readerB,0,fixedScale,27mm,point,J007,R1,0.40655
+readerB,0,fixedScale,27mm,point,J007,R2,0.43262
+readerB,0,fixedScale,27mm,point,J007,E01,0.27329
+readerB,0,fixedScale,27mm,point,J007,E05,0.1732
+readerB,0,fixedScale,27mm,point,J007,E06,0.28294
+readerB,0,fixedScale,27mm,parallel,J007,U03,0.20181
+readerB,0,fixedScale,27mm,parallel,J007,U07,0.55316
+readerB,0,fixedScale,27mm,parallel,J007,P07,0.43425
+readerB,0,fixedScale,27mm,parallel,J007,P10,0.5372
+readerB,0,fixedScale,27mm,parallel,J007,Below P10,0.4746
+readerB,0,fixedScale,27mm,parallel,J007,P11,0.34108
+readerB,0,fixedScale,27mm,parallel,J007,H1,0.40696
+readerB,0,fixedScale,27mm,parallel,J007,H2,0.62518
+readerB,0,fixedScale,27mm,parallel,J007,T01,0.54691
+readerB,0,fixedScale,27mm,parallel,J007,T02,0.44163
+readerB,0,fixedScale,27mm,parallel,J007,V1,0.50622
+readerB,0,fixedScale,27mm,parallel,J007,V2,0.46704
+readerB,0,fixedScale,27mm,parallel,J007,R1,0.40599
+readerB,0,fixedScale,27mm,parallel,J007,R2,0.43294
+readerB,0,fixedScale,27mm,parallel,J007,E01,0.27413
+readerB,0,fixedScale,27mm,parallel,J007,E05,0.17374
+readerB,0,fixedScale,27mm,parallel,J007,E06,0.28506
+readerB,0,fixedScale,27mm,point,J012,U03,0.2659
+readerB,0,fixedScale,27mm,point,J012,U07,0.55782
+readerB,0,fixedScale,27mm,point,J012,P07,0.42282
+readerB,0,fixedScale,27mm,point,J012,P10,0.49922
+readerB,0,fixedScale,27mm,point,J012,Below P10,0.51584
+readerB,0,fixedScale,27mm,point,J012,P11,0.31327
+readerB,0,fixedScale,27mm,point,J012,H1,0.48766
+readerB,0,fixedScale,27mm,point,J012,H2,0.63715
+readerB,0,fixedScale,27mm,point,J012,T01,0.48473
+readerB,0,fixedScale,27mm,point,J012,T02,0.36311
+readerB,0,fixedScale,27mm,point,J012,V1,0.54331
+readerB,0,fixedScale,27mm,point,J012,V2,0.39681
+readerB,0,fixedScale,27mm,point,J012,R1,0.53025
+readerB,0,fixedScale,27mm,point,J012,R2,0.46063
+readerB,0,fixedScale,27mm,point,J012,E01,0.27304
+readerB,0,fixedScale,27mm,point,J012,E05,0.17204
+readerB,0,fixedScale,27mm,point,J012,E06,0.29267
+readerB,0,fixedScale,27mm,parallel,J012,U03,0.26545
+readerB,0,fixedScale,27mm,parallel,J012,U07,0.55498
+readerB,0,fixedScale,27mm,parallel,J012,P07,0.42133
+readerB,0,fixedScale,27mm,parallel,J012,P10,0.49921
+readerB,0,fixedScale,27mm,parallel,J012,Below P10,0.51517
+readerB,0,fixedScale,27mm,parallel,J012,P11,0.31272
+readerB,0,fixedScale,27mm,parallel,J012,H1,0.48966
+readerB,0,fixedScale,27mm,parallel,J012,H2,0.63438
+readerB,0,fixedScale,27mm,parallel,J012,T01,0.48203
+readerB,0,fixedScale,27mm,parallel,J012,T02,0.36117
+readerB,0,fixedScale,27mm,parallel,J012,V1,0.54586
+readerB,0,fixedScale,27mm,parallel,J012,V2,0.39641
+readerB,0,fixedScale,27mm,parallel,J012,R1,0.52944
+readerB,0,fixedScale,27mm,parallel,J012,R2,0.46226
+readerB,0,fixedScale,27mm,parallel,J012,E01,0.27563
+readerB,0,fixedScale,27mm,parallel,J012,E05,0.17412
+readerB,0,fixedScale,27mm,parallel,J012,E06,0.29767
+readerB,0,fixedScale,27mm,point,J015,U03,0.10908
+readerB,0,fixedScale,27mm,point,J015,U07,0.44806
+readerB,0,fixedScale,27mm,point,J015,P07,0.44803
+readerB,0,fixedScale,27mm,point,J015,P10,0.55702
+readerB,0,fixedScale,27mm,point,J015,Below P10,0.13591
+readerB,0,fixedScale,27mm,point,J015,P11,0.43439
+readerB,0,fixedScale,27mm,point,J015,H1,0.26371
+readerB,0,fixedScale,27mm,point,J015,H2,0.5674
+readerB,0,fixedScale,27mm,point,J015,T01,0.49032
+readerB,0,fixedScale,27mm,point,J015,T02,0.41952
+readerB,0,fixedScale,27mm,point,J015,V1,0.42042
+readerB,0,fixedScale,27mm,point,J015,V2,0.37458
+readerB,0,fixedScale,27mm,point,J015,R1,0.30866
+readerB,0,fixedScale,27mm,point,J015,R2,0.53474
+readerB,0,fixedScale,27mm,point,J015,E01,0.22896
+readerB,0,fixedScale,27mm,point,J015,E05,0.3195
+readerB,0,fixedScale,27mm,point,J015,E06,0.18646
+readerB,0,fixedScale,27mm,parallel,J015,U03,0.10928
+readerB,0,fixedScale,27mm,parallel,J015,U07,0.4473
+readerB,0,fixedScale,27mm,parallel,J015,P07,0.44739
+readerB,0,fixedScale,27mm,parallel,J015,P10,0.55717
+readerB,0,fixedScale,27mm,parallel,J015,Below P10,0.13584
+readerB,0,fixedScale,27mm,parallel,J015,P11,0.43433
+readerB,0,fixedScale,27mm,parallel,J015,H1,0.26404
+readerB,0,fixedScale,27mm,parallel,J015,H2,0.5668
+readerB,0,fixedScale,27mm,parallel,J015,T01,0.48908
+readerB,0,fixedScale,27mm,parallel,J015,T02,0.41799
+readerB,0,fixedScale,27mm,parallel,J015,V1,0.42068
+readerB,0,fixedScale,27mm,parallel,J015,V2,0.37474
+readerB,0,fixedScale,27mm,parallel,J015,R1,0.309
+readerB,0,fixedScale,27mm,parallel,J015,R2,0.53386
+readerB,0,fixedScale,27mm,parallel,J015,E01,0.229
+readerB,0,fixedScale,27mm,parallel,J015,E05,0.31957
+readerB,0,fixedScale,27mm,parallel,J015,E06,0.18715
+readerB,0,fixedScale,30mm,point,J007,U03,0.16312
+readerB,0,fixedScale,30mm,point,J007,U07,0.45058
+readerB,0,fixedScale,30mm,point,J007,P07,0.38332
+readerB,0,fixedScale,30mm,point,J007,P10,0.52829
+readerB,0,fixedScale,30mm,point,J007,Below P10,0.38687
+readerB,0,fixedScale,30mm,point,J007,P11,0.31674
+readerB,0,fixedScale,30mm,point,J007,H1,0.3304
+readerB,0,fixedScale,30mm,point,J007,H2,0.66052
+readerB,0,fixedScale,30mm,point,J007,T01,0.50334
+readerB,0,fixedScale,30mm,point,J007,T02,0.42183
+readerB,0,fixedScale,30mm,point,J007,V1,0.41027
+readerB,0,fixedScale,30mm,point,J007,V2,0.42826
+readerB,0,fixedScale,30mm,point,J007,R1,0.37571
+readerB,0,fixedScale,30mm,point,J007,R2,0.38236
+readerB,0,fixedScale,30mm,point,J007,E01,0.22225
+readerB,0,fixedScale,30mm,point,J007,E05,0.14066
+readerB,0,fixedScale,30mm,point,J007,E06,0.2309
+readerB,0,fixedScale,30mm,parallel,J007,U03,0.16328
+readerB,0,fixedScale,30mm,parallel,J007,U07,0.44987
+readerB,0,fixedScale,30mm,parallel,J007,P07,0.3827
+readerB,0,fixedScale,30mm,parallel,J007,P10,0.52809
+readerB,0,fixedScale,30mm,parallel,J007,Below P10,0.3865
+readerB,0,fixedScale,30mm,parallel,J007,P11,0.31655
+readerB,0,fixedScale,30mm,parallel,J007,H1,0.33051
+readerB,0,fixedScale,30mm,parallel,J007,H2,0.66036
+readerB,0,fixedScale,30mm,parallel,J007,T01,0.50343
+readerB,0,fixedScale,30mm,parallel,J007,T02,0.42166
+readerB,0,fixedScale,30mm,parallel,J007,V1,0.41033
+readerB,0,fixedScale,30mm,parallel,J007,V2,0.42828
+readerB,0,fixedScale,30mm,parallel,J007,R1,0.37576
+readerB,0,fixedScale,30mm,parallel,J007,R2,0.38271
+readerB,0,fixedScale,30mm,parallel,J007,E01,0.22221
+readerB,0,fixedScale,30mm,parallel,J007,E05,0.14069
+readerB,0,fixedScale,30mm,parallel,J007,E06,0.23134
+readerB,0,fixedScale,30mm,point,J012,U03,0.21389
+readerB,0,fixedScale,30mm,point,J012,U07,0.45358
+readerB,0,fixedScale,30mm,point,J012,P07,0.35344
+readerB,0,fixedScale,30mm,point,J012,P10,0.49737
+readerB,0,fixedScale,30mm,point,J012,Below P10,0.43687
+readerB,0,fixedScale,30mm,point,J012,P11,0.28894
+readerB,0,fixedScale,30mm,point,J012,H1,0.39853
+readerB,0,fixedScale,30mm,point,J012,H2,0.65737
+readerB,0,fixedScale,30mm,point,J012,T01,0.47959
+readerB,0,fixedScale,30mm,point,J012,T02,0.35593
+readerB,0,fixedScale,30mm,point,J012,V1,0.44299
+readerB,0,fixedScale,30mm,point,J012,V2,0.36586
+readerB,0,fixedScale,30mm,point,J012,R1,0.4853
+readerB,0,fixedScale,30mm,point,J012,R2,0.40271
+readerB,0,fixedScale,30mm,point,J012,E01,0.22402
+readerB,0,fixedScale,30mm,point,J012,E05,0.14131
+readerB,0,fixedScale,30mm,point,J012,E06,0.24192
+readerB,0,fixedScale,30mm,parallel,J012,U03,0.21488
+readerB,0,fixedScale,30mm,parallel,J012,U07,0.45264
+readerB,0,fixedScale,30mm,parallel,J012,P07,0.35187
+readerB,0,fixedScale,30mm,parallel,J012,P10,0.49758
+readerB,0,fixedScale,30mm,parallel,J012,Below P10,0.43641
+readerB,0,fixedScale,30mm,parallel,J012,P11,0.2889
+readerB,0,fixedScale,30mm,parallel,J012,H1,0.39854
+readerB,0,fixedScale,30mm,parallel,J012,H2,0.65766
+readerB,0,fixedScale,30mm,parallel,J012,T01,0.48019
+readerB,0,fixedScale,30mm,parallel,J012,T02,0.35603
+readerB,0,fixedScale,30mm,parallel,J012,V1,0.44299
+readerB,0,fixedScale,30mm,parallel,J012,V2,0.36584
+readerB,0,fixedScale,30mm,parallel,J012,R1,0.48536
+readerB,0,fixedScale,30mm,parallel,J012,R2,0.40285
+readerB,0,fixedScale,30mm,parallel,J012,E01,0.22366
+readerB,0,fixedScale,30mm,parallel,J012,E05,0.14108
+readerB,0,fixedScale,30mm,parallel,J012,E06,0.24198
+readerB,0,fixedScale,30mm,point,J015,U03,0.08813
+readerB,0,fixedScale,30mm,point,J015,U07,0.36361
+readerB,0,fixedScale,30mm,point,J015,P07,0.37831
+readerB,0,fixedScale,30mm,point,J015,P10,0.62242
+readerB,0,fixedScale,30mm,point,J015,Below P10,0.11028
+readerB,0,fixedScale,30mm,point,J015,P11,0.38796
+readerB,0,fixedScale,30mm,point,J015,H1,0.21524
+readerB,0,fixedScale,30mm,point,J015,H2,0.58855
+readerB,0,fixedScale,30mm,point,J015,T01,0.52367
+readerB,0,fixedScale,30mm,point,J015,T02,0.43571
+readerB,0,fixedScale,30mm,point,J015,V1,0.34103
+readerB,0,fixedScale,30mm,point,J015,V2,0.30902
+readerB,0,fixedScale,30mm,point,J015,R1,0.26672
+readerB,0,fixedScale,30mm,point,J015,R2,0.49912
+readerB,0,fixedScale,30mm,point,J015,E01,0.18573
+readerB,0,fixedScale,30mm,point,J015,E05,0.25897
+readerB,0,fixedScale,30mm,point,J015,E06,0.15462
+readerB,0,fixedScale,30mm,parallel,J015,U03,0.08832
+readerB,0,fixedScale,30mm,parallel,J015,U07,0.36319
+readerB,0,fixedScale,30mm,parallel,J015,P07,0.37774
+readerB,0,fixedScale,30mm,parallel,J015,P10,0.62236
+readerB,0,fixedScale,30mm,parallel,J015,Below P10,0.11021
+readerB,0,fixedScale,30mm,parallel,J015,P11,0.38779
+readerB,0,fixedScale,30mm,parallel,J015,H1,0.21529
+readerB,0,fixedScale,30mm,parallel,J015,H2,0.58848
+readerB,0,fixedScale,30mm,parallel,J015,T01,0.52332
+readerB,0,fixedScale,30mm,parallel,J015,T02,0.43512
+readerB,0,fixedScale,30mm,parallel,J015,V1,0.34103
+readerB,0,fixedScale,30mm,parallel,J015,V2,0.30901
+readerB,0,fixedScale,30mm,parallel,J015,R1,0.26688
+readerB,0,fixedScale,30mm,parallel,J015,R2,0.49935
+readerB,0,fixedScale,30mm,parallel,J015,E01,0.18554
+readerB,0,fixedScale,30mm,parallel,J015,E05,0.25879
+readerB,0,fixedScale,30mm,parallel,J015,E06,0.15485

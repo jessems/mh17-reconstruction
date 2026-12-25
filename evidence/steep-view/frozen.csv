@@ -1,0 +1,11 @@
+readings,marks,point_over_parallel,low,high,trend_over_parallel
+"J008, J009 and J014 together",2355,140.41,59.27,217.34,131.85
+J008,1363,103.73,39.97,172.89,90.9
+J009,505,40.37,15.58,67.58,37.74
+J014,487,-3.7,-24.37,17.78,3.22
+J007 seen within 35 degrees of square,1638,13.35,-2.66,31.73,13.68
+J007 seen more steeply,464,33.29,16.62,49.8,35.06
+J012 seen within 35 degrees of square,1243,19.43,-0.45,40.42,16.11
+J012 seen more steeply,463,34.62,8.51,64.95,36.49
+J015 seen within 35 degrees of square,1010,-11.38,-54.55,30.5,8.87
+J015 seen more steeply,569,-47.87,-78.31,-20.17,-50.0

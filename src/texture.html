@@ -1,0 +1,357 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Can we follow the grey band?</title>
+<style>
+:root{color-scheme:dark;--ink:var(--foreground,#e8f1f8);--sub:var(--muted-foreground,#afc2d2);--surface:var(--card,#101f2c);--tap:var(--secondary,#182f40);--line:var(--border,#33495b);--sel:var(--chart-2,#69e9cc);--gold:var(--chart-4,#ffc179);--r:var(--radius,10px)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;font:13px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(19px,3vw,25px);line-height:1.22;letter-spacing:-.025em}h2{font-size:14px}header{padding:10px 0 8px}header p{margin-top:4px}
+p,footer,label,small,figcaption{color:var(--sub)}strong{color:var(--ink)}small,figcaption,footer{font-size:11.8px}footer{padding:9px 0}
+button,select{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:var(--tap);color:var(--ink);cursor:pointer}
+button:hover,button[aria-pressed=true]{color:var(--sel);border-color:var(--sel)}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+nav,.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}nav{margin-bottom:9px}nav button{flex:1;font-weight:600}
+label{font-size:12px}input{accent-color:var(--sel);vertical-align:middle}
+main,.readout{display:grid;grid-template-columns:minmax(260px,35%) minmax(0,1fr);gap:10px}
+section,article{min-width:0;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+canvas{display:block;width:100%;border-radius:6px;background:#0a1520}
+#volume{aspect-ratio:1.08;touch-action:none;cursor:grab}#volume:active{cursor:grabbing}
+#strip{aspect-ratio:108/53}#chart{height:148px;cursor:crosshair}
+.readout{margin-top:10px}.wide{flex:1;min-width:96px}
+#volButtons button{font-size:11px;padding:5px 8px}
+.num,output{font-variant-numeric:tabular-nums}
+#status{font-size:15px;line-height:1.35;font-weight:570}
+#depth{flex:1;min-width:80px;margin:0}#value{min-width:7ch;text-align:right}
+.stats{display:flex;gap:20px;margin-bottom:2px}.stats b{font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums;display:block}.stats small{display:block}
+.good{color:var(--sel)}.gold{color:var(--gold)}
+#note{border-top:1px solid var(--line);padding-top:7px}#photoNote,#note{font-size:12px}
+#mode button{flex:auto}.muted{color:var(--sub)}.label{font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:940px){section,article{padding:12px}#chart{height:120px}#mode button{padding:5px}main,.readout{grid-template-columns:minmax(226px,33%) minmax(0,1fr)}}
+@media(max-width:680px){main,.readout{grid-template-columns:minmax(0,1fr)}#photos{grid-row:1}#volume{max-width:390px;align-self:center;aspect-ratio:1.08}nav{display:grid;grid-template-columns:1fr 1fr}nav select{grid-column:1/-1}#chart{height:100px}.readout article:nth-child(2){grid-row:1}#volButtons button{padding:5px 11px}}
+#lineStudy{grid-column:1/-1;display:grid;grid-template-columns:34% minmax(0,1fr);align-items:center;gap:16px}
+#lineStudy[hidden]{display:none}#lineStudy p{font-size:12px;margin:4px 0}#detail{aspect-ratio:4.2}
+@media(max-width:680px){#lineStudy{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style></head><body>
+<header><div class="label muted">MH17 &nbsp; / &nbsp; Roadside panel &nbsp; / &nbsp; July 2014</div>
+<h1>Can we follow the grey band across the dark line?</h1>
+<p>The lower mark repeats in four photos. A tilted plane aligns six patches near the lower corner of the gap. The mark by the rim fails that test. The photos leave the attachment unresolved.</p></header>
+<nav aria-label="Select a surface feature"><button id="band">Lower mark</button><button id="space">Pale interval</button><button id="cross">Crossing</button><button id="cap">Upper mark</button><select id="more" aria-label="Other surface details"></select></nav>
+<main>
+<section>
+<div class="row spread"><h2 id="vtitle">Local geometry</h2><div class="row" id="volButtons"><button id="locate">Locate</button><button id="profile">Profile</button><button id="reset">3D</button></div></div>
+<canvas id="volume" width="670" height="620" tabindex="0" aria-label="Rotate the two planes and source photo tiles with the pointer or arrow keys"></canvas>
+<figcaption id="volumeNote"></figcaption>
+</section>
+<section id="photos">
+<div class="row spread"><h2>Four photographs</h2><div class="row"><label><input type="checkbox" id="native">Original angles</label><label><input type="checkbox" id="marks" checked>Boxes</label><label><input type="checkbox" id="rival">Rival</label></div></div>
+<canvas id="strip" width="1080" height="530" aria-label="Source and three comparison photographs with the predicted locations of the selected patch"></canvas>
+<p id="photoNote"></p>
+</section>
+<section id="lineStudy"><div><h2>Does the line itself match?</h2>
+<p id="lineText"></p><small>Each number measures how much darker the line is than the darker of its two sides, in grey levels. Negative values mean a side is darker. Turn off Boxes to hide the guides.</small>
+</div><canvas id="detail" width="1080" height="258" aria-label="Enlarged aligned images of the short diagonal with contrasts in each photograph"></canvas></section></main>
+<div class="readout">
+<article aria-live="polite"><h2 id="patchName"></h2>
+<div class="stats"><div><small>Selected patch</small><b class="good" id="match"></b></div><div><small>Best nearby</small><b class="gold" id="other"></b></div></div>
+<div id="status"></div><small>Scores range from −1 to 1. A higher score means a closer pattern match.</small><p id="explain"></p><p id="note"></p>
+</article>
+<article>
+<div class="row spread"><h2>Texture match by depth</h2><select id="metric" aria-label="Choose which photographs to score"></select></div>
+<div class="row" id="mode"><button id="ref">Starting plane</button><button id="peak">Best for patch</button><button id="one">One plane for six</button></div>
+<canvas id="chart" width="1020" height="244" aria-label="Pattern correlation against changes in the position of the starting plane"></canvas>
+<div class="row"><label for="depth">Offset</label><input type="range" id="depth" min="-80" max="80" step="1" value="0"><output id="value" for="depth"></output></div>
+<small id="caption"></small>
+</article></div>
+<footer>Jeroen Akkermans · 23 July 2014 · Four full-resolution Flickr originals. Selecting a box changes a geometric test. The photos cannot establish which pieces were joined or when the surfaces took this shape.</footer>
+<script>
+const D=/*PAYLOAD*/
+const $=id=>document.getElementById(id),{spec,data,shared}=D,V=spec.views,G='#69f1cd',O='#ffbd71',B='#82c7ff',W='#ecf5ff',dim='#adbfce',ink='#0a1520'
+const title={band:'Two-lobed lower mark',cross:'Dark diagonal crossing',space:'Light interval between marks',dot:'Small dot above the crossing',spur:'Right edge below the crossing',toe:'Pointed end of the upper patch',cap:'Upper mark near the rim',glint:'Bright fleck by the diagonal',hole:'Dark spot to the left'}
+const notes={
+ band:'The lower shape survives all six camera refits at the starting depth. Its two lobes and narrow waist make it easier to identify.',
+ cross:'Choosing depth from two views at a time predicts the third better than nearby patches in two of three trials. J012 favors a different location.',
+ space:'At the starting depth, the interval is 33–62 grey levels lighter than the brighter of the two neighbouring samples. A pale interval can occur on intact metal.',
+ dot:'The upper speck is easier to match in J012 than in the more oblique views. The surrounding box also contains a sloping edge.',
+ spur:'The dark edge changes appearance with the viewing angle. The box overlaps the crossing, so their scores share pixels.',
+ toe:'The pointed end and the lower mark are separated by a lighter strip. Their alignment alone cannot identify a material connection.',
+ cap:'The four readings of this mark miss by up to 6.5 px. The plane fitted to the six lower patches fails here. The rim and background are close.',
+ glint:'Highlights can move with viewpoint. This patch is a comparison and was excluded from the six used to choose the plane.',
+ hole:'This dark spot is one of the three starting landmarks. Its appearance provides a consistency check using some of the same pixels.'}
+const main=['band','space','cross','cap'],pictures={},pixels={},scores={}
+for(const [key,raw] of Object.entries(D.scores)){
+ const buf=new DataView(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer)
+ scores[key]=Array.from({length:2*spec.steps+1},(_,j)=>{const i=8*j;return [buf.getInt16(i,true)/30000,buf.getInt16(i+2,true)/30000,buf.getInt8(i+4),buf.getInt8(i+5),buf.getUint16(i+6,true)]})
+}
+let patch='cross',metric='three',mode='one',idx=spec.steps,yaw=-.6,pitch=.29,showContext=false,drag=null
+const ctx=id=>$(id).getContext('2d'),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const sub=(p,q)=>p.map((v,i)=>v-q[i]),af=(p,d,s)=>p.map((v,i)=>v+s*d[i])
+const active=(id,on)=>$(id).setAttribute('aria-pressed',String(on))
+const fmt=n=>(n>0?'+':'')+n.toFixed(4).replace('-','−')
+function pen(c,pts,color,width=2,close=false,fill=''){
+ c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath()
+ if(fill){c.fillStyle=fill;c.fill()}if(color){c.lineWidth=width;c.strokeStyle=color;c.stroke()}
+}
+function tag(c,s,x,y,color=W,size=23,align='left'){
+ c.font='600 '+size+'px system-ui,sans-serif';c.textAlign=align;c.fillStyle=color;c.lineJoin='round';c.lineWidth=5;c.strokeStyle='rgba(7,15,23,.85)';c.strokeText(s,x,y);c.fillText(s,x,y)
+}
+function circle(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle=ink;c.lineWidth=2;c.stroke()}
+function rect(k,dx=0,dy=0){
+ const [x,y,w,h]=spec.windows[k]
+ return [[x-w+dx,y-h+dy],[x+w+dx,y-h+dy],[x+w+dx,y+h+dy],[x-w+dx,y+h+dy]]
+}
+function direction(x,y){
+ const a=data.cameras.J007,m=a.m,u=(x+a.box[0]-2303.5)/data.f,v=(y+a.box[1]-1295.5)/data.f
+ let p=u,q=v
+ for(let i=0;i<10;i++){let r=1+data.k*(p*p+q*q);p=u/r;q=v/r}
+ return [0,1,2].map(j=>m[0][j]*p+m[1][j]*q+m[2][j])
+}
+function point(x,y,pl){
+ const d=direction(x,y)
+ return af(data.eye,d,(pl[3]-dot(data.eye,pl))/dot(d,pl))
+}
+function project(n,p){
+ const a=data.cameras[n],m=a.m,z=dot(m[2],p)+m[2][3],u=(dot(m[0],p)+m[0][3])/z,v=(dot(m[1],p)+m[1][3])/z
+ const s=data.f*(1+data.k*(u*u+v*v))
+ return [2303.5+s*u-a.box[0],1295.5+s*v-a.box[1]]
+}
+function current(){
+ let pl=data.plane.slice()
+ if(mode==='one')return shared.plane
+ pl[3]+=(idx-spec.steps)*spec.dz
+ return pl
+}
+const key=()=>patch+metric,curve=()=>scores[key()],reading=(n=metric)=>mode==='one'?D.adjusted[patch+n]:scores[patch+n][idx]
+function peak(){return curve().reduce((best,v,i,a)=>v[0]>a[best][0]?i:best,spec.steps)}
+function pos(){const [x,y]=spec.windows[patch];return dot(point(x,y,current()),data.plane)-data.plane[3]}
+function outline(c,points,col,dashed=false){
+ c.setLineDash(dashed?[10,6]:[]);pen(c,points,ink,6,true);pen(c,points,col,3.5,true);c.setLineDash([])
+}
+// A common J007 pixel grid. Always project from the unaltered source ray.
+let L,T
+const A=144,H=252,rays=new Float64Array(A*H*3)
+function viewport(){
+ const [,,dx,dy]=reading(),show=$('rival').checked
+ const [x,y,w,h]=spec.windows[patch]
+ const l=show?Math.max(x+dx+w+4-A,Math.min(248,x+dx-w-4)):248
+ const t=show?Math.max(y+dy+h+4-H,Math.min(374,y+dy-h-4)):374
+ if(l===L&&t===T)return
+ L=l;T=t
+ for(let i=0;i<A*H;i++)rays.set(direction(L+i%A,T+Math.floor(i/A)),3*i)
+}
+function resample(n,pl){
+ const {canvas,rgba,width,height}=pixels[n],target=rgba.data,raw=pixels[n].raw,m=data.cameras[n].m
+ const [x0,y0]=spec.tiles[n],ox=2303.5-data.cameras[n].box[0]-x0,oy=1295.5-data.cameras[n].box[1]-y0
+ const e=data.eye,k=pl[3]-dot(e,pl)
+ for(let i=0,j=0;i<A*H;i++,j+=3){
+  const t=k/(pl[0]*rays[j]+pl[1]*rays[j+1]+pl[2]*rays[j+2])
+  const x=e[0]+t*rays[j],y=e[1]+t*rays[j+1],z=e[2]+t*rays[j+2]
+  const w=m[2][0]*x+m[2][1]*y+m[2][2]*z+m[2][3]
+  const u=(m[0][0]*x+m[0][1]*y+m[0][2]*z+m[0][3])/w,v=(m[1][0]*x+m[1][1]*y+m[1][2]*z+m[1][3])/w
+  const f=data.f*(1+data.k*(u*u+v*v)),px=ox+u*f,py=oy+v*f
+  const ix=Math.floor(px),iy=Math.floor(py),p=px-ix,q=py-iy
+  if(ix<0||iy<0||ix+1>=width||iy+1>=height){target[4*i+3]=0;continue}
+  const a=(ix+iy*width)*4,b=a+4*width
+  for(let l=0;l<3;l++)target[4*i+l]=((1-p)*raw[a+l]+p*raw[a+l+4])*(1-q)+((1-p)*raw[b+l]+p*raw[b+l+4])*q
+  target[4*i+3]=255
+ }
+ canvas.getContext('2d').putImageData(rgba,0,0)
+ return canvas
+}
+function photos(){
+ viewport()
+ const c=ctx('strip'),pl=current(),raw=$('native').checked,[,,dx,dy]=reading()
+ c.clearRect(0,0,1080,530)
+ V.forEach((n,i)=>{
+  const l=270*i+4,cx=l+131,cy=272,im=pictures[n]
+  c.save();c.beginPath();c.rect(l,41,262,460);c.clip()
+  const world=([x,y])=>project(n,point(x,y,pl))
+  let to
+  const aligned=raw&&patch!=='cross'?null:resample(n,pl)
+  if(raw){
+   const [x0,y0]=spec.tiles[n],corners=[[L,T],[L+A,T],[L+A,T+H],[L,T+H]].map(world)
+   const [x,y]=world([L+A/2,T+H/2])
+   const sc=Math.min(126/Math.max(...corners.map(p=>Math.abs(p[0]-x))),225/Math.max(...corners.map(p=>Math.abs(p[1]-y))))
+   c.drawImage(im,cx+sc*(x0-x),cy+sc*(y0-y),sc*im.width,sc*im.height)
+   to=p=>{const [u,v]=world(p);return [cx+sc*(u-x+.5),cy+sc*(v-y+.5)]}
+  }else{
+   c.drawImage(aligned,l,41,262,460)
+   to=([x,y])=>[l+(x-L+.5)*262/A,41+(y-T+.5)*460/H]
+  }
+  if($('rival').checked&&i)outline(c,rect(patch,dx,dy).map(to),O,true)
+  if($('marks').checked){
+   outline(c,rect(patch).map(to),G)
+   if(patch==='space')for(const p of spec.pale)circle(c,...to(p),4,W)
+  }
+  c.restore()
+  const compare=metric==='three'||metric===n
+  tag(c,n,cx,30,i?(compare?G:dim):W,26,'center')
+  tag(c,i?reading(n)[0].toFixed(2):'Source',cx,525,i?(compare?G:dim):W,23,'center')
+  if(patch==='cross')detail(aligned,i,n)
+ })
+ $('lineStudy').hidden=patch!=='cross'
+ $('photoNote').textContent=(raw?'Original angles, enlarged to fit. ':'Each view is aligned to J007 on the selected plane. ')+($('rival').checked?'Dashed orange shows the strongest displaced match for the selected score. ':'')+'Scores compare light and dark patterns with J007.'
+}
+function detail(im,i,n){
+ const c=ctx('detail'),l=270*i+4,x=322,y=455,scale=262/36
+ const values=D.diagonal.slice(4*(mode==='one'?161:idx),4*(mode==='one'?162:idx+1)),s=values[i]
+ if(i===0){
+  c.clearRect(0,0,1080,258)
+  $('lineText').textContent='The centre is darker than both sides in '+values.filter(v=>v>0).length+' of four aligned photos here. No tested parallel shift puts the original line in a dark strip in all four.'
+ }
+ c.imageSmoothingEnabled=false
+ c.drawImage(im,x-L,y-T,36,28,l,8,262,28*scale)
+ if($('marks').checked){
+  const [a,b]=[spec.marks.cross[0],spec.marks.tip[0]],d=sub(b,a)
+  for(const t of [.15,.85]){
+   const p=af(a,d,t),st=t===.15?-1:1
+   const pt=h=>[l+(p[0]-x+.5+h*d[0])*scale,8+(p[1]-y+.5+h*d[1])*scale]
+   const pts=[pt(.04*st),pt(.37*st)]
+   pen(c,pts,ink,7);pen(c,pts,G,3)
+  }
+ }
+ tag(c,n+'   '+(s>0?'+':'')+s.toFixed(1),l+131,245,s>0?G:O,26,'center')
+}
+function volume(){
+ const c=ctx('volume')
+ c.clearRect(0,0,670,620)
+ if(showContext){
+  c.drawImage(pictures.context,2,0,666,620)
+  const trans=([x,y])=>[2+(x+.5)*666/730,(y+.5)*620/680]
+  outline(c,[[L,T],[L+A,T],[L+A,T+H],[L,T+H]].map(trans),B)
+  outline(c,rect(patch).map(trans),G)
+  tag(c,'J007  /  lower edge of the gap',22,40)
+  $('volumeNote').textContent='Blue locates the comparison area. Green locates the selected mark. This overview is compressed.'
+  return
+ }
+ const base=mode==='one'?shared:data,pl=base.plane
+ const ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch)
+ const screen=([a,b,d])=>{
+  const x=a+1.012,y=b-1.51,z=d+.145
+  return [326+211*(ca*x+sa*z),305+211*(cb*y+sb*(sa*x-ca*z))]
+ }
+ const surface=(x,y)=>[x,y,pl[3]-x*pl[0]-y*pl[1]]
+ for(let i=0;i<7;i++){
+  const x=-1.94+.31*i,y=.26+.413*i
+  pen(c,[[x,.26,0],[x,2.74,0]].map(screen),'#284960',1.6)
+  pen(c,[[-1.94,y,0],[-.08,y,0]].map(screen),'#284960',1.6)
+ }
+ const corners=[[-1.65,.46],[-.39,.46],[-.39,2.6],[-1.65,2.6]].map(p=>surface(...p))
+ pen(c,corners.map(screen),'#628197',2,true,'rgba(30,67,86,.18)')
+ for(const p of corners)pen(c,[p,[p[0],p[1],0]].map(screen),'#7893a4',1.5)
+ for(const k of spec.anchors){
+  const p=base.anchors[k]
+  pen(c,[[p[0],p[1],0],p].map(screen),B,2)
+ }
+ // Discrete source swatches. Split into small cells so each one uses
+ // the source camera projection. Do not join the photo tiles together.
+ const keys=['hole','dot','cross','space','band'].filter(k=>k!==patch)
+ for(const k of [...keys,patch]){
+  const chosen=k===patch,P=chosen?current():pl
+  const bounds=rect(k),polygon=bounds.map(p=>screen(point(...p,P)))
+  const [ox,oy]=spec.tiles.J007
+  const [x,y,w,h]=spec.windows[k]
+  const tile=(u,v)=>screen(point(u,v,P))
+  c.save()
+  pen(c,polygon,null,0,true);c.clip()
+  for(let i=0;i<3;i++)for(let j=0;j<4;j++){
+   const dw=2*w/3,dh=2*h/4,s=x-w+i*dw,t=y-h+j*dh
+   const a=tile(s,t),b=tile(s+dw,t),d=tile(s,t+dh)
+   c.save()
+   c.transform((b[0]-a[0])/dw,(b[1]-a[1])/dw,(d[0]-a[0])/dh,(d[1]-a[1])/dh,...a)
+   c.drawImage(pictures.J007,s-ox,t-oy,dw+1,dh+1,-.5,-.5,dw+1,dh+1)
+   c.restore()
+  }
+  c.restore()
+  pen(c,polygon,chosen?G:'#a0acb7',chosen?4:1.4,true,chosen?'':'rgba(12,28,44,.18)')
+  if(chosen&&Math.abs(pos())>.001&&mode!=='one'){
+   const old=bounds.map(p=>screen(point(...p,pl)))
+   pen(c,old,'#77969f',1.4,true)
+   for(let i=0;i<4;i++)pen(c,[old[i],polygon[i]],G,1)
+  }
+ }
+ for(const k of spec.anchors){
+  const [x,y]=screen(base.anchors[k])
+  const sg=k==='F'?1:-1
+  const labelY=k==='S'&&Math.abs(cb)<.4?y+54:y-12
+  pen(c,[[x,y],[x+sg*42,labelY]],B,2)
+  circle(c,x,y,7,B)
+  tag(c,k==='hole'?'Spot':k,x+sg*48,labelY+6,B,23,sg===1?'left':'right')
+ }
+ tag(c,'Surrounding plane',18,32,B,21)
+ tag(c,'Local slope   '+(Math.atan(pl[0])*180/Math.PI).toFixed(1)+'°',650,596,G,22,'right')
+ $('volumeNote').textContent='Drag to rotate. Blue marks locate the three references. The photo tiles sit on test planes. Spaces between tiles are unmodelled.'
+}
+function chart(){
+ const c=ctx('chart'),s=curve(),left=82,right=987,top=17,bottom=198
+ const X=i=>left+(right-left)*i/(2*spec.steps),Y=q=>top+(bottom-top)*(1-q)/2
+ c.clearRect(0,0,1020,244)
+ for(const n of [-1,0,1]){
+  pen(c,[[left,Y(n)],[right,Y(n)]],'#304858',2)
+  tag(c,String(n),left-16,Y(n)+8,dim,24,'right')
+ }
+ for(const i of [0,40,80,120,160]){
+  pen(c,[[X(i),top],[X(i),bottom]],i===80?'#688196':'#213847',2)
+  tag(c,((i-80)*spec.dz).toFixed(1),X(i),232,dim,23,'center')
+ }
+ for(const j of [1,0])pen(c,s.map((v,i)=>[X(i),Y(v[j])]),j?O:G,4)
+ const x=X(pos()/spec.dz+spec.steps)
+ pen(c,[[x,top],[x,bottom]],W,2)
+ for(const [j,v] of reading().slice(0,2).entries())circle(c,x,Y(v),8,j?O:G)
+}
+function draw(){
+ const pl=mode==='one',s=reading(),q=pos()
+ for(const id of main)active(id,id===patch)
+ for(const id of ['ref','peak','one'])active(id,id===mode)
+ active('locate',showContext)
+ $('more').value=main.includes(patch)?'':patch
+ $('depth').value=Math.round(q/spec.dz)
+ $('value').textContent=fmt(q)
+ $('patchName').textContent=title[patch]
+ $('match').textContent=s[0].toFixed(3);$('other').textContent=s[1].toFixed(3)
+ $('status').textContent=s[4]===0?'The selected position beats all 3,780 nearby shifts.':s[4].toLocaleString('en-US')+' nearby shifts match at least as well.'
+ $('explain').textContent=notes[patch]
+ $('note').textContent=pl?'This plane fits ten marks within ±4 pixels per axis. Tightening the allowance to ±2.5 removes the six-patch fit.':'The starting plane uses F, the dark spot and S in J007 and J015. Changing depth moves only the selected tile in the 3D sketch.'
+ $('caption').textContent=(pl?'Dots show the tilted fit. Curves compare this patch (green) with the best nearby shift (orange) on parallel planes. ':'Green tracks the patch. Orange tracks the best nearby shift at each depth. ')+'Positive is toward the camera side. Units are spacings between nearby round marks.'
+ $('vtitle').textContent=showContext?'Source location':'Local geometry'
+ viewport();volume();photos();chart()
+}
+function setMode(m){mode=m;idx=m==='peak'?peak():spec.steps;draw()}
+function choose(k){patch=k;setMode(mode==='free'?'ref':mode)}
+function shift(i){idx=Math.max(0,Math.min(spec.steps*2,Math.round(i)));mode='free';draw()}
+function start(){
+ for(const k of main)$(k).onclick=()=>choose(k)
+ $('more').add(new Option('Other details',''))
+ for(const k of spec.focus.filter(k=>!main.includes(k)))$('more').add(new Option(title[k],k))
+ $('more').onchange=e=>{if(e.target.value)choose(e.target.value)}
+ for(const n of ['three',...V.slice(1)])$('metric').add(new Option(n==='three'?'Mean of three views':n+' only',n))
+ $('metric').value='three'
+ $('metric').onchange=e=>{metric=e.target.value;if(mode==='peak')idx=peak();draw()}
+ for(const k of ['peak','ref','one'])$(k).onclick=()=>setMode(k)
+ for(const k of ['native','marks','rival'])$(k).onchange=draw
+ $('depth').oninput=e=>shift(+e.target.value+spec.steps)
+ $('chart').onclick=e=>shift((e.offsetX/$('chart').clientWidth*1020-82)/905*2*spec.steps)
+ $('profile').onclick=()=>{yaw=0;pitch=Math.PI/2;showContext=false;draw()}
+ $('reset').onclick=()=>{yaw=-.6;pitch=.29;showContext=false;draw()}
+ $('locate').onclick=()=>{showContext=!showContext;draw()}
+ const el=$('volume')
+ el.onpointerdown=e=>{if(showContext)return;el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
+ el.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=drag[3]+(e.clientY-drag[1])*.012;volume()}}
+ el.onpointerup=el.onlostpointercapture=el.onpointercancel=()=>{drag=null}
+ el.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();showContext=false;yaw+=e.key==='ArrowLeft'?-.14:e.key==='ArrowRight'?.14:0;pitch+=e.key==='ArrowUp'?-.14:e.key==='ArrowDown'?.14:0;draw()}}
+ draw()
+}
+async function loadPhotos(){
+ await Promise.all([...V,'context'].map(async n=>{
+  const im=pictures[n]=new Image()
+  im.src='data:image/webp;base64,'+(n==='context'?D.context:data.cameras[n].image)
+  await im.decode()
+  if(n==='context')return
+  const canvas=document.createElement('canvas'),c=canvas.getContext('2d')
+  canvas.width=im.width;canvas.height=im.height;c.drawImage(im,0,0)
+  const raw=c.getImageData(0,0,im.width,im.height).data
+  canvas.width=A;canvas.height=H
+  pixels[n]={canvas,raw,width:im.width,height:im.height,rgba:c.createImageData(A,H)}
+ }))
+ start()
+}
+loadPhotos().catch(e=>{$('status').textContent='Could not decode the photograph tiles. '+e.message})
+</script></body></html>

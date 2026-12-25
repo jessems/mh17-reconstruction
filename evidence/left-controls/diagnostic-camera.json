@@ -1,0 +1,29 @@
+{
+  "use": "Diagnostic only. Approximate manual ties. Coordinates in mounted nose reconstruction.",
+  "focal_px": 3000,
+  "H03_working_size": [
+    1200,
+    779
+  ],
+  "H03_projection": [
+    [
+      643.6827264209232,
+      -385.4424010557755,
+      2965.9916896673335,
+      -11427.216378346246
+    ],
+    [
+      -562.932654552874,
+      2915.242498871566,
+      579.8088040131158,
+      5699.224419732034
+    ],
+    [
+      -0.9149900834800955,
+      -0.11970980448434118,
+      0.3853085904095683,
+      5.890523406997268
+    ]
+  ],
+  "front_source": "evidence/aircraft/cameras.json nose H12 and H16"
+}

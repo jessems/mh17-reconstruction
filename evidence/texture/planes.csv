@@ -1,0 +1,45 @@
+group,width,marks,state,missing,min_angle,max_angle
+near,2.5,F hole S,possible,,15.55248865,23.39038597
+lower,2.5,F hole S toe top neck base,possible,,16.13669242,22.36742295
+band,2.5,F hole S toe top neck base dot cross spur,possible,,16.13669242,21.61761716
+noCorner,2.5,hole S toe top neck base dot cross spur,possible,,12.87979223,21.61761716
+all,2.5,F hole S cap dot cross tip spur knob toe top neck base prong glint pin,missing,cap tip,,
+surround,2.5,G D E S,possible,,-1.05514406,0.92825678
+joint,2.5,G D E S F hole,excluded,,,
+withoutHole,2.5,F S toe top neck base,possible,,10.6502269,26.79203296
+farWithF,2.5,G D E S F,excluded,,,
+farWithHole,2.5,G D E S hole,excluded,,,
+farWithPattern,2.5,G D E S toe top neck base,excluded,,,
+near,4,F hole S,possible,,11.05850852,26.64634791
+lower,4,F hole S toe top neck base,possible,,12.36068114,25.69630042
+band,4,F hole S toe top neck base dot cross spur,possible,,12.36068114,25.69630042
+noCorner,4,hole S toe top neck base dot cross spur,possible,,7.90791786,26.00320508
+all,4,F hole S cap dot cross tip spur knob toe top neck base prong glint pin,missing,cap,,
+surround,4,G D E S,possible,,-1.76645641,1.6520547
+joint,4,G D E S F hole,excluded,,,
+withoutHole,4,F S toe top neck base,possible,,-0.24990942,33.82408421
+farWithF,4,G D E S F,excluded,,,
+farWithHole,4,G D E S hole,possible,,-0.70130056,1.6520547
+farWithPattern,4,G D E S toe top neck base,possible,,-1.63930446,0.29742416
+near,6,F hole S,possible,,4.40617403,30.46294236
+lower,6,F hole S toe top neck base,possible,,7.0201042,29.67629306
+band,6,F hole S toe top neck base dot cross spur,possible,,7.0201042,29.67629306
+noCorner,6,hole S toe top neck base dot cross spur,possible,,1.05069874,31.22354682
+all,6,F hole S cap dot cross tip spur knob toe top neck base prong glint pin,possible,,7.3666089,29.67629306
+surround,6,G D E S,possible,,-2.70292207,2.61457572
+joint,6,G D E S F hole,excluded,,,
+withoutHole,6,F S toe top neck base,possible,,-13.10442269,40.17905503
+farWithF,6,G D E S F,excluded,,,
+farWithHole,6,G D E S hole,possible,,-1.97427323,2.61457572
+farWithPattern,6,G D E S toe top neck base,possible,,-2.70292207,1.57687706
+near,8,F hole S,possible,,-2.98268579,33.76478212
+lower,8,F hole S toe top neck base,possible,,1.36443961,33.12590613
+band,8,F hole S toe top neck base dot cross spur,possible,,1.36443961,33.12590613
+noCorner,8,hole S toe top neck base dot cross spur,possible,,-5.91874178,35.77108218
+all,8,F hole S cap dot cross tip spur knob toe top neck base prong glint pin,possible,,1.36443961,33.12590613
+surround,8,G D E S,possible,,-3.63165128,3.57711154
+joint,8,G D E S F hole,excluded,,,
+withoutHole,8,F S toe top neck base,possible,,-25.60935196,45.19236267
+farWithF,8,G D E S F,possible,,-0.9101323,0.23997489
+farWithHole,8,G D E S hole,possible,,-3.24223888,3.57711154
+farWithPattern,8,G D E S toe top neck base,possible,,-3.63165128,2.8525392

@@ -1,0 +1,326 @@
+{
+  "C": {
+    "credit": "Bülent Kılıç / AFP via TIME",
+    "sha256": "1d33817c7c09bcee1e5bbe86b7db58303dd61e431923f6e3ebba40658ef3cccc",
+    "bytes": 2252995,
+    "local": "evidence/layers/field.jpg",
+    "urls": [
+      "https://gcp-na-assets.contentstack.com/v3/assets/bltea6093859af6183b/bltc423c74d90d6d144/69869d34cd804d5789ccc1b7/malaysia-airlines-ukraine-crash8.jpg",
+      "https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/bltc423c74d90d6d144/69869d34cd804d5789ccc1b7/malaysia-airlines-ukraine-crash8.jpg"
+    ],
+    "dimensions": [
+      2000,
+      1345
+    ],
+    "page": "https://time.com/3032691/investigators-examine-shrapnel-like-holes-in-mh17-debris/",
+    "note": "Caption dates the scene to 23 July 2014. Article dated 25 July. Full published frame. The image endpoint sometimes recompresses this file. C-web records a separate encoding of the same exposure."
+  },
+  "C-web": {
+    "credit": "Bülent Kılıç / AFP via TIME",
+    "sha256": "ed70c9bc6e4a2b8e6afc6b68cadbef7b12256dab164c5352dab60682d98f5b2b",
+    "bytes": 2190551,
+    "local": "evidence/layers/field-web.jpg",
+    "urls": [
+      "https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/bltc423c74d90d6d144/69869d34cd804d5789ccc1b7/malaysia-airlines-ukraine-crash8.jpg"
+    ],
+    "dimensions": [
+      2000,
+      1345
+    ],
+    "page": "https://time.com/3032691/investigators-examine-shrapnel-like-holes-in-mh17-debris/",
+    "note": "Recompressed copy of C from the same article. Same exposure and dimensions. Used only to check sensitivity to JPEG processing."
+  },
+  "J": {
+    "credit": "Jeroen Akkermans / donetsk 110 · reposted crop",
+    "sha256": "a362d5fd4bd075a7f56ac006ced3e20a4847cd2ee6d0d2979cd3cbf283e85628",
+    "bytes": 957129,
+    "local": "evidence/outside/donetsk-110-copy.jpg",
+    "urls": [
+      "https://www.metabunk.org/sk/14542021030_ed13e2a92c_o_2014-07-31_14-26-18_2014-07-31_14-26-21.jpg"
+    ],
+    "dimensions": [
+      1561,
+      1037
+    ],
+    "page": "https://www.flickr.com/photos/jeroenakkermans/14542021030/",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+    "note": "July 2014. Same exposure as J012. Reposted crop with its own pixel coordinates. The original and this crop count once."
+  },
+  "K": {
+    "credit": "Jeroen Akkermans / donetsk 115 · reposted crop",
+    "sha256": "cdf10020c58ed5baa0c69e03f8768aa3d9965e0b0d27f2d6356494edc7a9d65c",
+    "bytes": 604503,
+    "local": "evidence/outside/donetsk-115-copy.jpg",
+    "urls": [
+      "https://www.metabunk.org/sk/14542045368_3f48ab4449_o_2014-07-31_14-26-46_2014-07-31_14-26-48.jpg"
+    ],
+    "dimensions": [
+      1158,
+      1053
+    ],
+    "page": "https://www.flickr.com/photos/jeroenakkermans/14542045368/",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+    "note": "July 2014. Same exposure as J006. Reposted crop with its own pixel coordinates. The original and this crop count once."
+  },
+  "H": {
+    "credit": "Jeroen Akkermans / repost",
+    "sha256": "0098f0b8d19c1f400776ab90b8ffe78fd5d916324aab79a2b6950427c70ec15e",
+    "bytes": 1266382,
+    "local": "evidence/outside/frame-15904.jpg",
+    "urls": [
+      "https://www.metabunk.org/attachments/5ab18dfce74cc9af972b6ccc2af30188-jpg.15904/"
+    ],
+    "dimensions": [
+      4608,
+      2592
+    ],
+    "page": "https://www.flickr.com/photos/jeroenakkermans/16865084411/",
+    "note": "Same exposure as N068. The repost and the camera file count once."
+  },
+  "S": {
+    "credit": "Sky News / video still",
+    "sha256": "fb3d746c220bd520fbdadf0be53b38a1114cd539c20c96f30a60cbd9638048b8",
+    "bytes": 72479,
+    "local": "evidence/outside/sky-3569611.jpg",
+    "urls": [
+      "https://e3.365dm.com/16/07/768x432/cegrab-20140909-111909-139-1_3569611.jpg"
+    ],
+    "dimensions": [
+      768,
+      432
+    ],
+    "page": "https://news.sky.com/story/flight-mh17-downed-by-high-energy-objects-10390422"
+  },
+  "DSB": {
+    "credit": "Dutch Safety Board · MH17, report PDF",
+    "sha256": "79605157d23898089e134eccf7bd4a3bafe85456a0a1110cf8bba04c0b312066",
+    "bytes": 30915670,
+    "urls": [
+      "https://onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf",
+      "https://www.mot.gov.my/en/Documents/MH17.pdf"
+    ],
+    "note": "Only the specified original embedded photo streams are read. Both hosts supplied the same PDF."
+  },
+  "B": {
+    "credit": "Dutch Safety Board · photograph on PDF page 79",
+    "sha256": "6b791a853d1e937b8d046396c84f25222b95eb8ea483aae0e00c702f5d4850b2",
+    "bytes": 110541,
+    "local": "evidence/dsb33.jpg",
+    "dimensions": [
+      1224,
+      842
+    ],
+    "parent": "DSB",
+    "xref": 381,
+    "pdfPage": 79,
+    "page": "https://onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf#page=79"
+  },
+  "D302": {
+    "credit": "Dutch Safety Board · photograph on PDF page 64",
+    "sha256": "25e3e5eac0fc2c7ef81bc06ae5d71c994799cf081522c68bb2181b52d080a116",
+    "bytes": 52329,
+    "local": "evidence/paint-corner/D302.jpg",
+    "dimensions": [
+      490,
+      489
+    ],
+    "parent": "DSB",
+    "xref": 302,
+    "pdfPage": 64,
+    "page": "https://onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf#page=64"
+  },
+  "D590": {
+    "credit": "Dutch Safety Board · photograph on PDF page 120",
+    "sha256": "7123f4b819a040aa99996ba46b484ff8e0787c8258ab807b080ca61b6379aae5",
+    "bytes": 186377,
+    "local": "evidence/aircraft/D590.jpg",
+    "dimensions": [
+      1224,
+      851
+    ],
+    "parent": "DSB",
+    "xref": 590,
+    "pdfPage": 120,
+    "page": "https://onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf#page=120"
+  },
+  "D616": {
+    "credit": "Dutch Safety Board · photograph on PDF page 124",
+    "sha256": "81459efded4e0ffb6929e1575787dfc4206d1dbbc2e977d0b548395c3060c232",
+    "bytes": 173289,
+    "local": "evidence/aircraft/D616.jpg",
+    "dimensions": [
+      1221,
+      774
+    ],
+    "parent": "DSB",
+    "xref": 616,
+    "pdfPage": 124,
+    "page": "https://onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf#page=124"
+  },
+  "D609": {
+    "credit": "Dutch Safety Board · photograph on PDF page 123",
+    "sha256": "ba585e141bb504d304df544798cdeea6b02f8ff71bbbafaac085849877e245f5",
+    "bytes": 148149,
+    "local": "evidence/aircraft/D609.jpg",
+    "dimensions": [
+      1221,
+      737
+    ],
+    "parent": "DSB",
+    "xref": 609,
+    "pdfPage": 123,
+    "page": "https://onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf#page=123"
+  },
+  "D295": {
+    "credit": "Dutch Safety Board · photograph on PDF page 63",
+    "sha256": "dc4c9dfb5e3c203386ba74ddb175a688f2515137fc8230ff6945264775c95aa3",
+    "bytes": 141951,
+    "local": "evidence/cockpit-state/D295.jpg",
+    "dimensions": [
+      1221,
+      1481
+    ],
+    "parent": "DSB",
+    "xref": 295,
+    "pdfPage": 63,
+    "page": "https://onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf#page=63"
+  },
+  "D602": {
+    "credit": "Dutch Safety Board · photograph on PDF page 122",
+    "sha256": "d4b86198c48e5bf89ed7e007e556c442d6cc8ff19cea1dc00894e9889e1842e8",
+    "bytes": 59157,
+    "local": "evidence/layers/dsb-122-602.jpg",
+    "dimensions": [
+      557,
+      520
+    ],
+    "parent": "DSB",
+    "xref": 602,
+    "pdfPage": 122,
+    "page": "https://onderzoeksraad.nl/wp-content/uploads/2023/11/debcd724fe7breport_mh17_crash.pdf#page=122"
+  },
+  "H07": {
+    "credit": "The Independent",
+    "sha256": "4214bc1d622d1833a16bb4c1c1fe79a3af1acd58db1c1f1ecd5299503fd48303",
+    "bytes": 268797,
+    "local": "evidence/aircraft/H07.jpg",
+    "urls": [
+      "https://static.independent.co.uk/s3fs-public/thumbnails/image/2015/10/13/14/MH17.jpg?width=1200"
+    ],
+    "dimensions": [
+      1200,
+      900
+    ]
+  },
+  "H18": {
+    "credit": "AD",
+    "sha256": "3ea3d247626ebe725222fa4fbe0a191869c57fa15c09ca7d91169f7850072541",
+    "bytes": 223292,
+    "local": "evidence/aircraft/H18.jpg",
+    "urls": [
+      "https://images.ad.nl/MjA5MTk3YTNhNDQyZmIwMDUwODUvZGlvLzIyNDEyMDE2NC9mb2N1cy1hbmQtZmlsbC8wLjUwLzAuNTAvMTIwMC82MzA/de-reconstructie-van-de-cockpit-van-vlucht-mh17-op-de-vliegbasis-gilze-rijen"
+    ],
+    "dimensions": [
+      1200,
+      630
+    ]
+  },
+  "H28": {
+    "credit": "Life",
+    "sha256": "730788ca99e9ff0a5d89bc922c8edbd05357851f3462c520ceacf9a9f4117618",
+    "bytes": 390547,
+    "local": "evidence/aircraft/H28.jpg",
+    "urls": [
+      "https://static.life.ru/posts/2018/09/1152821/64d919322e7832ebeacc7cd5e1a751e0.jpg"
+    ],
+    "dimensions": [
+      1440,
+      958
+    ]
+  },
+  "H12": {
+    "credit": "AD",
+    "sha256": "6a75c9aaf66e384c78fad9b8e848a81d4ada8b5b4b98c438e23276a24e756d7c",
+    "bytes": 224594,
+    "local": "evidence/aircraft/H12.jpg",
+    "urls": [
+      "https://images.ad.nl/NzNmMzQxZjVhYmIwYThiMjNhOGIvZGlvLzI2MjgxMTg3My9maWxsLzEyMDAvNjMw/de-reconstructie-van-het-in-2014-neergeschoten-mh17-toestel-op-vliegbasis-gilze-rijen"
+    ],
+    "dimensions": [
+      1200,
+      630
+    ],
+    "note": "The same link has served different JPEG encodings. Only the exact registered file qualifies."
+  },
+  "H03": {
+    "credit": "Bloomberg · side view",
+    "sha256": "0866fb3ebebbb4359c40d47879f4d29af8e407d366bfced429b88865be2d3f1f",
+    "bytes": 210968,
+    "local": "evidence/aircraft/H03.jpg",
+    "urls": [
+      "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/ij2uz76j2qzM/v1/1200x779.jpg"
+    ],
+    "dimensions": [
+      1200,
+      779
+    ]
+  },
+  "ABC04": {
+    "credit": "Edo Tams / BLNDR · Dutch Safety Board via ABC News",
+    "sha256": "467cc297f8b88351c82e7b78f50496e14052cd0bbb0e4132d39245abad1f8787",
+    "bytes": 158630,
+    "local": "evidence/aircraft/ABC04.jpg",
+    "urls": [
+      "https://live-production.wcms.abc-cdn.net.au/fb045eeaa4215562f87b323cc0244118"
+    ],
+    "dimensions": [
+      1417,
+      945
+    ]
+  },
+  "H110": {
+    "credit": "AD",
+    "sha256": "961210a4a6f8e9cc7461ac2c09bb7bb93ff311ff8f333177fd390314670d0548",
+    "bytes": 91763,
+    "local": "evidence/aircraft/H110.jpg",
+    "urls": [
+      "https://images.ad.nl/ZGlvLzIyNDA3MTc4MC9maXQtd2lkdGgvNjc2/archieffoto-hendrik-steenhuis-voorzitter-van-de-rechtbank-bekeek-op-vliegbasis-gilze-rijen-eerder-de-reconstructie-van-het-in-2014-neergeschoten-mh17-toestel"
+    ],
+    "dimensions": [
+      676,
+      465
+    ],
+    "note": "The URL returned a different file in the access check. Only the matching archived version qualifies."
+  },
+  "X16": {
+    "credit": "Peter Dejong · AP",
+    "sha256": "2490b3115ed17afd6208f506cb46faa92329cdc4c6113dcacb71bb679f2adec0",
+    "bytes": 11939277,
+    "urls": [
+      "https://cloudfront-us-east-1.images.arcpublishing.com/gmg/PTROKTBBC5CFLIV4OHKP3FYANM.jpg"
+    ],
+    "dimensions": [
+      5184,
+      3456
+    ],
+    "note": "Full resolution AP photograph. H16 is a reduced copy of this exposure."
+  },
+  "NASA": {
+    "credit": "NASA/TM-2015-218484",
+    "sha256": "da80e234d1af161b7e18af8d3fd79107327fd7bcb33adea3f4b680224cb6e1f8",
+    "bytes": 54005514,
+    "urls": [
+      "https://ntrs.nasa.gov/api/citations/20160000816/downloads/20160000816.pdf"
+    ],
+    "page": "https://ntrs.nasa.gov/citations/20160000816"
+  },
+  "AGARD": {
+    "credit": "J. G. Avery · AGARDograph 238, Design Manual for Impact Damage Tolerant Aircraft Structure",
+    "sha256": "53e814d1643ce868f8c4cc6dd78bee7259e32364b8edc51f1cb2f98bdb793747",
+    "bytes": 13144340,
+    "urls": [
+      "https://archive.org/download/DTIC_ADA109290/DTIC_ADA109290.pdf"
+    ],
+    "page": "https://archive.org/details/DTIC_ADA109290"
+  }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Testing a second contact</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.46 var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+main{max-width:1160px;margin:auto}nav,.row,figcaption,.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.row,figcaption{justify-content:space-between}
+h1{font-size:21px;letter-spacing:-.6px;margin:9px 0 3px}p{margin:5px 0 10px}
+small,footer{font-size:11px;opacity:.76}label,select,button,figcaption,#key,#note{font-size:12px}
+button,select{cursor:pointer;color:inherit;font-family:inherit;padding:7px;border:1px solid #80949c;border-radius:6px;background:transparent}
+option{color:CanvasText;background:Canvas}button[aria-pressed=true]{color:#baffed;background:#11485a;border-color:#298b8a}
+input{accent-color:#159d8c;vertical-align:middle;margin:0 2px}input[type=range]{width:106px}
+.grid,#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+figure{margin:0}svg{display:block;width:100%;border-radius:7px;background:#122a38}figcaption{margin-top:3px;gap:2px;font-variant-numeric:tabular-nums}
+#metrics div{background:#7b949d1c;padding:8px;border-radius:7px;font-size:12px}strong{display:block;font-size:19px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+#note{border-left:3px solid #319a94;padding-left:10px}footer{margin-top:10px}
+#ranges{margin-top:10px}#ranges div{display:grid;grid-template-columns:90px 1fr 118px;align-items:center;gap:6px;font-size:12px;margin:5px 0}
+#ranges i{background:#7894a128;display:block;border-radius:3px;height:12px;position:relative}
+#ranges span{height:100%;position:absolute;opacity:.9;border-radius:3px}#ranges em{position:absolute;width:2px;top:-3px;height:18px;background:currentColor}
+#ranges b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}@media(max-width:570px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid figure:last-child{grid-column:span 2;max-width:280px;width:100%;margin:auto}strong{font-size:16px}#metrics{gap:4px}#metrics div{padding:5px;font-size:11px}h1{font-size:18px}}
+</style></head><body><main>
+<div class="row"><small>MH17　/　JULY COCKPIT PHOTOS</small><nav><button id="pair">Test a pair</button><button id="paths">Three openings</button></nav></div>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="row">
+<div id="choose" class="group"><label>Rear point <select id="choice"></select></label><button id="alternate">Try fastener 4</button></div>
+<div id="height" class="group"><label>Trial height <input id="z" type="range" min="3" max="18" value="6.6" step=".05"> <b id="zval"></b></label><select id="set" aria-label="Strip samples"><option value="rail1">82 matches</option><option value="rail0">76 matches</option></select></div>
+<label>Rotate 3D <input id="yaw" type="range" min="-180" max="180" step="1" value="27"></label><label><input id="show" type="checkbox" checked> Photo marks</label></div>
+<div id="front" class="grid"></div><div id="rear" class="grid"></div>
+<p id="key"></p><div id="ranges"></div><div id="metrics"></div><p id="result"></p><p id="note"></p>
+<footer>Jeroen Akkermans · July 2014　 /　 Distances use the spacing of circular marks on the outer sheet. Photo labels use native pixels.</footer>
+</main><script>
+const {m,photos}=/*INPUT*/
+const $=id=>document.getElementById(id),text=(id,v)=>$(id).textContent=v
+const mint='#50ffdb',amber='#ffbe57',pink='#ff98cb',white='#fff',colors=[mint,amber,pink],names=['P10','Below P10','P11']
+let paths=false
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),scale=(a,s)=>a.map(x=>x*s)
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mv=(a,v)=>a.map(row=>dot(row,v))
+const path=(points,col,w=3,extra='')=>'<path d="M'+points.join(' L')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" '+extra+'/>'
+const ring=([x,y],r,c,w=3,fill='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+function cross([x,y],c){
+ return ['#17212b',c].map((k,i)=>[-1,1].map(t=>path([[x-11,y+t*11],[x+11,y-t*11]],k,i?4:8)).join('')).join('')
+}
+function fig(where,label,detail,body,h){
+ const el=document.createElement('figure')
+ el.innerHTML='<svg role="img" aria-label="'+label+' '+detail+'" viewBox="0 0 600 '+h+'">'+body+'</svg><figcaption><b>'+label+'</b><span>'+detail+'</span></figcaption>'
+ $(where).append(el)
+}
+function photo(key,area,detail,shape,window){
+ const {x,y,w,h,src}=photos[key]
+ const [l,t,W,H]=window||[x,y,w,h],s=600/W,p=([u,v])=>[(u-l)*s,(v-t)*s]
+ const image='<image href="'+src+'" x="'+s*(x-l)+'" y="'+s*(y-t)+'" width="'+w*s+'" height="'+h*s+'"/>'
+ fig(area,key,detail,image+($('show').checked?shape(p):''),H*s)
+}
+function circle(q,c){return ring(q,18,'#102132',8)+ring(q,18,c,4)}
+function camera(Q,j){
+ const w=add(scale(mv(m.basis,Q),m.unit),m.origin)
+ const [x,y,z]=mv(m.cameras[j],[...w,1]),u=x/z,v=y/z
+ const f=m.focal*(1+m.radial*(u*u+v*v))
+ return sub([4.5*(512+f*u)-.5,4.5*(288+f*v)-.5],m.offset[j])
+}
+function planes(z,tag){
+ const {m:center,n}=m.planes[tag],S=[...m.xy,z]
+ return m.centers.map(C=>{
+  const d=sub(C,S)
+  return add(C,scale(d,dot(sub(center,C),n)/dot(d,n)))
+ })
+}
+function scene(test,z,tag,ends){
+ const a=+$('yaw').value*Math.PI/180,b=.58,ca=Math.cos(a),sa=Math.sin(a)
+ const points=m.planes[tag].samples
+ const lines=paths?ends.map((q,i)=>[[...m.xy,z],m.centers[i],q]):[[test.x,m.F,test.Q]]
+ const guide=paths?m.polys:[m.rings.J007,m.rings.J012,m.rings.J015]
+ const rot=([x,y,z=0])=>[ca*x-sa*y,Math.sin(b)*(sa*x+ca*y)-Math.cos(b)*z]
+ const all=[...lines.flat(),...points,...guide.flat()].map(rot)
+ const center=[0,1].map(i=>(Math.min(...all.map(q=>q[i]))+Math.max(...all.map(q=>q[i])))/2)
+ const k=Math.min(...[530,335].map((v,i)=>v/(Math.max(...all.map(q=>q[i]))-Math.min(...all.map(q=>q[i])))))
+ const p=q=>add([300,211],scale(sub(rot(q),center),k))
+ let body=points.map(q=>ring(p(q),3,'#809daf',1,'#809daf')).join('')
+ for(const [i,g] of guide.entries())body+=path([...g,g[0]].map(p),paths?colors[i]:'#d6e4eb',2)
+ for(const [i,line] of lines.entries()){
+  body+=path(line.map(p),paths?colors[i]:amber,3.5)
+  line.forEach((q,j)=>{const c=paths?(j===0?white:colors[i]):[amber,mint,white][j];body+=ring(p(q),7,c,2,c)})
+ }
+ fig('rear','Local 3D view',paths?'Trial lines':'Two points + sheet',body,420)
+}
+function metrics(list){$('metrics').innerHTML=list.map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')}
+function pair(t,i){
+ text('title','Does a line through two specks identify a path?')
+ text('intro','A speck seen inside P10 and a dark spot on the rear strip define a line. Extend it to the outer sheet. Try a round fastener or an ordinary texture point instead of the rear spot.')
+ text('alternate',i===4?'Return to speck':'Try fastener 4')
+ for(const [j,k] of ['J007','J012','J015'].entries()){
+  const d=t.px[j]
+  photo(k,'front',Math.abs(d).toFixed(2)+' px '+(d>=0?'inside':'outside'),p=>{
+   const outline=[...m.outlines[j],m.outlines[j][0]].map(p)
+   return path(outline,'#112630',6)+path(outline,white,2.5)+(j<2?circle(p(m.speck[j]),mint):'')+cross(p(t.front[j]),amber)
+  })
+ }
+ const title=i===0?'Dark spot':i<10?'Fastener '+i:'Texture '+(i-9)
+ for(const [j,k] of ['J058','J075'].entries()){
+  const [x,y]=t.rear[j],L=photos[k]
+  const W=j===0?334:280,H=W*.7
+  const l=Math.max(L.x,Math.min(x-W/2,L.x+L.w-W)),top=Math.max(L.y,Math.min(y-H/2,L.y+L.h-H))
+  photo(k,'rear',title,p=>circle(p(t.rear[j]),white),[l,top,W,H])
+ }
+ scene(t,0,'rail1')
+ text('key','Top · white P10 rim, teal speck readings, amber predicted crossing. Bottom · white selected rear point. Blue-grey dots are measured strip features.')
+ metrics([['Inside all three rims',t.margins.every(x=>x>=0)?'Yes':'No'],['Fasteners that pass','3 of 9'],['Texture points that pass','23 of 82']])
+ text('result',i===0?'The crossing is just 0.06 pixel inside the J015 outline. Moving the two rear readings by up to one pixel per coordinate changes the result in 29 of 81 trials.':'The front speck stays fixed. Only the selected rear point changes. Several unrelated features give a clearer crossing than the dark spot.')
+ text('note','The front speck has more than one plausible match. The line is a geometric test. Neither point has been identified as an impact.')
+}
+function three(z,tag){
+ text('title','Where would three straight paths reach the rear strip?')
+ text('intro','Keep the projected crossing from the 18-axis test fixed. Change its height above the outer sheet. Each line passes through a July tip midpoint and continues to a plane fitted to rear texture.')
+ text('zval',z.toFixed(2))
+ const ends=planes(z,tag),section=m.sections[tag+'_flat']
+ for(const [j,k] of ['J058','J075'].entries()){
+  const win=j===0?[375,600,540,378]:[232,411,410,287]
+  photo(k,'rear','Predictions',p=>ends.map((q,i)=>cross(p(camera(q,j)),colors[i])).join(''),win)
+ }
+ scene(null,z,tag,ends)
+ text('key','Teal · P10　 Amber · below P10　 Pink · P11　 White dot · trial position. Crosses show plane intersections even beyond measured coverage.')
+ $('ranges').innerHTML=section.spans.map(([l,h],i)=>'<div>'+names[i]+'<i><span style="background:'+['#209d8b','#cd8b24','#cc639c'][i]+';left:'+(l-3)/15*100+'%;width:'+(h-l)/15*100+'%"></span><em style="left:'+(z-3)/15*100+'%"></em></i><b>'+l.toFixed(2)+' – '+h.toFixed(2)+'</b></div>').join('')
+ const count=section.spans.filter(([l,h])=>z>=l&&z<=h).length
+ metrics([['Inside strip footprint',count+' of 3'],['Shared height',section.common?section.common.map(v=>v.toFixed(2)).join('–'):'None'],['Fits with overlap',tag==='rail1'?'25 of 32':'8 of 32']])
+ text('result','Bars give trial heights where each line reaches the sampled footprint, in fastener spacings. The vertical ticks mark the current height. Switching the texture matches changes which part of the strip is covered.')
+ text('note','Coverage includes empty space between samples. The 32 camera fits share pictures and some reverse the expected depth order. This test neither measures a source height nor identifies a rear contact.')
+}
+function render(){
+ $('pair').setAttribute('aria-pressed',String(!paths));$('paths').setAttribute('aria-pressed',String(paths))
+ $('front').hidden=$('choose').hidden=paths;$('height').hidden=!paths
+ $('front').replaceChildren();$('rear').replaceChildren();$('ranges').innerHTML=''
+ const i=+$('choice').value
+ if(paths)three(+$('z').value,$('set').value);else pair(m.tests[i],i)
+}
+$('choice').innerHTML=m.tests.map((t,i)=>'<option value="'+i+'">'+(i===0?'Dark spot':i<10?'Fastener '+i:'Texture '+(i-9))+'</option>').join('')
+$('choice').value='0'
+$('alternate').onclick=()=>{$('choice').value=$('choice').value==='4'?'0':'4';render()}
+$('paths').onclick=()=>{paths=true;render()};$('pair').onclick=()=>{paths=false;render()}
+for(const id of ['yaw','z'])$(id).oninput=render
+for(const id of ['show','choice','set'])$(id).onchange=render
+render()
+</script></body></html>

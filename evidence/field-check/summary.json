@@ -1,0 +1,1652 @@
+{
+  "islands": [
+    {
+      "id": "upper",
+      "area": 237,
+      "centre": [
+        572.822785,
+        281.632911
+      ],
+      "rgb": [
+        154.0,
+        171.0,
+        150.0
+      ],
+      "views": {
+        "C": {
+          "centre": [
+            835.904002,
+            555.129296
+          ],
+          "hits": 168,
+          "medianY": 22.480181,
+          "component": 6,
+          "sameComponent": 168,
+          "componentSize": 360
+        },
+        "J": {
+          "centre": [
+            865.820069,
+            537.05337
+          ],
+          "hits": 109,
+          "medianY": 90.656419,
+          "component": 4,
+          "sameComponent": 109,
+          "componentSize": 239
+        }
+      }
+    },
+    {
+      "id": "lower",
+      "area": 100,
+      "centre": [
+        580.25,
+        314.15
+      ],
+      "rgb": [
+        152.0,
+        167.0,
+        147.0
+      ],
+      "views": {
+        "C": {
+          "centre": [
+            863.967309,
+            590.388077
+          ],
+          "hits": 51,
+          "medianY": 55.558145,
+          "component": 11,
+          "sameComponent": 51,
+          "componentSize": 79
+        },
+        "J": {
+          "centre": [
+            895.475575,
+            577.065457
+          ],
+          "hits": 75,
+          "medianY": 39.614291,
+          "component": 7,
+          "sameComponent": 75,
+          "componentSize": 111
+        }
+      }
+    },
+    {
+      "id": "slot",
+      "area": 111,
+      "centre": [
+        626.711712,
+        313.288288
+      ],
+      "rgb": [
+        156.0,
+        170.0,
+        151.0
+      ],
+      "views": {
+        "C": {
+          "centre": [
+            928.827364,
+            562.393605
+          ],
+          "hits": 66,
+          "medianY": 43.22084,
+          "component": 12,
+          "sameComponent": 66,
+          "componentSize": 80
+        },
+        "J": {
+          "centre": [
+            950.253523,
+            543.683074
+          ],
+          "hits": 71,
+          "medianY": 35.573464,
+          "component": 8,
+          "sameComponent": 71,
+          "componentSize": 89
+        }
+      }
+    }
+  ],
+  "discarded": [],
+  "samples": {
+    "background above": {
+      "rgb": [
+        153.0,
+        173.0,
+        148.0
+      ],
+      "green": 5500,
+      "area": 5500
+    },
+    "background below": {
+      "rgb": [
+        151.0,
+        171.0,
+        144.0
+      ],
+      "green": 10200,
+      "area": 10200
+    },
+    "silver band": {
+      "rgb": [
+        172.0,
+        172.0,
+        172.0
+      ],
+      "green": 0,
+      "area": 1090
+    },
+    "round mark": {
+      "rgb": [
+        165.0,
+        165.0,
+        166.0
+      ],
+      "green": 0,
+      "area": 224
+    },
+    "flap near sill": {
+      "rgb": [
+        121.0,
+        124.0,
+        119.0
+      ],
+      "green": 0,
+      "area": 180
+    },
+    "upper left strip": {
+      "rgb": [
+        119.0,
+        125.0,
+        124.0
+      ],
+      "green": 13,
+      "area": 1980
+    }
+  },
+  "alignments": [
+    {
+      "fit": "base",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.708861,
+        0.51,
+        0.594595,
+        0.459916,
+        0.75,
+        0.63964
+      ],
+      "score": 0.459916,
+      "placements": 3068,
+      "atLeast": 8,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.099099,
+      "best": 0.565401,
+      "bestShift": [
+        2,
+        0
+      ]
+    },
+    {
+      "fit": "affine",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.556962,
+        0.41,
+        0.189189,
+        0.345992,
+        0.59,
+        0.567568
+      ],
+      "score": 0.189189,
+      "placements": 3068,
+      "atLeast": 49,
+      "within": 6.324555,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.063291,
+      "best": 0.455696,
+      "bestShift": [
+        2,
+        -1
+      ]
+    },
+    {
+      "fit": "drop-s1",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.700422,
+        0.5,
+        0.603604,
+        0.447257,
+        0.75,
+        0.648649
+      ],
+      "score": 0.447257,
+      "placements": 3068,
+      "atLeast": 12,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.09009,
+      "best": 0.56,
+      "bestShift": [
+        2,
+        0
+      ]
+    },
+    {
+      "fit": "drop-s2",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.683544,
+        0.51,
+        0.585586,
+        0.455696,
+        0.75,
+        0.648649
+      ],
+      "score": 0.455696,
+      "placements": 3068,
+      "atLeast": 12,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.099099,
+      "best": 0.56962,
+      "bestShift": [
+        2,
+        0
+      ]
+    },
+    {
+      "fit": "drop-s3",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.691983,
+        0.5,
+        0.585586,
+        0.464135,
+        0.75,
+        0.648649
+      ],
+      "score": 0.464135,
+      "placements": 3068,
+      "atLeast": 8,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.099099,
+      "best": 0.56,
+      "bestShift": [
+        2,
+        0
+      ]
+    },
+    {
+      "fit": "drop-s4",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.708861,
+        0.52,
+        0.630631,
+        0.464135,
+        0.75,
+        0.648649
+      ],
+      "score": 0.464135,
+      "placements": 3068,
+      "atLeast": 8,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.099099,
+      "best": 0.56962,
+      "bestShift": [
+        2,
+        0
+      ]
+    },
+    {
+      "fit": "drop-s5",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.708861,
+        0.51,
+        0.594595,
+        0.455696,
+        0.75,
+        0.648649
+      ],
+      "score": 0.455696,
+      "placements": 3068,
+      "atLeast": 8,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.097046,
+      "best": 0.556962,
+      "bestShift": [
+        2,
+        0
+      ]
+    },
+    {
+      "fit": "drop-s6",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.708861,
+        0.5,
+        0.603604,
+        0.468354,
+        0.75,
+        0.648649
+      ],
+      "score": 0.468354,
+      "placements": 3068,
+      "atLeast": 8,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.09,
+      "best": 0.55,
+      "bestShift": [
+        2,
+        0
+      ]
+    },
+    {
+      "fit": "drop-s7",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.632911,
+        0.43,
+        0.45045,
+        0.409283,
+        0.67,
+        0.594595
+      ],
+      "score": 0.409283,
+      "placements": 3068,
+      "atLeast": 18,
+      "within": 4.123106,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.081081,
+      "best": 0.531646,
+      "bestShift": [
+        2,
+        -1
+      ]
+    },
+    {
+      "fit": "drop-t1",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.708861,
+        0.52,
+        0.603604,
+        0.476793,
+        0.76,
+        0.612613
+      ],
+      "score": 0.476793,
+      "placements": 3068,
+      "atLeast": 8,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.080169,
+      "best": 0.54,
+      "bestShift": [
+        2,
+        1
+      ]
+    },
+    {
+      "fit": "drop-t2",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.725738,
+        0.55,
+        0.522523,
+        0.451477,
+        0.74,
+        0.621622
+      ],
+      "score": 0.451477,
+      "placements": 3068,
+      "atLeast": 10,
+      "within": 4.472136,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.080169,
+      "best": 0.561181,
+      "bestShift": [
+        2,
+        1
+      ]
+    },
+    {
+      "fit": "drop-t3",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.64135,
+        0.36,
+        0.414414,
+        0.417722,
+        0.64,
+        0.585586
+      ],
+      "score": 0.36,
+      "placements": 3068,
+      "atLeast": 18,
+      "within": 4.123106,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.084388,
+      "best": 0.53,
+      "bestShift": [
+        2,
+        -1
+      ]
+    },
+    {
+      "fit": "drop-t4",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.962025,
+        0.47,
+        0.036036,
+        0.544304,
+        0.52,
+        0.018018
+      ],
+      "score": 0.018018,
+      "placements": 3068,
+      "atLeast": 212,
+      "within": 16.278821,
+      "far": 2631,
+      "farAtLeast": 26,
+      "bestFar": 0.072072,
+      "best": 0.459459,
+      "bestShift": [
+        -2,
+        3
+      ]
+    },
+    {
+      "fit": "drop-u1",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.691983,
+        0.49,
+        0.54955,
+        0.459916,
+        0.76,
+        0.648649
+      ],
+      "score": 0.459916,
+      "placements": 3068,
+      "atLeast": 10,
+      "within": 3.0,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.097046,
+      "best": 0.52,
+      "bestShift": [
+        2,
+        0
+      ]
+    },
+    {
+      "fit": "drop-u2",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.708861,
+        0.48,
+        0.477477,
+        0.451477,
+        0.74,
+        0.540541
+      ],
+      "score": 0.451477,
+      "placements": 3068,
+      "atLeast": 14,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.084388,
+      "best": 0.561181,
+      "bestShift": [
+        2,
+        -1
+      ]
+    },
+    {
+      "fit": "alternate-u2",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.691983,
+        0.48,
+        0.441441,
+        0.447257,
+        0.75,
+        0.513514
+      ],
+      "score": 0.441441,
+      "placements": 3068,
+      "atLeast": 14,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.08,
+      "best": 0.548523,
+      "bestShift": [
+        2,
+        -1
+      ]
+    },
+    {
+      "fit": "no-upper-pair",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.662447,
+        0.48,
+        0.369369,
+        0.434599,
+        0.68,
+        0.441441
+      ],
+      "score": 0.369369,
+      "placements": 3068,
+      "atLeast": 32,
+      "within": 5.09902,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.099099,
+      "best": 0.556962,
+      "bestShift": [
+        2,
+        -1
+      ]
+    },
+    {
+      "fit": "sill-and-nearby",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.734177,
+        0.48,
+        0.468468,
+        0.616034,
+        0.73,
+        0.657658
+      ],
+      "score": 0.468468,
+      "placements": 3068,
+      "atLeast": 14,
+      "within": 4.242641,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.07,
+      "best": 0.58,
+      "bestShift": [
+        1,
+        0
+      ]
+    },
+    {
+      "fit": "sill-and-nearby-affine",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.924051,
+        0.63,
+        0.63964,
+        0.35443,
+        0.55,
+        0.423423
+      ],
+      "score": 0.35443,
+      "placements": 3068,
+      "atLeast": 18,
+      "within": 5.0,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.059072,
+      "best": 0.464135,
+      "bestShift": [
+        2,
+        2
+      ]
+    },
+    {
+      "fit": "all-but-edge",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.738397,
+        0.59,
+        0.684685,
+        0.50211,
+        0.77,
+        0.621622
+      ],
+      "score": 0.50211,
+      "placements": 3068,
+      "atLeast": 7,
+      "within": 2.828427,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.075949,
+      "best": 0.57,
+      "bestShift": [
+        2,
+        1
+      ]
+    }
+  ],
+  "thresholds": [
+    {
+      "fit": "base",
+      "green": 5,
+      "dark": 40,
+      "areas": [
+        346,
+        146,
+        210
+      ],
+      "shares": [
+        0.580925,
+        0.356164,
+        0.309524,
+        0.32659,
+        0.431507,
+        0.338095
+      ],
+      "score": 0.309524,
+      "placements": 2585,
+      "atLeast": 11,
+      "within": 3.162278,
+      "far": 2148,
+      "farAtLeast": 0,
+      "bestFar": 0.063584,
+      "best": 0.309524,
+      "bestShift": [
+        0,
+        -3
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 5,
+      "dark": 60,
+      "areas": [
+        346,
+        146,
+        210
+      ],
+      "shares": [
+        0.630058,
+        0.40411,
+        0.380952,
+        0.471098,
+        0.643836,
+        0.419048
+      ],
+      "score": 0.380952,
+      "placements": 2585,
+      "atLeast": 12,
+      "within": 3.162278,
+      "far": 2148,
+      "farAtLeast": 0,
+      "bestFar": 0.109827,
+      "best": 0.380952,
+      "bestShift": [
+        0,
+        -3
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 5,
+      "dark": 80,
+      "areas": [
+        346,
+        146,
+        210
+      ],
+      "shares": [
+        0.650289,
+        0.458904,
+        0.438095,
+        0.49422,
+        0.69863,
+        0.457143
+      ],
+      "score": 0.438095,
+      "placements": 2585,
+      "atLeast": 8,
+      "within": 2.828427,
+      "far": 2148,
+      "farAtLeast": 0,
+      "bestFar": 0.121387,
+      "best": 0.438095,
+      "bestShift": [
+        0,
+        -2
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 5,
+      "dark": 100,
+      "areas": [
+        346,
+        146,
+        210
+      ],
+      "shares": [
+        0.739884,
+        0.513699,
+        0.47619,
+        0.549133,
+        0.739726,
+        0.490476
+      ],
+      "score": 0.47619,
+      "placements": 2585,
+      "atLeast": 7,
+      "within": 2.236068,
+      "far": 2148,
+      "farAtLeast": 0,
+      "bestFar": 0.141618,
+      "best": 0.485714,
+      "bestShift": [
+        1,
+        -1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 8,
+      "dark": 40,
+      "areas": [
+        282,
+        114,
+        150
+      ],
+      "shares": [
+        0.606383,
+        0.429825,
+        0.42,
+        0.301418,
+        0.482456,
+        0.453333
+      ],
+      "score": 0.301418,
+      "placements": 2736,
+      "atLeast": 25,
+      "within": 4.472136,
+      "far": 2299,
+      "farAtLeast": 0,
+      "bestFar": 0.070175,
+      "best": 0.400709,
+      "bestShift": [
+        2,
+        0
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 8,
+      "dark": 60,
+      "areas": [
+        282,
+        114,
+        150
+      ],
+      "shares": [
+        0.659574,
+        0.491228,
+        0.5,
+        0.43617,
+        0.72807,
+        0.553333
+      ],
+      "score": 0.43617,
+      "placements": 2736,
+      "atLeast": 13,
+      "within": 3.162278,
+      "far": 2299,
+      "farAtLeast": 0,
+      "bestFar": 0.106383,
+      "best": 0.5,
+      "bestShift": [
+        1,
+        -1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 8,
+      "dark": 80,
+      "areas": [
+        282,
+        114,
+        150
+      ],
+      "shares": [
+        0.680851,
+        0.552632,
+        0.553333,
+        0.460993,
+        0.77193,
+        0.606667
+      ],
+      "score": 0.460993,
+      "placements": 2736,
+      "atLeast": 13,
+      "within": 3.162278,
+      "far": 2299,
+      "farAtLeast": 0,
+      "bestFar": 0.120567,
+      "best": 0.552632,
+      "bestShift": [
+        2,
+        0
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 8,
+      "dark": 100,
+      "areas": [
+        282,
+        114,
+        150
+      ],
+      "shares": [
+        0.77305,
+        0.596491,
+        0.586667,
+        0.510638,
+        0.807018,
+        0.64
+      ],
+      "score": 0.510638,
+      "placements": 2736,
+      "atLeast": 11,
+      "within": 3.0,
+      "far": 2299,
+      "farAtLeast": 0,
+      "bestFar": 0.134752,
+      "best": 0.596491,
+      "bestShift": [
+        2,
+        0
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 10,
+      "dark": 40,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.649789,
+        0.45,
+        0.495495,
+        0.308017,
+        0.53,
+        0.522523
+      ],
+      "score": 0.308017,
+      "placements": 3068,
+      "atLeast": 18,
+      "within": 4.472136,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.06,
+      "best": 0.43,
+      "bestShift": [
+        3,
+        1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 10,
+      "dark": 60,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.708861,
+        0.51,
+        0.594595,
+        0.459916,
+        0.75,
+        0.63964
+      ],
+      "score": 0.459916,
+      "placements": 3068,
+      "atLeast": 8,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.099099,
+      "best": 0.565401,
+      "bestShift": [
+        2,
+        0
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 10,
+      "dark": 80,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.729958,
+        0.57,
+        0.657658,
+        0.489451,
+        0.8,
+        0.702703
+      ],
+      "score": 0.489451,
+      "placements": 3068,
+      "atLeast": 10,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.099099,
+      "best": 0.590717,
+      "bestShift": [
+        2,
+        0
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 10,
+      "dark": 100,
+      "areas": [
+        237,
+        100,
+        111
+      ],
+      "shares": [
+        0.827004,
+        0.6,
+        0.693694,
+        0.531646,
+        0.84,
+        0.72973
+      ],
+      "score": 0.531646,
+      "placements": 3068,
+      "atLeast": 6,
+      "within": 2.236068,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.108108,
+      "best": 0.630631,
+      "bestShift": [
+        2,
+        0
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 12,
+      "dark": 40,
+      "areas": [
+        211,
+        81,
+        82
+      ],
+      "shares": [
+        0.672986,
+        0.493827,
+        0.536585,
+        0.308057,
+        0.604938,
+        0.585366
+      ],
+      "score": 0.308057,
+      "placements": 3068,
+      "atLeast": 15,
+      "within": 4.472136,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.049383,
+      "best": 0.43128,
+      "bestShift": [
+        3,
+        1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 12,
+      "dark": 60,
+      "areas": [
+        211,
+        81,
+        82
+      ],
+      "shares": [
+        0.734597,
+        0.567901,
+        0.621951,
+        0.445498,
+        0.777778,
+        0.695122
+      ],
+      "score": 0.445498,
+      "placements": 3068,
+      "atLeast": 9,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.074074,
+      "best": 0.554502,
+      "bestShift": [
+        2,
+        0
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 12,
+      "dark": 80,
+      "areas": [
+        211,
+        81,
+        82
+      ],
+      "shares": [
+        0.753555,
+        0.617284,
+        0.707317,
+        0.473934,
+        0.82716,
+        0.743902
+      ],
+      "score": 0.473934,
+      "placements": 3068,
+      "atLeast": 10,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.097561,
+      "best": 0.582938,
+      "bestShift": [
+        2,
+        0
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 12,
+      "dark": 100,
+      "areas": [
+        211,
+        81,
+        82
+      ],
+      "shares": [
+        0.848341,
+        0.654321,
+        0.743902,
+        0.516588,
+        0.864198,
+        0.768293
+      ],
+      "score": 0.516588,
+      "placements": 3068,
+      "atLeast": 8,
+      "within": 3.162278,
+      "far": 2631,
+      "farAtLeast": 0,
+      "bestFar": 0.109756,
+      "best": 0.606635,
+      "bestShift": [
+        2,
+        0
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 14,
+      "dark": 40,
+      "areas": [
+        158,
+        59,
+        48
+      ],
+      "shares": [
+        0.708861,
+        0.559322,
+        0.541667,
+        0.28481,
+        0.694915,
+        0.625
+      ],
+      "score": 0.28481,
+      "placements": 3233,
+      "atLeast": 24,
+      "within": 5.385165,
+      "far": 2796,
+      "farAtLeast": 0,
+      "bestFar": 0.033898,
+      "best": 0.443038,
+      "bestShift": [
+        4,
+        1
+      ],
+      "discarded": [
+        4
+      ]
+    },
+    {
+      "fit": "base",
+      "green": 14,
+      "dark": 60,
+      "areas": [
+        158,
+        59,
+        48
+      ],
+      "shares": [
+        0.759494,
+        0.644068,
+        0.604167,
+        0.386076,
+        0.847458,
+        0.8125
+      ],
+      "score": 0.386076,
+      "placements": 3233,
+      "atLeast": 19,
+      "within": 5.385165,
+      "far": 2796,
+      "farAtLeast": 0,
+      "bestFar": 0.050847,
+      "best": 0.56962,
+      "bestShift": [
+        3,
+        1
+      ],
+      "discarded": [
+        4
+      ]
+    },
+    {
+      "fit": "base",
+      "green": 14,
+      "dark": 80,
+      "areas": [
+        158,
+        59,
+        48
+      ],
+      "shares": [
+        0.78481,
+        0.694915,
+        0.6875,
+        0.405063,
+        0.898305,
+        0.875
+      ],
+      "score": 0.405063,
+      "placements": 3233,
+      "atLeast": 20,
+      "within": 5.385165,
+      "far": 2796,
+      "farAtLeast": 0,
+      "bestFar": 0.0625,
+      "best": 0.601266,
+      "bestShift": [
+        3,
+        1
+      ],
+      "discarded": [
+        4
+      ]
+    },
+    {
+      "fit": "base",
+      "green": 14,
+      "dark": 100,
+      "areas": [
+        158,
+        59,
+        48
+      ],
+      "shares": [
+        0.835443,
+        0.728814,
+        0.75,
+        0.436709,
+        0.932203,
+        0.916667
+      ],
+      "score": 0.436709,
+      "placements": 3233,
+      "atLeast": 20,
+      "within": 5.385165,
+      "far": 2796,
+      "farAtLeast": 0,
+      "bestFar": 0.067797,
+      "best": 0.632911,
+      "bestShift": [
+        3,
+        1
+      ],
+      "discarded": [
+        4
+      ]
+    },
+    {
+      "fit": "base",
+      "green": 16,
+      "dark": 40,
+      "areas": [
+        116,
+        26,
+        19
+      ],
+      "shares": [
+        0.732759,
+        0.807692,
+        0.473684,
+        0.275862,
+        0.769231,
+        0.578947
+      ],
+      "score": 0.275862,
+      "placements": 3339,
+      "atLeast": 13,
+      "within": 5.09902,
+      "far": 2902,
+      "farAtLeast": 0,
+      "bestFar": 0.0,
+      "best": 0.37069,
+      "bestShift": [
+        4,
+        1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 16,
+      "dark": 60,
+      "areas": [
+        116,
+        26,
+        19
+      ],
+      "shares": [
+        0.775862,
+        0.884615,
+        0.526316,
+        0.318966,
+        0.961538,
+        0.789474
+      ],
+      "score": 0.318966,
+      "placements": 3339,
+      "atLeast": 15,
+      "within": 5.09902,
+      "far": 2902,
+      "farAtLeast": 0,
+      "bestFar": 0.0,
+      "best": 0.526316,
+      "bestShift": [
+        4,
+        1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 16,
+      "dark": 80,
+      "areas": [
+        116,
+        26,
+        19
+      ],
+      "shares": [
+        0.784483,
+        0.923077,
+        0.631579,
+        0.336207,
+        0.961538,
+        0.947368
+      ],
+      "score": 0.336207,
+      "placements": 3339,
+      "atLeast": 21,
+      "within": 5.09902,
+      "far": 2902,
+      "farAtLeast": 0,
+      "bestFar": 0.0,
+      "best": 0.578947,
+      "bestShift": [
+        4,
+        1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 16,
+      "dark": 100,
+      "areas": [
+        116,
+        26,
+        19
+      ],
+      "shares": [
+        0.836207,
+        0.961538,
+        0.684211,
+        0.362069,
+        0.961538,
+        0.947368
+      ],
+      "score": 0.362069,
+      "placements": 3339,
+      "atLeast": 22,
+      "within": 5.385165,
+      "far": 2902,
+      "farAtLeast": 0,
+      "bestFar": 0.038462,
+      "best": 0.578947,
+      "bestShift": [
+        4,
+        1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 18,
+      "dark": 40,
+      "areas": [
+        90,
+        17,
+        13
+      ],
+      "shares": [
+        0.755556,
+        0.823529,
+        0.538462,
+        0.277778,
+        0.882353,
+        0.769231
+      ],
+      "score": 0.277778,
+      "placements": 3510,
+      "atLeast": 16,
+      "within": 4.123106,
+      "far": 3073,
+      "farAtLeast": 0,
+      "bestFar": 0.0,
+      "best": 0.384615,
+      "bestShift": [
+        4,
+        1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 18,
+      "dark": 60,
+      "areas": [
+        90,
+        17,
+        13
+      ],
+      "shares": [
+        0.811111,
+        0.882353,
+        0.615385,
+        0.333333,
+        1.0,
+        0.846154
+      ],
+      "score": 0.333333,
+      "placements": 3510,
+      "atLeast": 14,
+      "within": 4.123106,
+      "far": 3073,
+      "farAtLeast": 0,
+      "bestFar": 0.0,
+      "best": 0.511111,
+      "bestShift": [
+        3,
+        1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 18,
+      "dark": 80,
+      "areas": [
+        90,
+        17,
+        13
+      ],
+      "shares": [
+        0.822222,
+        0.941176,
+        0.769231,
+        0.355556,
+        1.0,
+        1.0
+      ],
+      "score": 0.355556,
+      "placements": 3510,
+      "atLeast": 17,
+      "within": 4.472136,
+      "far": 3073,
+      "farAtLeast": 0,
+      "bestFar": 0.0,
+      "best": 0.566667,
+      "bestShift": [
+        3,
+        1
+      ],
+      "discarded": []
+    },
+    {
+      "fit": "base",
+      "green": 18,
+      "dark": 100,
+      "areas": [
+        90,
+        17,
+        13
+      ],
+      "shares": [
+        0.888889,
+        0.941176,
+        0.769231,
+        0.377778,
+        1.0,
+        1.0
+      ],
+      "score": 0.377778,
+      "placements": 3510,
+      "atLeast": 18,
+      "within": 4.472136,
+      "far": 3073,
+      "farAtLeast": 0,
+      "bestFar": 0.0,
+      "best": 0.6,
+      "bestShift": [
+        3,
+        1
+      ],
+      "discarded": []
+    }
+  ]
+}

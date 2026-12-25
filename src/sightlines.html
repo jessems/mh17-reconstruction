@@ -1,0 +1,298 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 · Checking the cockpit camera positions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,CanvasText);font:14px/1.46 var(--font-sans,system-ui,sans-serif)}
+main{max-width:1120px;margin:auto}h1{font-size:20px;letter-spacing:-.5px;margin:10px 0 4px}small,footer{font-size:11px;opacity:.78}p{margin:6px 0 10px}
+nav,.row,.ctrl,figcaption{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row,figcaption{justify-content:space-between}
+button,select{cursor:pointer;font:inherit;font-size:12px;color:inherit;border:1px solid var(--border,#82939e);padding:7px 9px;border-radius:var(--radius,7px);background:transparent}option{color:CanvasText;background:Canvas}
+button[aria-pressed=true]{background:#144957;color:#c8fff3;border-color:#287778}button:hover{border-color:#39b9ad}
+#imgs,#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}#imgs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0}svg{width:100%;display:block;border-radius:var(--radius,8px);background:#152a39}figcaption{font-size:12px;margin-top:4px}
+#imgs.wide{display:block}#stats div{background:var(--muted,#718c9a1c);border-radius:8px;padding:8px 10px;font-size:12px}
+b{font-weight:600}strong{display:block;font-size:21px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+#key,#limit,label{font-size:12px}#key{margin:4px 0 12px}#limit{padding-left:10px;border-left:3px solid #419f9a}
+#bars{font-size:12px;font-variant-numeric:tabular-nums}#bars div{display:grid;grid-template-columns:145px auto 66px;align-items:center;gap:8px;margin:5px 0}#bars i{height:8px;background:#78929e2b;border-radius:2px;overflow:hidden}#bars span{display:block;background:#27968c;height:100%}#bars b{text-align:right}#imgs.detail image{image-rendering:pixelated}
+#desc{font-size:14px}#read{font-size:13px}input{vertical-align:middle;accent-color:#1a8682}footer{margin:12px 0}
+[hidden]{display:none!important}@media(max-width:590px){#imgs,#imgs.two{grid-template-columns:1fr}#stats{gap:5px}#stats div{font-size:11px;padding:6px}strong{font-size:17px}.row{gap:8px}button,select{padding:7px}}
+</style></head><body><main>
+<div class="row"><small>MH17　/　COCKPIT PHOTOGRAPHY</small><nav><button id="timber">Timber jig</button><button id="sill">Left sill</button><button id="glass">Right windscreen</button></nav></div>
+<h1 id="title"></h1><p id="desc"></p>
+<div class="row"><div class="ctrl"><select id="jmode" aria-label="Jig analysis"><option value="axes">Compare outlines</option><option value="joint">Test all 18 axes</option><option value="pics">Three jig photos</option><option value="model">July panel in 3D</option></select>
+<div class="ctrl" id="variants"><button id="allA">All A</button><button id="allB">All B</button><button id="v0"></button><button id="v1"></button><button id="v2"></button></div>
+<div class="ctrl" id="jointOptions"><select id="collection" aria-label="Readings to include"><option value="all">All 18 readings</option><option value="outlines">15 whole rims</option><option value="july">9 July rims</option><option value="both">6 jig rims</option><option value="omit_A">Leave out A</option><option value="omit_B">Leave out B</option></select>
+<label>Allow <input type="range" id="epsilon" min="0" max="9" step=".05" value="6"> <span id="turn"></span></label></div>
+<div class="ctrl" id="tilter"><select id="jphoto" aria-label="Jig photograph"><option value="nlr64">Close view · 64</option><option value="nlr96">Wider view · 96</option></select><label>Tilt <input type="range" id="tilt" min="-85" max="85" value="35" step="1"> <span id="degrees"></span></label></div>
+<select id="target" aria-label="Opening"><option value="P10">P10</option><option value="below">Below P10</option><option value="P11">P11</option></select>
+<select id="test" aria-label="Test"><option value="detail">Inspect the two nearby marks</option><option value="external">Predict from two views · 21 outside marks</option><option value="reference">Predict from two views · 9 nearby marks</option><option value="line">Hold the side reading fixed</option><option value="free">Allow all three readings to move</option><option value="near">Compare nearby marks</option></select>
+<select id="guide" aria-label="Window guide"><option value="with_ABC04">Add ABC04</option><option value="front_pair">Front pair only</option><option value="rim_study">Earlier rim study</option></select></div>
+<label><input type="checkbox" checked id="pins"> Show marks</label></div>
+<div id="imgs"></div><p id="key"></p><div id="stats"></div><div id="bars"></div><p id="read"></p><p id="limit"></p><footer id="credits"></footer></main>
+<script>
+const {photos,marks,windows,fits,jig,joint}=/*DATA*/
+/*INTERVALS*/
+const $=k=>document.getElementById(k),text=(k,t)=>$(k).textContent=t
+let glass=false,timber=true,code='AAA'
+const gold='#ffbd57',mint='#50ffde',white='#ffffff'
+const px=(v,d=1)=>v.toFixed(d)+' px'
+function draw(k,caption,detail,fn){
+ const {box:[l,t,w,h],src}=photos[k],s=600/w,H=h*s
+ const p=([x,y])=>[(x-l)*s,(y-t)*s]
+ const strokes=[]
+ function shape(el,col){
+  for(const [color,width] of [['#0a1724',7],[col,3.5]])strokes.push('<'+el+' stroke="'+color+'" stroke-width="'+width+'" fill="none"/>')
+ }
+ const line=(a,b,c)=>shape('path d="M'+a+' L'+b+'"',c)
+ const circle=pt=>shape('circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="14"',white)
+ const cross=([x,y],col)=>{line([x-9,y-9],[x+9,y+9],col);line([x-9,y+9],[x+9,y-9],col)}
+ function rule([a,b,c],col,offset=0){
+  const y=x=>(offset-c-a*x)/b
+  line(p([l,y(l)]),p([l+w,y(l+w)]),col)
+ }
+ if($('pins').checked)fn({p,line,circle,cross,rule,s,shape})
+ const fig=document.createElement('figure')
+ fig.innerHTML='<svg role="img" aria-label="'+caption+' '+detail+'" viewBox="0 0 600 '+H+'"><image href="'+src+'" width="600" height="'+H+'"/>'+strokes.join('')+'</svg><figcaption><b>'+caption+'</b><span>'+detail+'</span></figcaption>'
+ $('imgs').append(fig)
+}
+function stats(a){$('stats').innerHTML=a.map(([n,v])=>'<div>'+n+'<strong>'+v+'</strong></div>').join('')}
+const cameras=['H03','H12','H16']
+function chart(rows){
+ const max=Math.max(...rows.map(r=>r[1]))
+ $('bars').innerHTML=rows.map(([name,value])=>'<div>'+name+'<i><span style="width:'+100*value/max+'%"></span></i><b>'+px(value,2)+'</b></div>').join('')
+}
+function detail(){
+ text('title','Can we tell these two marks apart?')
+ text('desc','The side photo shows two separate dark marks. In the AP front photo both readings land on the same dark patch. Turn off the markers to inspect the original pixels.')
+ $('imgs').className='detail'
+ const rows=[]
+ for(const [i,k] of cameras.entries()){
+  const a=marks.below.obs[k],b=marks.P11.obs[k],d=Math.hypot(a[0]-b[0],a[1]-b[1])*(i===2?2.88:1)
+  rows.push([k+' · centre spacing',d])
+  draw(k+'detail',k+(i?' · front':' · side'),px(d,2),({p,shape})=>{
+   for(const [v,c] of [[a,mint],[b,gold]]){
+    const [x,y]=p(v)
+    shape('circle cx="'+x+'" cy="'+y+'" r="10"',c)
+    shape('path d="M'+x+' '+(y-11)+' v-39"',c)
+   }
+  })
+ }
+ text('key','Teal · below P10　 Amber · P11　 Each crop is enlarged separately.')
+ stats([]);chart(rows)
+ text('read','Distances are in original image pixels. The photos differ in scale. A shared dark patch could reflect overlap, lighting or an incorrect match. H12 has bright pixels at both readings.')
+ text('limit','Swapping only these two AP labels slightly improves both camera fits. Neither fit can establish which centre belongs to which opening. The original labels remain in place.')
+ text('credits','H03 · Bloomberg　 /　 H12 · AD　 /　 H16 · Peter Dejong, AP, full-resolution crop')
+}
+function predict(mode){
+ const n=$('target').value,m=marks[n],r=fits[mode][n]
+ text('title','Can two photos predict the third?')
+ text('desc','Each amber cross comes from the other two photos. The side camera uses '+(mode==='reference'?'nine other marks on the panel.':'21 marks elsewhere on the cockpit.')+' All three openings stayed out of that fit.')
+ for(const [i,k] of cameras.entries()){
+  const a=m.obs[k],b=r.pred[k]
+  draw(k,k+(i?' · front':' · side'),px(b.miss)+' away',({p,circle,cross,line})=>{
+   line(p(a),p(b.uv),mint);circle(p(a));cross(p(b.uv),gold)
+  })
+ }
+ text('key','White ring · recorded position　 Amber cross · prediction　 Teal · distance between them')
+ stats([])
+ chart([['Window symmetry',m.fit['H03+H12+H16'].bound],['21 outside marks',fits.external[n].bound],['9 nearby marks',fits.reference[n].bound]])
+ text('read','The bars show a different test. How far must we allow each coordinate to move for all three views to agree on one 3D point? The two front views give little depth information, so a small allowance can coexist with a large side prediction error.')
+ text('limit','The camera fits are provisional. The ambiguity in the AP photo weakens the P11 and lower predictions. These measurements cannot identify a path through the metal.')
+ text('credits','Working pixels　 /　 H03 · Bloomberg　 /　 H12 · AD　 /　 H16 · Peter Dejong, AP, original detail at 2.88×')
+}
+function sill(){
+ const m=marks[$('target').value],mode=$('test').value,free=mode==='free',near=mode==='near'
+ const fit=m.fit['H03+H12+H16'],b=fit.bound
+ text('title',free?'How close can one 3D point get?':near?'Nearby marks shift in the same direction':'Does the side reading agree with the front views?')
+ text('desc',free?'Each view gets the same square around its reading. The squares shown are the smallest that can contain the projection of a single point in all three photos.':'The side reading fixes a line of possible positions in space. If the camera maps agree, that line should pass through the selected mark in each front view.')
+ for(const k of ['H03','H12','H16']){
+  const f=m.lines[k]
+  draw(k,k+(f?' · front':' · side'),free?'±'+px(b,2):!f?'Fixed reading':near?px(Math.abs(f.after))+' remaining':px(f.px)+' away',({p,circle,cross,rule,line,s,shape})=>{
+   const a=m.obs[k],at=p(a)
+   if(free){
+    const r=b*s
+    shape('rect x="'+(at[0]-r)+'" y="'+(at[1]-r)+'" width="'+2*r+'" height="'+2*r+'"',mint)
+    cross(p(fit.prediction[k]),gold)
+   }else if(f){
+    rule(f.line,gold)
+    const d=near?f.after:f.px
+    if(near)rule(f.line,mint,f.px-f.after)
+    line(at,p(a.map((v,i)=>v-d*f.line[i])),white)
+   }
+   circle(at)
+  })
+ }
+ text('key',free?'White ring · photo reading　 Teal square · allowed range　 Amber cross · best compromise':'White ring · photo reading　 Amber line · positions allowed by H03'+(near?'　 Teal line · shifted using nine other marks':''))
+ stats([['Front pair only',px(m.fit['H12+H16'].bound,2)],['Side + H16',px(m.fit['H03+H16'].bound,2)],['All three views',px(b,2)]])
+ text('read','The numbers give the smallest possible worst horizontal or vertical miss in working pixels. Each opening can move freely in 3D. No aircraft surface or rigid panel is imposed.')
+ text('limit',near?'The teal line uses a local trend from nine other landmarks. It tests shared misalignment. It does not recalibrate a camera.':'The side map relies on seven approximate corners and symmetry. These are viewing constraints. None of the lines represents a physical trajectory.')
+ text('credits','H03 · Bloomberg　 /　 H12 · AD　 /　 H16 · Peter Dejong, AP. The H16 crop uses original detail at 2.88 times the working scale.')
+}
+function pane(){
+ const g=$('guide').value
+ text('title','Does the revised frame fit the intact aircraft?')
+ text('desc','Four right windscreen corners were set aside in the 1997 photo of 9M-MRD. Compare the two frontal views, the fit with ABC04 and the separate rim study against the same readings.')
+ for(const k of ['Z97','D616']){
+  const w=windows[k]
+  draw(k,k==='Z97'?'Z97 · Zürich, 1997':'D616 · mounted cockpit',k==='D616'&&g==='rim_study'?'Used in rim fit':'Corners held out',({p,line,circle,cross})=>{
+   w.obs.forEach(a=>circle(p(a)))
+   w[g].forEach((a,i)=>{line(p(a),p(w[g][(i+1)%4]),mint);cross(p(a),gold)})
+  })
+ }
+ text('key','White ring · photo reading　 Amber cross · predicted corner　 Teal outline · selected guide')
+ stats([['Front pair','front_pair'],['With ABC04','with_ABC04'],['Rim study','rim_study']].map(([n,id])=>[n,px(Math.max(...windows.Z97[id].map(r=>r[2])))]))
+ text('read','Largest corner miss in the 1997 photo, in original pixels. Adding the oblique view brings all four predictions closer than the frontal pair alone. The earlier rim study still does better at both outboard corners.')
+ text('limit','The guides share images and differ in corner selection. A match here does not locate the damaged sill on the opposite side of the cockpit.')
+ text('credits','Z97 · Aero Icarus　 /　 D616 · Dutch Safety Board')
+}
+const labels=['P10','Below P10','P11'],colors=[mint,gold,'#ff99ca']
+const path=(pts,c,width=3,close=false,extra='')=>'<path d="M'+pts.join(' L')+(close?' Z':'')+'" stroke="'+c+'" stroke-width="'+width+'" fill="none" '+extra+'/>'
+const dot=([x,y],r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const label=(x,y,t,size=20,c='#dae6ed')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'">'+t+'</text>'
+const rad=a=>a*Math.PI/180
+function diagram(body,title,note,h){
+ const el=document.createElement('figure')
+ el.innerHTML='<svg role="img" aria-label="'+title+'" viewBox="0 0 600 '+h+'">'+body+'</svg><figcaption><b>'+title+'</b><span>'+note+'</span></figcaption>'
+ $('imgs').append(el)
+}
+function jPhotos(){
+ text('title','Can we distinguish both lower marks?')
+ text('desc','These views show the panel on timber supports. Sixteen other features from July were used to predict where the three marks should appear. No opening was used to align these images.')
+ const rows=[]
+ for(const [i,k] of ['nlr64','nlr96','u20'].entries()){
+  const {targets}=jig.transfer[k],points=['P10','below','P11'].map(n=>targets[n])
+  const error=Math.sqrt(points.reduce((s,v)=>s+v.miss**2,0)/3)
+  rows.push([['Close view','Wider view','Oblique view'][i],px(error,2)])
+  draw('rim'+k,['Close view · 64','Wider view · 96','Oblique · u20'][i],'16 controls',({p,circle,line,cross})=>{
+   for(const t of points){line(p(t.observed),p(t.predicted),mint);circle(p(t.observed));cross(p(t.predicted),gold)}
+  })
+ }
+ stats(rows)
+ text('key','White rings · readings　Amber crosses · July predictions　 Each crop uses its own scale.')
+ text('read','Root mean square distance in original pixels. Each view favours the recorded ordering over all five alternatives. The bright band between the lower spot and P11 is clearest in the first view.')
+ text('limit','These views distinguish the two features on this assembly. The two original AP readings still share one dark patch in a different view.')
+}
+function jJoint(){
+ const r=joint.groups[$('collection').value],ls=r.ids.flatMap(k=>joint.fixed[k]),e=+$('epsilon').value
+ const intervals=feasible(ls,e)
+ text('turn',e.toFixed(2)+'°')
+ text('title','Can all the measured axes pass through one point?')
+ text('desc','Each colour follows one of three openings. The lines show the original readings in the panel plane. Adjust the maximum turn allowed for each line to see where a common crossing becomes possible.')
+ const X=x=>125+31*x,Y=y=>205+58*y
+ let body=''
+ for(const [l,h] of intervals){
+  const a=Math.max(-3,l),b=Math.min(30,h)
+  if(b>=a)body+='<rect x="'+X(a)+'" y="25" width="'+Math.max(2,X(b)-X(a))+'" height="355" fill="#51ffde" opacity=".23"/>'
+ }
+ for(let i=0;i<=30;i+=5){
+  body+=path([[X(i),26],[X(i),380]],i?'#3c5669':'#8296a7',1.6)+label(X(i)-10,413,i===0?'0':'+'+i,23)
+ }
+ body+=path([[X(-3),205],[X(30),205]],'#637889',1)
+ for(const [i,[x,y,a]] of ls.entries()){
+  const f=s=>[X(s),Y(y+(s-x)*Math.tan(rad(a)))]
+  body+=path([f(-3),f(30)],colors[i%3],2.6,false,'opacity=".81" clip-path="url(#field)"')+dot(f(x),5,colors[i%3])
+ }
+ const u=X(r.x),w=Y(r.y)
+ body+=path([[u-10,w-10],[u+10,w+10]],white,5)+path([[u-10,w+10],[u+10,w-10]],white,5)
+ const el=document.createElement('figure')
+ el.innerHTML='<svg role="img" aria-label="Unadjusted axes and allowed stations" viewBox="0 0 1088 430"><defs><clipPath id="field"><rect x="0" y="0" width="1088" height="386"/></clipPath></defs>'+body+'</svg>'
+ $('imgs').className='wide';$('imgs').append(el)
+ text('key','Teal · P10　 Amber · below P10　 Pink · P11　 White × · smallest-turn fit　 Shading · possible stations. Across ×1.87.')
+ stats([['Smallest turn',r.turn.toFixed(3)+'°'],['Fit station','+'+r.x.toFixed(2)],['Parallel limit',r.threshold.toFixed(3)+'°']])
+ const fmt=x=>isFinite(x)?(x>0?'+':'')+x.toFixed(2):x>0?'∞':'−∞'
+ text('read',(intervals.length?'At '+e.toFixed(2)+'° the allowed stations are '+intervals.map(([a,b])=>fmt(a)+' to '+fmt(b)).join(' and ')+'.':'No common station at '+e.toFixed(2)+'°.')+' Distances are in fastener spacings from the July centre, positive toward P11. The plot ends at +30.')
+ const count=Object.values(joint.omitted).filter(a=>a<=e).length
+ text('limit',($('collection').value==='all'?count+' of 13 fits that omit one reference mark allow a crossing at this angle. ':'')+'Repeated measurements share the same openings. The angle allowance is a trial value. Beyond the parallel limit, both sides allow arbitrarily distant intersections. This test gives no physical source location.')
+}
+function jAxes(){
+ const r=jig.variants[code],v=jig.views.nlr64
+ text('title','How much does the traced edge matter?')
+ text('desc','Two tracings of the same photo give different answers. Choose A or B for each opening to see how the long axes shift. The 13 reference marks stay fixed. Select “Test all 18 axes” to include the July readings.')
+ for(let i=0;i<3;i++){
+  const b=$('v'+i)
+  b.textContent=labels[i]+' · '+code[i]
+  b.setAttribute('aria-pressed',String(code[i]==='B'))
+  b.title='Switch '+labels[i]+' to tracing '+(code[i]==='A'?'B':'A')
+ }
+ for(const a of ['A','B'])$('all'+a).setAttribute('aria-pressed',String(code===a.repeat(3)))
+ $('imgs').className='two'
+ draw('rimnlr64','Close view · 64','Tracing '+code,({p,shape,line})=>{
+  for(let i=0;i<3;i++){
+   const ring=v[code[i]==='A'?'rims':'second'][i]
+   shape('path d="M'+ring.map(p).join(' L')+' Z"',colors[i])
+   const at=t=>{
+    const [x,y]=r.C[i],a=rad(r.angles[i])
+    const [u,w,d]=v.H.map(([j,k,l])=>j*(x+t*Math.cos(a))+k*(y+t*Math.sin(a))+l)
+    return p([u/d,w/d])
+   }
+   line(at(-1.18),at(1.18),colors[i])
+  }
+ })
+ // Intersections and axes are in the local panel plane, in row spacings.
+ const plot=([x,y])=>[245+32*x,212+91*y]
+ let body=''
+ for(const s of [-6,-3,0,3,6,9]){
+  const x=plot([s,0])[0]
+  body+=path([[x,45],[x,380]],s===0?'#7498ac':'#375364',1.4)+label(x-10,411,s>0?'+'+s:s)
+ }
+ body+=label(23,30,'P10 side',20)+label(467,30,'P11 side',20)
+ body+=path([plot([-7,0]),plot([10.5,0])],'#567487',1.3)
+ for(const [i,[x,y,a]] of r.lines.entries()){
+  const f=s=>plot([s,y+(s-x)*Math.tan(rad(a))])
+  body+=path([f(-7),f(10.5)],colors[i],3)+dot(plot([x,y]),7,colors[i])
+ }
+ const [u,w]=plot(r.fit)
+ body+=path([[u-9,w-9],[u+9,w+9]],white,4)+path([[u-9,w+9],[u+9,w-9]],white,4)
+ diagram(body,'Axes in the panel plane','Across ×2.84',439)
+ text('key','Teal · P10　 Amber · below P10　 Pink · P11　 White × · closest fit. Horizontal units are fastener spacings.')
+ stats([['Lower axis in plane',r.angles[1].toFixed(1)+'°'],['Smallest turn needed',r.turn.toFixed(2)+'°'],['RMS miss in spacings',r.rms.toFixed(3)]])
+ text('read','The closest fit lies '+Math.abs(r.along).toFixed(2)+' spacings toward '+(r.along>0?'P11':'P10')+'. '+(r.possible?'A common crossing is possible':'No common crossing is possible')+' if each axis can turn by up to 1°. This is an illustrative allowance. The smallest turn and the closest fit use different criteria.')
+ text('limit','The axes measure visible shapes. A crossing in this plane cannot establish a fragment path, distance from the skin or a physical source.')
+}
+function jModel(){
+ const k=$('jphoto').value,v=jig.views[k],a=+$('tilt').value
+ text('title','Does the July reconstruction predict the tips?')
+ text('desc','Tilt the measured points and compare the six tip positions with a later photo. The camera uses only surrounding circular features. The chosen focal length equals the photo width.')
+ text('degrees',a+'°')
+ $('imgs').className='two'
+ const plot=([x,y,z=0])=>[228+91*x,224+91*((y-.43)*Math.cos(rad(a))-z*Math.sin(rad(a)))]
+ let body=''
+ for(let x=-2;x<=4;x++)body+=path([plot([x,-1.8]),plot([x,2.75])],'#335465',1.3)
+ for(let y=-1.4;y<=2.7;y++)body+=path([plot([-2,y]),plot([4,y])],'#335465',1.3)
+ for(const n of Object.keys(v.controls)){
+  const q=jig.points[n]
+  body+=path([plot(q.slice(0,2)),plot(q)],'#97b5c4',2)+dot(plot(q),5,'#b7c9d6')
+ }
+ for(const [i,ends] of jig.tips.entries()){
+  body+=path(jig.polys.J012[i].map(plot),colors[i],2,true,'stroke-dasharray="6 5"')
+  body+=path(ends.map(plot),colors[i],4)+ends.map(q=>dot(plot(q),6,colors[i])).join('')
+ }
+ body+=label(20,32,'July · local 3D coordinates')+label(20,488,'Depth at original scale',18)
+ diagram(body,'3D tip measurements',Object.keys(v.controls).length+' controls',510)
+ draw('tip'+k,'Later photo · '+k.slice(3),'Six tips withheld',({circle,p,cross})=>{
+  for(const q of Object.values(v.controls))circle(p(q))
+  v.spatial.forEach((points,i)=>points.forEach((q,j)=>{circle(p(v.tips[i][j]));cross(p(q),colors[i])}))
+ })
+ text('key','Dashed · July outline on the reference plane　 Solid · measured 3D tips　 White rings · photo readings　 Crosses · predictions')
+ stats(labels.map((n,i)=>[n+' · larger tip miss',px(Math.max(...v.spatial[i].map(([x,y],j)=>Math.hypot(x-v.tips[i][j][0],y-v.tips[i][j][1]))),2)]))
+ text('read','A flattened version of the same panel predicts the tips nearly as well. The photos support the pattern of the three openings more strongly than their individual depths.')
+ text('limit','Tilt changes only the model view. The July points use arbitrary scale. No surface between them was measured here.')
+}
+function render(){
+ const mode=$('test').value,study=$('jmode').value
+ if($('pins').parentElement)$('pins').parentElement.hidden=timber&&study==='joint'
+ $('guide').hidden=!glass;$('test').hidden=glass||timber;$('target').hidden=glass||timber||mode==='detail'
+ $('jmode').hidden=!timber;$('jointOptions').hidden=!timber||study!=='joint';$('variants').hidden=!timber||study!=='axes';$('tilter').hidden=!timber||study!=='model'
+ for(const [k,b] of [['timber',timber],['glass',glass],['sill',!timber&&!glass]])$(k).setAttribute('aria-pressed',String(b))
+ $('imgs').replaceChildren();$('imgs').className=glass?'two':''
+ $('bars').innerHTML=''
+ if(timber){
+  if(study==='joint')jJoint();else if(study==='pics')jPhotos();else if(study==='model')jModel();else jAxes()
+  text('credits','NLR archive · image objects 64 and 96　 /　 u20 · archived oblique photograph　 /　 July photos · Jeroen Akkermans')
+ }else if(glass)pane();else if(mode==='detail')detail();else if(fits[mode])predict(mode);else sill()
+}
+for(const k of ['sill','glass','timber'])$(k).onclick=()=>{glass=k==='glass';timber=k==='timber';render()}
+for(const s of ['A','B'])$('all'+s).onclick=()=>{code=s.repeat(3);render()}
+for(let i=0;i<3;i++)$('v'+i).onclick=()=>{code=code.slice(0,i)+(code[i]==='A'?'B':'A')+code.slice(i+1);render()}
+for(const id of ['pins','target','test','guide','jmode','jphoto','collection'])$(id).onchange=render
+$('tilt').oninput=$('epsilon').oninput=render
+render()
+</script></body></html>

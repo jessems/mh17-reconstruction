@@ -1,0 +1,7 @@
+reader,model,train_deg,held_deg,aft,starboard,up
+earlier,point,13.83451,21.65417,0.21437,-3.10478,1.47547
+earlier,parallel,15.0935,19.43223,nan,nan,nan
+readerA,point,15.79685,21.26255,0.55003,-2.91033,1.3644
+readerA,parallel,17.38895,21.60617,nan,nan,nan
+readerB,point,15.19599,22.26008,0.37206,-3.03362,1.45437
+readerB,parallel,16.62093,20.60712,nan,nan,nan

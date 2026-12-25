@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH17 | Coverage of the nine opening traces</title>
+<style>
+:root{color-scheme:light dark}body{margin:0 auto;max-width:1050px;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,CanvasText)}
+button,select{color:inherit;background:var(--secondary,ButtonFace);font:inherit;border:1px solid var(--border,GrayText);border-radius:7px;padding:6px 9px;cursor:pointer}
+button[aria-pressed=false]{opacity:.62;text-decoration:line-through}
+nav,section,header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{margin:0 0 9px}nav button{display:flex;align-items:center;gap:7px;font-weight:550;font-size:13px}
+i{display:inline-block;width:11px;height:11px;border:2px solid #11263a;background:#ffce53;border-radius:50%}button+button i{border-radius:3px;background:#5ef6ff}
+svg{display:block;width:100%;border-radius:var(--radius,10px)}g{cursor:pointer}g:focus-visible{outline:none}g:focus-visible .halo,g:hover .halo,g.active .halo{stroke:white;stroke-width:3}
+section{margin:12px 0;gap:14px}.photo{width:36%;max-width:360px;aspect-ratio:360/220;overflow:hidden;border-radius:8px}.photo img{width:100%;display:block}
+article{flex:1;min-width:0}header{flex-wrap:nowrap}select{min-width:0;flex:1;font-weight:580}p{margin:7px 0 0}footer{font-size:12px;border-top:1px solid var(--border,#8886);padding-top:9px}a{color:inherit}
+@media(max-width:520px){section{display:block}.photo{width:100%;max-width:245px;margin:0 auto 10px}nav button{font-size:12px;padding:6px}nav{gap:5px}}
+</style></head>
+<body>
+<nav aria-label="Toggle overlays"><button id="model" aria-pressed="true"><i></i>9 in the model</button><button id="other" aria-pressed="true"><i></i>13 other areas</button><button id="clear">Hide all</button></nav>
+<svg viewBox="0 0 2048 1152" aria-label="J007, detached cockpit panel. Select a marker to see its detail."><image width="2048" height="1152" href="OVERVIEW_URI"/></svg>
+<section>
+<div class="photo"><img src="STRIP_URI" alt="Selected detail from the full-resolution photograph"></div>
+<article><header><button id="prev" aria-label="Previous area">←</button><select aria-label="Inspect area"></select><button id="next" aria-label="Next area">→</button></header>
+<p id="explain" aria-live="polite"></p><p>Choose a marker to inspect its original-resolution crop. Toggle both groups to see the bare sheet.</p></article>
+</section>
+<footer><a href="https://www.flickr.com/photos/jeroenakkermans/14726319534/">Jeroen Akkermans · J007 · 23 July 2014</a> · Each detail covers 360 × 220 source pixels, compressed for display. The circles and squares locate examples. Their sizes have no physical meaning.</footer>
+<script>
+const marks=/*MARKS*/
+const $=s=>document.querySelector(s),svg=$('svg'),pick=$('select')
+const layers=[$('#other'),$('#model')]
+const groups=marks.map(({id,xy:[x,y],r,model},i)=>{
+ pick.add(new Option(id,i))
+ const g=document.createElementNS(svg.namespaceURI,'g')
+ g.setAttribute('transform','translate('+x+' '+y+')')
+ g.setAttribute('role','button')
+ g.setAttribute('aria-label',id)
+ g.setAttribute('tabindex','0')
+ const shape=d=>model?'<circle r="'+d+'"/>':'<rect x="'+(-d)+'" y="'+(-d)+'" width="'+(2*d)+'" height="'+(2*d)+'" rx="10"/>'
+ g.innerHTML='<title>'+id+'</title><g fill="transparent" stroke="#081723" stroke-width="11">'+shape(r)+'</g><g fill="transparent" stroke="'+(model?'#ffce53':'#5ef6ff')+'" stroke-width="6">'+shape(r)+'</g><g class="halo" fill="transparent" stroke="none">'+shape(r+10)+'</g>'
+ g.onclick=()=>show(i)
+ g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}}
+ svg.appendChild(g)
+ return g
+})
+function visible(btn){return btn.getAttribute('aria-pressed')==='true'}
+function update(){
+ groups.forEach((g,i)=>g.style.display=visible(layers[+marks[i].model])?'':'none')
+ $('#clear').textContent=layers.some(visible)?'Hide all':'Show all'
+}
+function show(i){
+ const m=marks[i]
+ pick.selectedIndex=i
+ groups.forEach((g,j)=>g.classList.toggle('active',i===j))
+ layers[+m.model].setAttribute('aria-pressed','true')
+ update()
+ $('.photo img').style.transform='translateY('+(-100*i/marks.length)+'%)'
+ $('#explain').textContent=m.model?'This opening contributes three outline measurements, one per photograph. Its direction of travel is unknown.':'Outside the nine. This area may contain a tear, a fold or more than one opening. It contributes no line to the convergence test.'
+}
+layers.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(!visible(b)));update()})
+$('#clear').onclick=()=>{const v=String(!layers.some(visible));layers.forEach(b=>b.setAttribute('aria-pressed',v));update()}
+pick.onchange=()=>show(pick.selectedIndex)
+$('#prev').onclick=()=>show((pick.selectedIndex+marks.length-1)%marks.length)
+$('#next').onclick=()=>show((pick.selectedIndex+1)%marks.length)
+show(19)
+</script></body></html>

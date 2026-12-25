@@ -1,0 +1,1718 @@
+{
+ "title": "MH17: what the damage photographs show",
+ "mission": "An open-source, reproducible, independently verifiable investigation of MH17 cockpit damage.",
+ "repository": "https://github.com/jessems/mh17-reconstruction",
+ "scope": "We measure public photographs, including images in official reports. We exclude published paths, labels and conclusions from the measurements. See [why we withdrew an estimate](PHOTOGRAPHS.md).",
+ "chapters": [
+  {
+   "id": "question",
+   "title": "What can the photographs alone tell us?",
+   "text": [
+    "On 17 July 2014 Malaysia Airlines flight MH17 came down over eastern Ukraine. All 298 people on board were killed.",
+    "Which marks were visible in the field? What do other views tell us about how the metal broke?",
+    "Read the [illustrated overview](overview.html) or choose **Begin**.",
+    "To check our work, [measure unlabelled photographs](read-centres.html) before seeing our readings, or [repeat a calculation](index.html#/reproduce)."
+   ],
+   "scope": true,
+   "stage": {
+    "view": "aircraft",
+    "yaw": 52,
+    "pitch": 14,
+    "shell": 1
+   }
+  },
+  {
+   "id": "cockpit",
+   "title": "The cockpit, reassembled from photographs",
+   "text": [
+    "Twelve photographed parts are placed inside an outline of the intact aircraft. Their surfaces are the photographs themselves.",
+    "Everything is in metres from the nose. The placement is a trial fit. Some window corners left out of it miss by up to 14 pixels."
+   ],
+   "studies": [
+    "assembly",
+    "whole",
+    "cockpit"
+   ],
+   "stage": {
+    "view": "cockpit",
+    "yaw": 38,
+    "pitch": 12,
+    "shell": 0.35,
+    "parts": true
+   }
+  },
+  {
+   "id": "panel",
+   "title": "One panel holds most of the evidence",
+   "text": [
+    "This piece sat below the left cockpit windows. Jeroen Akkermans photographed it beside a road on 23 July 2014.",
+    "It had already separated from the aircraft, so its position has to be worked out from matching marks. We found that [several earlier matches were wrong](PANEL-PLACE.md). With them corrected, the panel fits both front photographs to about a pixel, and [the side photograph agrees](SIDE-CAMERA.md)."
+   ],
+   "figure": {
+    "type": "choices",
+    "title": "Try each placement",
+    "rows": [
+     {
+      "label": "Corrected matches",
+      "stage": {
+       "pose": "measured"
+      }
+     },
+     {
+      "label": "Earlier front matches",
+      "stage": {
+       "pose": "front"
+      }
+     },
+     {
+      "label": "Side photograph",
+      "stage": {
+       "pose": "side"
+      }
+     },
+     {
+      "label": "Earlier size, 14% larger",
+      "stage": {
+       "pose": "fixedScale"
+      }
+     }
+    ]
+   },
+   "studies": [
+    "panel-place",
+    "side-camera",
+    "assembly",
+    "field",
+    "field-pose"
+   ],
+   "stage": {
+    "view": "panel",
+    "yaw": 62,
+    "pitch": 6,
+    "shell": 0.35,
+    "parts": true,
+    "focus": "July panel"
+   }
+  },
+  {
+   "id": "field-check",
+   "title": "Were these marks already there in July?",
+   "text": [
+    "Two photographers show the same three dark features by the road. In another photo of the panel, three patches take on the pale green colour of the background.",
+    "We aligned the photographs on other details. Move the three outlines together to see how well they overlap dark pixels. This checks the pattern before display. It cannot tell us when the sheet opened."
+   ],
+   "studies": [
+    "field-check",
+    "jig-rims"
+   ],
+   "stage": {
+    "fieldCheck": true
+   }
+  },
+  {
+   "id": "colour",
+   "title": "Can we see the background through the sheet?",
+   "text": [
+    "Start with the two July photos. Fourteen areas in this part of the sheet look dark in both. Now look at the same places in photo B, where the background is pale green.",
+    "The three marks by the window come closest to that colour. The order changes with the choice of photograph and alignment.",
+    "A gap would let us see the background. Reflected light, image processing or material behind a torn edge could also change the colour. [Follow the calculation](COLOUR.md)."
+   ],
+   "stage": {
+    "colour": true
+   },
+   "studies": [
+    "colour",
+    "field-check",
+    "jig-rims"
+   ]
+  },
+  {
+   "id": "later",
+   "title": "Did the marks look the same later that day?",
+   "text": [
+    "In J016 the sheet is in the background. The camera recorded it 1 hour 45 minutes and 30 seconds after J012. Find the same hook, the smaller mark below it and the slot to the right.",
+    "**P10 stays dark.** The two smaller marks now contain green patches. J015 already shows green in the slot. In J014 none of the three reaches the same cutoff.",
+    "Choose **Predict** to locate the marks using other parts of the sheet. A change in angle, light or focus could change what we see. [Check the match and its limits](LATER.md)."
+   ],
+   "stage": {
+    "later": true
+   },
+   "studies": [
+    "later",
+    "colour",
+    "rear-slot"
+   ]
+  },
+  {
+   "id": "shared",
+   "title": "Could both cameras see the same point?",
+   "text": [
+    "The slot P11 looks partly green in J015 and J016. Imagine one fixed spot behind the metal. How far back could it be and still line up with green pixels in both photographs?",
+    "The two views are about 46° apart. Farther from the sheet, their sightlines separate. Try allowing more error in the pixel positions, then choose **Different marks**.",
+    "**Even different marks admit a common point.** The distances show where an intersection is possible. We cannot tell whether anything was there or visible to both cameras."
+   ],
+   "stage": {
+    "shared": true
+   },
+   "studies": [
+    "shared",
+    "later",
+    "rear-slot"
+   ]
+  },
+  {
+   "id": "spacing",
+   "title": "Could P10 be a missing fitting?",
+   "text": [
+    "Follow the round marks towards P10. One more step along each row lands inside the opening. The two predictions are close but they miss each other.",
+    "**Meet at P10** shows how much error we must allow in the readings for the rows to share one position. **Dark span** compares the dark area with a whole crop around one round mark.",
+    "An existing fitting could have been involved. We cannot show that either row continued or that anything occupied the predicted position. [Check the reasoning](SPACING.md)."
+   ],
+   "stage": {
+    "spacing": true
+   },
+   "studies": [
+    "spacing",
+    "centres",
+    "colour"
+   ]
+  },
+  {
+   "id": "rim-check",
+   "title": "Does the edge stand away from the sheet?",
+   "text": [
+    "Follow one point on the upper edge of P10. Suppose it stays in the same place inside a triangle of nearby round marks. The gold dots show where it should land in a second photo. The cyan line follows the visible edge.",
+    "With the earlier centre readings, the gap is larger than for the ordinary marks. Choose **Fit height** to see how moving the edge towards the cameras changes the prediction. [Check the method](RIM-CHECK.md)."
+   ],
+   "stage": {
+    "rimCheck": true
+   },
+   "studies": [
+    "rim-check",
+    "deformation",
+    "skin-map",
+    "continuity"
+   ]
+  },
+  {
+   "id": "perspective",
+   "title": "Could perspective alone explain the edge?",
+   "text": [
+    "Try to fit a flat sheet to the 13 round marks. The gold dots show where it puts the edge in a second photo. Does the gold square reach the cyan line?",
+    "Choose **Include edge**. A flat sheet can reach the edge if we allow larger errors at the marks. [See what that rules out](PERSPECTIVE.md)."
+   ],
+   "stage": {
+    "perspective": true
+   },
+   "studies": [
+    "perspective",
+    "rim-check",
+    "reproduce"
+   ]
+  },
+  {
+   "id": "centres",
+   "title": "How much depends on where we put the marks?",
+   "text": [
+    "Start with the two crops of the round mark l1 in J015. Can you see its centre? The gold ellipse uses local contrast. The cyan cross shows our earlier reading.",
+    "With the ellipse readings, the simple triangle test holds in only one of six comparisons. The 3D fit still favours a raised edge in all six. The size and cause of that displacement remain uncertain.",
+    "[Make a separate reading](read-centres.html) or [check the full result](CENTRES.md)."
+   ],
+   "stage": {
+    "centres": true
+   },
+   "studies": [
+    "centres",
+    "perspective",
+    "rim-check"
+   ]
+  },
+  {
+   "id": "scale",
+   "title": "How big is the panel?",
+   "text": [
+    "A 3D model made from photographs needs a known length to give it a size in metres. Two early estimates differed by 25%.",
+    "The [13 screws](PANEL-SCALE.md) below the window match a row on the other side. Assuming symmetry gives 0.57 m per model unit. A [fit to the front photos](PANEL-PLACE.md) gives 0.54. Both use the aircraft model, so some errors could be shared."
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Sites with every reading below 18.4 mm, of 17",
+    "unit": "",
+    "min": 0,
+    "max": 18,
+    "digits": 0,
+    "csv": "evidence/width-check/thresholds.csv",
+    "value": "below",
+    "series": [
+     {
+      "name": "Sites"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Smaller trial",
+      "where": {
+       "scale": "front"
+      }
+     },
+     {
+      "label": "Front photographs",
+      "where": {
+       "scale": "fitted"
+      }
+     },
+     {
+      "label": "Window screws",
+      "where": {
+       "scale": "screws"
+      }
+     },
+     {
+      "label": "Screws, high end",
+      "where": {
+       "scale": "screw_high"
+      }
+     },
+     {
+      "label": "Larger trial",
+      "where": {
+       "scale": "larger"
+      }
+     }
+    ],
+    "lower": false,
+    "note": "The 18.4 mm cut is a reference for comparing scales. It cannot exclude an object.",
+    "where": {
+     "cutoff_mm": "18.4"
+    }
+   },
+   "studies": [
+    "panel-scale",
+    "panel-place",
+    "whole",
+    "width-check"
+   ],
+   "stage": {
+    "view": "panel",
+    "yaw": 62,
+    "pitch": 10,
+    "shell": 0.35,
+    "parts": true,
+    "focus": "July panel"
+   }
+  },
+  {
+   "id": "openings",
+   "title": "Which marks can we place?",
+   "text": [
+    "We catalogued 325 records in the photographs. Ten more features from the assembly and one composite streak bring the [inventory](JOINT.md) to 336. It includes controls, gaps and marks that may be related. Counting them cannot give the number of impacts.",
+    "We placed 62 on the cockpit and tried an orientation for 31. Only 17 had three usable outline views for the width test. Select a marker to inspect its photographs."
+   ],
+   "studies": [
+    "census",
+    "extra-rims",
+    "joint"
+   ],
+   "stage": {
+    "view": "cockpit",
+    "yaw": 50,
+    "pitch": 14,
+    "shell": 0.3,
+    "parts": true,
+    "marks": "all"
+   }
+  },
+  {
+   "id": "direction",
+   "title": "An axis has no arrow",
+   "text": [
+    "A circular cylinder crossing a flat plane at an angle cuts an ellipse. In that ideal case, the long axis shows how the path runs across the sheet. Both directions along the axis give the same shape.",
+    "The shaded fans show the paths that agree with P10’s three measured axes under that assumption. A non-circular object, bending or a hidden edge could turn the measured axis away from the path."
+   ],
+   "figure": {
+    "type": "photos",
+    "site": "P10"
+   },
+   "studies": [
+    "origin",
+    "nine",
+    "opening-shape"
+   ],
+   "stage": {
+    "view": "site",
+    "yaw": 58,
+    "pitch": 16,
+    "zoom": 0.62,
+    "shell": 0.15,
+    "parts": true,
+    "marks": "panel",
+    "select": "P10",
+    "fan": true,
+    "caption": "White lines are the three measured long axes."
+   }
+  },
+  {
+   "id": "origin",
+   "title": "Do the directions meet at one point?",
+   "text": [
+    "A computer can always find the point that fits best. The useful check is whether the point stays put when we change which openings we include. It does not.",
+    "Select a row to move the point. The lines join each opening to it by construction, so their meeting is not evidence."
+   ],
+   "figure": {
+    "type": "choices",
+    "title": "Best-fitting point, metres from the nose",
+    "columns": [
+     "Aft",
+     "Right",
+     "Up"
+    ],
+    "csv": "evidence/joint/fits.csv",
+    "where": {
+     "placement": "measured",
+     "model": "point"
+    },
+    "values": [
+     "aft",
+     "right",
+     "up"
+    ],
+    "digits": 1,
+    "rows": [
+     {
+      "label": "All 31 openings",
+      "where": {
+       "trial": "All"
+      },
+      "stage": {
+       "trial": "All"
+      }
+     },
+     {
+      "label": "The original 17 on the panel",
+      "where": {
+       "trial": "Original"
+      },
+      "stage": {
+       "trial": "Original",
+       "caption": "Red lines go to openings left out of this fit."
+      }
+     },
+     {
+      "label": "Each region weighted equally",
+      "where": {
+       "trial": "Balanced"
+      },
+      "stage": {
+       "trial": "Balanced",
+       "caption": ""
+      }
+     },
+     {
+      "label": "Without the weakest marks",
+      "where": {
+       "trial": "No weak marks"
+      },
+      "stage": {
+       "trial": "No weak marks",
+       "caption": "Red lines go to openings left out of this fit."
+      }
+     },
+     {
+      "label": "Clear openings only",
+      "where": {
+       "trial": "Openings only"
+      },
+      "stage": {
+       "trial": "Openings only",
+       "caption": "Red lines go to openings left out of this fit."
+      }
+     }
+    ]
+   },
+   "studies": [
+    "joint",
+    "origin",
+    "nine"
+   ],
+   "stage": {
+    "view": "fit",
+    "yaw": 98,
+    "pitch": 20,
+    "shell": 0.5,
+    "parts": true,
+    "marks": "measured",
+    "rays": true,
+    "fits": true,
+    "trial": "All",
+    "caption": "Small rings show where the point lands when one opening is left out."
+   }
+  },
+  {
+   "id": "prediction",
+   "title": "Can the point predict a region it has not seen?",
+   "text": [
+    "We hid one region of the cockpit at a time, fitted a point to the rest, then predicted the hidden directions. A set of parallel paths is the simpler rival.",
+    "Neither idea wins. The two miss by similar amounts, and in three of the four regions both do no better than a random guess. They do well only for the windows, where there are just two openings."
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Average miss when the region is hidden",
+    "unit": "°",
+    "min": 0,
+    "max": 70,
+    "digits": 0,
+    "lower": true,
+    "csv": "evidence/joint/fits.csv",
+    "where": {
+     "placement": "measured"
+    },
+    "value": "excluded_mean_deg",
+    "reference": {
+     "value": 45,
+     "label": "Random guess, 45°"
+    },
+    "series": [
+     {
+      "name": "Shared point",
+      "where": {
+       "model": "point"
+      }
+     },
+     {
+      "name": "Parallel paths",
+      "where": {
+       "model": "parallel"
+      }
+     }
+    ],
+    "rows": [
+     {
+      "label": "Panel",
+      "where": {
+       "trial": "Hide Panel"
+      },
+      "stage": {
+       "trial": "Hide Panel"
+      }
+     },
+     {
+      "label": "Roof",
+      "where": {
+       "trial": "Hide Roof"
+      },
+      "stage": {
+       "trial": "Hide Roof"
+      }
+     },
+     {
+      "label": "Front plate",
+      "where": {
+       "trial": "Hide Plate"
+      },
+      "stage": {
+       "trial": "Hide Plate"
+      }
+     },
+     {
+      "label": "Windows",
+      "where": {
+       "trial": "Hide Windows"
+      },
+      "stage": {
+       "trial": "Hide Windows"
+      }
+     }
+    ]
+   },
+   "studies": [
+    "joint",
+    "panel-place",
+    "prediction",
+    "roof-test"
+   ],
+   "stage": {
+    "view": "fit",
+    "yaw": 40,
+    "pitch": 18,
+    "shell": 0.4,
+    "parts": true,
+    "marks": "measured",
+    "rays": true,
+    "fits": true,
+    "trial": "Hide Roof",
+    "caption": "Red lines go to the region hidden from the fit."
+   }
+  },
+  {
+   "id": "shape",
+   "title": "Which objects predict the outlines?",
+   "text": [
+    "We cut virtual sheets with different objects and compared the holes with 17 photographed outlines. Two photographs set each fit and the third tested it.",
+    "Small elements of 6 to 13 mm match better than clean cannon-size holes. In an earlier run we assumed part of every hole was hidden. Cannon scores then rose to about 57% and still trailed.",
+    "The chart averages three tracings of every outline, two of them [made without seeing ours](RETRACE.md). The next step shows why the ranking alone is not enough."
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Overlap with the left-out photograph",
+    "unit": "%",
+    "scale": 100,
+    "min": 20,
+    "max": 80,
+    "digits": 0,
+    "csv": "evidence/panel-scale/scores.csv",
+    "where": {
+     "model": "point"
+    },
+    "value": "score",
+    "series": [
+     {
+      "name": "Overlap"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Buk 9N314 set",
+      "where": {
+       "family": "9N314"
+      }
+     },
+     {
+      "label": "Three plain blocks",
+      "where": {
+       "family": "3 boxes"
+      }
+     },
+     {
+      "label": "Buk 9N314M set",
+      "where": {
+       "family": "9N314M"
+      }
+     },
+     {
+      "label": "Three small discs",
+      "where": {
+       "family": "3 disks"
+      }
+     },
+     {
+      "label": "20 mm round",
+      "where": {
+       "family": "20mm"
+      }
+     },
+     {
+      "label": "23 mm round",
+      "where": {
+       "family": "23mm"
+      }
+     },
+     {
+      "label": "30 mm round",
+      "where": {
+       "family": "30mm"
+      }
+     }
+    ],
+    "note": "Overlap is a measure of shape agreement. It is not a probability."
+   },
+   "studies": [
+    "panel-scale",
+    "profile-origin",
+    "retrace",
+    "deformation",
+    "outline-fit"
+   ],
+   "stage": {
+    "view": "panel",
+    "yaw": 62,
+    "pitch": 4,
+    "shell": 0.2,
+    "parts": true,
+    "focus": "July panel",
+    "marks": "shape"
+   }
+  },
+  {
+   "id": "known",
+   "title": "We tried the method on holes of known cause",
+   "text": [
+    "[Two test series](KNOWN-DAMAGE.md) show damage made by blocks and bullets. Our score favours a mix of block shapes even on four of the six bullet holes. A better score cannot identify what made a mark.",
+    "Two AI readers measured 15 tilted panels. Both traced axes within 22° of image vertical in 12 cases. Both missed by over 50° in the same three. Were all three objects known to have passed through?"
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Shape overlap on holes of known cause",
+    "unit": "%",
+    "scale": 100,
+    "min": 60,
+    "max": 100,
+    "digits": 0,
+    "csv": "evidence/known-damage/shape-summary.csv",
+    "value": "overlap",
+    "series": [
+     {
+      "name": "Made by a block",
+      "where": {
+       "cause": "block"
+      }
+     },
+     {
+      "name": "Made by a bullet",
+      "where": {
+       "cause": "bullet"
+      }
+     }
+    ],
+    "rows": [
+     {
+      "label": "Round",
+      "where": {
+       "family": "Round"
+      }
+     },
+     {
+      "label": "The true block",
+      "where": {
+       "family": "The true block"
+      }
+     },
+     {
+      "label": "Bow-tie",
+      "where": {
+       "family": "Bow-tie"
+      }
+     },
+     {
+      "label": "Mix of other blocks",
+      "where": {
+       "family": "Mix of other blocks"
+      }
+     }
+    ],
+    "note": "Round should win on the bullet holes. It comes last."
+   },
+   "studies": [
+    "known-damage",
+    "axis-check",
+    "width-check",
+    "profile-origin",
+    "retrace"
+   ],
+   "stage": {
+    "view": "panel",
+    "yaw": 62,
+    "pitch": 4,
+    "shell": 0.2,
+    "parts": true,
+    "focus": "July panel",
+    "marks": "shape"
+   }
+  },
+  {
+   "id": "axis-check",
+   "title": "Can the shape point the wrong way?",
+   "text": [
+    "On DB223 the experimenters recorded an exit speed. Both photographs show a dark patch tilted about 60° from vertical at a cutoff of 75. We assume vertical follows the approach projected onto the panel.",
+    "Try each cutoff, then look at DB209. The [test record](AXIS-CHECK.md) says the block failed to pass all the way through, despite the opening."
+   ],
+   "studies": [
+    "axis-check",
+    "known-damage",
+    "prediction"
+   ],
+   "stage": {
+    "axisCheck": true
+   }
+  },
+  {
+   "id": "width-check",
+   "title": "What does a width tell us?",
+   "text": [
+    "We measured 17 sites three times in each of three photographs. Choose a threshold and see how many sites stay below it in every reading.",
+    "We once used 18.4 mm to rule out a 20 mm object. [Checking the arithmetic](WIDTH-CHECK.md) revealed that the 0.92 factor compared two printed holes. The object’s width never entered that ratio. We withdraw the limit."
+   ],
+   "studies": [
+    "width-check",
+    "known-damage",
+    "retrace",
+    "panel-scale"
+   ],
+   "stage": {
+    "widthCheck": true
+   }
+  },
+  {
+   "id": "layer-check",
+   "title": "Why do the outlines at T02 disagree?",
+   "text": [
+    "One outline includes a round detail on a green patch. Two leave it out. The three readers were tracing different boundaries.",
+    "We fitted five cameras using twelve surrounding marks. A raised upper corner predicts the views better than a flat patch. The green corner lies lower. A fold or a separate piece could explain the difference."
+   ],
+   "studies": [
+    "layer-check",
+    "width-check",
+    "retrace",
+    "rim-relief"
+   ],
+   "stage": {
+    "layerCheck": true
+   }
+  },
+  {
+   "id": "rear",
+   "title": "Could we see T02 from behind?",
+   "text": [
+    "In the rear views, the gold cross predicts where the centre of T02 should be. In J075 it lands on a concrete post. The cyan outline marks part of that post.",
+    "Choose **In 3D** to follow the sightline. Matching the texture on the post puts it closer to the camera than the predicted site. J058 gives a less certain result.",
+    "An obstructed view cannot tell us whether the green edge continues under the sheet. [Read the evidence and the failed test](REAR-CHECK.md)."
+   ],
+   "stage": {
+    "rear": true
+   },
+   "studies": [
+    "rear",
+    "layer-check",
+    "behind",
+    "rear-path"
+   ]
+  },
+  {
+   "id": "small-marks",
+   "title": "Hundreds of small marks share the slope",
+   "text": [
+    "The pale paint also carries hundreds of small dark marks. We found 1,219 that [repeat between photographs](SMALL-MARKS.md). The long ones share a slope, high at the front and low at the back, and most openings roughly follow it. We do not know what made them.",
+    "They seemed to fan out from a point less than two metres away. One of the three photographs [shows no fan](NEAR-POINT.md) in the very same marks, so we withdrew it."
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Angle difference between two July photographs, long marks",
+    "unit": "°",
+    "min": 0,
+    "max": 45,
+    "digits": 1,
+    "lower": true,
+    "csv": "evidence/small-marks/repeat.csv",
+    "series": [
+     {
+      "name": "Same place",
+      "column": "median_angle_difference_long_marks"
+     },
+     {
+      "name": "Pattern shifted",
+      "column": "slid_angle_difference"
+     }
+    ],
+    "rows": [
+     {
+      "label": "J007, J012",
+      "where": {
+       "photos": "J007 J012"
+      }
+     },
+     {
+      "label": "J007, J015",
+      "where": {
+       "photos": "J007 J015"
+      }
+     },
+     {
+      "label": "J012, J015",
+      "where": {
+       "photos": "J012 J015"
+      }
+     }
+    ]
+   },
+   "studies": [
+    "small-marks",
+    "near-point",
+    "neighbour-marks"
+   ],
+   "stage": {
+    "view": "panel",
+    "yaw": 62,
+    "pitch": 6,
+    "shell": 0.2,
+    "parts": true,
+    "focus": "July panel",
+    "marks": "panel"
+   }
+  },
+  {
+   "id": "ring-strip",
+   "title": "A second piece reopens the question",
+   "text": [
+    "We found [another placed piece with streaks](RING-STRIP.md), a painted strip beside the nose ring. Its streaks run almost straight up and down. The nearby point, fitted earlier to the roadside panel alone, predicts them to about 1°. Parallel paths miss by 64°.",
+    "That is one good test, not proof. Refitted later from good views only, the point misses by about 6°. We do not know what made the marks."
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Miss on the strip, from models fitted to the panel alone",
+    "unit": "°",
+    "min": 0,
+    "max": 90,
+    "digits": 0,
+    "lower": true,
+    "csv": "evidence/ring-strip/predictions.csv",
+    "series": [
+     {
+      "name": "Miss",
+      "column": "miss_deg"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Nearby point",
+      "where": {
+       "model": "Point, all panel marks"
+      }
+     },
+     {
+      "label": "Smooth change",
+      "where": {
+       "model": "Smooth change continued off the panel"
+      }
+     },
+     {
+      "label": "Fixed slope",
+      "where": {
+       "model": "One fixed slope"
+      }
+     },
+     {
+      "label": "Parallel",
+      "where": {
+       "model": "Parallel paths, all panel marks"
+      }
+     }
+    ]
+   },
+   "studies": [
+    "ring-strip",
+    "near-point"
+   ],
+   "stage": {
+    "view": "cockpit",
+    "yaw": 62,
+    "pitch": 6,
+    "shell": 0.2,
+    "parts": true,
+    "marks": "none",
+    "near": true,
+    "caption": "The strip could sit up to 15 cm further forward or back. The open ring is the point refitted from good views."
+   }
+  },
+  {
+   "id": "steep-view",
+   "title": "The odd photograph was looking too steeply",
+   "text": [
+    "The photograph that disagreed sees the front of the panel at about 50° from square. We added three more photographs and kept [only the good views](STEEP-VIEW.md) from all six. They agree: the slope changes across the panel, and parallel paths do not reproduce that.",
+    "The nearby point fits those slopes, but no better than a smooth change with no source. It also has a new problem. Many marks near the rear edge sit where it could barely reach. The point stays open."
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Typical miss across 15 patches, good views only",
+    "unit": "°",
+    "min": 0,
+    "max": 12,
+    "digits": 1,
+    "lower": true,
+    "csv": "evidence/steep-view/misses.csv",
+    "series": [
+     {
+      "name": "Miss",
+      "column": "typical_miss_deg"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Smooth change",
+      "where": {
+       "model": "trend"
+      }
+     },
+     {
+      "label": "Nearby point",
+      "where": {
+       "model": "point"
+      }
+     },
+     {
+      "label": "Parallel",
+      "where": {
+       "model": "parallel"
+      }
+     },
+     {
+      "label": "Fixed slope",
+      "where": {
+       "model": "fixed"
+      }
+     }
+    ]
+   },
+   "studies": [
+    "steep-view",
+    "near-point"
+   ],
+   "stage": {
+    "view": "panel",
+    "yaw": 62,
+    "pitch": 6,
+    "shell": 0.2,
+    "parts": true,
+    "focus": "July panel",
+    "marks": "panel"
+   }
+  },
+  {
+   "id": "rear-crease",
+   "title": "The rear of the panel is creased",
+   "text": [
+    "Those hard-to-reach marks lie on [creased metal](REAR-CREASE.md). A band near the rear edge turns about 10° out of line. With the crease undone in three different ways, the point can reach nearly every mark.",
+    "So if the point is right, the metal was marked first and creased later. We cannot show that order without assuming the point, and the spread of the marks does not support it."
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Marks facing away from the refitted point",
+    "unit": "",
+    "min": 0,
+    "max": 120,
+    "digits": 0,
+    "lower": true,
+    "csv": "evidence/rear-crease/surfaces.csv",
+    "series": [
+     {
+      "name": "Marks",
+      "column": "facing_away_when_hidden"
+     }
+    ],
+    "rows": [
+     {
+      "label": "As measured",
+      "where": {
+       "surface": "As measured"
+      }
+     },
+     {
+      "label": "Smooth, whole",
+      "where": {
+       "surface": "Smooth curve through the whole panel"
+      }
+     },
+     {
+      "label": "Smooth, front",
+      "where": {
+       "surface": "Smooth curve from the front part only"
+      }
+     },
+     {
+      "label": "Drawing",
+      "where": {
+       "surface": "Maker's outline drawing"
+      }
+     },
+     {
+      "label": "Wrong way",
+      "where": {
+       "surface": "Control: bent as far the wrong way"
+      }
+     }
+    ]
+   },
+   "studies": [
+    "rear-crease",
+    "steep-view"
+   ],
+   "stage": {
+    "view": "panel",
+    "yaw": 62,
+    "pitch": 6,
+    "shell": 0.2,
+    "parts": true,
+    "focus": "July panel",
+    "marks": "panel"
+   }
+  },
+  {
+   "id": "grey-skin",
+   "title": "Seven gouges above the right windscreen",
+   "text": [
+    "Two paint lines and a large opening place the [November close-ups](GREY-SKIN.md) on the cockpit roof. We can now test the nearby point on a third surface.",
+    "Both versions of the point predict the angles better than parallel paths. But could anything have reached the outside of the roof from there? The first point lies behind the surface at all seven marks. The refitted point lies almost exactly along it. A small change in roof shape tips the answer either way."
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Mean angle error across the seven gouges",
+    "unit": "°",
+    "min": 0,
+    "max": 60,
+    "digits": 1,
+    "lower": true,
+    "csv": "evidence/grey-skin/trials.csv",
+    "where": {
+     "trial": "Roof"
+    },
+    "series": [
+     {
+      "name": "Angle error",
+      "column": "mean_miss"
+     }
+    ],
+    "rows": [
+     {
+      "label": "First point",
+      "where": {
+       "model": "first"
+      },
+      "stage": {
+       "gouges": "first",
+       "caption": "Gold · gouges    /    Blue · first point"
+      }
+     },
+     {
+      "label": "Refitted point",
+      "where": {
+       "model": "refit"
+      },
+      "stage": {
+       "gouges": "refit",
+       "caption": "Gold · gouges    /    Blue · refitted point"
+      }
+     },
+     {
+      "label": "Parallel paths",
+      "where": {
+       "model": "parallel"
+      },
+      "stage": {
+       "gouges": "parallel",
+       "caption": "Gold · gouges    /    Blue · parallel paths"
+      }
+     }
+    ],
+    "note": "Choose a row to compare the lines on the roof. Blue lines extend past the gouges. A separate camera check changes three readings by 6° to 11°."
+   },
+   "studies": [
+    "grey-skin",
+    "ring-strip",
+    "steep-view"
+   ],
+   "stage": {
+    "view": "gouges",
+    "yaw": -46,
+    "pitch": 55,
+    "shell": 0,
+    "parts": true,
+    "focus": "Roof",
+    "gouges": "first",
+    "caption": "Gold · gouges    /    Blue · first point"
+   }
+  },
+  {
+   "id": "roof-curvature",
+   "title": "Does the roof get in the way?",
+   "text": [
+    "We traced the roof in [four photographs before the crash](ROOF-CURVATURE.md). On the fitted curve, all seven lines from the first point pass below the skin near the gouges.",
+    "From the refitted point, only I and K dip below, by 1.3 and 4.1 mm. Small changes to the curve or the point can reverse this result. Pick a point and a gouge to inspect the last 40 cm."
+   ],
+   "figure": {
+    "type": "clearance"
+   },
+   "studies": [
+    "roof-curvature",
+    "grey-skin",
+    "steep-view"
+   ],
+   "stage": {
+    "view": "cockpit",
+    "yaw": -15,
+    "pitch": 32,
+    "shell": 0.1,
+    "parts": true,
+    "clearance": "refit",
+    "gouge": "K",
+    "caption": "Blue grid · fitted roof     /     Gold dashes · line under test"
+   }
+  },
+  {
+   "id": "red-strip",
+   "title": "One mark on the red paint",
+   "text": [
+    "One narrow mark beside the nose ring stands out in [both field photos](RED-STRIP.md). The two readings of its angle differ by 1.1° at the 35% cutoff.",
+    "As photographed, the refitted point is closer at every cutoff. Tilt the sheet to match its neighbour by the ring and the answer depends on how you trace the mark. We don’t know when the sheet bent."
+   ],
+   "stage": {
+    "view": "red",
+    "red": "refit",
+    "redPhoto": "N087",
+    "redPose": "field",
+    "yaw": 52,
+    "pitch": 1.5,
+    "parts": true,
+    "shell": 0,
+    "redCut": 35
+   },
+   "figure": {
+    "type": "choices",
+    "title": "Angle error at R03 in degrees",
+    "itemLabel": "Model",
+    "csv": "evidence/red-strip/trials.csv",
+    "series": [
+     {
+      "name": "As found",
+      "where": {
+       "trial": "main"
+      },
+      "column": "mean_axis_miss"
+     },
+     {
+      "name": "Ring tilt",
+      "where": {
+       "trial": "normal ring"
+      },
+      "column": "mean_axis_miss"
+     }
+    ],
+    "columns": [
+     "As found",
+     "Ring tilt"
+    ],
+    "digits": 1,
+    "rows": [
+     {
+      "label": "First point",
+      "where": {
+       "model": "first"
+      },
+      "stage": {
+       "red": "first"
+      }
+     },
+     {
+      "label": "Refitted point",
+      "where": {
+       "model": "refit"
+      },
+      "stage": {
+       "red": "refit"
+      }
+     },
+     {
+      "label": "Parallel paths",
+      "where": {
+       "model": "parallel"
+      },
+      "stage": {
+       "red": "parallel"
+      }
+     }
+    ],
+    "note": "Gold follows the mark in one photo. Blue shows the selected prediction. The table uses both photos. Try 25% and 35% under the hypothetical ring tilt."
+   },
+   "studies": [
+    "red-strip",
+    "ring-strip",
+    "roof-curvature"
+   ]
+  },
+  {
+   "id": "nose-curve",
+   "title": "How did the red strip bend?",
+   "text": [
+    "Three paint boundaries in [two intact views](NOSE-CURVE.md) give a possible shape for the nose. The fitted patch tilts about 18° from its position in the field.",
+    "Keeping the distances between details also turns R03 by 22° within the sheet. That changes the refitted point’s error from 5.8° to 28.1°. The first comparison left a 16° difference at the upper paint corner."
+   ],
+   "figure": {
+    "type": "choices",
+    "itemLabel": "Model",
+    "title": "Angle error at R03 in degrees",
+    "csv": "evidence/nose-curve/trials.csv",
+    "digits": 1,
+    "series": [
+     {
+      "name": "As found",
+      "where": {
+       "trial": "field"
+      },
+      "column": "miss_deg"
+     },
+     {
+      "name": "Fit",
+      "where": {
+       "trial": "fitted"
+      },
+      "column": "miss_deg"
+     },
+     {
+      "name": "Tilt",
+      "where": {
+       "trial": "tilt"
+      },
+      "column": "miss_deg"
+     }
+    ],
+    "columns": [
+     "As found",
+     "Fit",
+     "Tilt"
+    ],
+    "rows": [
+     {
+      "label": "First point",
+      "where": {
+       "model": "first"
+      },
+      "stage": {
+       "prediction": "first"
+      }
+     },
+     {
+      "label": "Refitted point",
+      "where": {
+       "model": "refit"
+      },
+      "stage": {
+       "prediction": "refit"
+      }
+     },
+     {
+      "label": "Parallel paths",
+      "where": {
+       "model": "parallel"
+      },
+      "stage": {
+       "prediction": "parallel"
+      }
+     }
+    ],
+    "note": "Drag to turn the sheet. The grid follows the estimated skin. Lines extend beyond the mark. Inspect R03 to compare the fit with tilt alone."
+   },
+   "stage": {
+    "view": "bend",
+    "bend": "fitted",
+    "prediction": "refit",
+    "sheet": true,
+    "shell": 0,
+    "parts": true,
+    "yaw": 78,
+    "pitch": 28
+   },
+   "studies": [
+    "nose-curve",
+    "red-strip",
+    "ring-strip"
+   ]
+  },
+  {
+   "id": "paint-corner",
+   "title": "Where does the seam turn?",
+   "text": [
+    "The first comparison used a long stretch of seam in the field photo and the direction at a single point on the intact nose. The angles differed by 16°.",
+    "Widen the span to see why its length matters. Both photos show a bend where red meets white."
+   ],
+   "stage": {
+    "corner": true
+   },
+   "studies": [
+    "paint-corner",
+    "nose-curve"
+   ]
+  },
+  {
+   "id": "strip-tilt",
+   "title": "The fold around R03",
+   "text": [
+    "The middle and corner of the strip give different tilts. The corner tilt predicts the paint line’s length better in X16, but shifts it too far left.",
+    "In **Around R03**, the tilt measured on the fold predicts all nine details most closely."
+   ],
+   "stage": {
+    "stripTilt": true
+   },
+   "studies": [
+    "strip-tilt",
+    "paint-corner"
+   ]
+  },
+  {
+   "id": "ring-shift",
+   "title": "Does the rim shift too?",
+   "text": [
+    "The field model places both the rim break and the start of the paint line too high in X16. At the default camera setting, aligning on the break cuts the paint error at the lip from 30 to 3 pixels.",
+    "Changing the depth alone cannot close the gap. The mounted pair lets you test the paint and fold using the rim as a guide."
+   ],
+   "stage": {
+    "ringShift": true
+   },
+   "studies": [
+    "ring-shift",
+    "strip-tilt"
+   ]
+  },
+  {
+   "id": "rim",
+   "title": "Some edges are raised and others are sunken",
+   "text": [
+    "The [earlier reconstruction](DEFORMATION.md) used the bent surface near P10 and a scale estimated from the aircraft. It put a short edge about 4.5 mm above that surface. The third photograph checks each pair. The raised model cuts every miss to about one pixel or less.",
+    "We then measured [the other panel openings](RIM-RELIEF.md). Nine have a raised edge section and three have a sunken one. The edges do not give one direction of travel, and we cannot yet say what bent them or when."
+   ],
+   "figure": {
+    "type": "dots",
+    "title": "Miss in the photograph left out",
+    "unit": " px",
+    "min": 0,
+    "max": 15,
+    "digits": 1,
+    "lower": true,
+    "csv": "evidence/deform/pair-test.csv",
+    "series": [
+     {
+      "name": "Flat rim",
+      "column": "flat"
+     },
+     {
+      "name": "Raised rim",
+      "column": "raised"
+     }
+    ],
+    "rows": [
+     {
+      "label": "J007, from J012",
+      "where": {
+       "held": "J007",
+       "anchor": "J012"
+      }
+     },
+     {
+      "label": "J007, from J015",
+      "where": {
+       "held": "J007",
+       "anchor": "J015"
+      }
+     },
+     {
+      "label": "J012, from J007",
+      "where": {
+       "held": "J012",
+       "anchor": "J007"
+      }
+     },
+     {
+      "label": "J012, from J015",
+      "where": {
+       "held": "J012",
+       "anchor": "J015"
+      }
+     },
+     {
+      "label": "J015, from J007",
+      "where": {
+       "held": "J015",
+       "anchor": "J007"
+      }
+     },
+     {
+      "label": "J015, from J012",
+      "where": {
+       "held": "J015",
+       "anchor": "J012"
+      }
+     }
+    ]
+   },
+   "studies": [
+    "rim-check",
+    "rim-relief",
+    "deformation",
+    "five",
+    "continuity"
+   ],
+   "stage": {
+    "view": "site",
+    "yaw": 66,
+    "pitch": 10,
+    "zoom": 0.4,
+    "shell": 0.1,
+    "parts": true,
+    "marks": "panel",
+    "select": "P10"
+   }
+  },
+  {
+   "id": "contact",
+   "title": "No second contact so far",
+   "text": [
+    "If we could show that one object crossed two layers in sequence, its two contact points could constrain a path. We searched the reverse photographs behind P10 and P11. [Check what the cameras could see](index.html#/story/rear/P10).",
+    "One line between two dark marks passes through P10. So do lines to three ordinary fasteners, and to 23 of 82 other points on the strip behind it. A test that so many points pass cannot single one out."
+   ],
+   "studies": [
+    "rear-path",
+    "behind",
+    "p11",
+    "trace-contact"
+   ],
+   "stage": {
+    "view": "site",
+    "yaw": 98,
+    "pitch": 8,
+    "zoom": 0.8,
+    "shell": 0.2,
+    "parts": true,
+    "marks": "panel",
+    "select": "P11"
+   }
+  },
+  {
+   "id": "standing",
+   "title": "Where this leaves us",
+   "text": [
+    "Three marks beside the window were already visible in the field. The metal around some openings appears to stand out or dip in. That makes the dark outlines unreliable guides to the shapes or paths of objects.",
+    "We still lack a way to establish when those particular marks formed and how they relate to the loss of the aircraft. [See the evidence and alternative explanations](FINDINGS.md)."
+   ],
+   "findings": true,
+   "stage": {
+    "view": "cockpit",
+    "yaw": 60,
+    "pitch": 16,
+    "shell": 0.35,
+    "parts": true,
+    "marks": "measured"
+   },
+   "studies": [
+    "findings"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "outcome": "holds",
+   "text": "P10, the mark below it and P11 are three separate marks.",
+   "study": "jig-rims"
+  },
+  {
+   "outcome": "holds",
+   "text": "Two AI readers without labels or earlier results matched the panel as we did.",
+   "study": "blind-match"
+  },
+  {
+   "outcome": "holds",
+   "text": "The roadside panel has a crease near its rear edge, about 10° out of line with the metal around it.",
+   "study": "rear-crease"
+  },
+  {
+   "outcome": "partial",
+   "text": "At the three marks, parts of the sheet appear to take on the background colour. All three come closest among 14 dark areas in one test. The ranking depends on how we select the areas.",
+   "study": "colour"
+  },
+  {
+   "outcome": "partial",
+   "text": "A later July view shows green at the two smaller marks while the hook stays dark. The predicted positions improve with a correction measured on five screws.",
+   "study": "later"
+  },
+  {
+   "outcome": "open",
+   "text": "One point could show through the slot in two views. Pairing it with another mark also allows an intersection, so the geometry cannot establish a match.",
+   "study": "shared"
+  },
+  {
+   "outcome": "partial",
+   "text": "Two rows of round marks lead into P10 in three photos. A fitting could have occupied that position. The rows could also have stopped short.",
+   "study": "spacing"
+  },
+  {
+   "outcome": "partial",
+   "text": "Three close views favour a raised edge at P10 with two sets of centre readings. A simpler test weakens when we move the marks. The 4.5 mm estimate needs a separate scale and surface fit.",
+   "study": "centres"
+  },
+  {
+   "outcome": "partial",
+   "text": "The post appears to block the view of T02 from one rear camera. The other rear photograph leaves the location uncertain.",
+   "study": "rear"
+  },
+  {
+   "outcome": "partial",
+   "text": "Two July photographs show the three dark features in the predicted pattern. Its exact alignment depends on the landmarks.",
+   "study": "field-check"
+  },
+  {
+   "outcome": "partial",
+   "text": "The upper corner at T02 lies farther towards the cameras than the green edge. The views cannot tell us whether the two surfaces are attached.",
+   "study": "layer-check"
+  },
+  {
+   "outcome": "partial",
+   "text": "All nine readings at 13 of the 17 sites fall below 18.4 mm. We withdrew the proposed limit on object size.",
+   "study": "width-check"
+  },
+  {
+   "outcome": "partial",
+   "text": "In separate experiments, a dark opening can remain without full passage. Even a measured exit can leave an axis far from the assumed approach line.",
+   "study": "axis-check"
+  },
+  {
+   "outcome": "partial",
+   "text": "Two estimates of the panel’s scale give 0.54 and 0.57 m per model unit. They share part of the aircraft calibration.",
+   "study": "panel-place"
+  },
+  {
+   "outcome": "partial",
+   "text": "Panel edges bend both ways: nine openings have a raised section and three a sunken one.",
+   "study": "rim-relief"
+  },
+  {
+   "outcome": "partial",
+   "text": "The openings on one panel broadly agree in direction. The rest of the cockpit does not follow.",
+   "study": "prediction"
+  },
+  {
+   "outcome": "partial",
+   "text": "Hundreds of small marks share one slope, and most panel openings roughly follow it. Their cause is unknown.",
+   "study": "small-marks"
+  },
+  {
+   "outcome": "partial",
+   "text": "Small marks on two cockpit pieces do not fit one set of parallel paths.",
+   "study": "ring-strip"
+  },
+  {
+   "outcome": "partial",
+   "text": "Seven long gouges belong above the right windscreen. Their slopes fit the nearby point better than parallel paths, but a direct path to the outer surface remains in doubt.",
+   "study": "grey-skin"
+  },
+  {
+   "outcome": "open",
+   "text": "The first point puts all seven lines through the fitted roof. The refitted point comes close to grazing it. The photographs cannot resolve the last few millimetres.",
+   "study": "roof-curvature"
+  },
+  {
+   "outcome": "open",
+   "text": "One mark on the red paint repeats in both photographs. Which point fits better depends on the tilt of the sheet and how the mark is outlined.",
+   "study": "red-strip"
+  },
+  {
+   "outcome": "open",
+   "text": "The intact paint lines suggest a different tilt for the red strip. Preserving distances on the sheet favours the refitted point, which still misses the mark by 28°.",
+   "study": "nose-curve"
+  },
+  {
+   "outcome": "partial",
+   "text": "The seam turns at the upper paint corner in both photographs. The earlier 16° difference cannot tell us how far to turn R03.",
+   "study": "paint-corner"
+  },
+  {
+   "outcome": "partial",
+   "text": "The metal near R03 has its own tilt in the field photographs. Using the tilt at the paint corner misses all nine nearby details by more than a local fit does.",
+   "study": "strip-tilt"
+  },
+  {
+   "outcome": "partial",
+   "text": "The field model misses the metal rim as well as the paint. A shift measured at the break helps nearby but leaves errors farther along the sheet.",
+   "study": "ring-shift"
+  },
+  {
+   "outcome": "partial",
+   "text": "The slope of the small marks changes across the panel. Six photographs agree on this where they see the metal well.",
+   "study": "steep-view"
+  },
+  {
+   "outcome": "open",
+   "text": "Whether the openings share one origin.",
+   "study": "joint"
+  },
+  {
+   "outcome": "open",
+   "text": "Which kind of object made them.",
+   "study": "profile-origin"
+  },
+  {
+   "outcome": "open",
+   "text": "Which cockpit break came first.",
+   "study": "fractures"
+  },
+  {
+   "outcome": "open",
+   "text": "Whether the small specks on the roof share the slope of the roadside marks. The specks resemble mud and their angles vary between photographs.",
+   "study": "neighbour-marks"
+  },
+  {
+   "outcome": "open",
+   "text": "Whether the small marks came from a point within two metres. It predicts their slopes on two pieces, but on the panel a smooth change with no source fits as well.",
+   "study": "rear-crease"
+  },
+  {
+   "outcome": "open",
+   "text": "Whether the small marks or the openings came first. The proposed sheltered areas are too small to resolve the order.",
+   "study": "marks-or-holes"
+  },
+  {
+   "outcome": "fails",
+   "text": "Using the shape score to identify the object. On test holes of known cause it prefers blocks even for bullet holes.",
+   "study": "known-damage"
+  },
+  {
+   "outcome": "fails",
+   "text": "Using the panel’s fitted point to predict the main roof opening. It misses by 27° to 60°.",
+   "study": "roof-test"
+  },
+  {
+   "outcome": "fails",
+   "text": "Using the stripe beside P11 as a path. An unmarked control line passes the same test.",
+   "study": "stripe"
+  },
+  {
+   "outcome": "fails",
+   "text": "The original nine matches for placing the panel. Several picked the wrong detail. Correcting them moved parts of the panel by up to 14 cm.",
+   "study": "panel-place"
+  }
+ ],
+ "next": [
+  {
+   "title": "Can a background feature be tracked through P11?",
+   "why": "Green appears in the slot from two angles. Sightlines can also overlap if we pair different marks.",
+   "how": "Find a distinctive detail visible beyond the sheet. Use two views to predict its location in an unused third photograph. Record which unrelated patches could also pass before inspecting the slot.",
+   "study": "shared"
+  },
+  {
+   "title": "Does the green area at T02 continue behind the upper sheet?",
+   "why": "The edges lie at different depths. A fold and two overlapping pieces would have different cross-sections.",
+   "how": "Look for a view beyond the post that obscures the likely location in J075. Register it on nearby marks, then test whether the green edge continues under the lip. Repeat with other landmarks.",
+   "study": "layer-check"
+  },
+  {
+   "title": "Does the offset change along the nose ring?",
+   "why": "The camera lines miss the upper break and paint corner in the same direction. The old placement works better near the blue paint, where most of its front-view controls lie.",
+   "how": "Identify intermediate details on the bare rim in the field and mounted views. Check the matches in another view before fitting. Trace the signed errors down the rim and compare them with nearby sheet details.",
+   "study": "ring-shift"
+  },
+  {
+   "title": "Do the methods work at higher speeds?",
+   "why": "The test shots were slower than warhead fragments. Faster hits may punch cleaner holes, which could restore some value to shape and edge direction.",
+   "how": "Find photographs of thin aluminium hit by fragments or cannon rounds at known high speed, with a scale, and run the same tests.",
+   "study": "known-damage"
+  },
+  {
+   "title": "Do the raised edges share a direction?",
+   "why": "Many raised sides face aft and up. That could reflect slanted strikes, or a panel that buckled as it tore away.",
+   "how": "Measure the same edges in a fourth photograph, and compare with the bends in unbroken sheet between the openings.",
+   "study": "rim-relief"
+  },
+  {
+   "title": "Can one opening be paired with a second contact?",
+   "why": "Two contacts on separate layers fix a path. Everything else leaves the steepness free.",
+   "how": "Find a rear photograph that can be registered to the front of the panel, then test pairs against control points.",
+   "study": "rear-path"
+  },
+  {
+   "title": "Where do the yard pieces belong?",
+   "why": "196 of the 336 marks are on yard pieces with no known place on the aircraft.",
+   "how": "Match paint, fasteners or window edges on the yard pieces to the intact reference.",
+   "study": "census"
+  },
+  {
+   "title": "Do the shape scores hold beyond the panel?",
+   "why": "All 17 scored outlines come from one bent piece.",
+   "how": "Trace the roof, front plate and window openings in three views and run the same left-out test.",
+   "study": "profile-origin"
+  }
+ ]
+}
